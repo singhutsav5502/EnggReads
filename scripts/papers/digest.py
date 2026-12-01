@@ -1482,7 +1482,7 @@ def authors_from_front(layout: Layout, title: str) -> list[str]:
             n = n.strip(" .")
             if re.fullmatch(r"[A-Z][\w.'\-]*(?: (?:van|von|de|der|da|di|le)?\s?[A-Z][\w.'\-]*){1,3}", n) and len(n) > 3 \
                     and not re.search(r"\b(Inc|Corp|Ltd|ASA|LLC|Labs?|Group|Search|Transfer|Science|Computer|Department|Research)\b", n):
-                names.append(n)
+                names.append(" ".join(w.capitalize() if len(w) > 2 else w for w in n.split()) if n.isupper() else n)
     return names[:20]
 
 
