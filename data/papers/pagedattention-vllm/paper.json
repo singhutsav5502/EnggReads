@@ -1,0 +1,1060 @@
+{
+  "digestVersion": 1,
+  "slug": "pagedattention-vllm",
+  "title": "Efficient Memory Management for Large Language Model Serving with PagedAttention",
+  "authors": [
+    "Woosuk Kwon",
+    "Zhuohan Li",
+    "Siyuan Zhuang",
+    "Ying Sheng",
+    "Lianmin Zheng",
+    "Cody Hao Yu",
+    "Joseph E. Gonzalez",
+    "Hao Zhang",
+    "Ion Stoica"
+  ],
+  "published": "2023-09-12",
+  "categories": [
+    "cs.LG",
+    "cs.DC"
+  ],
+  "url": "https://arxiv.org/abs/2309.06180",
+  "pdf": "https://arxiv.org/pdf/2309.06180",
+  "arxiv": "2309.06180",
+  "pages": 16,
+  "readingMinutes": 45,
+  "abstract": "High throughput serving of large language models (LLMs) requires batching sufficiently many requests at a time. However, existing systems struggle because the key-value cache (KV cache) memory for each request is huge and grows and shrinks dynamically. When managed inefficiently, this memory can be significantly wasted by fragmentation and redundant duplication, limiting the batch size. To address this problem, we propose PagedAttention, an attention algorithm inspired by the classical virtual memory and paging techniques in operating systems. On top of it, we build vLLM, an LLM serving system that achieves (1) near-zero waste in KV cache memory and (2) flexible sharing of KV cache within and across requests to further reduce memory usage. Our evaluations show that vLLM improves the throughput of popular LLMs by 2-4 × with the same level of latency compared to the state-of-the-art systems, such as FasterTransformer and Orca. The improvement is more pronounced with longer sequences, larger models, and more complex decoding algorithms. vLLM's source code is publicly available at https://github.com/vllm-project/vllm .",
+  "tldr": [
+    "High throughput serving of large language models (LLMs) requires batching sufficiently many requests at a time.",
+    "To address this problem, we propose PagedAttention, an attention algorithm inspired by the classical virtual memory and paging techniques in operating systems."
+  ],
+  "problem": [
+    "However, existing systems struggle because the key-value cache (KV cache) memory for each request is huge and grows and shrinks dynamically.",
+    "These characteristics make the existing systems' approach significantly inefficient in two ways: First, the existing systems [ 31 , 60 ] suffer from internal and external memory fragmentation.",
+    "Second, the existing systems cannot exploit the opportunities for memory sharing."
+  ],
+  "coreIdea": [
+    "On top of it, we build vLLM, an LLM serving system that achieves (1) near-zero waste in KV cache memory and (2) flexible sharing of KV cache within and across requests to further reduce memory usage.",
+    "To address the above limitations, we propose PagedAttention , an attention algorithm inspired by the operating system's (OS) solution to memory fragmentation and sharing: virtual memory with paging .",
+    "In this work, we develop a new attention algorithm, PagedAttention , and build an LLM serving engine, vLLM , to tackle the challenges outlined in §3.",
+    "This paper proposes PagedAttention, a new attention algorithm that allows attention keys and values to be stored in non-contiguous paged memory, and presents vLLM, a high-throughput LLM serving system with efficient memory management enabled by PagedAttention."
+  ],
+  "contributions": [],
+  "howItWorks": [
+    {
+      "section": "Memory Challenges in LLM Serving",
+      "number": "3",
+      "text": "LLM services offer a range of decoding algorithms for users to select from, each with varying implications for memory management complexity."
+    },
+    {
+      "section": "Memory Management in Existing Systems",
+      "number": "3.1",
+      "text": "Even with compaction, the pre-allocated chunk space for each request prevents memory sharing specific to decoding algorithms in existing memory management systems."
+    },
+    {
+      "section": "Method",
+      "number": "4",
+      "text": "Next, We describe the PagedAttention algorithm in §4.1."
+    },
+    {
+      "section": "PagedAttention",
+      "number": "4.1",
+      "text": "Specifically, PagedAttention partitions the KV cache of each sequence into KV blocks ."
+    },
+    {
+      "section": "KV Cache Manager",
+      "number": "4.2",
+      "text": "The KV block manager also maintains block tables —the mapping between logical and physical KV blocks of each request."
+    },
+    {
+      "section": "Decoding with PagedAttention and vLLM",
+      "number": "4.3",
+      "text": "Globally, for each decoding iteration, vLLM first selects a set of candidate sequences for batching (more in §4.5), and allocates the physical blocks for the newly required logical blocks."
+    },
+    {
+      "section": "Application to Other Decoding Scenarios",
+      "number": "4.4",
+      "text": "Since a single physical block can be mapped to multiple logical blocks, we introduce a reference count for each physical block."
+    },
+    {
+      "section": "Scheduling and Preemption",
+      "number": "4.5",
+      "text": "When vLLM exhausts free physical blocks for new tokens, it selects a set of sequences to evict and transfer their KV cache to the CPU."
+    },
+    {
+      "section": "Distributed Execution",
+      "number": "4.6",
+      "text": "Specifically, the attention operator is split on the attention head dimension, each SPMD process takes care of a subset of attention heads in multi-head attention."
+    },
+    {
+      "section": "Implementation",
+      "number": "5",
+      "text": "The frontend extends the OpenAI API [ 34 ] interface, allowing users to customize sampling parameters for each request, such as the maximum sequence length and the beam width k ."
+    },
+    {
+      "section": "Kernel-level Optimization",
+      "number": "5.1",
+      "text": "In every Transformer layer, the new KV cache are split into blocks, reshaped to a memory layout optimized for block read, then saved at positions specified by the block table."
+    },
+    {
+      "section": "Supporting Various Decoding Algorithms",
+      "number": "5.2",
+      "text": "It then adds new tokens to these sequences in every iteration with append , and deletes sequences that meet a stopping condition using free ."
+    }
+  ],
+  "methodMap": "map.svg",
+  "methodSteps": [
+    {
+      "title": "Memory Challenges in LLM Serving",
+      "number": "3",
+      "subsections": [
+        "Memory Management in Existing Systems"
+      ]
+    },
+    {
+      "title": "Method",
+      "number": "4",
+      "subsections": [
+        "PagedAttention",
+        "KV Cache Manager",
+        "Decoding with PagedAttention and vLLM",
+        "Application to Other Decoding Scenarios",
+        "Scheduling and Preemption",
+        "Distributed Execution"
+      ]
+    },
+    {
+      "title": "Implementation",
+      "number": "5",
+      "subsections": [
+        "Kernel-level Optimization",
+        "Supporting Various Decoding Algorithms"
+      ]
+    }
+  ],
+  "algorithms": [
+    {
+      "name": "Figure 5",
+      "caption": "Illustration of the PagedAttention algorithm, where the attention key and values vectors are stored as non-contiguous blocks in the memory. block size ( B ). Denote the key block K j = ( k ( j - 1 ) B + 1 , . . . ,k jB ) and value block V j = ( v ( j - 1 ) B + 1 , . . . , v jB ) . The attention computation in Eq. 4 can be transformed into the following blockwise computation:",
+      "page": 5,
+      "lines": [
+        {
+          "indent": 0,
+          "text": "years ago our fathers"
+        },
+        {
+          "indent": 0,
+          "text": "brought forth"
+        },
+        {
+          "indent": 0,
+          "text": "Four score and seven"
+        }
+      ],
+      "diagram": "algo-1.svg",
+      "loops": 0,
+      "branches": 0
+    }
+  ],
+  "benefits": [
+    "Our evaluations show that vLLM improves the throughput of popular LLMs by 2-4 × with the same level of latency compared to the state-of-the-art systems, such as FasterTransformer and Orca.",
+    "Our evaluations on various models and workloads show that vLLM improves the LLM serving throughput by 2-4 × compared to the state-of-the-art systems [ 31 , 60 ], without affecting the model accuracy at all.",
+    "We show 6.1% - 9.8% memory saving on parallel sampling and 37.6% - 55.2% on beam search.",
+    "Despite the overhead, PagedAttention makes vLLM significantly outperform FasterTransformer in end-to-end performance (§6).",
+    "Our experiments show that vLLM achieves 2-4 × throughput improvements over the state-of-the-art systems."
+  ],
+  "limitations": [
+    "To understand the tradeoffs between the two methods, we evaluate their end-to-end performance and microbenchmark their overheads, as presented in Fig. 19.",
+    "In contrast, the overhead of recomputation remains constant across different block sizes, as recomputation does not utilize the KV blocks.",
+    "However, this does not generally hold for every GPU workload."
+  ],
+  "keyTerms": [
+    {
+      "term": "LLMs",
+      "meaning": "large language models",
+      "uses": 15
+    },
+    {
+      "term": "FCFS",
+      "meaning": "first-come-first-serve",
+      "uses": 1
+    }
+  ],
+  "figures": [
+    {
+      "kind": "figure",
+      "number": "1",
+      "label": "Figure 1",
+      "caption": "Left: Memory layout when serving an LLM with 13B parameters on NVIDIA A100. The parameters (gray) persist in GPU memory throughout serving. The memory for the KV cache (red) is (de)allocated per serving request. A small amount of memory (yellow) is used ephemerally for activation. Right: vLLM smooths out the rapid growth curve of KV cache memory seen in existing systems [ 31 , 60 ], leading to a notable boost in serving throughput.",
+      "type": "architecture",
+      "page": 1,
+      "image": "fig-f1.png",
+      "width": 304,
+      "height": 334,
+      "labels": [
+        "Memory",
+        "usage",
+        "GB",
+        "Parameter",
+        "size",
+        "Existing",
+        "systems",
+        "vLLM",
+        "Batch",
+        "requests",
+        "0.4k",
+        "0.8k",
+        "1.2k",
+        "Throughput",
+        "token/s"
+      ],
+      "mentions": [
+        {
+          "section": "Introduction",
+          "text": "For example, Fig. 1 (left) illustrates the memory distribution for a 13B-parameter LLM on an NVIDIA A100 GPU with 40GB RAM."
+        },
+        {
+          "section": "Introduction",
+          "text": "When managed inefficiently, the KV cache memory can significantly limit the batch size and consequently the throughput of the LLM, as illustrated in Fig. 1 (right)."
+        }
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "2",
+      "label": "Figure 2",
+      "caption": "Average percentage of memory wastes in different LLM serving systems during the experiment in §6.2.",
+      "type": "architecture",
+      "page": 2,
+      "image": "fig-f2.png",
+      "width": 586,
+      "height": 344,
+      "labels": [
+        "Orca",
+        "Max",
+        "Pow2",
+        "Oracle",
+        "vLLM",
+        "KV",
+        "cache",
+        "usage",
+        "Token",
+        "states",
+        "Reservation",
+        "Internal",
+        "frag",
+        "External",
+        "Others"
+      ],
+      "mentions": [
+        {
+          "section": "Introduction",
+          "text": "Indeed, our profiling results in Fig. 2 show that only 20.4% - 38.2% of the KV cache memory is used to store the actual token states in the existing systems."
+        },
+        {
+          "section": "Memory Challenges in LLM Serving",
+          "text": "Moreover, inefficient memory management can further decrease the batch size, as shown in Fig. 2."
+        },
+        {
+          "section": "Memory Management in Existing Systems",
+          "text": "We visualize the average percentage of memory wastes in our experiments in Fig. 2, revealing that the actual effective memory in previous systems can be as low as 20.4%."
+        },
+        {
+          "section": "KV Cache Manager",
+          "text": "Separating logical and physical KV blocks allows vLLM to dynamically grow the KV cache memory without reserving it for all positions in advance, which eliminates most memory waste in existing systems, as in Fig. 2."
+        }
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "3",
+      "label": "Figure 3",
+      "caption": "KV cache memory management in existing systems. Three types of memory wastes – reserved, internal fragmentation, and external fragmentation – exist that prevent other requests from fitting into the memory. The token in each memory slot represents its KV cache. Note the same tokens can have different KV cache when at different positions.",
+      "type": "architecture",
+      "page": 4,
+      "image": "fig-f3.png",
+      "width": 1124,
+      "height": 208,
+      "labels": [
+        "Four",
+        "score",
+        "and",
+        "seven",
+        "years",
+        "ago",
+        "our",
+        "fathers",
+        "brought",
+        "forth",
+        "<eos>",
+        "<resv>",
+        "You",
+        "only",
+        "live",
+        "once",
+        "slots",
+        "never",
+        "used",
+        "internal",
+        "fragmentation",
+        "future",
+        "reserved",
+        "External",
+        "KV",
+        "cache",
+        "states",
+        "for",
+        "request",
+        "A's",
+        "prompt",
+        "B's",
+        "slot",
+        "Internal",
+        "Request",
+        "current",
+        "iteration",
+        "generated",
+        "token"
+      ],
+      "mentions": [
+        {
+          "section": "Memory Management in Existing Systems",
+          "text": "Fig. 3 illustrates two requests: request A with 2048 maximum possible sequence length and request B with a maximum of 512."
+        }
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "4",
+      "label": "Figure 4",
+      "caption": "vLLM system overview.",
+      "type": "architecture",
+      "page": 5,
+      "image": "fig-f4.png",
+      "width": 598,
+      "height": 308,
+      "labels": [
+        "KV",
+        "Cache",
+        "Manager",
+        "Scheduler",
+        "CPU",
+        "Block",
+        "Allocator",
+        "GPU",
+        "tables",
+        "Worker",
+        "Model",
+        "Shard",
+        "Engine"
+      ],
+      "mentions": [
+        {
+          "section": "Method",
+          "text": "The architecture of vLLM is shown in Fig. 4. vLLM adopts a centralized scheduler to coordinate the execution of distributed GPU workers."
+        },
+        {
+          "section": "Scheduling and Preemption",
+          "text": "As shown in Fig. 4, besides the GPU block allocator, vLLM includes a CPU block allocator to manage the physical blocks swapped to CPU RAM."
+        },
+        {
+          "section": "Distributed Execution",
+          "text": "Therefore, vLLM features a single KV cache manager within the centralized scheduler, as in Fig. 4."
+        }
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "5",
+      "label": "Figure 5",
+      "caption": "Illustration of the PagedAttention algorithm, where the attention key and values vectors are stored as non-contiguous blocks in the memory. block size ( B ). Denote the key block K j = ( k ( j - 1 ) B + 1 , . . . ,k jB ) and value block V j = ( v ( j - 1 ) B + 1 , . . . , v jB ) . The attention computation in Eq. 4 can be transformed into the following blockwise computation:",
+      "type": "pseudocode",
+      "page": 5,
+      "image": "fig-f5.png",
+      "width": 236,
+      "height": 200,
+      "labels": [],
+      "mentions": [
+        {
+          "section": "PagedAttention",
+          "text": "We show an example of PagedAttention in Fig. 5: The key and value vectors are spread across three blocks, and the three blocks are not contiguous on the physical memory."
+        }
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "6",
+      "label": "Figure 6",
+      "caption": "Block table translation in vLLM.",
+      "type": "diagram",
+      "page": 6,
+      "image": "fig-f6.png",
+      "width": 636,
+      "height": 317,
+      "labels": [
+        "Request",
+        "Four",
+        "score",
+        "and",
+        "seven",
+        "years",
+        "ago",
+        "our",
+        "fathers",
+        "brought",
+        "Prompt",
+        "\"Four",
+        "our\"",
+        "Outputs",
+        "\"fathers\"",
+        "\"brought\"",
+        "Block",
+        "Physical",
+        "KV",
+        "blocks",
+        "on",
+        "GPU",
+        "DRAM",
+        "Logical",
+        "block",
+        "number",
+        "filled",
+        "Table"
+      ],
+      "mentions": [
+        {
+          "section": "Decoding with PagedAttention and vLLM",
+          "text": "Next, we walk through an example, as in Fig. 6, to demonstrate how vLLM executes PagedAttention and manages the memory during the decoding process of a single input sequence: 1 ○ As in OS's virtual memory, vLLM does not require reserving the memory for the maximum possible generated sequence length initially."
+        }
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "7",
+      "label": "Figure 7",
+      "caption": "Storing the KV cache of two requests at the same time in vLLM.",
+      "type": "results",
+      "page": 6,
+      "image": "fig-f7.png",
+      "width": 737,
+      "height": 275,
+      "labels": [],
+      "mentions": [
+        {
+          "section": "Decoding with PagedAttention and vLLM",
+          "text": "In Fig. 7, we show an example of vLLM managing the memory for two sequences."
+        }
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "8",
+      "label": "Figure 8",
+      "caption": "Parallel sampling example.",
+      "type": "example",
+      "page": 7,
+      "image": "fig-f8.png",
+      "width": 638,
+      "height": 272,
+      "labels": [
+        "Sample",
+        "A1",
+        "Four",
+        "score",
+        "and",
+        "seven",
+        "years",
+        "ago",
+        "our",
+        "fathers",
+        "Block",
+        "mothers",
+        "Physical",
+        "KV",
+        "blocks",
+        "Logical",
+        "A2",
+        "Copy-on-write",
+        "Ref",
+        "count"
+      ],
+      "mentions": [
+        {
+          "section": "Application to Other Decoding Scenarios",
+          "text": "Fig. 8 shows an example of parallel decoding for two outputs."
+        },
+        {
+          "section": "Application to Other Decoding Scenarios",
+          "text": "Specifically, in Fig. 8, when sample A1 needs to write to its last logical block (logical block 1), vLLM recognizes that the reference count of the corresponding physical block (physical block 1) is greater than 1; it allocates a new physical block (physical block 3), instructs the block engine to copy the information from physical block 1, and decreases the reference count to 1."
+        }
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "9",
+      "label": "Figure 9",
+      "caption": "Beam search example.",
+      "type": "example",
+      "page": 7,
+      "image": "fig-f9.png",
+      "width": 737,
+      "height": 218,
+      "labels": [
+        "Block",
+        "Beam",
+        "candidate"
+      ],
+      "mentions": [
+        {
+          "section": "Application to Other Decoding Scenarios",
+          "text": "Fig. 9 shows how vLLM manages the KV blocks for a beam search example with k = 4."
+        },
+        {
+          "section": "Application to Other Decoding Scenarios",
+          "text": "For example, in the case shown in Fig. 9, after the dotted line, candidate 3 would need to copy a large portion of candidate 2's KV cache to continue generation."
+        }
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "10",
+      "label": "Figure 10",
+      "caption": "Shared prompt example for machine translation. The examples are adopted from [5].",
+      "type": "example",
+      "page": 8,
+      "image": "fig-f10.png",
+      "width": 617,
+      "height": 220,
+      "labels": [
+        "Translate",
+        "English",
+        "to",
+        "French",
+        "\"sea",
+        "otter\"",
+        "=>",
+        "\"loutre",
+        "de",
+        "mer\"",
+        "\"peppermint\"",
+        "\"menthe",
+        "poivrée\"",
+        "\"plush",
+        "girafe\"",
+        "\"girafe",
+        "en",
+        "peluche\"",
+        "\"cheese\"",
+        "\"fromage\"",
+        "\"I",
+        "love",
+        "you\"",
+        "\"Je",
+        "t'amie\"",
+        "Shared",
+        "prefix",
+        "Task",
+        "input",
+        "output",
+        "Sequence",
+        "Prompt",
+        "LLM"
+      ],
+      "mentions": [
+        {
+          "section": "Application to Other Decoding Scenarios",
+          "text": "Fig. 10 shows an example."
+        }
+      ]
+    },
+    {
+      "kind": "table",
+      "number": "1",
+      "label": "Table 1",
+      "caption": "Model sizes and server configurations.",
+      "type": "table",
+      "page": 9,
+      "image": "fig-t1.png",
+      "width": 472,
+      "height": 191,
+      "labels": [],
+      "mentions": [
+        {
+          "section": "Experimental Setup",
+          "text": "The detailed model sizes and server configurations are shown in Table 1."
+        },
+        {
+          "section": "Basic Sampling",
+          "text": "This is because the model and server configuration for OPT-175B (Table 1) allows for large GPU memory space available to store KV cache, while the Alpaca dataset has short sequences."
+        }
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "11",
+      "label": "Figure 11",
+      "caption": "Input and output length distributions of the (a) ShareGPT and (b) Alpaca datasets.",
+      "type": "results",
+      "page": 9,
+      "image": "fig-f11.png",
+      "width": 586,
+      "height": 232,
+      "labels": [],
+      "mentions": [
+        {
+          "section": "Introduction",
+          "text": "This can result in severe internal fragmentation, since the request's actual length can be much shorter than its maximum length (e.g., Fig. 11)."
+        },
+        {
+          "section": "Batching Techniques for LLMs",
+          "text": "Second, the requests may have vastly different input and output lengths (Fig. 11)."
+        },
+        {
+          "section": "Experimental Setup",
+          "text": "As shown in Fig. 11, the ShareGPT dataset has 8.4 × longer input prompts and 5.8 × longer outputs on average than the Alpaca dataset, with higher variance."
+        }
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "12",
+      "label": "Figure 12",
+      "caption": "Single sequence generation with OPT models on the ShareGPT and Alpaca dataset",
+      "type": "flow",
+      "page": 10,
+      "image": "fig-f12.png",
+      "width": 1203,
+      "height": 240,
+      "labels": [
+        "Request",
+        "rate",
+        "req/s",
+        "OPT-13B",
+        "GPU",
+        "Alpaca",
+        "OPT-66B",
+        "GPUs",
+        "OPT-175B",
+        "Normalized",
+        "latency",
+        "s/token"
+      ],
+      "mentions": [
+        {
+          "section": "Basic Sampling",
+          "text": "The first row of Fig. 12 shows the results on the ShareGPT dataset."
+        },
+        {
+          "section": "Basic Sampling",
+          "text": "The second row of Fig. 12 and Fig. 13b shows the results on the Alpaca dataset, which follows a similar trend to the ShareGPT dataset."
+        },
+        {
+          "section": "Basic Sampling",
+          "text": "One exception is Fig. 12 (f), where vLLM's advantage over Orca (Oracle) and Orca (Pow2) is less pronounced."
+        }
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "13",
+      "label": "Figure 13",
+      "caption": "Average number of batched requests when serving OPT-13B for the ShareGPT (2 reqs/s) and Alpaca (30 reqs/s) traces.",
+      "type": "diagram",
+      "page": 10,
+      "image": "fig-f13.png",
+      "width": 564,
+      "height": 224,
+      "labels": [
+        "Orca",
+        "Max",
+        "Pow2",
+        "Oracle",
+        "vLLM",
+        "Batched",
+        "requests",
+        "ShareGPT",
+        "Alpaca"
+      ],
+      "mentions": [
+        {
+          "section": "Basic Sampling",
+          "text": "For example, as shown in Fig. 13a, for OPT-13B vLLM processes 2 . 2 × more requests at the same time than Orca (Oracle) and 4 . 3 × more requests than Orca (Max)."
+        },
+        {
+          "section": "Basic Sampling",
+          "text": "The second row of Fig. 12 and Fig. 13b shows the results on the Alpaca dataset, which follows a similar trend to the ShareGPT dataset."
+        }
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "14",
+      "label": "Figure 14",
+      "caption": "Parallel generation and beam search with OPT-13B on the Alpaca dataset.",
+      "type": "diagram",
+      "page": 11,
+      "image": "fig-f14.png",
+      "width": 1203,
+      "height": 240,
+      "labels": [
+        "Request",
+        "rate",
+        "req/s",
+        "beam",
+        "search",
+        "width",
+        "Normalized",
+        "latency",
+        "s/token"
+      ],
+      "mentions": [
+        {
+          "section": "Parallel Sampling and Beam Search",
+          "text": "As shown in the first row of Fig. 14, with a larger number of sequences to sample, vLLM brings more improvement over the Orca baselines."
+        },
+        {
+          "section": "Parallel Sampling and Beam Search",
+          "text": "Similarly, the second row of Fig. 14 shows the results for beam search with different beam widths."
+        }
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "15",
+      "label": "Figure 15",
+      "caption": "Average amount of memory saving from sharing KV blocks, when serving OPT-13B for the Alpaca trace.",
+      "type": "results",
+      "page": 11,
+      "image": "fig-f15.png",
+      "width": 558,
+      "height": 173,
+      "labels": [],
+      "mentions": [
+        {
+          "section": "Parallel Sampling and Beam Search",
+          "text": "Fig. 15 plots the amount of memory saving, computed by the number of blocks we saved by sharing divided by the number of total blocks without sharing."
+        }
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "16",
+      "label": "Figure 16",
+      "caption": "Translation workload where the input prompts share a common prefix. The prefix includes (a) 1 example with 80 tokens or (b) 5 examples with 341 tokens.",
+      "type": "example",
+      "page": 12,
+      "image": "fig-f16.png",
+      "width": 530,
+      "height": 303,
+      "labels": [
+        "Request",
+        "rate",
+        "req/s",
+        "1-shot",
+        "prefix",
+        "prompt",
+        "5-shot",
+        "Normalized",
+        "latency",
+        "s/token",
+        "Orca",
+        "Oracle",
+        "vLLM"
+      ],
+      "mentions": [
+        {
+          "section": "Shared prefix",
+          "text": "As shown in Fig. 16 (a), vLLM achieves 1 . 67 × higher throughput than Orca (Oracle) when the one-shot prefix is shared."
+        },
+        {
+          "section": "Shared prefix",
+          "text": "Furthermore, when more examples are shared (Fig. 16 (b)), vLLM achieves 3 . 58 × higher throughput than Orca (Oracle)."
+        }
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "17",
+      "label": "Figure 17",
+      "caption": "Performance on chatbot workload.",
+      "type": "results",
+      "page": 12,
+      "image": "fig-f17.png",
+      "width": 474,
+      "height": 206,
+      "labels": [],
+      "mentions": [
+        {
+          "section": "Chatbot",
+          "text": "Fig. 17 shows that vLLM can sustain 2 × higher request rates compared to the three Orca baselines."
+        }
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "18",
+      "label": "Figure 18",
+      "caption": "Ablation experiments.",
+      "type": "diagram",
+      "page": 12,
+      "image": "fig-f18.png",
+      "width": 585,
+      "height": 289,
+      "labels": [
+        "Context",
+        "length",
+        "Kernel",
+        "latency",
+        "us",
+        "vLLM",
+        "bs",
+        "FT",
+        "Latency",
+        "of",
+        "attention",
+        "kernels",
+        "Block",
+        "size",
+        "Normalized",
+        "s/token",
+        "ShareGPT",
+        "Alpaca",
+        "End-to-end",
+        "with",
+        "dif-",
+        "ferent",
+        "block",
+        "sizes"
+      ],
+      "mentions": [
+        {
+          "section": "Kernel Microbenchmark",
+          "text": "As shown in Fig. 18a, this leads to 20–26% higher attention kernel latency, compared to the highly-optimized FasterTransformer implementation."
+        },
+        {
+          "section": "Impact of Block Size",
+          "text": "In Fig. 18b, we evaluate the performance of vLLM with different block sizes, using the ShareGPT and Alpaca traces with basic sampling under fixed request rates."
+        }
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "19",
+      "label": "Figure 19",
+      "caption": "(a) Overhead of recomputation and swapping for different block sizes. (b) Performance when serving OPT-13B with the ShareGPT traces at the same request rate.",
+      "type": "results",
+      "page": 13,
+      "image": "fig-f19.png",
+      "width": 542,
+      "height": 206,
+      "labels": [],
+      "mentions": [
+        {
+          "section": "Comparing Recomputation and Swapping",
+          "text": "To understand the tradeoffs between the two methods, we evaluate their end-to-end performance and microbenchmark their overheads, as presented in Fig. 19."
+        }
+      ]
+    }
+  ],
+  "outline": [
+    {
+      "title": "Abstract",
+      "number": "",
+      "level": 1,
+      "role": "abstract"
+    },
+    {
+      "title": "Introduction",
+      "number": "1",
+      "level": 1,
+      "role": "intro"
+    },
+    {
+      "title": "Background",
+      "number": "2",
+      "level": 1,
+      "role": "background"
+    },
+    {
+      "title": "Transformer-Based Large Language Models",
+      "number": "2.1",
+      "level": 2,
+      "role": "background"
+    },
+    {
+      "title": "LLM Service & Autoregressive Generation",
+      "number": "2.2",
+      "level": 2,
+      "role": "background"
+    },
+    {
+      "title": "Batching Techniques for LLMs",
+      "number": "2.3",
+      "level": 2,
+      "role": "background"
+    },
+    {
+      "title": "Memory Challenges in LLM Serving",
+      "number": "3",
+      "level": 1,
+      "role": "method"
+    },
+    {
+      "title": "Memory Management in Existing Systems",
+      "number": "3.1",
+      "level": 2,
+      "role": "method"
+    },
+    {
+      "title": "Method",
+      "number": "4",
+      "level": 1,
+      "role": "method"
+    },
+    {
+      "title": "PagedAttention",
+      "number": "4.1",
+      "level": 2,
+      "role": "method"
+    },
+    {
+      "title": "KV Cache Manager",
+      "number": "4.2",
+      "level": 2,
+      "role": "method"
+    },
+    {
+      "title": "Decoding with PagedAttention and vLLM",
+      "number": "4.3",
+      "level": 2,
+      "role": "method"
+    },
+    {
+      "title": "Application to Other Decoding Scenarios",
+      "number": "4.4",
+      "level": 2,
+      "role": "method"
+    },
+    {
+      "title": "Scheduling and Preemption",
+      "number": "4.5",
+      "level": 2,
+      "role": "method"
+    },
+    {
+      "title": "Distributed Execution",
+      "number": "4.6",
+      "level": 2,
+      "role": "method"
+    },
+    {
+      "title": "Implementation",
+      "number": "5",
+      "level": 1,
+      "role": "method"
+    },
+    {
+      "title": "Kernel-level Optimization",
+      "number": "5.1",
+      "level": 2,
+      "role": "method"
+    },
+    {
+      "title": "Supporting Various Decoding Algorithms",
+      "number": "5.2",
+      "level": 2,
+      "role": "method"
+    },
+    {
+      "title": "Evaluation",
+      "number": "6",
+      "level": 1,
+      "role": "evaluation"
+    },
+    {
+      "title": "Experimental Setup",
+      "number": "6.1",
+      "level": 2,
+      "role": "evaluation"
+    },
+    {
+      "title": "Basic Sampling",
+      "number": "6.2",
+      "level": 2,
+      "role": "evaluation"
+    },
+    {
+      "title": "Parallel Sampling and Beam Search",
+      "number": "6.3",
+      "level": 2,
+      "role": "evaluation"
+    },
+    {
+      "title": "Shared prefix",
+      "number": "6.4",
+      "level": 2,
+      "role": "evaluation"
+    },
+    {
+      "title": "Chatbot",
+      "number": "6.5",
+      "level": 2,
+      "role": "evaluation"
+    },
+    {
+      "title": "Ablation Studies",
+      "number": "7",
+      "level": 1,
+      "role": "evaluation"
+    },
+    {
+      "title": "Kernel Microbenchmark",
+      "number": "7.1",
+      "level": 2,
+      "role": "evaluation"
+    },
+    {
+      "title": "Impact of Block Size",
+      "number": "7.2",
+      "level": 2,
+      "role": "evaluation"
+    },
+    {
+      "title": "Comparing Recomputation and Swapping",
+      "number": "7.3",
+      "level": 2,
+      "role": "evaluation"
+    },
+    {
+      "title": "Discussion",
+      "number": "8",
+      "level": 1,
+      "role": "conclusion"
+    },
+    {
+      "title": "Related Work",
+      "number": "9",
+      "level": 1,
+      "role": "related"
+    },
+    {
+      "title": "Conclusion",
+      "number": "10",
+      "level": 1,
+      "role": "conclusion"
+    },
+    {
+      "title": "Acknowledgement",
+      "number": "",
+      "level": 1,
+      "role": "ack"
+    }
+  ],
+  "tags": [
+    "serving",
+    "kv-cache"
+  ],
+  "topic": "LLM inference",
+  "order": 34,
+  "addedAt": "2026-12-02"
+}

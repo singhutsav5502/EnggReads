@@ -1,0 +1,289 @@
+{
+  "digestVersion": 1,
+  "slug": "chain-replication",
+  "title": "Chain Replication for Supporting High Throughput and Availability Abstract",
+  "authors": [
+    "Norway",
+    "Ithaca"
+  ],
+  "published": "",
+  "categories": [],
+  "url": "https://github.com/papers-we-love/papers-we-love/blob/main/distributed_systems/chain-replication-for-supporting-high-throughput-and-availability.pdf",
+  "pdf": "https://raw.githubusercontent.com/papers-we-love/papers-we-love/main/distributed_systems/chain-replication-for-supporting-high-throughput-and-availability.pdf",
+  "arxiv": "",
+  "pages": 14,
+  "readingMinutes": 37,
+  "abstract": "",
+  "tldr": [],
+  "problem": [
+    "A storage service is the appropriate compromise for such applications, when a database system would be too expensive and a file system lacks rich enough semantics.",
+    "One challenge when building a large-scale storage service is maintaining high availability and high throughput despite failures and concomitant changes to the storage service's configuration, as faulty components are detected and replaced."
+  ],
+  "coreIdea": [],
+  "contributions": [],
+  "howItWorks": [
+    {
+      "section": "A Storage Service Interface",
+      "number": "2",
+      "text": "The client might, for example, first issue a query to determine whether the current value of the object already reflects the update."
+    },
+    {
+      "section": "Chain Replication Protocol",
+      "number": "3",
+      "text": "The first server in the chain is called the head , the last server is called the tail , and request processing is implemented by the servers roughly as follows:"
+    },
+    {
+      "section": "Protocol Details",
+      "number": "3.1",
+      "text": "Thus, the Update Propagation Invariant will be maintained if S - , upon receiving notification from the master that S + is its new successor, first forwards the sequence of requests in Sent S - to S + ."
+    },
+    {
+      "section": "Primary/Backup Protocols",
+      "number": "4",
+      "text": "Update processing is unavailable for 2 message delivery delays while the master broadcasts a message to the new head and its successor, and then it notifies all clients of the new head using a broadcast."
+    }
+  ],
+  "methodMap": "map.svg",
+  "methodSteps": [
+    {
+      "title": "A Storage Service Interface",
+      "number": "2",
+      "subsections": []
+    },
+    {
+      "title": "Chain Replication Protocol",
+      "number": "3",
+      "subsections": [
+        "Protocol Details"
+      ]
+    },
+    {
+      "title": "Primary/Backup Protocols",
+      "number": "4",
+      "subsections": []
+    }
+  ],
+  "algorithms": [],
+  "benefits": [
+    "Our experiments demonstrated that with DHT-based placement strategies, availability is unlikely to scale with increases in the numbers of servers; but we also demonstrated that random placement of volumes does permit availability to scale with the number of servers if this placement strategy is used in concert with parallel data recovery, as introduced for GFS."
+  ],
+  "limitations": [
+    "This is possible, in part, because storage services built using chain replication can and do exhibit transient outages but clients cannot distinguish such outages from lost messages.",
+    "Thus, the transient outages that chain replication introduces do not expose clients to new failure modes—chain replication represents an interesting balance between what failures it hides from clients and what failures it doesn't."
+  ],
+  "keyTerms": [
+    {
+      "term": "GFS",
+      "meaning": "Google File System",
+      "uses": 14
+    },
+    {
+      "term": "MTBU",
+      "meaning": "mean time between unavailability",
+      "uses": 7
+    },
+    {
+      "term": "DHT",
+      "meaning": "distributed hash table",
+      "uses": 3
+    }
+  ],
+  "figures": [
+    {
+      "kind": "figure",
+      "number": "2",
+      "label": "Figure 2",
+      "caption": "A chain.",
+      "type": "diagram",
+      "page": 3,
+      "image": "fig-f2.png",
+      "width": 425,
+      "height": 131,
+      "labels": [
+        "TAIL",
+        "HEAD"
+      ],
+      "mentions": []
+    },
+    {
+      "kind": "figure",
+      "number": "3",
+      "label": "Figure 3",
+      "caption": "Space-time diagram for deletion of internal replica.",
+      "type": "results",
+      "page": 5,
+      "image": "fig-f3.png",
+      "width": 358,
+      "height": 382,
+      "labels": [],
+      "mentions": [
+        {
+          "section": "Protocol Details",
+          "text": "Moreover, there is no need for S - to forward the prefix of Sent S - that already appears in Hist S + The protocol whose execution is depicted in Figure 3 embodies this approach (including the optimization of not sending more of the prefix than necessary)."
+        },
+        {
+          "section": "Primary/Backup Protocols",
+          "text": "Failure of a middle server can lead to a delay in processing an update request—the protocol of Figure 3 involves 4 message delivery delays."
+        }
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "5",
+      "label": "Figure 5",
+      "caption": "Average request throughput per client as a function of the number of servers for various percentages of updates.",
+      "type": "results",
+      "page": 9,
+      "image": "fig-f5.png",
+      "width": 491,
+      "height": 495,
+      "labels": [],
+      "mentions": [
+        {
+          "section": "Multiple Chains, No Failures",
+          "text": "We found little or no difference among chain , p/b , weak chain , and weak p/b alternatives, so Figure 5 shows the average request throughput per client for one—chain replication—as a function of the number of servers, for varying percentages of update requests."
+        }
+      ]
+    },
+    {
+      "kind": "table",
+      "number": "1",
+      "label": "Table 1",
+      "caption": "Simulated Storage Service Characteristics.",
+      "type": "table",
+      "page": 9,
+      "image": "fig-t1.png",
+      "width": 550,
+      "height": 440,
+      "labels": [],
+      "mentions": [
+        {
+          "section": "Effects of Failures on Throughput",
+          "text": "We assume a storage service characterized by the parameters in Table 1; these values are inspired by what is reported for GFS [11]."
+        }
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "6",
+      "label": "Figure 6",
+      "caption": "Query and update throughput with one or two failures at time 00:30.",
+      "type": "results",
+      "page": 10,
+      "image": "fig-f6.png",
+      "width": 1054,
+      "height": 551,
+      "labels": [],
+      "mentions": [
+        {
+          "section": "Effects of Failures on Throughput",
+          "text": "Figure 6(a) shows aggregate query and update throughputs as a function of time in the case a single server F fails."
+        },
+        {
+          "section": "Effects of Failures on Throughput",
+          "text": "The GFS experiments [11] consider the case where two servers fail, too, so Figure 6(b) depicts this for our chain replication protocol."
+        }
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "7",
+      "label": "Figure 7",
+      "caption": "The MTBU and 99% confidence intervals as a function of the number of servers and replication factor for three different placement strategies: (a) DHT-based placement with maximum possible parallel recovery; (b) random placement, but with parallel recovery limited to the same degree as is possible with DHTs; (c) random placement with maximum possible parallel recovery.",
+      "type": "results",
+      "page": 11,
+      "image": "fig-f7.png",
+      "width": 1068,
+      "height": 402,
+      "labels": [],
+      "mentions": [
+        {
+          "section": "Effects of Failures on Throughput",
+          "text": "Figure 7(a) shows that the MTBU for the ring strategy appears to have an approximately Zipfian distribution as a function of the number of servers."
+        },
+        {
+          "section": "Effects of Failures on Throughput",
+          "text": "Figure 7(b) shows the MTBU for rndseq ."
+        },
+        {
+          "section": "Effects of Failures on Throughput",
+          "text": "Figure 7(c) shows the MTBU for rndpar ."
+        }
+      ]
+    }
+  ],
+  "outline": [
+    {
+      "title": "Introduction",
+      "number": "1",
+      "level": 1,
+      "role": "intro"
+    },
+    {
+      "title": "A Storage Service Interface",
+      "number": "2",
+      "level": 1,
+      "role": "method"
+    },
+    {
+      "title": "Chain Replication Protocol",
+      "number": "3",
+      "level": 1,
+      "role": "method"
+    },
+    {
+      "title": "Protocol Details",
+      "number": "3.1",
+      "level": 2,
+      "role": "method"
+    },
+    {
+      "title": "Primary/Backup Protocols",
+      "number": "4",
+      "level": 1,
+      "role": "method"
+    },
+    {
+      "title": "Simulation Experiments",
+      "number": "5",
+      "level": 1,
+      "role": "evaluation"
+    },
+    {
+      "title": "Single Chain, No Failures",
+      "number": "5.1",
+      "level": 2,
+      "role": "evaluation"
+    },
+    {
+      "title": "Multiple Chains, No Failures",
+      "number": "5.2",
+      "level": 2,
+      "role": "evaluation"
+    },
+    {
+      "title": "Effects of Failures on Throughput",
+      "number": "5.3",
+      "level": 2,
+      "role": "evaluation"
+    },
+    {
+      "title": "Related Work",
+      "number": "6",
+      "level": 1,
+      "role": "related"
+    },
+    {
+      "title": "Concluding Remarks",
+      "number": "7",
+      "level": 1,
+      "role": "conclusion"
+    }
+  ],
+  "tags": [
+    "replication"
+  ],
+  "topic": "Distributed systems",
+  "order": 5,
+  "addedAt": "2026-12-02"
+}

@@ -1,0 +1,564 @@
+{
+  "digestVersion": 1,
+  "slug": "megatron-lm",
+  "title": "Megatron-LM: Training Multi-Billion Parameter Language Models Using Model Parallelism",
+  "authors": [
+    "Mohammad Shoeybi",
+    "Mostofa Patwary",
+    "Raul Puri",
+    "Patrick LeGresley",
+    "Jared Casper",
+    "Bryan Catanzaro"
+  ],
+  "published": "2019-09-17",
+  "categories": [
+    "cs.CL"
+  ],
+  "url": "https://arxiv.org/abs/1909.08053",
+  "pdf": "https://arxiv.org/pdf/1909.08053",
+  "arxiv": "1909.08053",
+  "pages": 15,
+  "readingMinutes": 27,
+  "abstract": "Recent work in language modeling demonstrates that training large transformer models advances the state of the art in Natural Language Processing applications. However, very large models can be quite difficult to train due to memory constraints. In this work, we present our techniques for training very large transformer models and implement a simple, efficient intra-layer model parallel approach that enables training transformer models with billions of parameters. Our approach does not require a new compiler or library changes, is orthogonal and complimentary to pipeline model parallelism, and can be fully implemented with the insertion of a few communication operations in native PyTorch. We illustrate this approach by converging transformer based models up to 8.3 billion parameters using 512 GPUs. We sustain 15.1 PetaFLOPs across the entire application with 76% scaling efficiency when compared to a strong single GPU baseline that sustains 39 TeraFLOPs, which is 30% of peak FLOPs. To demonstrate that large language models can further advance the state of the art (SOTA), we train an 8.3 billion parameter transformer language model similar to GPT-2 and a 3.9 billion parameter model similar to BERT. We show that careful attention to the placement of layer normalization in BERT-like models is critical to achieving increased performance as the model size grows. Using the GPT-2 model we achieve SOTA results on the WikiText103 (10.8 compared to SOTA perplexity of 15.8) and LAMBADA (66.5% compared to SOTA accuracy of 63.2%) datasets. Our BERT model achieves SOTA results on the RACE dataset (90.9% compared to SOTA accuracy of 89.4%). 1 Equal contribution 2 NVIDIA. Correspondence to: Mohammad Shoeybi < mshoeybi@nvidia.com > .",
+  "tldr": [
+    "Recent work in language modeling demonstrates that training large transformer models advances the state of the art in Natural Language Processing applications.",
+    "In this work, we present our techniques for training very large transformer models and implement a simple, efficient intra-layer model parallel approach that enables training transformer models with billions of parameters."
+  ],
+  "problem": [
+    "However, very large models can be quite difficult to train due to memory constraints.",
+    "However, these techniques have one fundamental limitation in the problem size they can tackle: the model must fit entirely on one worker.",
+    "One solution to this problem is to employ parameter sharing to reduce the memory footprint of the model ( Lan et al. , 2019 ), but this limits the overall capacity of the model."
+  ],
+  "coreIdea": [
+    "Our approach does not require a new compiler or library changes, is orthogonal and complimentary to pipeline model parallelism, and can be fully implemented with the insertion of a few communication operations in native PyTorch.",
+    "We show that careful attention to the placement of layer normalization in BERT-like models is critical to achieving increased performance as the model size grows.",
+    "In this work, we implement a simple and efficient model parallel approach using intra-layer model-parallelism.",
+    "We show that the existing BERT architecture results in model degradation as the size increases."
+  ],
+  "contributions": [
+    "We implement a simple and efficient model parallel approach by making only a few targeted modifications to an existing PyTorch transformer implementation.",
+    "We perform an in-depth empirical analysis of our model and data parallel technique and demonstrate up to 76% scaling efficiency using 512 GPUs.",
+    "We show that careful attention to the placement of layer normalization in BERT-like models is critical to achieving increased accuracies as the model grows.",
+    "We demonstrate that scaling the model size results in improved accuracies for both GPT-2 (studied up to 8.3 billion parameters) and BERT (studied up to 3.9B parameters) models.",
+    "We showcase that our models achieve state of the art results on test sets: perplexity on WikiText103 (10.8 ppl), accuracy on LAMBADA (66.5%), and accuracy on RACE (90.9%).",
+    "We open source our code along with the training and evaluation pipelines at https://github . com/"
+  ],
+  "howItWorks": [
+    {
+      "section": "Model Parallel Transformers",
+      "number": "3",
+      "text": "Specifically, we maintain duplicate copies of layer normalization parameters on each GPU, and take the output of the model parallel region and run dropout and residual connection on these tensors before feeding them as input to the next model parallel regions."
+    },
+    {
+      "section": "Setup",
+      "number": "4",
+      "text": "Pretrained language understanding models are central tasks in natural language processing and language understanding."
+    },
+    {
+      "section": "Training Dataset",
+      "number": "4.1",
+      "text": "We combined all the datasets and then filtered out all the documents with content length less than 128 tokens from the aggregated dataset."
+    },
+    {
+      "section": "Training Optimization and Hyperparameters",
+      "number": "4.2",
+      "text": "Lastly, to better manage our memory footprint we utilize activation checkpointing ( Chen et al. , 2016 ) after every transformer layer."
+    }
+  ],
+  "methodMap": "map.svg",
+  "methodSteps": [
+    {
+      "title": "Model Parallel Transformers",
+      "number": "3",
+      "subsections": []
+    },
+    {
+      "title": "Setup",
+      "number": "4",
+      "subsections": [
+        "Training Dataset",
+        "Training Optimization and Hyperparameters"
+      ]
+    }
+  ],
+  "algorithms": [
+    {
+      "name": "Listing 1",
+      "caption": "Code in §3. Model Parallel Transformers",
+      "page": 4,
+      "lines": [
+        {
+          "indent": 0,
+          "text": "class f(torch.autograd.Function):"
+        },
+        {
+          "indent": 1,
+          "text": "def forward(ctx, x):"
+        },
+        {
+          "indent": 2,
+          "text": "return x"
+        },
+        {
+          "indent": 1,
+          "text": "def backward(ctx, gradient):"
+        },
+        {
+          "indent": 2,
+          "text": "all_reduce(gradient)"
+        },
+        {
+          "indent": 2,
+          "text": "return gradient"
+        }
+      ],
+      "diagram": "algo-1.svg",
+      "loops": 0,
+      "branches": 0
+    }
+  ],
+  "benefits": [
+    "We sustain 15.1 PetaFLOPs across the entire application with 76% scaling efficiency when compared to a strong single GPU baseline that sustains 39 TeraFLOPs, which is 30% of peak FLOPs.",
+    "Using the GPT-2 model we achieve SOTA results on the WikiText103 (10.8 compared to SOTA perplexity of 15.8) and LAMBADA (66.5% compared to SOTA accuracy of 63.2%) datasets.",
+    "Our BERT model achieves SOTA results on the RACE dataset (90.9% compared to SOTA accuracy of 89.4%).",
+    "To demonstrate the scalability of our approach, we establish",
+    "Scaling the model to 8.3 billion parameters on 512 GPUs with 8-way model parallelism, we achieve up to 15.1 PetaFLOPs per second sustained over the entire application.",
+    "In addition, we show that our models achieve test set state of the art (SOTA) results on WikiText103, cloze-style prediction accuracy on LAMBADA, and reading comprehension RACE datasets."
+  ],
+  "limitations": [
+    "In this work, we successfully surpassed the limitations posed by traditional single-GPU-per-model training by implementing model parallelism with only a few modifications to the existing PyTorch transformer implementations.",
+    "Finally, we open sourced our code to enable future work leveraging model parallel transformers.",
+    "There are several directions for future work."
+  ],
+  "keyTerms": [
+    {
+      "term": "SOTA",
+      "meaning": "state of the art",
+      "uses": 10
+    },
+    {
+      "term": "MLP",
+      "meaning": "multi-layer perceptron",
+      "uses": 5
+    },
+    {
+      "term": "NLP",
+      "meaning": "Natural Language Processing",
+      "uses": 4
+    }
+  ],
+  "figures": [
+    {
+      "kind": "figure",
+      "number": "1",
+      "label": "Figure 1",
+      "caption": "Model (blue) and model+data (green) parallel FLOPS as a function of number of GPUs. Model parallel (blue): up to 8-way model parallel weak scaling with approximately 1 billion parameters per GPU (e.g. 2 billion for 2 GPUs and 4 billion for 4 GPUs). Model+data parallel (green): similar configuration as model parallel combined with 64-way data parallel.",
+      "type": "architecture",
+      "page": 2,
+      "image": "fig-f1.png",
+      "width": 551,
+      "height": 336,
+      "labels": [],
+      "mentions": [
+        {
+          "section": "Introduction",
+          "text": "Figure 1 shows more detailed scaling results."
+        }
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "2",
+      "label": "Figure 2",
+      "caption": "Transformer Architecture. Purple blocks correspond to fully connected layers. Each blue block represents a single transformer layer that is replicated N times.",
+      "type": "architecture",
+      "page": 3,
+      "image": "fig-f2.png",
+      "width": 616,
+      "height": 442,
+      "labels": [
+        "Megatron",
+        "LM",
+        "Training",
+        "Multi",
+        "Billion",
+        "Parameter",
+        "re",
+        "in",
+        "en",
+        "si"
+      ],
+      "mentions": [
+        {
+          "section": "Transformer Language Models and Multi-Head",
+          "text": "Figure 2 shows a schematic diagram of the model we used."
+        },
+        {
+          "section": "Model Parallel Transformers",
+          "text": "A transformer layer consists of a self attention block followed by a two-layer, multi-layer perceptron (MLP) as shown in Figure 2 ."
+        }
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "3",
+      "label": "Figure 3",
+      "caption": "Blocks of Transformer with Model Parallelism. f and g are conjugate. f is an identity operator in the forward pass and all reduce in the backward pass while g is an all reduce in the forward pass and identity in the backward pass.",
+      "type": "architecture",
+      "page": 4,
+      "image": "fig-f3.png",
+      "width": 504,
+      "height": 283,
+      "labels": [
+        "MLP"
+      ],
+      "mentions": [
+        {
+          "section": "Model Parallel Transformers",
+          "text": "Hence, we partition the first GEMM in this column parallel fashion and split the second GEMM along its rows so it takes the output of the GeLU layer directly without requiring any communication as shown in Figure 3 a."
+        },
+        {
+          "section": "Model Parallel Transformers",
+          "text": "As shown in Figure 3 b, for the self attention block we exploit inherent parallelism in the multihead attention operation, partitioning the GEMMs associated with key ( K ), query ( Q ), and value ( V ) in a column parallel fashion such that the matrix multiply corresponding to each attention head is done locally on one GPU."
+        }
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "4",
+      "label": "Figure 4",
+      "caption": "Communication operations in a transformer layer. There are 4 total communication operations in the forward and backward pass of a single model parallel transformer layer.",
+      "type": "architecture",
+      "page": 5,
+      "image": "fig-f4.png",
+      "width": 535,
+      "height": 273,
+      "labels": [],
+      "mentions": [
+        {
+          "section": "Model Parallel Transformers",
+          "text": "This enables us to perform all GEMMs in a simple transformer layer using only two all-reduces in the forward path and two in the backward path (see Figure 4 )."
+        }
+      ]
+    },
+    {
+      "kind": "table",
+      "number": "1",
+      "label": "Table 1",
+      "caption": "Parameters used for scaling studies. Hidden size per attention head is kept constant at 96.",
+      "type": "table",
+      "page": 6,
+      "image": "fig-t1.png",
+      "width": 572,
+      "height": 472,
+      "labels": [],
+      "mentions": [
+        {
+          "section": "Scaling Analysis",
+          "text": "To test the scalability of our implementation, we consider GPT-2 models with four sets of parameters detailed in Table 1 ."
+        },
+        {
+          "section": "Scaling Analysis",
+          "text": "The baseline for all the scaling numbers is the first configuration (1.2 billion parameters) in Table 1 running on a single GPU."
+        },
+        {
+          "section": "Scaling Analysis",
+          "text": "Compared to the configurations used for our scaling studies in Table 1 , the 2.5B model is the same, the 8.3B model has 24 attention heads instead of 32, and the 355M is much smaller than any seen previously while still using 64 GPUs to train, leading to the much lower time per epoch."
+        }
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "5",
+      "label": "Figure 5",
+      "caption": "Model and model + data parallel weak scaling efficiency as a function of the number of GPUs.",
+      "type": "architecture",
+      "page": 6,
+      "image": "fig-f5.png",
+      "width": 572,
+      "height": 509,
+      "labels": [
+        "tion",
+        "head",
+        "is",
+        "kept",
+        "constant",
+        "at",
+        "Number",
+        "Model",
+        "Hidden",
+        "Attention",
+        "of",
+        "parallel",
+        "+data",
+        "Size",
+        "heads",
+        "layers",
+        "parameters",
+        "GPUs",
+        "billions",
+        "Weak",
+        "Scaling",
+        "GPUS",
+        "Parallel",
+        "Data"
+      ],
+      "mentions": [
+        {
+          "section": "Scaling Analysis",
+          "text": "Figure 5 shows scaling values for both model and model+data parallelism."
+        }
+      ]
+    },
+    {
+      "kind": "table",
+      "number": "3",
+      "label": "Table 3",
+      "caption": "Zero-shot results. SOTA are from ( Khandelwal et al. , 2019 ) for Wikitext103 and ( Radford et al. , 2019 ) for LAMBADA.",
+      "type": "table",
+      "page": 7,
+      "image": "fig-t3.png",
+      "width": 484,
+      "height": 187,
+      "labels": [],
+      "mentions": [
+        {
+          "section": "Scaling Analysis",
+          "text": "We report the zero-shot evaluation of the trained models on the LAMBADA and WikiText103 datasets in Table 3 ."
+        }
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "6",
+      "label": "Figure 6",
+      "caption": "Validation set perplexity. All language models are trained for 300k iterations. Larger language models converge noticeably faster and converge to lower validation perplexities than their smaller counterparts.",
+      "type": "diagram",
+      "page": 7,
+      "image": "fig-f6.png",
+      "width": 502,
+      "height": 319,
+      "labels": [],
+      "mentions": [
+        {
+          "section": "Scaling Analysis",
+          "text": "Figure 6 shows validation perpelixity as a function of number of iterations."
+        }
+      ]
+    },
+    {
+      "kind": "table",
+      "number": "4",
+      "label": "Table 4",
+      "caption": "Model configurations used for BERT. Parameter Layers Hidden Attention Total Count Size Heads GPUs 336M 24 1024 16 128 1.3B 24 2048 32 256 3.9B 48 2560 40 512",
+      "type": "table",
+      "page": 7,
+      "image": "fig-t4.png",
+      "width": 576,
+      "height": 93,
+      "labels": [],
+      "mentions": [
+        {
+          "section": "Bi-directional Transformer Results Using BERT",
+          "text": "Using the architecture change in Figure 7 (b), we consider three different cases as detailed in Table 4 ."
+        }
+      ]
+    },
+    {
+      "kind": "table",
+      "number": "5",
+      "label": "Table 5",
+      "caption": "Development set results for MNLI, QQP, SQuAD 1.1 and SQuAD 2.0 and test set results for RACE. The trained tokens represents consumed tokens during model pretraining (proportional to batch size times number of iterations) normalized by consumed tokens during model pretraining for our 336M model.",
+      "type": "table",
+      "page": 8,
+      "image": "fig-t5.png",
+      "width": 1145,
+      "height": 342,
+      "labels": [],
+      "mentions": [
+        {
+          "section": "Bi-directional Transformer Results Using BERT",
+          "text": "Table 5 shows the development set results for MNLI, QQP, SQuAD 1.1, and SQuAD 2.0 and test set results for RACE."
+        },
+        {
+          "section": "Bi-directional Transformer Results Using BERT",
+          "text": "From Table 5 we observe that (a) as the model size increases, the downstream task performance improves in all cases, (b) our 3.9B model establishes state of the art results on the development set compared to other BERT based models, and (c) our 3.9B model achieves both single model as well as ensembled SOTA results on RACE test set."
+        }
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "7",
+      "label": "Figure 7",
+      "caption": "Training loss for BERT model using the original architecture (a) and the rearranged architecture (b). Left figure shows the training loss for 336M and 752M BERT model. While the original architecture performs well on the 336M model, the modifications in (b) enable stable training with lower training loss.",
+      "type": "architecture",
+      "page": 8,
+      "image": "fig-f7.png",
+      "width": 575,
+      "height": 327,
+      "labels": [],
+      "mentions": [
+        {
+          "section": "Bi-directional Transformer Results Using BERT",
+          "text": "We further investigated this behaviour and empirically demonstrated that rearranging the order of the layer normalization and the residual connections as shown in Figure 7 is critical to enable the scaling of the BERT-style models beyond BERT-Large."
+        },
+        {
+          "section": "Bi-directional Transformer Results Using BERT",
+          "text": "The architecture (b) in Figure 7 eliminates instabilities observed using the original BERT architecture in (a) and also has a lower training loss."
+        },
+        {
+          "section": "Bi-directional Transformer Results Using BERT",
+          "text": "Using the architecture change in Figure 7 (b), we consider three different cases as detailed in Table 4 ."
+        }
+      ]
+    },
+    {
+      "kind": "diagram",
+      "number": "d1",
+      "label": "Diagram 1",
+      "caption": "Uncaptioned diagram in §3. Model Parallel Transformers",
+      "type": "diagram",
+      "page": 4,
+      "image": "fig-d1.png",
+      "width": 572,
+      "height": 195,
+      "labels": [
+        "is",
+        "provided",
+        "below",
+        "class",
+        "f(torch.autograd.Function",
+        "def",
+        "forward(ctx",
+        "return",
+        "backward(ctx",
+        "gradient",
+        "all_reduce(gradient"
+      ],
+      "mentions": []
+    },
+    {
+      "kind": "diagram",
+      "number": "d2",
+      "label": "Diagram 2",
+      "caption": "Uncaptioned diagram in §5.1. Scaling Analysis",
+      "type": "diagram",
+      "page": 7,
+      "image": "fig-d2.png",
+      "width": 561,
+      "height": 194,
+      "labels": [
+        "Table",
+        "Model",
+        "configurations",
+        "used",
+        "for",
+        "GPT",
+        "Hidden",
+        "Time",
+        "Parameter",
+        "Layers",
+        "Attn",
+        "Size",
+        "Total",
+        "per",
+        "Count",
+        "Heads",
+        "GPUs",
+        "Epoch",
+        "Head",
+        "days",
+        "355M",
+        "2.5B",
+        "8.3B"
+      ],
+      "mentions": []
+    }
+  ],
+  "outline": [
+    {
+      "title": "Abstract",
+      "number": "",
+      "level": 1,
+      "role": "abstract"
+    },
+    {
+      "title": "Introduction",
+      "number": "1",
+      "level": 1,
+      "role": "intro"
+    },
+    {
+      "title": "Neural Language Model Pretraining",
+      "number": "2.1",
+      "level": 2,
+      "role": "background"
+    },
+    {
+      "title": "Transformer Language Models and Multi-Head",
+      "number": "2.2",
+      "level": 2,
+      "role": "background"
+    },
+    {
+      "title": "Data and Model Parallelism in Deep Learning",
+      "number": "2.3",
+      "level": 2,
+      "role": "background"
+    },
+    {
+      "title": "Model Parallel Transformers",
+      "number": "3",
+      "level": 1,
+      "role": "method"
+    },
+    {
+      "title": "Setup",
+      "number": "4",
+      "level": 1,
+      "role": "method"
+    },
+    {
+      "title": "Training Dataset",
+      "number": "4.1",
+      "level": 2,
+      "role": "method"
+    },
+    {
+      "title": "Training Optimization and Hyperparameters",
+      "number": "4.2",
+      "level": 2,
+      "role": "method"
+    },
+    {
+      "title": "Experiments",
+      "number": "5",
+      "level": 1,
+      "role": "evaluation"
+    },
+    {
+      "title": "Scaling Analysis",
+      "number": "5.1",
+      "level": 2,
+      "role": "evaluation"
+    },
+    {
+      "title": "Bi-directional Transformer Results Using BERT",
+      "number": "5.3",
+      "level": 2,
+      "role": "evaluation"
+    },
+    {
+      "title": "Conclusion and Future Work",
+      "number": "6",
+      "level": 1,
+      "role": "limitations"
+    }
+  ],
+  "tags": [
+    "tensor-parallel"
+  ],
+  "topic": "Distributed training",
+  "order": 30,
+  "addedAt": "2026-12-02"
+}

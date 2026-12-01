@@ -1,0 +1,626 @@
+{
+  "digestVersion": 1,
+  "slug": "bigtable",
+  "title": "Bigtable: A Distributed Storage System for Structured Data",
+  "authors": [
+    "Fay Chang",
+    "Jeffrey Dean",
+    "Sanjay Ghemawat",
+    "Wilson C. Hsieh",
+    "Tushar Chandra",
+    "Andrew Fikes",
+    "Robert E. Gruber"
+  ],
+  "published": "",
+  "categories": [],
+  "url": "https://github.com/papers-we-love/papers-we-love/blob/main/datastores/bigtable-a-distributed-storage-system-for-structured-data.pdf",
+  "pdf": "https://raw.githubusercontent.com/papers-we-love/papers-we-love/main/datastores/bigtable-a-distributed-storage-system-for-structured-data.pdf",
+  "arxiv": "",
+  "pages": 14,
+  "readingMinutes": 43,
+  "abstract": "Bigtable is a distributed storage system for managing structured data that is designed to scale to a very large size: petabytes of data across thousands of commodity servers. Many projects at Google store data in Bigtable, including web indexing, Google Earth, and Google Finance. These applications place very different demands on Bigtable, both in terms of data size (from URLs to web pages to satellite imagery) and latency requirements (from backend bulk processing to real-time data serving). Despite these varied demands, Bigtable has successfully provided a flexible, high-performance solution for all of these Google products. In this paper we describe the simple data model provided by Bigtable, which gives clients dynamic control over data layout and format, and we describe the design and implementation of Bigtable.",
+  "tldr": [
+    "Bigtable is a distributed storage system for managing structured data that is designed to scale to a very large size: petabytes of data across thousands of commodity servers.",
+    "In this paper we describe the simple data model provided by Bigtable, which gives clients dynamic control over data layout and format, and we describe the design and implementation of Bigtable."
+  ],
+  "problem": [],
+  "coreIdea": [
+    "We describe several examples of how Bigtable is used at Google in Section 8, and discuss some lessons we learned in designing and supporting Bigtable in Section 9."
+  ],
+  "contributions": [],
+  "howItWorks": [
+    {
+      "section": "Data Model",
+      "number": "2",
+      "text": "Each row range is called a tablet , which is the unit of distribution and load balancing."
+    },
+    {
+      "section": "API",
+      "number": "3",
+      "text": "Figure 2 shows C++ code that uses a RowMutation abstraction to perform a series of updates."
+    },
+    {
+      "section": "Building Blocks",
+      "number": "4",
+      "text": "Each Chubby client maintains a session with a Chubby service."
+    },
+    {
+      "section": "Implementation",
+      "number": "5",
+      "text": "Each table consists of a set of tablets, and each tablet contains all data associated with a row range."
+    },
+    {
+      "section": "Tablet Location",
+      "number": "5.1",
+      "text": "We also store secondary information in the METADATA table, including a log of all events pertaining to each tablet (such as when a server begins serving it)."
+    },
+    {
+      "section": "Tablet Assignment",
+      "number": "5.2",
+      "text": "In case the split notification is lost (either because the tablet server or the master died), the master detects the new tablet when it asks a tablet server to load the tablet that has now split."
+    },
+    {
+      "section": "Tablet Serving",
+      "number": "5.3",
+      "text": "Of these updates, the recently committed ones are stored in memory in a sorted buffer called a memtable ; the older updates are stored in a sequence of SSTables."
+    },
+    {
+      "section": "Compactions",
+      "number": "5.4",
+      "text": "A merging compaction that rewrites all SSTables into exactly one SSTable is called a major compaction ."
+    },
+    {
+      "section": "Refinements",
+      "number": "6",
+      "text": "To parallelize the sorting, we partition the log file into 64 MB segments, and sort each segment in parallel on different tablet servers."
+    },
+    {
+      "section": "Real Applications",
+      "number": "8",
+      "text": "Some tables store data that is served to users, whereas others store data for batch processing; the tables range widely in total size, average cell size,"
+    },
+    {
+      "section": "Google Analytics",
+      "number": "8.1",
+      "text": "The raw click table ( ̃200 TB) maintains a row for each end-user session."
+    },
+    {
+      "section": "Google Earth",
+      "number": "8.2",
+      "text": "Rows are named to ensure that adjacent geographic segments are stored near each other."
+    }
+  ],
+  "methodMap": "map.svg",
+  "methodSteps": [
+    {
+      "title": "Data Model",
+      "number": "2",
+      "subsections": []
+    },
+    {
+      "title": "API",
+      "number": "3",
+      "subsections": []
+    },
+    {
+      "title": "Building Blocks",
+      "number": "4",
+      "subsections": []
+    },
+    {
+      "title": "Implementation",
+      "number": "5",
+      "subsections": [
+        "Tablet Location",
+        "Tablet Assignment",
+        "Tablet Serving",
+        "Compactions"
+      ]
+    },
+    {
+      "title": "Refinements",
+      "number": "6",
+      "subsections": []
+    },
+    {
+      "title": "Real Applications",
+      "number": "8",
+      "subsections": [
+        "Google Analytics",
+        "Google Earth",
+        "Personalized Search"
+      ]
+    }
+  ],
+  "algorithms": [
+    {
+      "name": "Listing 2",
+      "caption": "Code in §3 API",
+      "page": 3,
+      "lines": [
+        {
+          "indent": 0,
+          "text": "Scanner scanner(T);"
+        },
+        {
+          "indent": 0,
+          "text": "ScanStream *stream;"
+        },
+        {
+          "indent": 0,
+          "text": "stream = scanner.FetchColumnFamily(\"anchor\");"
+        },
+        {
+          "indent": 0,
+          "text": "stream->SetReturnAllVersions();"
+        },
+        {
+          "indent": 0,
+          "text": "scanner.Lookup(\"com.cnn.www\");"
+        },
+        {
+          "indent": 0,
+          "text": "for(; !stream->Done(); stream->Next()) {"
+        },
+        {
+          "indent": 1,
+          "text": "printf(\"%s %s %lld %s\\n\","
+        },
+        {
+          "indent": 4,
+          "text": "scanner.RowName(),"
+        },
+        {
+          "indent": 4,
+          "text": "stream->ColumnName(),"
+        },
+        {
+          "indent": 4,
+          "text": "stream->MicroTimestamp(),"
+        },
+        {
+          "indent": 4,
+          "text": "stream->Value());"
+        },
+        {
+          "indent": 0,
+          "text": "}"
+        }
+      ],
+      "diagram": "algo-1.svg",
+      "loops": 1,
+      "branches": 0
+    },
+    {
+      "name": "Listing 1",
+      "caption": "Code in §2 Data Model",
+      "page": 3,
+      "lines": [
+        {
+          "indent": 0,
+          "text": "// Open the table"
+        },
+        {
+          "indent": 0,
+          "text": "Table *T = OpenOrDie(\"/bigtable/web/webtable\");"
+        },
+        {
+          "indent": 0,
+          "text": "// Write a new anchor and delete an old anchor"
+        },
+        {
+          "indent": 0,
+          "text": "RowMutation r1(T, \"com.cnn.www\");"
+        },
+        {
+          "indent": 0,
+          "text": "r1.Set(\"anchor:www.c-span.org\", \"CNN\");"
+        },
+        {
+          "indent": 0,
+          "text": "r1.Delete(\"anchor:www.abc.com\");"
+        },
+        {
+          "indent": 0,
+          "text": "Operation op;"
+        },
+        {
+          "indent": 0,
+          "text": "Apply(&op, &r1);"
+        }
+      ],
+      "diagram": "algo-2.svg",
+      "loops": 0,
+      "branches": 0
+    }
+  ],
+  "benefits": [
+    "Despite these varied demands, Bigtable has successfully provided a flexible, high-performance solution for all of these Google products.",
+    "Bigtable is designed to reliably scale to petabytes of data and thousands of machines.",
+    "Bigtable has achieved several goals: wide applicability, scalability, high performance, and high availability.",
+    "Bigtable does not support a full relational data model; instead, it provides clients with a simple data model that supports dynamic control over data layout and format, and allows clients to reason about the locality properties of the data represented in the underlying storage.",
+    "Our users like the performance and high availability provided by the Bigtable implementation, and that they can scale the capacity of their clusters by simply adding more machines to the system as their resource demands change over time.",
+    "Nevertheless, the fact that many Google products successfully use Bigtable demonstrates that our design works well in practice."
+  ],
+  "limitations": [
+    "If the client's cache is stale, the location algorithm could take up to six round-trips, because stale cache entries are only discovered upon misses (assuming that METADATA tablets do not move very frequently).",
+    "We have also begun deploying Bigtable as a service to product groups, so that individual groups do not need to maintain their own clusters."
+  ],
+  "keyTerms": [
+    {
+      "term": "GFS",
+      "meaning": "Google File System",
+      "uses": 27
+    }
+  ],
+  "figures": [
+    {
+      "kind": "figure",
+      "number": "1",
+      "label": "Figure 1",
+      "caption": "A slice of an example table that stores Web pages. The row name is a reversed URL. The contents column family contains the page contents, and the anchor column family contains the text of any anchors that reference the page. CNN's home page is referenced by both the Sports Illustrated and the MY-look home pages, so the row contains columns named anchor:cnnsi.com and anchor:my.look.ca . Each anchor cell has one version; the contents column has three versions, at timestamps t 3 , t 5 , and t 6 .",
+      "type": "results",
+      "page": 2,
+      "image": "fig-f1.png",
+      "width": 716,
+      "height": 167,
+      "labels": [],
+      "mentions": [
+        {
+          "section": "Data Model",
+          "text": "In Webtable, we would use URLs as row keys, various aspects of web pages as column names, and store the contents of the web pages in the contents: column under the timestamps when they were fetched, as illustrated in Figure 1."
+        },
+        {
+          "section": "Data Model",
+          "text": "Another useful column family for this table is anchor ; each column key in this family represents a single anchor, as shown in Figure 1."
+        }
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "2",
+      "label": "Figure 2",
+      "caption": "Writing to Bigtable.",
+      "type": "diagram",
+      "page": 3,
+      "image": "fig-f2.png",
+      "width": 552,
+      "height": 219,
+      "labels": [
+        "//",
+        "Open",
+        "the",
+        "table",
+        "Table",
+        "*T",
+        "OpenOrDie(\"/bigtable/web/webtable\"",
+        "Write",
+        "new",
+        "anchor",
+        "and",
+        "delete",
+        "an",
+        "old",
+        "RowMutation",
+        "r1(T",
+        "\"com.cnn.www\"",
+        "r1.Set(\"anchor:www.c-span.org\"",
+        "\"CNN\"",
+        "r1.Delete(\"anchor:www.abc.com\"",
+        "Operation",
+        "op",
+        "Apply(&op",
+        "&r1"
+      ],
+      "mentions": [
+        {
+          "section": "API",
+          "text": "Figure 2 shows C++ code that uses a RowMutation abstraction to perform a series of updates."
+        }
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "3",
+      "label": "Figure 3",
+      "caption": "Reading from Bigtable.",
+      "type": "diagram",
+      "page": 3,
+      "image": "fig-f3.png",
+      "width": 529,
+      "height": 286,
+      "labels": [
+        "Scanner",
+        "scanner(T",
+        "ScanStream",
+        "*stream",
+        "stream",
+        "scanner.FetchColumnFamily(\"anchor\"",
+        "stream->SetReturnAllVersions",
+        "scanner.Lookup(\"com.cnn.www\"",
+        "for",
+        "!stream->Done",
+        "stream->Next",
+        "printf(\"%s",
+        "%s",
+        "%lld",
+        "%s\\n\"",
+        "scanner.RowName",
+        "stream->ColumnName",
+        "stream->MicroTimestamp",
+        "stream->Value"
+      ],
+      "mentions": [
+        {
+          "section": "API",
+          "text": "Figure 3 shows C++ code that uses a Scanner abstraction to iterate over all anchors in a particular row."
+        }
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "4",
+      "label": "Figure 4",
+      "caption": "Tablet location hierarchy.",
+      "type": "diagram",
+      "page": 4,
+      "image": "fig-f4.png",
+      "width": 545,
+      "height": 290,
+      "labels": [
+        "tablets",
+        "METADATA",
+        "Other",
+        "Chubby",
+        "file",
+        "UserTable1",
+        "UserTableN",
+        "Root",
+        "tablet",
+        "1st"
+      ],
+      "mentions": [
+        {
+          "section": "Tablet Location",
+          "text": "We use a three-level hierarchy analogous to that of a B + - tree [10] to store tablet location information (Figure 4)."
+        }
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "5",
+      "label": "Figure 5",
+      "caption": "Tablet Representation",
+      "type": "diagram",
+      "page": 6,
+      "image": "fig-f5.png",
+      "width": 548,
+      "height": 310,
+      "labels": [
+        "tablet",
+        "log",
+        "GFS",
+        "Memory",
+        "Write",
+        "Op",
+        "SSTable",
+        "Files",
+        "memtable",
+        "Read"
+      ],
+      "mentions": [
+        {
+          "section": "Tablet Serving",
+          "text": "The persistent state of a tablet is stored in GFS, as illustrated in Figure 5."
+        }
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "6",
+      "label": "Figure 6",
+      "caption": "Number of 1000-byte values read/written per second. The table shows the rate per tablet server; the graph shows the aggregate rate.",
+      "type": "results",
+      "page": 9,
+      "image": "fig-f6.png",
+      "width": 403,
+      "height": 220,
+      "labels": [],
+      "mentions": [
+        {
+          "section": "Performance Evaluation",
+          "text": "Figure 6 shows two views on the performance of our benchmarks when reading and writing 1000-byte values to Bigtable."
+        }
+      ]
+    },
+    {
+      "kind": "table",
+      "number": "1",
+      "label": "Table 1",
+      "caption": "Distribution of number of tablet servers in Bigtable clusters.",
+      "type": "table",
+      "page": 10,
+      "image": "fig-t1.png",
+      "width": 346,
+      "height": 184,
+      "labels": [],
+      "mentions": [
+        {
+          "section": "Real Applications",
+          "text": "Table 1 shows a rough distribution of tablet servers per cluster."
+        }
+      ]
+    },
+    {
+      "kind": "table",
+      "number": "2",
+      "label": "Table 2",
+      "caption": "Characteristics of a few tables in production use. Table size (measured before compression) and # Cells indicate approximate sizes. Compression ratio is not given for tables that have compression disabled.",
+      "type": "table",
+      "page": 11,
+      "image": "fig-t2.png",
+      "width": 1045,
+      "height": 321,
+      "labels": [],
+      "mentions": [
+        {
+          "section": "Real Applications",
+          "text": "Table 2 provides some data about a few of the tables currently in use."
+        }
+      ]
+    },
+    {
+      "kind": "diagram",
+      "number": "d1",
+      "label": "Diagram 1",
+      "caption": "Uncaptioned diagram in §7 Performance Evaluation",
+      "type": "diagram",
+      "page": 9,
+      "image": "fig-d1.png",
+      "width": 529,
+      "height": 236,
+      "labels": [
+        "of",
+        "Tablet",
+        "Servers",
+        "Experiment",
+        "random",
+        "reads",
+        "mem",
+        "writes",
+        "sequential",
+        "scans"
+      ],
+      "mentions": []
+    }
+  ],
+  "outline": [
+    {
+      "title": "Abstract",
+      "number": "",
+      "level": 1,
+      "role": "abstract"
+    },
+    {
+      "title": "Introduction",
+      "number": "1",
+      "level": 1,
+      "role": "intro"
+    },
+    {
+      "title": "Data Model",
+      "number": "2",
+      "level": 1,
+      "role": "method"
+    },
+    {
+      "title": "API",
+      "number": "3",
+      "level": 1,
+      "role": "method"
+    },
+    {
+      "title": "Building Blocks",
+      "number": "4",
+      "level": 1,
+      "role": "method"
+    },
+    {
+      "title": "Implementation",
+      "number": "5",
+      "level": 1,
+      "role": "method"
+    },
+    {
+      "title": "Tablet Location",
+      "number": "5.1",
+      "level": 2,
+      "role": "method"
+    },
+    {
+      "title": "Tablet Assignment",
+      "number": "5.2",
+      "level": 2,
+      "role": "method"
+    },
+    {
+      "title": "Tablet Serving",
+      "number": "5.3",
+      "level": 2,
+      "role": "method"
+    },
+    {
+      "title": "Compactions",
+      "number": "5.4",
+      "level": 2,
+      "role": "method"
+    },
+    {
+      "title": "Refinements",
+      "number": "6",
+      "level": 1,
+      "role": "method"
+    },
+    {
+      "title": "Performance Evaluation",
+      "number": "7",
+      "level": 1,
+      "role": "evaluation"
+    },
+    {
+      "title": "Real Applications",
+      "number": "8",
+      "level": 1,
+      "role": "method"
+    },
+    {
+      "title": "Google Analytics",
+      "number": "8.1",
+      "level": 2,
+      "role": "method"
+    },
+    {
+      "title": "Google Earth",
+      "number": "8.2",
+      "level": 2,
+      "role": "method"
+    },
+    {
+      "title": "Personalized Search",
+      "number": "8.3",
+      "level": 2,
+      "role": "method"
+    },
+    {
+      "title": "Lessons",
+      "number": "9",
+      "level": 1,
+      "role": "evaluation"
+    },
+    {
+      "title": "Related Work",
+      "number": "10",
+      "level": 1,
+      "role": "related"
+    },
+    {
+      "title": "Conclusions",
+      "number": "11",
+      "level": 1,
+      "role": "conclusion"
+    },
+    {
+      "title": "Acknowledgements",
+      "number": "",
+      "level": 1,
+      "role": "ack"
+    }
+  ],
+  "tags": [
+    "storage",
+    "databases"
+  ],
+  "topic": "Distributed systems",
+  "order": 8,
+  "addedAt": "2026-12-02"
+}

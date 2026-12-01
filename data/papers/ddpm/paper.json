@@ -1,0 +1,308 @@
+{
+  "digestVersion": 1,
+  "slug": "ddpm",
+  "title": "Denoising Diffusion Probabilistic Models",
+  "authors": [
+    "Jonathan Ho",
+    "Ajay Jain",
+    "Pieter Abbeel"
+  ],
+  "published": "2020-06-19",
+  "categories": [
+    "cs.LG",
+    "stat.ML"
+  ],
+  "url": "https://arxiv.org/abs/2006.11239",
+  "pdf": "https://arxiv.org/pdf/2006.11239",
+  "arxiv": "2006.11239",
+  "pages": 25,
+  "readingMinutes": 26,
+  "abstract": "We present high quality image synthesis results using diffusion probabilistic models, a class of latent variable models inspired by considerations from nonequilibrium thermodynamics. Our best results are obtained by training on a weighted variational bound designed according to a novel connection between diffusion probabilistic models and denoising score matching with Langevin dynamics, and our models naturally admit a progressive lossy decompression scheme that can be interpreted as a generalization of autoregressive decoding. On the unconditional CIFAR10 dataset, we obtain an Inception score of 9.46 and a state-of-the-art FID score of 3.17. On 256x256 LSUN, we obtain sample quality similar to ProgressiveGAN. Our implementation is available at https://github.com/hojonathanho/diffusion .",
+  "tldr": [
+    "We present high quality image synthesis results using diffusion probabilistic models, a class of latent variable models inspired by considerations from nonequilibrium thermodynamics.",
+    "Our best results are obtained by training on a weighted variational bound designed according to a novel connection between diffusion probabilistic models and denoising score matching with Langevin dynamics, and our models naturally admit a progressive lossy decompression scheme that can be interpreted as a generalization of autoregressive decoding."
+  ],
+  "problem": [],
+  "coreIdea": [
+    "This paper presents progress in diffusion probabilistic models [ 53 ].",
+    "We show that diffusion models actually are capable of generating high quality samples, sometimes better than the published results on other types of generative models (Section 4).",
+    "In addition, we show that a certain parameterization of diffusion models reveals an equivalence with denoising score matching over multiple noise levels during training and with annealed Langevin dynamics during sampling (Section 3.2) [ 55 , 61 ].",
+    "We present a more refined analysis of this phenomenon in the language of lossy compression, and we show that the sampling procedure of diffusion models is a type of progressive decoding that resembles autoregressive decoding along a bit ordering that vastly generalizes what is normally possible with autoregressive models."
+  ],
+  "contributions": [],
+  "howItWorks": [
+    {
+      "section": "Diffusion models and denoising autoencoders",
+      "number": "3",
+      "text": "One must choose the variances β t of the forward process and the model architecture and Gaussian distribution parameterization of the reverse process."
+    },
+    {
+      "section": "Forward process and L T",
+      "number": "3.1",
+      "text": "We ignore the fact that the forward process variances β t are learnable by reparameterization and instead fix them to constants (see Section 4 for details)."
+    },
+    {
+      "section": "Simplified training objective",
+      "number": "3.4",
+      "text": "With the reverse process and decoder defined above, the variational bound, consisting of terms derived from Eqs. (12) and (13), is clearly differentiable with respect to θ and is ready to be employed for"
+    }
+  ],
+  "methodMap": "map.svg",
+  "methodSteps": [
+    {
+      "title": "Forward process and L T",
+      "number": "3.1",
+      "subsections": []
+    },
+    {
+      "title": "Simplified training objective",
+      "number": "3.4",
+      "subsections": []
+    }
+  ],
+  "algorithms": [],
+  "benefits": [],
+  "limitations": [],
+  "keyTerms": [
+    {
+      "term": "GANs",
+      "meaning": "Generative adversarial networks",
+      "uses": 3
+    }
+  ],
+  "figures": [
+    {
+      "kind": "figure",
+      "number": "1",
+      "label": "Figure 1",
+      "caption": "Generated samples on CelebA-HQ 256 × 256 (left) and unconditional CIFAR10 (right)",
+      "type": "results",
+      "page": 1,
+      "image": "fig-f1.png",
+      "width": 576,
+      "height": 576,
+      "labels": [],
+      "mentions": [
+        {
+          "section": "Sample quality",
+          "text": "See Fig. 1 for CIFAR10 and CelebA-HQ 256 × 256 samples, Fig. 3 and Fig. 4 for LSUN 256 × 256 samples [ 71 ], and Appendix D for more."
+        }
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "2",
+      "label": "Figure 2",
+      "caption": "The directed graphical model considered in this work.",
+      "type": "architecture",
+      "page": 2,
+      "image": "fig-f2.png",
+      "width": 771,
+      "height": 128,
+      "labels": [
+        "xT",
+        "-!",
+        "xt",
+        "-----!",
+        "xt-1",
+        "x0",
+        "p✓(xt-1|xt",
+        "q(xt|xt-1"
+      ],
+      "mentions": []
+    },
+    {
+      "kind": "table",
+      "number": "2",
+      "label": "Table 2",
+      "caption": "Unconditional CIFAR10 reverse process parameterization and training objective ablation. Blank entries were unstable to train and generated poor samples with out-ofrange scores.",
+      "type": "table",
+      "page": 5,
+      "image": "fig-t2.png",
+      "width": 956,
+      "height": 298,
+      "labels": [],
+      "mentions": [
+        {
+          "section": "Reverse process parameterization and training objective ablation",
+          "text": "In Table 2, we show the sample quality effects of reverse process parameterizations and training objectives (Section 3.2)."
+        }
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "3",
+      "label": "Figure 3",
+      "caption": "LSUN Church samples. FID= 7 . 89 Figure 4: LSUN Bedroom samples. FID= 4 . 90",
+      "type": "example",
+      "page": 6,
+      "image": "fig-f3.png",
+      "width": 949,
+      "height": 325,
+      "labels": [],
+      "mentions": [
+        {
+          "section": "Sample quality",
+          "text": "See Fig. 1 for CIFAR10 and CelebA-HQ 256 × 256 samples, Fig. 3 and Fig. 4 for LSUN 256 × 256 samples [ 71 ], and Appendix D for more."
+        }
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "5",
+      "label": "Figure 5",
+      "caption": "Unconditional CIFAR10 test set rate-distortion vs. time. Distortion is measured in root mean squared error on a [0 , 255] scale. See Table 4 for details.",
+      "type": "results",
+      "page": 7,
+      "image": "fig-f5.png",
+      "width": 256,
+      "height": 182,
+      "labels": [],
+      "mentions": [
+        {
+          "section": "Progressive coding",
+          "text": "Figure 5 shows the resulting ratedistortion plot on the CIFAR10 test set."
+        }
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "6",
+      "label": "Figure 6",
+      "caption": "Unconditional CIFAR10 progressive generation ( ˆ x 0 over time, from left to right). Extended samples and sample quality metrics over time in the appendix (Figs. 10 and 14).",
+      "type": "results",
+      "page": 7,
+      "image": "fig-f6.png",
+      "width": 861,
+      "height": 194,
+      "labels": [],
+      "mentions": []
+    },
+    {
+      "kind": "figure",
+      "number": "7",
+      "label": "Figure 7",
+      "caption": "When conditioned on the same latent, CelebA-HQ 256 × 256 samples share high-level attributes. Bottom-right quadrants are x t , and other quadrants are samples from p θ ( x 0 | x t ) .",
+      "type": "example",
+      "page": 7,
+      "image": "fig-f7.png",
+      "width": 767,
+      "height": 179,
+      "labels": [],
+      "mentions": [
+        {
+          "section": "Progressive coding",
+          "text": "Figure 7 shows stochastic predictions x 0 ∼ p θ ( x 0 | x t ) with x t frozen for various t ."
+        }
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "8",
+      "label": "Figure 8",
+      "caption": "Interpolations of CelebA-HQ 256x256 images with 500 timesteps of diffusion.",
+      "type": "flow",
+      "page": 8,
+      "image": "fig-f8.png",
+      "width": 955,
+      "height": 195,
+      "labels": [],
+      "mentions": [
+        {
+          "section": "Interpolation",
+          "text": "In effect, we use the reverse process to remove artifacts from linearly interpolating corrupted versions of the source images, as depicted in Fig. 8 (left)."
+        },
+        {
+          "section": "Interpolation",
+          "text": "Fig. 8 (right) shows interpolations and reconstructions of original CelebA-HQ 256 × 256 images ( t = 500 )."
+        }
+      ]
+    }
+  ],
+  "outline": [
+    {
+      "title": "Abstract",
+      "number": "",
+      "level": 1,
+      "role": "abstract"
+    },
+    {
+      "title": "Introduction",
+      "number": "1",
+      "level": 1,
+      "role": "intro"
+    },
+    {
+      "title": "Background",
+      "number": "2",
+      "level": 1,
+      "role": "background"
+    },
+    {
+      "title": "Diffusion models and denoising autoencoders",
+      "number": "3",
+      "level": 1,
+      "role": "method"
+    },
+    {
+      "title": "Forward process and L T",
+      "number": "3.1",
+      "level": 2,
+      "role": "method"
+    },
+    {
+      "title": "Simplified training objective",
+      "number": "3.4",
+      "level": 2,
+      "role": "method"
+    },
+    {
+      "title": "Experiments",
+      "number": "4",
+      "level": 1,
+      "role": "evaluation"
+    },
+    {
+      "title": "Sample quality",
+      "number": "4.1",
+      "level": 2,
+      "role": "evaluation"
+    },
+    {
+      "title": "Reverse process parameterization and training objective ablation",
+      "number": "4.2",
+      "level": 2,
+      "role": "evaluation"
+    },
+    {
+      "title": "Progressive coding",
+      "number": "4.3",
+      "level": 2,
+      "role": "evaluation"
+    },
+    {
+      "title": "Interpolation",
+      "number": "4.4",
+      "level": 2,
+      "role": "evaluation"
+    },
+    {
+      "title": "Related Work",
+      "number": "5",
+      "level": 1,
+      "role": "related"
+    },
+    {
+      "title": "Conclusion",
+      "number": "6",
+      "level": 1,
+      "role": "conclusion"
+    }
+  ],
+  "tags": [
+    "diffusion"
+  ],
+  "topic": "ML foundations",
+  "order": 25,
+  "addedAt": "2026-12-02"
+}

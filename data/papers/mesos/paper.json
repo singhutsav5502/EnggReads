@@ -1,0 +1,509 @@
+{
+  "digestVersion": 1,
+  "slug": "mesos",
+  "title": "Mesos: A Platform for Fine-Grained Resource Sharing in the Data Center",
+  "authors": [
+    "Benjamin Hindman",
+    "Andy Konwinski",
+    "Matei Zaharia",
+    "Ali Ghodsi",
+    "Anthony D. Joseph",
+    "Randy Katz",
+    "Scott Shenker",
+    "Ion Stoica"
+  ],
+  "published": "",
+  "categories": [],
+  "url": "https://github.com/papers-we-love/papers-we-love/blob/main/distributed_systems/mesos-a-platform-for-fine-grained-resource-sharing-in-the-data-center.pdf",
+  "pdf": "https://raw.githubusercontent.com/papers-we-love/papers-we-love/main/distributed_systems/mesos-a-platform-for-fine-grained-resource-sharing-in-the-data-center.pdf",
+  "arxiv": "",
+  "pages": 14,
+  "readingMinutes": 18,
+  "abstract": "We present Mesos, a platform for sharing commodity clusters between multiple diverse cluster computing frameworks, such as Hadoop and MPI. Sharing improves cluster utilization and avoids per-framework data replication. Mesos shares resources in a fine-grained manner, allowing frameworks to achieve data locality by taking turns reading data stored on each machine. To support the sophisticated schedulers of today's frameworks, Mesos introduces a distributed two-level scheduling mechanism called resource offers. Mesos decides how many resources to offer each framework, while frameworks decide which resources to accept and which computations to run on them. Our results show that Mesos can achieve near-optimal data locality when sharing the cluster among diverse frameworks, can scale to 50,000 (emulated) nodes, and is resilient to failures.",
+  "tldr": [
+    "We present Mesos, a platform for sharing commodity clusters between multiple diverse cluster computing frameworks, such as Hadoop and MPI.",
+    "To support the sophisticated schedulers of today's frameworks, Mesos introduces a distributed two-level scheduling mechanism called resource offers."
+  ],
+  "problem": [
+    "Unfortunately, because these frameworks are developed independently, there is no way to perform finegrained sharing across frameworks, making it difficult to share clusters and data efficiently between them.",
+    "The scheduler would need to provide a sufficiently expressive API to capture all frameworks' requirements, and to solve an online optimization problem for millions of tasks."
+  ],
+  "coreIdea": [
+    "In this paper, we propose Mesos, a thin resource sharing layer that enables fine-grained sharing across diverse cluster computing frameworks, by giving frameworks a common interface for accessing cluster resources.",
+    "We present our implementation of Mesos in Section 5 and evaluate it in Section 6.",
+    "In the rest of this section, we describe how Mesos performs two key functions: resource allocation ( § 3.3) and resource isolation ( § 3.4).",
+    "When different frameworks prefer different nodes, we show that Mesos can emulate a centralized scheduler that performs fair sharing across frameworks ( § 4.3)."
+  ],
+  "contributions": [],
+  "howItWorks": [
+    {
+      "section": "Target Environment",
+      "number": "2",
+      "text": "Most jobs are short (the median job being 84s long), and the jobs are composed of fine-grained map and reduce tasks (the median task being 23s), as shown in Figure 1."
+    },
+    {
+      "section": "Architecture",
+      "number": "3",
+      "text": "We then describe the components of Mesos, our resource allocation mechanisms, and how Mesos achieves isolation, scalability, and fault tolerance."
+    },
+    {
+      "section": "Design Philosophy",
+      "number": "3.1",
+      "text": "First, it allows frameworks to implement diverse approaches to various problems in the cluster (e.g., achieving data locality, dealing with faults), and to evolve these solutions independently."
+    },
+    {
+      "section": "Overview",
+      "number": "3.2",
+      "text": "Mesos consists of a master process that manages slave daemons running on each cluster node, and frameworks that run tasks on these slaves."
+    },
+    {
+      "section": "Resource Allocation",
+      "number": "3.3",
+      "text": "For example, if a framework's share is 10% of the cluster, it needs to wait approximately 10% of the mean task length to receive its share."
+    },
+    {
+      "section": "Isolation",
+      "number": "3.4",
+      "text": "Mesos provides performance isolation between framework executors running on the same slave by leveraging existing OS isolation mechanisms."
+    },
+    {
+      "section": "Making Resource Offers Scalable and Robust",
+      "number": "3.5",
+      "text": "First, because some frameworks will always reject certain resources, Mesos lets them short-circuit the rejection process and avoid communication by providing filters to the master."
+    },
+    {
+      "section": "Fault Tolerance",
+      "number": "3.6",
+      "text": "This information is sufficient to compute how many resources each framework is using and run the allocation policy."
+    },
+    {
+      "section": "Mesos Behavior",
+      "number": "4",
+      "text": "In short, we find that Mesos performs very well when frameworks can scale up and down elastically, tasks durations are homogeneous, and frameworks prefer all nodes equally ( § 4.2)."
+    },
+    {
+      "section": "Homogeneous Tasks",
+      "number": "4.2",
+      "text": "This is simply because during a T interval, every slot will become available, which will enable Mesos to offer the framework all k of its preferred slots."
+    }
+  ],
+  "methodMap": "map.svg",
+  "methodSteps": [
+    {
+      "title": "Target Environment",
+      "number": "2",
+      "subsections": []
+    },
+    {
+      "title": "Architecture",
+      "number": "3",
+      "subsections": [
+        "Design Philosophy",
+        "Overview",
+        "Resource Allocation",
+        "Isolation",
+        "Making Resource Offers Scalable and Robust",
+        "Fault Tolerance"
+      ]
+    },
+    {
+      "title": "Mesos Behavior",
+      "number": "4",
+      "subsections": [
+        "Homogeneous Tasks"
+      ]
+    }
+  ],
+  "algorithms": [],
+  "benefits": [
+    "Mesos shares resources in a fine-grained manner, allowing frameworks to achieve data locality by taking turns reading data stored on each machine.",
+    "Our results show that Mesos can achieve near-optimal data locality when sharing the cluster among diverse frameworks, can scale to 50,000 (emulated) nodes, and is resilient to failures.",
+    "The main design question for Mesos is how to build a scalable and efficient system that supports a wide array of both current and future frameworks.",
+    "Finally, because all the applications in the cluster depend on Mesos, the system must be fault-tolerant and highly available.",
+    "One approach would be for Mesos to implement a centralized scheduler that takes as input framework requirements, resource availability, and organizational policies, and computes a global schedule for all tasks.",
+    "In addition, resource offers are simple and efficient to implement, allowing Mesos to be highly scalable and robust to failures."
+  ],
+  "limitations": [
+    "Rigid frameworks achieve slightly worse utilizations, as their jobs cannot start before they get their full allocations, and thus they waste the resources held while ramping up."
+  ],
+  "keyTerms": [
+    {
+      "term": "GPU",
+      "meaning": "graphical processing unit",
+      "uses": 2
+    }
+  ],
+  "figures": [
+    {
+      "kind": "figure",
+      "number": "1",
+      "label": "Figure 1",
+      "caption": "CDF of job and task durations in Facebook's Hadoop data warehouse (data from [38]).",
+      "type": "results",
+      "page": 2,
+      "image": "fig-f1.png",
+      "width": 447,
+      "height": 236,
+      "labels": [],
+      "mentions": [
+        {
+          "section": "Target Environment",
+          "text": "Most jobs are short (the median job being 84s long), and the jobs are composed of fine-grained map and reduce tasks (the median task being 23s), as shown in Figure 1."
+        }
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "2",
+      "label": "Figure 2",
+      "caption": "Mesos architecture diagram, showing two running frameworks (Hadoop and MPI).",
+      "type": "architecture",
+      "page": 3,
+      "image": "fig-f2.png",
+      "width": 547,
+      "height": 370,
+      "labels": [
+        "Mesos",
+        "slave",
+        "MPI",
+        "executor",
+        "task",
+        "Hadoop",
+        "master",
+        "scheduler",
+        "Standby",
+        "ZooKeeper",
+        "quorum"
+      ],
+      "mentions": [
+        {
+          "section": "Overview",
+          "text": "Figure 2 shows the main components of Mesos."
+        }
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "3",
+      "label": "Figure 3",
+      "caption": "Resource offer example.",
+      "type": "example",
+      "page": 3,
+      "image": "fig-f3.png",
+      "width": 496,
+      "height": 343,
+      "labels": [
+        "FW",
+        "Scheduler",
+        "Job",
+        "Framework",
+        "Allocation",
+        "module",
+        "Mesos",
+        "master",
+        "<s1",
+        "4cpu",
+        "4gb",
+        "<fw1",
+        "task1",
+        "2cpu",
+        "1gb",
+        "task2",
+        "1cpu",
+        "2gb",
+        "Slave",
+        "Task",
+        "Executor",
+        "<task1",
+        "s1",
+        "<task2"
+      ],
+      "mentions": [
+        {
+          "section": "Overview",
+          "text": "Figure 3 shows an example of how a framework gets scheduled to run tasks."
+        }
+      ]
+    },
+    {
+      "kind": "table",
+      "number": "1",
+      "label": "Table 1",
+      "caption": "Mesos API functions for schedulers and executors.",
+      "type": "table",
+      "page": 5,
+      "image": "fig-t1.png",
+      "width": 564,
+      "height": 275,
+      "labels": [],
+      "mentions": [
+        {
+          "section": "API Summary",
+          "text": "Table 1 summarizes the Mesos API."
+        }
+      ]
+    },
+    {
+      "kind": "table",
+      "number": "2",
+      "label": "Table 2",
+      "caption": "Ramp-up time, job completion time and utilization for both elastic and rigid frameworks, and for both constant and exponential task duration distributions. The framework starts with no slots. k is the number of slots the framework is entitled under the scheduling policy, and βT represents the time it takes a job to complete assuming the framework gets all k slots at once.",
+      "type": "table",
+      "page": 6,
+      "image": "fig-t2.png",
+      "width": 836,
+      "height": 156,
+      "labels": [],
+      "mentions": [
+        {
+          "section": "Homogeneous Tasks",
+          "text": "Table 2 summarizes the job completion times and system utilization for the two types of frameworks and the two types of task length distributions."
+        }
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "4",
+      "label": "Figure 4",
+      "caption": "Data flow of a logistic regression job in Dryad vs. Spark. Solid lines show data flow within the framework. Dashed lines show reads from a distributed file system. Spark reuses in-memory data across iterations to improve efficiency.",
+      "type": "architecture",
+      "page": 9,
+      "image": "fig-f4.png",
+      "width": 547,
+      "height": 286,
+      "labels": [
+        "f(x,w",
+        "Dryad",
+        "Spark"
+      ],
+      "mentions": []
+    },
+    {
+      "kind": "table",
+      "number": "3",
+      "label": "Table 3",
+      "caption": "Job types for each bin in our Facebook Hadoop mix.",
+      "type": "table",
+      "page": 9,
+      "image": "fig-t3.png",
+      "width": 568,
+      "height": 233,
+      "labels": [],
+      "mentions": []
+    },
+    {
+      "kind": "figure",
+      "number": "5",
+      "label": "Figure 5",
+      "caption": "Comparison of cluster shares (fraction of CPUs) over time for each of the frameworks in the Mesos and static partitioning macrobenchmark scenarios. On Mesos, frameworks can scale up when their demand is high and that of other frameworks is low, and thus finish jobs faster. Note that the plots' time axes are different ( e.g., the large Hadoop mix takes 3200s with static partitioning).",
+      "type": "results",
+      "page": 10,
+      "image": "fig-f5.png",
+      "width": 1004,
+      "height": 122,
+      "labels": [],
+      "mentions": []
+    },
+    {
+      "kind": "figure",
+      "number": "6",
+      "label": "Figure 6",
+      "caption": "Framework shares on Mesos during the macrobenchmark. By pooling resources, Mesos lets each workload scale up to fill gaps in the demand of others. In addition, fine-grained sharing allows resources to be reallocated in tens of seconds.",
+      "type": "results",
+      "page": 10,
+      "image": "fig-f6.png",
+      "width": 615,
+      "height": 333,
+      "labels": [],
+      "mentions": []
+    },
+    {
+      "kind": "figure",
+      "number": "7",
+      "label": "Figure 7",
+      "caption": "Average CPU and memory utilization over time across all nodes in the Mesos cluster vs. static partitioning.",
+      "type": "results",
+      "page": 10,
+      "image": "fig-f7.png",
+      "width": 584,
+      "height": 386,
+      "labels": [],
+      "mentions": []
+    },
+    {
+      "kind": "table",
+      "number": "4",
+      "label": "Table 4",
+      "caption": "Aggregate performance of each framework in the macrobenchmark (sum of running times of all the jobs in the framework). The speedup column shows the relative gain on Mesos.",
+      "type": "table",
+      "page": 11,
+      "image": "fig-t4.png",
+      "width": 589,
+      "height": 214,
+      "labels": [],
+      "mentions": []
+    },
+    {
+      "kind": "table",
+      "number": "5",
+      "label": "Table 5",
+      "caption": "Performance of each job type in the macrobenchmark. Bins for the Facebook Hadoop mix are in parentheses.",
+      "type": "table",
+      "page": 11,
+      "image": "fig-t5.png",
+      "width": 574,
+      "height": 271,
+      "labels": [],
+      "mentions": []
+    },
+    {
+      "kind": "figure",
+      "number": "8",
+      "label": "Figure 8",
+      "caption": "Data locality and average job durations for 16 Hadoop instances running on a 93-node cluster using static partitioning, Mesos, or Mesos with delay scheduling.",
+      "type": "example",
+      "page": 11,
+      "image": "fig-f8.png",
+      "width": 574,
+      "height": 271,
+      "labels": [
+        "Static",
+        "partitioning",
+        "Mesos",
+        "no",
+        "delay",
+        "sched",
+        "1s",
+        "5s",
+        "Job",
+        "Running",
+        "TIme",
+        "Local",
+        "Map",
+        "Tasks",
+        "Data",
+        "Locality",
+        "Times"
+      ],
+      "mentions": []
+    },
+    {
+      "kind": "figure",
+      "number": "9",
+      "label": "Figure 9",
+      "caption": "Hadoop and Spark logistic regression running times.",
+      "type": "results",
+      "page": 12,
+      "image": "fig-f9.png",
+      "width": 567,
+      "height": 247,
+      "labels": [],
+      "mentions": []
+    },
+    {
+      "kind": "figure",
+      "number": "10",
+      "label": "Figure 10",
+      "caption": "Mesos master's scalability versus number of slaves.",
+      "type": "results",
+      "page": 12,
+      "image": "fig-f10.png",
+      "width": 502,
+      "height": 234,
+      "labels": [],
+      "mentions": []
+    }
+  ],
+  "outline": [
+    {
+      "title": "Abstract",
+      "number": "",
+      "level": 1,
+      "role": "abstract"
+    },
+    {
+      "title": "Introduction",
+      "number": "1",
+      "level": 1,
+      "role": "intro"
+    },
+    {
+      "title": "Target Environment",
+      "number": "2",
+      "level": 1,
+      "role": "method"
+    },
+    {
+      "title": "Architecture",
+      "number": "3",
+      "level": 1,
+      "role": "method"
+    },
+    {
+      "title": "Design Philosophy",
+      "number": "3.1",
+      "level": 2,
+      "role": "method"
+    },
+    {
+      "title": "Overview",
+      "number": "3.2",
+      "level": 2,
+      "role": "method"
+    },
+    {
+      "title": "Resource Allocation",
+      "number": "3.3",
+      "level": 2,
+      "role": "method"
+    },
+    {
+      "title": "Isolation",
+      "number": "3.4",
+      "level": 2,
+      "role": "method"
+    },
+    {
+      "title": "Making Resource Offers Scalable and Robust",
+      "number": "3.5",
+      "level": 2,
+      "role": "method"
+    },
+    {
+      "title": "Fault Tolerance",
+      "number": "3.6",
+      "level": 2,
+      "role": "method"
+    },
+    {
+      "title": "API Summary",
+      "number": "3.7",
+      "level": 2,
+      "role": "conclusion"
+    },
+    {
+      "title": "Mesos Behavior",
+      "number": "4",
+      "level": 1,
+      "role": "method"
+    },
+    {
+      "title": "Definitions, Metrics and Assumptions",
+      "number": "4.1",
+      "level": 2,
+      "role": "background"
+    },
+    {
+      "title": "Homogeneous Tasks",
+      "number": "4.2",
+      "level": 2,
+      "role": "method"
+    }
+  ],
+  "tags": [
+    "scheduling"
+  ],
+  "topic": "Distributed systems",
+  "order": 12,
+  "addedAt": "2026-12-02"
+}

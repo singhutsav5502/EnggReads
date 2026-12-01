@@ -1,0 +1,517 @@
+{
+  "digestVersion": 1,
+  "slug": "lora",
+  "title": "LoRA: Low-Rank Adaptation of Large Language Models",
+  "authors": [
+    "Edward J. Hu",
+    "Yelong Shen",
+    "Phillip Wallis",
+    "Zeyuan Allen-Zhu",
+    "Yuanzhi Li",
+    "Shean Wang",
+    "Lu Wang",
+    "Weizhu Chen"
+  ],
+  "published": "2021-06-17",
+  "categories": [
+    "cs.CL",
+    "cs.AI",
+    "cs.LG"
+  ],
+  "url": "https://arxiv.org/abs/2106.09685",
+  "pdf": "https://arxiv.org/pdf/2106.09685",
+  "arxiv": "2106.09685",
+  "pages": 26,
+  "readingMinutes": 60,
+  "abstract": "An important paradigm of natural language processing consists of large-scale pre-training on general domain data and adaptation to particular tasks or domains. As we pre-train larger models, full fine-tuning, which retrains all model parameters, becomes less feasible. Using GPT-3 175B as an example -- deploying independent instances of fine-tuned models, each with 175B parameters, is prohibitively expensive. We propose Low-Rank Adaptation, or LoRA, which freezes the pre-trained model weights and injects trainable rank decomposition matrices into each layer of the Transformer architecture, greatly reducing the number of trainable parameters for downstream tasks. Compared to GPT-3 175B fine-tuned with Adam, LoRA can reduce the number of trainable parameters by 10,000 times and the GPU memory requirement by 3 times. LoRA performs on-par or better than fine-tuning in model quality on RoBERTa, DeBERTa, GPT-2, and GPT-3, despite having fewer trainable parameters, a higher training throughput, and, unlike adapters, no additional inference latency. We also provide an empirical investigation into rank-deficiency in language model adaptation, which sheds light on the efficacy of LoRA. We release a package that facilitates the integration of LoRA with PyTorch models and provide our implementations and model checkpoints for RoBERTa, DeBERTa, and GPT-2 at https://github.com/microsoft/LoRA.",
+  "tldr": [
+    "An important paradigm of natural language processing consists of large-scale pre-training on general domain data and adaptation to particular tasks or domains.",
+    "We propose Low-Rank Adaptation, or LoRA, which freezes the pre-trained model weights and injects trainable rank decomposition matrices into each layer of the Transformer architecture, greatly reducing the number of trainable parameters for downstream tasks."
+  ],
+  "problem": [],
+  "coreIdea": [],
+  "contributions": [],
+  "howItWorks": [],
+  "methodMap": "",
+  "methodSteps": [],
+  "algorithms": [],
+  "benefits": [],
+  "limitations": [],
+  "keyTerms": [
+    {
+      "term": "FT",
+      "meaning": "Fine-Tuning",
+      "uses": 11
+    },
+    {
+      "term": "NLU",
+      "meaning": "natural language understanding",
+      "uses": 3
+    },
+    {
+      "term": "MRC",
+      "meaning": "machine reading comprehension",
+      "uses": 1
+    }
+  ],
+  "figures": [
+    {
+      "kind": "table",
+      "number": "2",
+      "label": "Table 2",
+      "caption": "RoBERTa base , RoBERTa large , and DeBERTa XXL with different adaptation methods on the GLUE benchmark. We report the overall (matched and mismatched) accuracy for MNLI, Matthew's correlation for CoLA, Pearson correlation for STS-B, and accuracy for other tasks. Higher is better for all metrics. * indicates numbers published in prior works. † indicates runs configured in a setup similar to Houlsby et al. (2019) for a fair comparison.",
+      "type": "table",
+      "page": 6,
+      "image": "fig-t2.png",
+      "width": 939,
+      "height": 472,
+      "labels": [],
+      "mentions": [
+        {
+          "section": "Front matter",
+          "text": "The result is presented in Table 2 (Top Three Sections)."
+        },
+        {
+          "section": "Front matter",
+          "text": "The result is presented in Table 2 (Bottom Section)."
+        }
+      ]
+    },
+    {
+      "kind": "table",
+      "number": "4",
+      "label": "Table 4",
+      "caption": "Performance of different adaptation methods on GPT-3 175B. We report the logical form validation accuracy on WikiSQL, validation accuracy on MultiNLI-matched, and Rouge-1/2/L on SAMSum. LoRA performs better than prior approaches, including full fine-tuning. The results on WikiSQL have a fluctuation around ± 0 . 5% , MNLI-m around ± 0 . 1% , and SAMSum around ± 0 . 2 / ± 0 . 2 / ± 0 . 1 for the three metrics.",
+      "type": "table",
+      "page": 8,
+      "image": "fig-t4.png",
+      "width": 773,
+      "height": 92,
+      "labels": [],
+      "mentions": [
+        {
+          "section": "Front matter",
+          "text": "As shown in Table 4, LoRA matches or exceeds the fine-tuning baseline on all three datasets."
+        }
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "2",
+      "label": "Figure 2",
+      "caption": "GPT-3 175B validation accuracy vs. number of trainable parameters of several adaptation methods on WikiSQL and MNLI-matched. LoRA exhibits better scalability and task performance. See Section F.2 for more details on the plotted data points.",
+      "type": "results",
+      "page": 8,
+      "image": "fig-f2.png",
+      "width": 927,
+      "height": 306,
+      "labels": [],
+      "mentions": [
+        {
+          "section": "Front matter",
+          "text": "Note that not all methods benefit monotonically from having more trainable parameters, as shown in Figure 2."
+        }
+      ]
+    },
+    {
+      "kind": "table",
+      "number": "6",
+      "label": "Table 6",
+      "caption": "Validation accuracy on WikiSQL and MultiNLI with different rank r . To our surprise, a rank as small as one suffices for adapting both W q and W v on these datasets while training W q alone needs a larger r . We conduct a similar experiment on GPT-2 in Section H.2.",
+      "type": "table",
+      "page": 10,
+      "image": "fig-t6.png",
+      "width": 901,
+      "height": 292,
+      "labels": [],
+      "mentions": [
+        {
+          "section": "Front matter",
+          "text": "Table 6 shows that, surprisingly, LoRA already performs competitively with a very small r (more so for { W q , W v } than just W q )."
+        },
+        {
+          "section": "Front matter",
+          "text": "We further confirm this by plotting the normalized subspace similarity between two randomly seeded runs with r = 64 , shown in Figure 4. ∆ W q appears to have a higher \"intrinsic rank\" than ∆ W v , since more common singular value directions are learned by both runs for ∆ W q , which is in line with our empirical observation in Table 6."
+        }
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "3",
+      "label": "Figure 3",
+      "caption": "Subspace similarity between column vectors of A r =8 and A r =64 for both ∆ W q and ∆ W v . The third and the fourth figures zoom in on the lower-left triangle in the first two figures. The top directions in r = 8 are included in r = 64 , and vice versa.",
+      "type": "diagram",
+      "page": 11,
+      "image": "fig-f3.png",
+      "width": 927,
+      "height": 307,
+      "labels": [
+        "Wq",
+        "Wv",
+        "Ar"
+      ],
+      "mentions": [
+        {
+          "section": "Front matter",
+          "text": "See Figure 3 for how φ changes as we vary i and j ."
+        },
+        {
+          "section": "Front matter",
+          "text": "We make an important observation from Figure 3."
+        },
+        {
+          "section": "Front matter",
+          "text": "Since both A r =8 and A r =64 are learned using the same pre-trained model, Figure 3 indicates that the top singular-vector directions of A r =8 and A r =64 are the most useful, while other directions potentially contain mostly random noises accumulated during training."
+        },
+        {
+          "section": "Front matter",
+          "text": "See Figure 6 and Figure 7 for how the results presented in Figure 3 and Figure 4 generalize to other layers."
+        }
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "4",
+      "label": "Figure 4",
+      "caption": "Left and Middle: Normalized subspace similarity between the column vectors of A r =64 from two random seeds, for both ∆ W q and ∆ W v in the 48-th layer. Right: the same heat-map between the column vectors of two random Gaussian matrices. See Section H.1 for other layers.",
+      "type": "diagram",
+      "page": 12,
+      "image": "fig-f4.png",
+      "width": 881,
+      "height": 322,
+      "labels": [
+        "Wq",
+        "Ar",
+        "A′r",
+        "Wv",
+        "Random",
+        "Gaussian"
+      ],
+      "mentions": [
+        {
+          "section": "Front matter",
+          "text": "We further confirm this by plotting the normalized subspace similarity between two randomly seeded runs with r = 64 , shown in Figure 4. ∆ W q appears to have a higher \"intrinsic rank\" than ∆ W v , since more common singular value directions are learned by both runs for ∆ W q , which is in line with our empirical observation in Table 6."
+        },
+        {
+          "section": "Front matter",
+          "text": "See Figure 6 and Figure 7 for how the results presented in Figure 3 and Figure 4 generalize to other layers."
+        }
+      ]
+    },
+    {
+      "kind": "table",
+      "number": "8",
+      "label": "Table 8",
+      "caption": "Fine-tuning significantly outperforms few-shot learning on GPT-3 (Brown et al., 2020).",
+      "type": "table",
+      "page": 17,
+      "image": "fig-t8.png",
+      "width": 683,
+      "height": 126,
+      "labels": [],
+      "mentions": [
+        {
+          "section": "Front matter",
+          "text": "As shown in Table 8, fine-tuning improves the model performance drastically compared to few-shot learning on datasets large and small."
+        }
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "5",
+      "label": "Figure 5",
+      "caption": "Percentage slow-down of inference latency compared to the no-adapter ( r = 0 ) baseline.",
+      "type": "results",
+      "page": 17,
+      "image": "fig-f5.png",
+      "width": 861,
+      "height": 483,
+      "labels": [],
+      "mentions": [
+        {
+          "section": "Front matter",
+          "text": "We plot the slow-down in percentage compared to the no-adapter baseline in Figure 5."
+        }
+      ]
+    },
+    {
+      "kind": "table",
+      "number": "9",
+      "label": "Table 9",
+      "caption": "The hyperparameters we used for RoBERTa on the GLUE benchmark.",
+      "type": "table",
+      "page": 19,
+      "image": "fig-t9.png",
+      "width": 951,
+      "height": 1119,
+      "labels": [],
+      "mentions": [
+        {
+          "section": "Front matter",
+          "text": "See the hyperparameters used in our runs in Table 9."
+        }
+      ]
+    },
+    {
+      "kind": "table",
+      "number": "10",
+      "label": "Table 10",
+      "caption": "The hyperparameters for DeBERTa XXL on tasks included in the GLUE benchmark.",
+      "type": "table",
+      "page": 20,
+      "image": "fig-t10.png",
+      "width": 553,
+      "height": 523,
+      "labels": [],
+      "mentions": [
+        {
+          "section": "Front matter",
+          "text": "See the hyperparameters used in our runs in Table 10."
+        }
+      ]
+    },
+    {
+      "kind": "table",
+      "number": "11",
+      "label": "Table 11",
+      "caption": "The hyperparameters for GPT-2 LoRA on E2E, WebNLG and DART.",
+      "type": "table",
+      "page": 20,
+      "image": "fig-t11.png",
+      "width": 553,
+      "height": 523,
+      "labels": [],
+      "mentions": [
+        {
+          "section": "Front matter",
+          "text": "The hyperparameters used for LoRA in GPT-2 are listed in Table 11."
+        }
+      ]
+    },
+    {
+      "kind": "table",
+      "number": "13",
+      "label": "Table 13",
+      "caption": "GPT-2 with different adaptation methods on DART. The variances of MET and TER are less than 0 . 01 for all adaption approaches.",
+      "type": "table",
+      "page": 21,
+      "image": "fig-t13.png",
+      "width": 557,
+      "height": 463,
+      "labels": [],
+      "mentions": [
+        {
+          "section": "Front matter",
+          "text": "The result is shown in Table 13."
+        }
+      ]
+    },
+    {
+      "kind": "table",
+      "number": "15",
+      "label": "Table 15",
+      "caption": "Hyperparameter analysis of different adaptation approaches on WikiSQL and MNLI. Both prefix-embedding tuning (PrefixEmbed) and prefix-layer tuning (PrefixLayer) perform worse as we increase the number of trainable parameters, while LoRA's performance stabilizes. Performance is measured in validation accuracy.",
+      "type": "table",
+      "page": 23,
+      "image": "fig-t15.png",
+      "width": 923,
+      "height": 178,
+      "labels": [],
+      "mentions": [
+        {
+          "section": "Front matter",
+          "text": "In Table 15, we show the evaluation results of LoRA+PE and LoRA+PL on WikiSQL and MultiNLI."
+        },
+        {
+          "section": "Front matter",
+          "text": "We present additional runs on GPT-3 with different adaptation methods in Table 15."
+        }
+      ]
+    },
+    {
+      "kind": "table",
+      "number": "16",
+      "label": "Table 16",
+      "caption": "Validation accuracy of different methods on subsets of MNLI using GPT-3 175B. MNLIn describes a subset with n training examples. We evaluate with the full validation set. LoRA performs exhibits favorable sample-efficiency compared to other methods, including fine-tuning.",
+      "type": "table",
+      "page": 23,
+      "image": "fig-t16.png",
+      "width": 939,
+      "height": 238,
+      "labels": [],
+      "mentions": [
+        {
+          "section": "Front matter",
+          "text": "In Table 16, we show the performance of different adaptation approaches on MNLIn ."
+        }
+      ]
+    },
+    {
+      "kind": "table",
+      "number": "17",
+      "label": "Table 17",
+      "caption": "The hyperparameters used for different GPT-3 adaptation methods on MNLI(m)- n .",
+      "type": "table",
+      "page": 24,
+      "image": "fig-t17.png",
+      "width": 955,
+      "height": 196,
+      "labels": [],
+      "mentions": [
+        {
+          "section": "Front matter",
+          "text": "The training hyperparameters of different adaptation approaches on MNLI-n are reported in Table 17."
+        }
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "6",
+      "label": "Figure 6",
+      "caption": "Normalized subspace similarity between the column vectors of A r =8 and A r =64 for both ∆ W q and ∆ W v from the 1st, 32nd, 64th, and 96th layers in a 96-layer Transformer.",
+      "type": "diagram",
+      "page": 25,
+      "image": "fig-f6.png",
+      "width": 945,
+      "height": 873,
+      "labels": [
+        "Layer",
+        "Wq",
+        "Wv",
+        "Ar"
+      ],
+      "mentions": [
+        {
+          "section": "Front matter",
+          "text": "See Figure 6 and Figure 7 for how the results presented in Figure 3 and Figure 4 generalize to other layers."
+        }
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "7",
+      "label": "Figure 7",
+      "caption": "Normalized subspace similarity between the column vectors of A r =64 from two randomly seeded runs, for both ∆ W q and ∆ W v from the 1st, 32nd, 64th, and 96th layers in a 96-layer Transformer.",
+      "type": "diagram",
+      "page": 26,
+      "image": "fig-f7.png",
+      "width": 945,
+      "height": 434,
+      "labels": [
+        "Layer",
+        "Wq",
+        "Wv",
+        "Ar",
+        "A′r"
+      ],
+      "mentions": [
+        {
+          "section": "Front matter",
+          "text": "See Figure 6 and Figure 7 for how the results presented in Figure 3 and Figure 4 generalize to other layers."
+        }
+      ]
+    },
+    {
+      "kind": "table",
+      "number": "18",
+      "label": "Table 18",
+      "caption": "Validation loss and test set metrics on E2E NLG Challenge achieved by LoRA with different rank r using GPT-2 Medium. Unlike on GPT-3 where r = 1 suffices for many tasks, here the performance peaks at r = 16 for validation loss and r = 4 for BLEU, suggesting the GPT-2 Medium has a similar intrinsic rank for adaptation compared to GPT-3 175B. Note that some of our hyperparameters are tuned on r = 4 , which matches the parameter count of another baseline, and thus might not be optimal for other choices of r .",
+      "type": "table",
+      "page": 26,
+      "image": "fig-t18.png",
+      "width": 945,
+      "height": 337,
+      "labels": [],
+      "mentions": [
+        {
+          "section": "Front matter",
+          "text": "We present our result in Table 18."
+        }
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "8",
+      "label": "Figure 8",
+      "caption": "Normalized subspace similarity between the singular directions of W q and those of ∆ W q with varying r and a random baseline. ∆ W q amplifies directions that are important but not emphasized in W . ∆ W with a larger r tends to pick up more directions that are already emphasized in W .",
+      "type": "diagram",
+      "page": 26,
+      "image": "fig-f8.png",
+      "width": 945,
+      "height": 337,
+      "labels": [
+        "Wq",
+        "Ar",
+        "Random",
+        "Arand"
+      ],
+      "mentions": [
+        {
+          "section": "Front matter",
+          "text": "See Figure 8 for the normalized subspace similarity between W and ∆ W with varying r ."
+        }
+      ]
+    },
+    {
+      "kind": "diagram",
+      "number": "d1",
+      "label": "Diagram 1",
+      "caption": "Uncaptioned diagram",
+      "type": "diagram",
+      "page": 1,
+      "image": "fig-d1.png",
+      "width": 1200,
+      "height": 630,
+      "labels": [
+        "LoRA",
+        "We",
+        "release",
+        "package",
+        "that",
+        "facilitates",
+        "the",
+        "integration",
+        "of",
+        "with",
+        "PyTorch",
+        "models",
+        "and",
+        "provide",
+        "our",
+        "implementations",
+        "model",
+        "checkpoints",
+        "for",
+        "RoBERTa",
+        "DeBERTa",
+        "GPT-2",
+        "at",
+        "https://github.com/microsoft/LoRA",
+        "INTRODUCTION",
+        "Pretrained",
+        "Weights",
+        "W∈Rd×d",
+        "B=",
+        "A=",
+        "N(0",
+        "σ2",
+        "Figure",
+        "Our",
+        "reparametriza-",
+        "tion",
+        "only",
+        "train",
+        "Many",
+        "applications"
+      ],
+      "mentions": []
+    }
+  ],
+  "outline": [],
+  "tags": [
+    "fine-tuning"
+  ],
+  "topic": "ML foundations",
+  "order": 26,
+  "addedAt": "2026-12-02"
+}

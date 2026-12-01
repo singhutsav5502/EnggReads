@@ -1,0 +1,572 @@
+{
+  "digestVersion": 1,
+  "slug": "spanner",
+  "title": "Spanner: Google's Globally-Distributed Database",
+  "authors": [
+    "James C. Corbett",
+    "Jeffrey Dean",
+    "Michael Epstein",
+    "Andrew Fikes",
+    "Christopher Frost",
+    "JJ Furman",
+    "Sanjay Ghemawat",
+    "Andrey Gubarev",
+    "Christopher Heiser",
+    "Peter Hochschild",
+    "Wilson Hsieh",
+    "Sebastian Kanthak",
+    "Eugene Kogan",
+    "Hongyi Li",
+    "Alexander Lloyd",
+    "Sergey Melnik",
+    "David Mwaura",
+    "David Nagle",
+    "Sean Quinlan",
+    "Rajesh Rao"
+  ],
+  "published": "",
+  "categories": [],
+  "url": "https://github.com/papers-we-love/papers-we-love/blob/main/datastores/spanner-google's-globally-distributed-database.pdf",
+  "pdf": "https://raw.githubusercontent.com/papers-we-love/papers-we-love/main/datastores/spanner-google's-globally-distributed-database.pdf",
+  "arxiv": "",
+  "pages": 14,
+  "readingMinutes": 41,
+  "abstract": "Spanner is Google's scalable, multi-version, globallydistributed, and synchronously-replicated database. It is the first system to distribute data at global scale and support externally-consistent distributed transactions. This paper describes how Spanner is structured, its feature set, the rationale underlying various design decisions, and a novel time API that exposes clock uncertainty. This API and its implementation are critical to supporting external consistency and a variety of powerful features: nonblocking reads in the past, lock-free read-only transactions, and atomic schema changes, across all of Spanner.",
+  "tldr": [
+    "Spanner is Google's scalable, multi-version, globallydistributed, and synchronously-replicated database.",
+    "This paper describes how Spanner is structured, its feature set, the rationale underlying various design decisions, and a novel time API that exposes clock uncertainty."
+  ],
+  "problem": [
+    "Most other applications will probably replicate their data across 3 to 5 datacenters in one geographic region, but with relatively independent failure modes."
+  ],
+  "coreIdea": [
+    "In both Bigtable and Spanner, we designed for long-lived transactions (for example, for report generation, which might take on the order of minutes), which perform poorly under optimistic concurrency control in the presence of conflicts."
+  ],
+  "contributions": [],
+  "howItWorks": [
+    {
+      "section": "Implementation",
+      "number": "2",
+      "text": "A Spanner deployment is called a universe ."
+    },
+    {
+      "section": "Spanserver Software Stack",
+      "number": "2.1",
+      "text": "At the bottom, each spanserver is responsible for between 100 and 1000 instances of a data structure called a tablet ."
+    },
+    {
+      "section": "Directories and Placement",
+      "number": "2.2",
+      "text": "For example, an application might store each end-user's data in its own directory, which would enable user A 's data to have three replicas in Europe, and user B 's data to have five replicas in North America."
+    },
+    {
+      "section": "Data Model",
+      "number": "2.3",
+      "text": "This requirement is where Spanner still looks like a key-value store: the primary keys form the name for a row, and each table defines a mapping from the primary-key columns to the non-primary-key columns."
+    },
+    {
+      "section": "TrueTime",
+      "number": "3",
+      "text": "TrueTime uses two forms of time reference because they have different failure modes."
+    },
+    {
+      "section": "Concurrency Control",
+      "number": "4",
+      "text": "These features enable, for example, the guarantee that a whole-database audit read at a timestamp t will see exactly the effects of every transaction that has committed as of t ."
+    },
+    {
+      "section": "Timestamp Management",
+      "number": "4.1",
+      "text": "For both read-only transactions and snapshot reads, commit is inevitable once a timestamp has been chosen, unless the data at that timestamp has been garbagecollected."
+    },
+    {
+      "section": "Paxos Leader Leases",
+      "number": "4.1.1",
+      "text": "Spanner's Paxos implementation uses timed leases to make leadership long-lived (10 seconds by default)."
+    },
+    {
+      "section": "Assigning Timestamps to RW Transactions",
+      "number": "4.1.2",
+      "text": "Spanner depends on the following monotonicity invariant: within each Paxos group, Spanner assigns timestamps to Paxos writes in monotonically increasing order, even across leaders."
+    },
+    {
+      "section": "Serving Reads at a Timestamp",
+      "number": "4.1.3",
+      "text": "Every participant leader (for a group g ) for a transaction T i assigns a prepare timestamp s prepare"
+    },
+    {
+      "section": "Assigning Timestamps to RO Transactions",
+      "number": "4.1.4",
+      "text": "To reduce the chances of blocking, Spanner should assign the oldest timestamp that preserves external consistency."
+    },
+    {
+      "section": "Details",
+      "number": "4.2",
+      "text": "It then describes some refinements of the basic schemes as described."
+    }
+  ],
+  "methodMap": "map.svg",
+  "methodSteps": [
+    {
+      "title": "Implementation",
+      "number": "2",
+      "subsections": [
+        "Spanserver Software Stack",
+        "Directories and Placement",
+        "Data Model"
+      ]
+    },
+    {
+      "title": "TrueTime",
+      "number": "3",
+      "subsections": []
+    },
+    {
+      "title": "Concurrency Control",
+      "number": "4",
+      "subsections": [
+        "Timestamp Management",
+        "Details"
+      ]
+    }
+  ],
+  "algorithms": [
+    {
+      "name": "Listing 1",
+      "caption": "Code in §2.3 Data Model",
+      "page": 5,
+      "lines": [
+        {
+          "indent": 0,
+          "text": "CREATE TABLE Users {"
+        },
+        {
+          "indent": 1,
+          "text": "uid INT64 NOT NULL, email STRING"
+        },
+        {
+          "indent": 0,
+          "text": "} PRIMARY KEY(uid), DIRECTORY;"
+        },
+        {
+          "indent": 0,
+          "text": "CREATE TABLE Albums {"
+        },
+        {
+          "indent": 1,
+          "text": "uid INT64 NOT NULL, aid INT64 NOT NULL,"
+        },
+        {
+          "indent": 1,
+          "text": "name STRING"
+        },
+        {
+          "indent": 0,
+          "text": "} PRIMARY KEY(uid, aid),"
+        },
+        {
+          "indent": 1,
+          "text": "INTERLEAVE IN PARENT Users ON DELETE CASCADE;"
+        }
+      ],
+      "diagram": "algo-1.svg",
+      "loops": 0,
+      "branches": 0
+    }
+  ],
+  "benefits": [
+    "Spanner is a scalable, globally-distributed database designed, built, and deployed at Google.",
+    "Spanner automatically reshards data across machines as the amount of data or the number of servers changes, and it automatically migrates data across machines (even across datacenters) to balance load and in response to failures.",
+    "Spanner is designed to scale up to millions of machines across hundreds of datacenters and trillions of database rows.",
+    "Applications can use Spanner for high availability, even in the face of wide-area natural disasters, by replicating their data within or even across continents.",
+    "These features are enabled by the fact that Spanner assigns globally-meaningful commit timestamps to transactions, even though transactions may be distributed.",
+    "To summarize, Spanner combines and extends on ideas from two research communities: from the database community, a familiar, easy-to-use, semi-relational interface, transactions, and an SQL-based query language; from the systems community, scalability, automatic sharding, fault tolerance, consistent replication, external consistency, and wide-area distribution."
+  ],
+  "limitations": [
+    "Longer term, there are a couple of features that we plan to investigate."
+  ],
+  "keyTerms": [],
+  "figures": [
+    {
+      "kind": "figure",
+      "number": "1",
+      "label": "Figure 1",
+      "caption": "Spanner server organization.",
+      "type": "diagram",
+      "page": 2,
+      "image": "fig-f1.png",
+      "width": 421,
+      "height": 245,
+      "labels": [],
+      "mentions": [
+        {
+          "section": "Implementation",
+          "text": "Figure 1 illustrates the servers in a Spanner universe."
+        }
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "2",
+      "label": "Figure 2",
+      "caption": "Spanserver software stack.",
+      "type": "architecture",
+      "page": 3,
+      "image": "fig-f2.png",
+      "width": 489,
+      "height": 382,
+      "labels": [],
+      "mentions": [
+        {
+          "section": "Spanserver Software Stack",
+          "text": "The software stack is shown in Figure 2."
+        }
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "3",
+      "label": "Figure 3",
+      "caption": "Directories are the unit of data movement between Paxos groups.",
+      "type": "diagram",
+      "page": 3,
+      "image": "fig-f3.png",
+      "width": 388,
+      "height": 204,
+      "labels": [],
+      "mentions": [
+        {
+          "section": "Directories and Placement",
+          "text": "When data is moved between Paxos groups, it is moved directory by directory, as shown in Figure 3."
+        }
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "4",
+      "label": "Figure 4",
+      "caption": "Example Spanner schema for photo metadata, and the interleaving implied by INTERLEAVE IN .",
+      "type": "example",
+      "page": 5,
+      "image": "fig-f4.png",
+      "width": 355,
+      "height": 185,
+      "labels": [],
+      "mentions": [
+        {
+          "section": "Data Model",
+          "text": "Figure 4 contains an example Spanner schema for storing photo metadata on a per-user, per-album basis."
+        }
+      ]
+    },
+    {
+      "kind": "table",
+      "number": "1",
+      "label": "Table 1",
+      "caption": "TrueTime API. The argument t is of type TTstamp .",
+      "type": "table",
+      "page": 5,
+      "image": "fig-t1.png",
+      "width": 512,
+      "height": 287,
+      "labels": [],
+      "mentions": [
+        {
+          "section": "TrueTime",
+          "text": "Table 1 lists the methods of the API."
+        }
+      ]
+    },
+    {
+      "kind": "table",
+      "number": "2",
+      "label": "Table 2",
+      "caption": "Types of reads and writes in Spanner, and how they compare.",
+      "type": "table",
+      "page": 6,
+      "image": "fig-t2.png",
+      "width": 963,
+      "height": 215,
+      "labels": [],
+      "mentions": [
+        {
+          "section": "Timestamp Management",
+          "text": "Table 2 lists the types of operations that Spanner supports."
+        }
+      ]
+    },
+    {
+      "kind": "table",
+      "number": "3",
+      "label": "Table 3",
+      "caption": "Operation microbenchmarks. Mean and standard deviation over 10 runs. 1D means one replica with commit wait disabled.",
+      "type": "table",
+      "page": 9,
+      "image": "fig-t3.png",
+      "width": 1045,
+      "height": 188,
+      "labels": [],
+      "mentions": [
+        {
+          "section": "Microbenchmarks",
+          "text": "Table 3 presents some microbenchmarks for Spanner."
+        }
+      ]
+    },
+    {
+      "kind": "table",
+      "number": "4",
+      "label": "Table 4",
+      "caption": "Two-phase commit scalability. Mean and standard deviations over 10 runs.",
+      "type": "table",
+      "page": 10,
+      "image": "fig-t4.png",
+      "width": 448,
+      "height": 296,
+      "labels": [],
+      "mentions": [
+        {
+          "section": "Microbenchmarks",
+          "text": "Table 4 demonstrates that two-phase commit can scale to a reasonable number of participants: it summarizes a set of experiments run across 3 zones, each with 25 spanservers."
+        }
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "5",
+      "label": "Figure 5",
+      "caption": "Effect of killing servers on throughput.",
+      "type": "results",
+      "page": 10,
+      "image": "fig-f5.png",
+      "width": 456,
+      "height": 368,
+      "labels": [],
+      "mentions": [
+        {
+          "section": "Availability",
+          "text": "Figure 5 illustrates the availability benefits of running Spanner in multiple datacenters."
+        }
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "6",
+      "label": "Figure 6",
+      "caption": "Distribution of TrueTime ε values, sampled right after timeslave daemon polls the time masters. 90th, 99th, and 99.9th percentiles are graphed.",
+      "type": "results",
+      "page": 11,
+      "image": "fig-f6.png",
+      "width": 541,
+      "height": 303,
+      "labels": [],
+      "mentions": [
+        {
+          "section": "TrueTime",
+          "text": "Figure 6 presents TrueTime data taken at several thousand spanserver machines across datacenters up to 2200 Mar 29 Mar 30 Mar 31 Apr 1"
+        }
+      ]
+    },
+    {
+      "kind": "table",
+      "number": "5",
+      "label": "Table 5",
+      "caption": "Distribution of directory-fragment counts in F1.",
+      "type": "table",
+      "page": 11,
+      "image": "fig-t5.png",
+      "width": 293,
+      "height": 216,
+      "labels": [],
+      "mentions": [
+        {
+          "section": "TrueTime",
+          "text": "Table 5 illustrates the distribution of the number of fragments per directory in F1."
+        }
+      ]
+    },
+    {
+      "kind": "table",
+      "number": "6",
+      "label": "Table 6",
+      "caption": "F1-perceived operation latencies measured over the course of 24 hours.",
+      "type": "table",
+      "page": 12,
+      "image": "fig-t6.png",
+      "width": 465,
+      "height": 162,
+      "labels": [],
+      "mentions": [
+        {
+          "section": "TrueTime",
+          "text": "Table 6 presents Spanner operation latencies as measured from F1 servers."
+        }
+      ]
+    }
+  ],
+  "outline": [
+    {
+      "title": "Abstract",
+      "number": "",
+      "level": 1,
+      "role": "abstract"
+    },
+    {
+      "title": "Introduction",
+      "number": "1",
+      "level": 1,
+      "role": "intro"
+    },
+    {
+      "title": "Implementation",
+      "number": "2",
+      "level": 1,
+      "role": "method"
+    },
+    {
+      "title": "Spanserver Software Stack",
+      "number": "2.1",
+      "level": 2,
+      "role": "method"
+    },
+    {
+      "title": "Directories and Placement",
+      "number": "2.2",
+      "level": 2,
+      "role": "method"
+    },
+    {
+      "title": "Data Model",
+      "number": "2.3",
+      "level": 2,
+      "role": "method"
+    },
+    {
+      "title": "TrueTime",
+      "number": "3",
+      "level": 1,
+      "role": "method"
+    },
+    {
+      "title": "Concurrency Control",
+      "number": "4",
+      "level": 1,
+      "role": "method"
+    },
+    {
+      "title": "Timestamp Management",
+      "number": "4.1",
+      "level": 2,
+      "role": "method"
+    },
+    {
+      "title": "Paxos Leader Leases",
+      "number": "4.1.1",
+      "level": 3,
+      "role": "method"
+    },
+    {
+      "title": "Assigning Timestamps to RW Transactions",
+      "number": "4.1.2",
+      "level": 3,
+      "role": "method"
+    },
+    {
+      "title": "Serving Reads at a Timestamp",
+      "number": "4.1.3",
+      "level": 3,
+      "role": "method"
+    },
+    {
+      "title": "Assigning Timestamps to RO Transactions",
+      "number": "4.1.4",
+      "level": 3,
+      "role": "method"
+    },
+    {
+      "title": "Details",
+      "number": "4.2",
+      "level": 2,
+      "role": "method"
+    },
+    {
+      "title": "Read-Write Transactions",
+      "number": "4.2.1",
+      "level": 3,
+      "role": "method"
+    },
+    {
+      "title": "Read-Only Transactions",
+      "number": "4.2.2",
+      "level": 3,
+      "role": "method"
+    },
+    {
+      "title": "Schema-Change Transactions",
+      "number": "4.2.3",
+      "level": 3,
+      "role": "method"
+    },
+    {
+      "title": "Refinements",
+      "number": "4.2.4",
+      "level": 3,
+      "role": "method"
+    },
+    {
+      "title": "Evaluation",
+      "number": "5",
+      "level": 1,
+      "role": "evaluation"
+    },
+    {
+      "title": "Microbenchmarks",
+      "number": "5.1",
+      "level": 2,
+      "role": "evaluation"
+    },
+    {
+      "title": "Availability",
+      "number": "5.2",
+      "level": 2,
+      "role": "evaluation"
+    },
+    {
+      "title": "TrueTime",
+      "number": "5.3",
+      "level": 2,
+      "role": "evaluation"
+    },
+    {
+      "title": "Related Work",
+      "number": "6",
+      "level": 1,
+      "role": "related"
+    },
+    {
+      "title": "Future Work",
+      "number": "7",
+      "level": 1,
+      "role": "limitations"
+    },
+    {
+      "title": "Conclusions",
+      "number": "8",
+      "level": 1,
+      "role": "conclusion"
+    },
+    {
+      "title": "Acknowledgements",
+      "number": "",
+      "level": 1,
+      "role": "ack"
+    }
+  ],
+  "tags": [
+    "databases",
+    "consistency"
+  ],
+  "topic": "Distributed systems",
+  "order": 13,
+  "addedAt": "2026-12-02"
+}

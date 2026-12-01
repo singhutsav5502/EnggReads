@@ -1,0 +1,36 @@
+{
+  "digestVersion": 1,
+  "slug": "consistent-hashing",
+  "title": "Consistent Hashing and Random Trees: Distributed Caching Protocols for Relieving Hot Spots on the World Wide Web",
+  "authors": [
+    "DABT63-95-C-",
+    "Army Contract DAAH04-95-1-"
+  ],
+  "published": "",
+  "categories": [],
+  "url": "https://github.com/papers-we-love/papers-we-love/blob/main/distributed_systems/consistent-hashing-and-random-trees.pdf",
+  "pdf": "https://raw.githubusercontent.com/papers-we-love/papers-we-love/main/distributed_systems/consistent-hashing-and-random-trees.pdf",
+  "arxiv": "",
+  "pages": 10,
+  "readingMinutes": 45,
+  "abstract": "",
+  "tldr": [],
+  "problem": [],
+  "coreIdea": [],
+  "contributions": [],
+  "howItWorks": [],
+  "methodMap": "",
+  "methodSteps": [],
+  "algorithms": [],
+  "benefits": [],
+  "limitations": [],
+  "keyTerms": [],
+  "figures": [],
+  "outline": [],
+  "tags": [
+    "partitioning"
+  ],
+  "topic": "Distributed systems",
+  "order": 2,
+  "addedAt": "2026-12-02"
+}

@@ -1,6 +1,260 @@
 {
   "papers": [
     {
+      "slug": "zookeeper",
+      "title": "ZooKeeper: Wait-free coordination for Internet-scale systems",
+      "authors": [
+        "Patrick Hunt",
+        "Benjamin Reed"
+      ],
+      "published": "",
+      "addedAt": "2026-12-02",
+      "tldr": "In this paper, we describe ZooKeeper, a service for coordinating processes of distributed applications.",
+      "readingMinutes": 43,
+      "figures": 11,
+      "algorithms": 3,
+      "url": "https://github.com/papers-we-love/papers-we-love/blob/main/distributed_systems/zookeeper-wait-free-coordination-for-internet-scale-systems.pdf",
+      "tags": [
+        "coordination"
+      ],
+      "topic": "Distributed systems",
+      "order": 11
+    },
+    {
+      "slug": "zero",
+      "title": "ZeRO: Memory Optimizations Toward Training Trillion Parameter Models",
+      "authors": [
+        "Samyam Rajbhandari",
+        "Jeff Rasley",
+        "Olatunji Ruwase",
+        "Yuxiong He"
+      ],
+      "published": "2019-10-04",
+      "addedAt": "2026-12-02",
+      "tldr": "Large deep learning models offer significant accuracy gains, but training billions to trillions of parameters is challenging.",
+      "readingMinutes": 40,
+      "figures": 10,
+      "algorithms": 0,
+      "url": "https://arxiv.org/abs/1910.02054",
+      "tags": [
+        "memory",
+        "data-parallel"
+      ],
+      "topic": "Distributed training",
+      "order": 31
+    },
+    {
+      "slug": "tao",
+      "title": "TAO: Facebook's Distributed Data Store for the Social Graph",
+      "authors": [
+        "Nathan Bronson",
+        "Zach Amsden",
+        "George Cabrera",
+        "Prasad Chakka",
+        "Peter Dimov"
+      ],
+      "published": "",
+      "addedAt": "2026-12-02",
+      "tldr": "We introduce a simple data model and API tailored for serving the social graph, and TAO, an implementation of this model.",
+      "readingMinutes": 38,
+      "figures": 9,
+      "algorithms": 0,
+      "url": "https://github.com/papers-we-love/papers-we-love/blob/main/datastores/tao-facebook-distributed-datastore.pdf",
+      "tags": [
+        "databases",
+        "caching"
+      ],
+      "topic": "Distributed systems",
+      "order": 14
+    },
+    {
+      "slug": "switch-transformer",
+      "title": "Switch Transformers: Scaling to Trillion Parameter Models with Simple and Efficient Sparsity",
+      "authors": [
+        "William Fedus",
+        "Barret Zoph",
+        "Noam Shazeer"
+      ],
+      "published": "2021-01-11",
+      "addedAt": "2026-12-02",
+      "tldr": "In deep learning, models typically reuse the same parameters for all inputs.",
+      "readingMinutes": 53,
+      "figures": 24,
+      "algorithms": 3,
+      "url": "https://arxiv.org/abs/2101.03961",
+      "tags": [
+        "moe"
+      ],
+      "topic": "ML foundations",
+      "order": 28
+    },
+    {
+      "slug": "speculative-decoding",
+      "title": "Fast Inference from Transformers via Speculative Decoding",
+      "authors": [
+        "Yaniv Leviathan",
+        "Matan Kalman",
+        "Yossi Matias"
+      ],
+      "published": "2022-11-30",
+      "addedAt": "2026-12-02",
+      "tldr": "Inference from large autoregressive models like Transformers is slow - decoding K tokens takes K serial runs of the model.",
+      "readingMinutes": 26,
+      "figures": 8,
+      "algorithms": 1,
+      "url": "https://arxiv.org/abs/2211.17192",
+      "tags": [
+        "decoding"
+      ],
+      "topic": "LLM inference",
+      "order": 35
+    },
+    {
+      "slug": "spanner",
+      "title": "Spanner: Google's Globally-Distributed Database",
+      "authors": [
+        "James C. Corbett",
+        "Jeffrey Dean",
+        "Michael Epstein",
+        "Andrew Fikes",
+        "Christopher Frost",
+        "JJ Furman"
+      ],
+      "published": "",
+      "addedAt": "2026-12-02",
+      "tldr": "Spanner is Google's scalable, multi-version, globallydistributed, and synchronously-replicated database.",
+      "readingMinutes": 41,
+      "figures": 12,
+      "algorithms": 1,
+      "url": "https://github.com/papers-we-love/papers-we-love/blob/main/datastores/spanner-google's-globally-distributed-database.pdf",
+      "tags": [
+        "databases",
+        "consistency"
+      ],
+      "topic": "Distributed systems",
+      "order": 13
+    },
+    {
+      "slug": "sglang",
+      "title": "SGLang: Efficient Execution of Structured Language Model Programs",
+      "authors": [
+        "Lianmin Zheng",
+        "Liangsheng Yin",
+        "Zhiqiang Xie",
+        "Chuyue Sun",
+        "Jeff Huang",
+        "Cody Hao Yu"
+      ],
+      "published": "2023-12-12",
+      "addedAt": "2026-12-02",
+      "tldr": "Large language models (LLMs) are increasingly used for complex tasks that require multiple generation calls, advanced prompting techniques, control flow, and structured inputs/outputs.",
+      "readingMinutes": 26,
+      "figures": 10,
+      "algorithms": 2,
+      "url": "https://arxiv.org/abs/2312.07104",
+      "tags": [
+        "serving"
+      ],
+      "topic": "LLM inference",
+      "order": 41
+    },
+    {
+      "slug": "scaling-laws",
+      "title": "Scaling Laws for Neural Language Models",
+      "authors": [
+        "Jared Kaplan",
+        "Sam McCandlish",
+        "Tom Henighan",
+        "Tom B. Brown",
+        "Benjamin Chess",
+        "Rewon Child"
+      ],
+      "published": "2020-01-23",
+      "addedAt": "2026-12-02",
+      "tldr": "We study empirical scaling laws for language model performance on the cross-entropy loss.",
+      "readingMinutes": 63,
+      "figures": 13,
+      "algorithms": 0,
+      "url": "https://arxiv.org/abs/2001.08361",
+      "tags": [
+        "scaling"
+      ],
+      "topic": "ML foundations",
+      "order": 23
+    },
+    {
+      "slug": "sarathi-serve",
+      "title": "Taming Throughput-Latency Tradeoff in LLM Inference with Sarathi-Serve",
+      "authors": [
+        "Amey Agrawal",
+        "Nitin Kedia",
+        "Ashish Panwar",
+        "Jayashree Mohan",
+        "Nipun Kwatra",
+        "Bhargav S. Gulavani"
+      ],
+      "published": "2024-03-04",
+      "addedAt": "2026-12-02",
+      "tldr": "Each LLM serving request goes through two phases.",
+      "readingMinutes": 42,
+      "figures": 19,
+      "algorithms": 0,
+      "url": "https://arxiv.org/abs/2403.02310",
+      "tags": [
+        "serving",
+        "scheduling"
+      ],
+      "topic": "LLM inference",
+      "order": 43
+    },
+    {
+      "slug": "resnet",
+      "title": "Deep Residual Learning for Image Recognition",
+      "authors": [
+        "Kaiming He",
+        "Xiangyu Zhang",
+        "Shaoqing Ren",
+        "Jian Sun"
+      ],
+      "published": "2015-12-10",
+      "addedAt": "2026-12-02",
+      "tldr": "Deeper neural networks are more difficult to train.",
+      "readingMinutes": 24,
+      "figures": 17,
+      "algorithms": 0,
+      "url": "https://arxiv.org/abs/1512.03385",
+      "tags": [
+        "vision"
+      ],
+      "topic": "ML foundations",
+      "order": 20
+    },
+    {
+      "slug": "ray",
+      "title": "Ray: A Distributed Framework for Emerging AI Applications",
+      "authors": [
+        "Philipp Moritz",
+        "Robert Nishihara",
+        "Stephanie Wang",
+        "Alexey Tumanov",
+        "Richard Liaw",
+        "Eric Liang"
+      ],
+      "published": "2017-12-16",
+      "addedAt": "2026-12-02",
+      "tldr": "The next generation of AI applications will continuously interact with the environment and learn from these interactions.",
+      "readingMinutes": 44,
+      "figures": 18,
+      "algorithms": 4,
+      "url": "https://arxiv.org/abs/1712.05889",
+      "tags": [
+        "scheduling",
+        "ml-systems"
+      ],
+      "topic": "Distributed systems",
+      "order": 17
+    },
+    {
       "slug": "paxos-made-moderately-complex",
       "title": "Paxos Made Moderately Complex",
       "authors": [
@@ -14,9 +268,107 @@
       "algorithms": 4,
       "url": "https://github.com/papers-we-love/papers-we-love/blob/main/distributed_systems/paxos-made-moderately-complex.pdf",
       "tags": [
-        "distributed-systems",
         "consensus"
-      ]
+      ],
+      "topic": "Distributed systems",
+      "order": 4
+    },
+    {
+      "slug": "pagedattention-vllm",
+      "title": "Efficient Memory Management for Large Language Model Serving with PagedAttention",
+      "authors": [
+        "Woosuk Kwon",
+        "Zhuohan Li",
+        "Siyuan Zhuang",
+        "Ying Sheng",
+        "Lianmin Zheng",
+        "Cody Hao Yu"
+      ],
+      "published": "2023-09-12",
+      "addedAt": "2026-12-02",
+      "tldr": "High throughput serving of large language models (LLMs) requires batching sufficiently many requests at a time.",
+      "readingMinutes": 45,
+      "figures": 20,
+      "algorithms": 1,
+      "url": "https://arxiv.org/abs/2309.06180",
+      "tags": [
+        "serving",
+        "kv-cache"
+      ],
+      "topic": "LLM inference",
+      "order": 34
+    },
+    {
+      "slug": "mesos",
+      "title": "Mesos: A Platform for Fine-Grained Resource Sharing in the Data Center",
+      "authors": [
+        "Benjamin Hindman",
+        "Andy Konwinski",
+        "Matei Zaharia",
+        "Ali Ghodsi",
+        "Anthony D. Joseph",
+        "Randy Katz"
+      ],
+      "published": "",
+      "addedAt": "2026-12-02",
+      "tldr": "We present Mesos, a platform for sharing commodity clusters between multiple diverse cluster computing frameworks, such as Hadoop and MPI.",
+      "readingMinutes": 18,
+      "figures": 15,
+      "algorithms": 0,
+      "url": "https://github.com/papers-we-love/papers-we-love/blob/main/distributed_systems/mesos-a-platform-for-fine-grained-resource-sharing-in-the-data-center.pdf",
+      "tags": [
+        "scheduling"
+      ],
+      "topic": "Distributed systems",
+      "order": 12
+    },
+    {
+      "slug": "megatron-lm",
+      "title": "Megatron-LM: Training Multi-Billion Parameter Language Models Using Model Parallelism",
+      "authors": [
+        "Mohammad Shoeybi",
+        "Mostofa Patwary",
+        "Raul Puri",
+        "Patrick LeGresley",
+        "Jared Casper",
+        "Bryan Catanzaro"
+      ],
+      "published": "2019-09-17",
+      "addedAt": "2026-12-02",
+      "tldr": "Recent work in language modeling demonstrates that training large transformer models advances the state of the art in Natural Language Processing applications.",
+      "readingMinutes": 27,
+      "figures": 13,
+      "algorithms": 1,
+      "url": "https://arxiv.org/abs/1909.08053",
+      "tags": [
+        "tensor-parallel"
+      ],
+      "topic": "Distributed training",
+      "order": 30
+    },
+    {
+      "slug": "medusa",
+      "title": "Medusa: Simple LLM Inference Acceleration Framework with Multiple Decoding Heads",
+      "authors": [
+        "Tianle Cai",
+        "Yuhong Li",
+        "Zhengyang Geng",
+        "Hongwu Peng",
+        "Jason D. Lee",
+        "Deming Chen"
+      ],
+      "published": "2024-01-19",
+      "addedAt": "2026-12-02",
+      "tldr": "Large Language Models (LLMs) employ autoregressive decoding that requires sequential computation, with each step reliant on the previous one's output.",
+      "readingMinutes": 31,
+      "figures": 8,
+      "algorithms": 0,
+      "url": "https://arxiv.org/abs/2401.10774",
+      "tags": [
+        "decoding"
+      ],
+      "topic": "LLM inference",
+      "order": 36
     },
     {
       "slug": "mapreduce",
@@ -33,9 +385,272 @@
       "algorithms": 2,
       "url": "https://github.com/papers-we-love/papers-we-love/blob/main/distributed_systems/mapreduce-simplified-data-processing-on-large-clusters.pdf",
       "tags": [
-        "distributed-systems",
         "data"
-      ]
+      ],
+      "topic": "Distributed systems",
+      "order": 7
+    },
+    {
+      "slug": "lora",
+      "title": "LoRA: Low-Rank Adaptation of Large Language Models",
+      "authors": [
+        "Edward J. Hu",
+        "Yelong Shen",
+        "Phillip Wallis",
+        "Zeyuan Allen-Zhu",
+        "Yuanzhi Li",
+        "Shean Wang"
+      ],
+      "published": "2021-06-17",
+      "addedAt": "2026-12-02",
+      "tldr": "An important paradigm of natural language processing consists of large-scale pre-training on general domain data and adaptation to particular tasks or domains.",
+      "readingMinutes": 60,
+      "figures": 20,
+      "algorithms": 0,
+      "url": "https://arxiv.org/abs/2106.09685",
+      "tags": [
+        "fine-tuning"
+      ],
+      "topic": "ML foundations",
+      "order": 26
+    },
+    {
+      "slug": "llm-int8",
+      "title": "LLM.int8(): 8-bit Matrix Multiplication for Transformers at Scale",
+      "authors": [
+        "Tim Dettmers",
+        "Mike Lewis",
+        "Younes Belkada",
+        "Luke Zettlemoyer"
+      ],
+      "published": "2022-08-15",
+      "addedAt": "2026-12-02",
+      "tldr": "Large language models have been widely adopted but require significant GPU memory for inference.",
+      "readingMinutes": 26,
+      "figures": 5,
+      "algorithms": 0,
+      "url": "https://arxiv.org/abs/2208.07339",
+      "tags": [
+        "quantization"
+      ],
+      "topic": "LLM inference",
+      "order": 37
+    },
+    {
+      "slug": "json-crdt",
+      "title": "A Conflict-Free Replicated JSON Datatype",
+      "authors": [
+        "Martin Kleppmann",
+        "Alastair R. Beresford"
+      ],
+      "published": "2016-08-13",
+      "addedAt": "2026-12-02",
+      "tldr": "Many applications model their data in a general-purpose storage format such as JSON.",
+      "readingMinutes": 66,
+      "figures": 11,
+      "algorithms": 1,
+      "url": "https://arxiv.org/abs/1608.03960",
+      "tags": [
+        "crdt",
+        "replication"
+      ],
+      "topic": "Distributed systems",
+      "order": 16
+    },
+    {
+      "slug": "instructgpt",
+      "title": "Training language models to follow instructions with human feedback",
+      "authors": [
+        "Long Ouyang",
+        "Jeff Wu",
+        "Xu Jiang",
+        "Diogo Almeida",
+        "Carroll L. Wainwright",
+        "Pamela Mishkin"
+      ],
+      "published": "2022-03-04",
+      "addedAt": "2026-12-02",
+      "tldr": "Making language models bigger does not inherently make them better at following a user's intent.",
+      "readingMinutes": 54,
+      "figures": 12,
+      "algorithms": 0,
+      "url": "https://arxiv.org/abs/2203.02155",
+      "tags": [
+        "alignment",
+        "rlhf"
+      ],
+      "topic": "ML foundations",
+      "order": 27
+    },
+    {
+      "slug": "harvest-yield",
+      "title": "Harvest, Yield, and Scalable Tolerant Systems",
+      "authors": [],
+      "published": "",
+      "addedAt": "2026-12-02",
+      "tldr": "The cost of reconciling consistency and state management with high availability is highly magnified by the unprecedented scale and robustness requirements of today's Internet applications.",
+      "readingMinutes": 12,
+      "figures": 0,
+      "algorithms": 0,
+      "url": "https://github.com/papers-we-love/papers-we-love/blob/main/distributed_systems/harvest-yield-and-scalable-tolerant-systems.pdf",
+      "tags": [
+        "availability"
+      ],
+      "topic": "Distributed systems",
+      "order": 3
+    },
+    {
+      "slug": "gptq",
+      "title": "GPTQ: Accurate Post-Training Quantization for Generative Pre-trained Transformers",
+      "authors": [
+        "Elias Frantar",
+        "Saleh Ashkboos",
+        "Torsten Hoefler",
+        "Dan Alistarh"
+      ],
+      "published": "2022-10-31",
+      "addedAt": "2026-12-02",
+      "tldr": "Generative Pre-trained Transformer models, known as GPT or OPT, set themselves apart through breakthrough performance across complex language modelling tasks, but also by their extremely high computational and storage costs.",
+      "readingMinutes": 37,
+      "figures": 18,
+      "algorithms": 1,
+      "url": "https://arxiv.org/abs/2210.17323",
+      "tags": [
+        "quantization"
+      ],
+      "topic": "LLM inference",
+      "order": 38
+    },
+    {
+      "slug": "gpipe",
+      "title": "GPipe: Efficient Training of Giant Neural Networks using Pipeline Parallelism",
+      "authors": [
+        "Yanping Huang",
+        "Youlong Cheng",
+        "Ankur Bapna",
+        "Orhan Firat",
+        "Mia Xu Chen",
+        "Dehao Chen"
+      ],
+      "published": "2018-11-16",
+      "addedAt": "2026-12-02",
+      "tldr": "Scaling up deep neural network capacity has been known as an effective approach to improving model quality for several different machine learning tasks.",
+      "readingMinutes": 21,
+      "figures": 8,
+      "algorithms": 0,
+      "url": "https://arxiv.org/abs/1811.06965",
+      "tags": [
+        "pipeline-parallel"
+      ],
+      "topic": "Distributed training",
+      "order": 29
+    },
+    {
+      "slug": "gfs",
+      "title": "The Google File System",
+      "authors": [
+        "Sanjay Ghemawat",
+        "Howard Gobioff"
+      ],
+      "published": "",
+      "addedAt": "2026-12-02",
+      "tldr": "We have designed and implemented the Google File System, a scalable distributed file system for large distributed data-intensive applications.",
+      "readingMinutes": 60,
+      "figures": 9,
+      "algorithms": 0,
+      "url": "https://github.com/papers-we-love/papers-we-love/blob/main/datastores/the-google-file-system.pdf",
+      "tags": [
+        "storage"
+      ],
+      "topic": "Distributed systems",
+      "order": 6
+    },
+    {
+      "slug": "flp-impossibility",
+      "title": "Impossibility of Distributed Consensus with One Faulty Process",
+      "authors": [],
+      "published": "",
+      "addedAt": "2026-12-02",
+      "tldr": "The consensus problem involves an asynchronous system of processes, some of which may be unreliable.",
+      "readingMinutes": 20,
+      "figures": 3,
+      "algorithms": 0,
+      "url": "https://github.com/papers-we-love/papers-we-love/blob/main/distributed_systems/impossibility-of-consensus-with-one-faulty-process.pdf",
+      "tags": [
+        "consensus",
+        "theory"
+      ],
+      "topic": "Distributed systems",
+      "order": 1
+    },
+    {
+      "slug": "flexgen",
+      "title": "FlexGen: High-Throughput Generative Inference of Large Language Models with a Single GPU",
+      "authors": [
+        "Ying Sheng",
+        "Lianmin Zheng",
+        "Binhang Yuan",
+        "Zhuohan Li",
+        "Max Ryabinin",
+        "Daniel Y. Fu"
+      ],
+      "published": "2023-03-13",
+      "addedAt": "2026-12-02",
+      "tldr": "The high computational and memory requirements of large language model (LLM) inference make it feasible only with multiple high-end accelerators.",
+      "readingMinutes": 34,
+      "figures": 8,
+      "algorithms": 0,
+      "url": "https://arxiv.org/abs/2303.06865",
+      "tags": [
+        "offloading",
+        "serving"
+      ],
+      "topic": "LLM inference",
+      "order": 40
+    },
+    {
+      "slug": "flashattention-2",
+      "title": "FlashAttention-2: Faster Attention with Better Parallelism and Work Partitioning",
+      "authors": [
+        "Tri Dao"
+      ],
+      "published": "2023-07-17",
+      "addedAt": "2026-12-02",
+      "tldr": "Scaling Transformers to longer sequence lengths has been a major problem in the last several years, promising to improve performance in language modeling and high-resolution image understanding, as well as to unlock new applications in code, audio, and video generation.",
+      "readingMinutes": 29,
+      "figures": 12,
+      "algorithms": 2,
+      "url": "https://arxiv.org/abs/2307.08691",
+      "tags": [
+        "kernels",
+        "attention"
+      ],
+      "topic": "LLM inference",
+      "order": 33
+    },
+    {
+      "slug": "flashattention",
+      "title": "FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness",
+      "authors": [
+        "Tri Dao",
+        "Daniel Y. Fu",
+        "Stefano Ermon",
+        "Atri Rudra",
+        "Christopher Ré"
+      ],
+      "published": "2022-05-27",
+      "addedAt": "2026-12-02",
+      "tldr": "Transformers are slow and memory-hungry on long sequences, since the time and memory complexity of self-attention are quadratic in sequence length.",
+      "readingMinutes": 29,
+      "figures": 9,
+      "algorithms": 2,
+      "url": "https://arxiv.org/abs/2205.14135",
+      "tags": [
+        "kernels",
+        "attention"
+      ],
+      "topic": "LLM inference",
+      "order": 32
     },
     {
       "slug": "dynamo",
@@ -56,9 +671,138 @@
       "algorithms": 0,
       "url": "https://github.com/papers-we-love/papers-we-love/blob/main/datastores/dynamo-amazons-highly-available-key-value-store.pdf",
       "tags": [
-        "distributed-systems",
-        "databases"
-      ]
+        "databases",
+        "availability"
+      ],
+      "topic": "Distributed systems",
+      "order": 10
+    },
+    {
+      "slug": "distserve",
+      "title": "DistServe: Disaggregating Prefill and Decoding for Goodput-optimized Large Language Model Serving",
+      "authors": [
+        "Yinmin Zhong",
+        "Shengyu Liu",
+        "Junda Chen",
+        "Jianbo Hu",
+        "Yibo Zhu",
+        "Xuanzhe Liu"
+      ],
+      "published": "2024-01-18",
+      "addedAt": "2026-12-02",
+      "tldr": "DistServe improves the performance of large language models (LLMs) serving by disaggregating the prefill and decoding computation.",
+      "readingMinutes": 44,
+      "figures": 15,
+      "algorithms": 1,
+      "url": "https://arxiv.org/abs/2401.09670",
+      "tags": [
+        "serving",
+        "disaggregation"
+      ],
+      "topic": "LLM inference",
+      "order": 42
+    },
+    {
+      "slug": "ddpm",
+      "title": "Denoising Diffusion Probabilistic Models",
+      "authors": [
+        "Jonathan Ho",
+        "Ajay Jain",
+        "Pieter Abbeel"
+      ],
+      "published": "2020-06-19",
+      "addedAt": "2026-12-02",
+      "tldr": "We present high quality image synthesis results using diffusion probabilistic models, a class of latent variable models inspired by considerations from nonequilibrium thermodynamics.",
+      "readingMinutes": 26,
+      "figures": 8,
+      "algorithms": 0,
+      "url": "https://arxiv.org/abs/2006.11239",
+      "tags": [
+        "diffusion"
+      ],
+      "topic": "ML foundations",
+      "order": 25
+    },
+    {
+      "slug": "consistent-hashing",
+      "title": "Consistent Hashing and Random Trees: Distributed Caching Protocols for Relieving Hot Spots on the World Wide Web",
+      "authors": [
+        "DABT63-95-C-",
+        "Army Contract DAAH04-95-1-"
+      ],
+      "published": "",
+      "addedAt": "2026-12-02",
+      "tldr": "",
+      "readingMinutes": 45,
+      "figures": 0,
+      "algorithms": 0,
+      "url": "https://github.com/papers-we-love/papers-we-love/blob/main/distributed_systems/consistent-hashing-and-random-trees.pdf",
+      "tags": [
+        "partitioning"
+      ],
+      "topic": "Distributed systems",
+      "order": 2
+    },
+    {
+      "slug": "chubby",
+      "title": "The Chubby lock service for loosely-coupled distributed systems",
+      "authors": [],
+      "published": "",
+      "addedAt": "2026-12-02",
+      "tldr": "We describe our experiences with the Chubby lock service, which is intended to provide coarse-grained locking as well as reliable (though low-volume) storage for a loosely-coupled distributed system.",
+      "readingMinutes": 56,
+      "figures": 3,
+      "algorithms": 0,
+      "url": "https://github.com/papers-we-love/papers-we-love/blob/main/distributed_systems/the-chubby-lock-service-for-loosely-coupled-distributed-systems.pdf",
+      "tags": [
+        "coordination"
+      ],
+      "topic": "Distributed systems",
+      "order": 9
+    },
+    {
+      "slug": "chinchilla",
+      "title": "Training Compute-Optimal Large Language Models",
+      "authors": [
+        "Jordan Hoffmann",
+        "Sebastian Borgeaud",
+        "Arthur Mensch",
+        "Elena Buchatskaya",
+        "Trevor Cai",
+        "Eliza Rutherford"
+      ],
+      "published": "2022-03-29",
+      "addedAt": "2026-12-02",
+      "tldr": "We investigate the optimal model size and number of tokens for training a transformer language model under a given compute budget.",
+      "readingMinutes": 33,
+      "figures": 16,
+      "algorithms": 0,
+      "url": "https://arxiv.org/abs/2203.15556",
+      "tags": [
+        "scaling"
+      ],
+      "topic": "ML foundations",
+      "order": 24
+    },
+    {
+      "slug": "chain-replication",
+      "title": "Chain Replication for Supporting High Throughput and Availability Abstract",
+      "authors": [
+        "Norway",
+        "Ithaca"
+      ],
+      "published": "",
+      "addedAt": "2026-12-02",
+      "tldr": "",
+      "readingMinutes": 37,
+      "figures": 6,
+      "algorithms": 0,
+      "url": "https://github.com/papers-we-love/papers-we-love/blob/main/distributed_systems/chain-replication-for-supporting-high-throughput-and-availability.pdf",
+      "tags": [
+        "replication"
+      ],
+      "topic": "Distributed systems",
+      "order": 5
     },
     {
       "slug": "bitcoin",
@@ -74,9 +818,147 @@
       "algorithms": 1,
       "url": "https://github.com/papers-we-love/papers-we-love/blob/main/digital_currency/bitcoin.pdf",
       "tags": [
-        "distributed-systems",
+        "consensus",
         "security"
-      ]
+      ],
+      "topic": "Distributed systems",
+      "order": 15
+    },
+    {
+      "slug": "bigtable",
+      "title": "Bigtable: A Distributed Storage System for Structured Data",
+      "authors": [
+        "Fay Chang",
+        "Jeffrey Dean",
+        "Sanjay Ghemawat",
+        "Wilson C. Hsieh",
+        "Tushar Chandra",
+        "Andrew Fikes"
+      ],
+      "published": "",
+      "addedAt": "2026-12-02",
+      "tldr": "Bigtable is a distributed storage system for managing structured data that is designed to scale to a very large size: petabytes of data across thousands of commodity servers.",
+      "readingMinutes": 43,
+      "figures": 9,
+      "algorithms": 2,
+      "url": "https://github.com/papers-we-love/papers-we-love/blob/main/datastores/bigtable-a-distributed-storage-system-for-structured-data.pdf",
+      "tags": [
+        "storage",
+        "databases"
+      ],
+      "topic": "Distributed systems",
+      "order": 8
+    },
+    {
+      "slug": "bert",
+      "title": "BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding",
+      "authors": [
+        "Jacob Devlin",
+        "Ming-Wei Chang",
+        "Kenton Lee",
+        "Kristina Toutanova"
+      ],
+      "published": "2018-10-11",
+      "addedAt": "2026-12-02",
+      "tldr": "We introduce a new language representation model called BERT , which stands for B idirectional E ncoder R epresentations from T ransformers.",
+      "readingMinutes": 26,
+      "figures": 9,
+      "algorithms": 1,
+      "url": "https://arxiv.org/abs/1810.04805",
+      "tags": [
+        "transformers",
+        "nlp"
+      ],
+      "topic": "ML foundations",
+      "order": 22
+    },
+    {
+      "slug": "batch-norm",
+      "title": "Batch Normalization: Accelerating Deep Network Training by Reducing Internal Covariate Shift",
+      "authors": [
+        "Sergey Ioffe",
+        "Christian Szegedy"
+      ],
+      "published": "2015-02-11",
+      "addedAt": "2026-12-02",
+      "tldr": "Training Deep Neural Networks is complicated by the fact that the distribution of each layer's inputs changes during training, as the parameters of the previous layers change.",
+      "readingMinutes": 29,
+      "figures": 3,
+      "algorithms": 2,
+      "url": "https://arxiv.org/abs/1502.03167",
+      "tags": [
+        "training"
+      ],
+      "topic": "ML foundations",
+      "order": 19
+    },
+    {
+      "slug": "awq",
+      "title": "AWQ: Activation-aware Weight Quantization for LLM Compression and Acceleration",
+      "authors": [
+        "Ji Lin",
+        "Jiaming Tang",
+        "Haotian Tang",
+        "Shang Yang",
+        "Wei-Ming Chen",
+        "Wei-Chen Wang"
+      ],
+      "published": "2023-06-01",
+      "addedAt": "2026-12-02",
+      "tldr": "Large language models (LLMs) have transformed numerous AI applications.",
+      "readingMinutes": 44,
+      "figures": 20,
+      "algorithms": 0,
+      "url": "https://arxiv.org/abs/2306.00978",
+      "tags": [
+        "quantization"
+      ],
+      "topic": "LLM inference",
+      "order": 39
+    },
+    {
+      "slug": "attention-is-all-you-need",
+      "title": "Attention Is All You Need",
+      "authors": [
+        "Ashish Vaswani",
+        "Noam Shazeer",
+        "Niki Parmar",
+        "Jakob Uszkoreit",
+        "Llion Jones",
+        "Aidan N. Gomez"
+      ],
+      "published": "2017-06-12",
+      "addedAt": "2026-12-02",
+      "tldr": "The dominant sequence transduction models are based on complex recurrent or convolutional neural networks that include an encoder and a decoder.",
+      "readingMinutes": 21,
+      "figures": 4,
+      "algorithms": 0,
+      "url": "https://arxiv.org/abs/1706.03762",
+      "tags": [
+        "transformers"
+      ],
+      "topic": "ML foundations",
+      "order": 21
+    },
+    {
+      "slug": "adam",
+      "title": "Adam: A Method for Stochastic Optimization",
+      "authors": [
+        "Diederik P. Kingma",
+        "Jimmy Ba"
+      ],
+      "published": "2014-12-22",
+      "addedAt": "2026-12-02",
+      "tldr": "We introduce Adam, an algorithm for first-order gradient-based optimization of stochastic objective functions, based on adaptive estimates of lower-order moments.",
+      "readingMinutes": 36,
+      "figures": 4,
+      "algorithms": 2,
+      "url": "https://arxiv.org/abs/1412.6980",
+      "tags": [
+        "optimization"
+      ],
+      "topic": "ML foundations",
+      "order": 18
     }
   ]
 }

@@ -1,0 +1,718 @@
+{
+  "digestVersion": 1,
+  "slug": "gfs",
+  "title": "The Google File System",
+  "authors": [
+    "Sanjay Ghemawat",
+    "Howard Gobioff"
+  ],
+  "published": "",
+  "categories": [],
+  "url": "https://github.com/papers-we-love/papers-we-love/blob/main/datastores/the-google-file-system.pdf",
+  "pdf": "https://raw.githubusercontent.com/papers-we-love/papers-we-love/main/datastores/the-google-file-system.pdf",
+  "arxiv": "",
+  "pages": 15,
+  "readingMinutes": 60,
+  "abstract": "We have designed and implemented the Google File System, a scalable distributed file system for large distributed data-intensive applications. It provides fault tolerance while running on inexpensive commodity hardware, and it delivers high aggregate performance to a large number of clients. While sharing many of the same goals as previous distributed file systems, our design has been driven by observations of our application workloads and technological environment, both current and anticipated, that reflect a marked departure from some earlier file system assumptions. This has led us to reexamine traditional choices and explore radically different design points. The file system has successfully met our storage needs. It is widely deployed within Google as the storage platform for the generation and processing of data used by our service as well as research and development efforts that require large data sets. The largest cluster to date provides hundreds of terabytes of storage across thousands of disks on over a thousand machines, and it is concurrently accessed by hundreds of clients. In this paper, we present file system interface extensions designed to support distributed applications, discuss many aspects of our design, and report measurements from both micro-benchmarks and real world use.",
+  "tldr": [
+    "We have designed and implemented the Google File System, a scalable distributed file system for large distributed data-intensive applications.",
+    "While sharing many of the same goals as previous distributed file systems, our design has been driven by observations of our application workloads and technological environment, both current and anticipated, that reflect a marked departure from some earlier file system assumptions."
+  ],
+  "problem": [
+    "It must constantly monitor itself and detect, tolerate, and recover promptly from component failures on a routine basis."
+  ],
+  "coreIdea": [
+    "In this paper, we present file system interface extensions designed to support distributed applications, discuss many aspects of our design, and report measurements from both micro-benchmarks and real world use.",
+    "However, its design has been driven by key observations of our application workloads and technological environment, both current and anticipated, that reflect a marked departure from some earlier file system design assumptions.",
+    "We describe below how our applications can distinguish defined regions from undefined regions.",
+    "We designed the system to minimize the master's involvement in all operations."
+  ],
+  "contributions": [],
+  "howItWorks": [
+    {
+      "section": "Interface",
+      "number": "2.2",
+      "text": "Record append allows multiple clients to append data to the same file concurrently while guaranteeing the atomicity of each individual client's append."
+    },
+    {
+      "section": "Architecture",
+      "number": "2.3",
+      "text": "A GFS cluster consists of a single master and multiple chunkservers and is accessed by multiple clients , as shown in Figure 1."
+    },
+    {
+      "section": "Single Master",
+      "number": "2.4",
+      "text": "Then, it sends the master a request containing the file name and chunk index."
+    },
+    {
+      "section": "Chunk Size",
+      "number": "2.5",
+      "text": "Each chunk replica is stored as a plain Linux file on a chunkserver and is extended only as needed."
+    },
+    {
+      "section": "Metadata",
+      "number": "2.6",
+      "text": "The master stores three major types of metadata: the file and chunk namespaces, the mapping from files to chunks, and the locations of each chunk's replicas."
+    },
+    {
+      "section": "In-Memory Data Structures",
+      "number": "2.6.1",
+      "text": "The master maintains less than 64 bytes of metadata for each 64 MB chunk."
+    },
+    {
+      "section": "Chunk Locations",
+      "number": "2.6.2",
+      "text": "There is no point in trying to maintain a consistent view of this information on the master because errors on a chunkserver may cause chunks to vanish spontaneously (e.g., a disk may go bad and be disabled) or an operator may rename a chunkserver."
+    },
+    {
+      "section": "Operation Log",
+      "number": "2.6.3",
+      "text": "Since the operation log is critical, we must store it reliably and not make changes visible to clients until metadata changes are made persistent."
+    },
+    {
+      "section": "Consistency Model",
+      "number": "2.7",
+      "text": "We also highlight how GFS maintains these guarantees but leave the details to other parts of the paper."
+    },
+    {
+      "section": "Guarantees by GFS",
+      "number": "2.7.1",
+      "text": "Typically, it consists of mingled fragments from multiple mutations."
+    },
+    {
+      "section": "Implications for Applications",
+      "number": "2.7.2",
+      "text": "Record append's append-at-least-once semantics preserves each writer's output."
+    },
+    {
+      "section": "System Interactions",
+      "number": "3",
+      "text": "With that background, we now describe how the client, master, and chunkservers interact to implement data mutations, atomic record append, and snapshot."
+    }
+  ],
+  "methodMap": "map.svg",
+  "methodSteps": [
+    {
+      "title": "System Interactions",
+      "number": "3",
+      "subsections": [
+        "Leases and Mutation Order",
+        "Data Flow",
+        "Atomic Record Appends",
+        "Snapshot"
+      ]
+    },
+    {
+      "title": "Master Operation",
+      "number": "4",
+      "subsections": [
+        "Namespace Management and Locking",
+        "Replica Placement",
+        "Creation, Re-replication, Rebalancing",
+        "Garbage Collection",
+        "Stale Replica Detection"
+      ]
+    },
+    {
+      "title": "Fault Tolerance and Diagnosis",
+      "number": "5",
+      "subsections": [
+        "High Availability",
+        "Data Integrity",
+        "Diagnostic Tools"
+      ]
+    }
+  ],
+  "algorithms": [],
+  "benefits": [
+    "The file system consists of hundreds or even thousands of storage machines built from inexpensive commodity parts and is accessed by a comparable number of client machines.",
+    "In practice this has not been a major problem because even though it increases the latencies as seen by individual clients, it does not significantly affect the aggregate write bandwidth delivered by the system to a large number of clients.",
+    "We treat component failures as the norm rather than the exception, optimize for huge files that are mostly appended to (perhaps concurrently) and then read (usually sequentially), and both extend and relax the standard file system interface to improve the overall system.",
+    "Our system provides fault tolerance by constant monitoring, replicating crucial data, and fast and automatic recovery.",
+    "We achieve this by separating file system control, which passes through the master, from data transfer, which passes directly between chunkservers and clients."
+  ],
+  "limitations": [
+    "Chunk creation may succeed on some chunkservers but not others, leaving replicas that the master does not know exist.",
+    "This agrees with our assumption that the size of the master's memory does not limit the system's capacity in practice.",
+    "Earlier we had some problems with Linux 2.2 kernels due to the cost of fsync() .",
+    "We believe that improvements in our networking stack will lift the current limitation on the write throughput seen by an individual client."
+  ],
+  "keyTerms": [
+    {
+      "term": "GFS",
+      "meaning": "Google File System",
+      "uses": 65
+    }
+  ],
+  "figures": [
+    {
+      "kind": "figure",
+      "number": "1",
+      "label": "Figure 1",
+      "caption": "GFS Architecture",
+      "type": "architecture",
+      "page": 3,
+      "image": "fig-f1.png",
+      "width": 420,
+      "height": 305,
+      "labels": [
+        "Leg",
+        "GFS",
+        "master",
+        "File",
+        "namespace",
+        "/foo/bar",
+        "Instructions",
+        "to",
+        "chunkserver",
+        "Chunkserver",
+        "state",
+        "chunk",
+        "2ef0",
+        "Linux",
+        "file",
+        "system"
+      ],
+      "mentions": [
+        {
+          "section": "Architecture",
+          "text": "A GFS cluster consists of a single master and multiple chunkservers and is accessed by multiple clients , as shown in Figure 1."
+        },
+        {
+          "section": "Single Master",
+          "text": "Let us explain the interactions for a simple read with reference to Figure 1."
+        }
+      ]
+    },
+    {
+      "kind": "table",
+      "number": "1",
+      "label": "Table 1",
+      "caption": "File Region State After Mutation",
+      "type": "table",
+      "page": 4,
+      "image": "fig-t1.png",
+      "width": 465,
+      "height": 155,
+      "labels": [],
+      "mentions": [
+        {
+          "section": "Guarantees by GFS",
+          "text": "Table 1 summarizes the result."
+        }
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "2",
+      "label": "Figure 2",
+      "caption": "Write Control and Data Flow",
+      "type": "flow",
+      "page": 6,
+      "image": "fig-f2.png",
+      "width": 491,
+      "height": 421,
+      "labels": [
+        "Primary",
+        "Replica",
+        "Secondary",
+        "Master",
+        "Legend",
+        "Control",
+        "Data",
+        "Client",
+        "step"
+      ],
+      "mentions": [
+        {
+          "section": "Leases and Mutation Order",
+          "text": "In Figure 2, we illustrate this process by following the control flow of a write through these numbered steps."
+        }
+      ]
+    },
+    {
+      "kind": "table",
+      "number": "2",
+      "label": "Table 2",
+      "caption": "Characteristics of two GFS clusters",
+      "type": "table",
+      "page": 11,
+      "image": "fig-t2.png",
+      "width": 501,
+      "height": 221,
+      "labels": [],
+      "mentions": []
+    },
+    {
+      "kind": "figure",
+      "number": "3",
+      "label": "Figure 3",
+      "caption": "Aggregate Throughputs. Top curves show theoretical limits imposed by our network topology. Bottom curves show measured throughputs. They have error bars that show 95% confidence intervals, which are illegible in some cases because of low variance in measurements.",
+      "type": "architecture",
+      "page": 12,
+      "image": "fig-f3.png",
+      "width": 1074,
+      "height": 363,
+      "labels": [
+        "Number",
+        "of",
+        "clients",
+        "Read",
+        "rate",
+        "MB/s",
+        "Network",
+        "limit",
+        "Aggregate",
+        "read",
+        "Reads",
+        "Write",
+        "write",
+        "Writes",
+        "Append",
+        "append",
+        "Record",
+        "appends"
+      ],
+      "mentions": [
+        {
+          "section": "Reads",
+          "text": "Figure 3(a) shows the aggregate read rate for N clients and its theoretical limit."
+        },
+        {
+          "section": "Writes",
+          "text": "The aggregate write rate and its theoretical limit are shown in Figure 3(b)."
+        },
+        {
+          "section": "Record Appends",
+          "text": "Figure 3(c) shows record append performance."
+        }
+      ]
+    },
+    {
+      "kind": "table",
+      "number": "3",
+      "label": "Table 3",
+      "caption": "Performance Metrics for Two GFS Clusters",
+      "type": "table",
+      "page": 12,
+      "image": "fig-t3.png",
+      "width": 558,
+      "height": 299,
+      "labels": [],
+      "mentions": [
+        {
+          "section": "Read and Write Rates",
+          "text": "Table 3 shows read and write rates for various time periods."
+        },
+        {
+          "section": "Master Load",
+          "text": "Table 3 also shows that the rate of operations sent to the master was around 200 to 500 operations per second."
+        }
+      ]
+    },
+    {
+      "kind": "table",
+      "number": "4",
+      "label": "Table 4",
+      "caption": "Operations Breakdown by Size (%). For reads, the size is the amount of data actually read and transferred, rather than the amount requested.",
+      "type": "table",
+      "page": 13,
+      "image": "fig-t4.png",
+      "width": 534,
+      "height": 261,
+      "labels": [],
+      "mentions": [
+        {
+          "section": "Chunkserver Workload",
+          "text": "Table 4 shows the distribution of operations by size."
+        }
+      ]
+    },
+    {
+      "kind": "table",
+      "number": "5",
+      "label": "Table 5",
+      "caption": "Bytes Transferred Breakdown by Operation Size (%). For reads, the size is the amount of data actually read and transferred, rather than the amount requested. The two may differ if the read attempts to read beyond end of file, which by design is not uncommon in our workloads.",
+      "type": "table",
+      "page": 13,
+      "image": "fig-t5.png",
+      "width": 354,
+      "height": 175,
+      "labels": [],
+      "mentions": [
+        {
+          "section": "Chunkserver Workload",
+          "text": "Table 5 shows the total amount of data transferred in operations of various sizes."
+        }
+      ]
+    },
+    {
+      "kind": "table",
+      "number": "6",
+      "label": "Table 6",
+      "caption": "Master Requests Breakdown by Type (%)",
+      "type": "table",
+      "page": 13,
+      "image": "fig-t6.png",
+      "width": 469,
+      "height": 220,
+      "labels": [],
+      "mentions": [
+        {
+          "section": "Master Workload",
+          "text": "Table 6 shows the breakdown by type of requests to the master."
+        }
+      ]
+    }
+  ],
+  "outline": [
+    {
+      "title": "Abstract",
+      "number": "",
+      "level": 1,
+      "role": "abstract"
+    },
+    {
+      "title": "Categories and Subject Descriptors",
+      "number": "",
+      "level": 1,
+      "role": "meta"
+    },
+    {
+      "title": "General Terms",
+      "number": "",
+      "level": 1,
+      "role": "meta"
+    },
+    {
+      "title": "Keywords",
+      "number": "",
+      "level": 1,
+      "role": "meta"
+    },
+    {
+      "title": "Introduction",
+      "number": "1",
+      "level": 1,
+      "role": "intro"
+    },
+    {
+      "title": "Assumptions",
+      "number": "2.1",
+      "level": 2,
+      "role": "background"
+    },
+    {
+      "title": "Interface",
+      "number": "2.2",
+      "level": 2,
+      "role": "method"
+    },
+    {
+      "title": "Architecture",
+      "number": "2.3",
+      "level": 2,
+      "role": "method"
+    },
+    {
+      "title": "Single Master",
+      "number": "2.4",
+      "level": 2,
+      "role": "method"
+    },
+    {
+      "title": "Chunk Size",
+      "number": "2.5",
+      "level": 2,
+      "role": "method"
+    },
+    {
+      "title": "Metadata",
+      "number": "2.6",
+      "level": 2,
+      "role": "method"
+    },
+    {
+      "title": "In-Memory Data Structures",
+      "number": "2.6.1",
+      "level": 3,
+      "role": "method"
+    },
+    {
+      "title": "Chunk Locations",
+      "number": "2.6.2",
+      "level": 3,
+      "role": "method"
+    },
+    {
+      "title": "Operation Log",
+      "number": "2.6.3",
+      "level": 3,
+      "role": "method"
+    },
+    {
+      "title": "Consistency Model",
+      "number": "2.7",
+      "level": 2,
+      "role": "method"
+    },
+    {
+      "title": "Guarantees by GFS",
+      "number": "2.7.1",
+      "level": 3,
+      "role": "method"
+    },
+    {
+      "title": "Implications for Applications",
+      "number": "2.7.2",
+      "level": 3,
+      "role": "method"
+    },
+    {
+      "title": "System Interactions",
+      "number": "3",
+      "level": 1,
+      "role": "method"
+    },
+    {
+      "title": "Leases and Mutation Order",
+      "number": "3.1",
+      "level": 2,
+      "role": "method"
+    },
+    {
+      "title": "Data Flow",
+      "number": "3.2",
+      "level": 2,
+      "role": "method"
+    },
+    {
+      "title": "Atomic Record Appends",
+      "number": "3.3",
+      "level": 2,
+      "role": "method"
+    },
+    {
+      "title": "Snapshot",
+      "number": "3.4",
+      "level": 2,
+      "role": "method"
+    },
+    {
+      "title": "Master Operation",
+      "number": "4",
+      "level": 1,
+      "role": "method"
+    },
+    {
+      "title": "Namespace Management and Locking",
+      "number": "4.1",
+      "level": 2,
+      "role": "method"
+    },
+    {
+      "title": "Replica Placement",
+      "number": "4.2",
+      "level": 2,
+      "role": "method"
+    },
+    {
+      "title": "Creation, Re-replication, Rebalancing",
+      "number": "4.3",
+      "level": 2,
+      "role": "method"
+    },
+    {
+      "title": "Garbage Collection",
+      "number": "4.4",
+      "level": 2,
+      "role": "method"
+    },
+    {
+      "title": "Mechanism",
+      "number": "4.4.1",
+      "level": 3,
+      "role": "method"
+    },
+    {
+      "title": "Discussion",
+      "number": "4.4.2",
+      "level": 3,
+      "role": "conclusion"
+    },
+    {
+      "title": "Stale Replica Detection",
+      "number": "4.5",
+      "level": 2,
+      "role": "method"
+    },
+    {
+      "title": "Fault Tolerance and Diagnosis",
+      "number": "5",
+      "level": 1,
+      "role": "method"
+    },
+    {
+      "title": "High Availability",
+      "number": "5.1",
+      "level": 2,
+      "role": "method"
+    },
+    {
+      "title": "Fast Recovery",
+      "number": "5.1.1",
+      "level": 3,
+      "role": "method"
+    },
+    {
+      "title": "Chunk Replication",
+      "number": "5.1.2",
+      "level": 3,
+      "role": "method"
+    },
+    {
+      "title": "Master Replication",
+      "number": "5.1.3",
+      "level": 3,
+      "role": "method"
+    },
+    {
+      "title": "Data Integrity",
+      "number": "5.2",
+      "level": 2,
+      "role": "method"
+    },
+    {
+      "title": "Diagnostic Tools",
+      "number": "5.3",
+      "level": 2,
+      "role": "method"
+    },
+    {
+      "title": "Measurements",
+      "number": "6",
+      "level": 1,
+      "role": "evaluation"
+    },
+    {
+      "title": "Micro-benchmarks",
+      "number": "6.1",
+      "level": 2,
+      "role": "evaluation"
+    },
+    {
+      "title": "Reads",
+      "number": "6.1.1",
+      "level": 3,
+      "role": "evaluation"
+    },
+    {
+      "title": "Writes",
+      "number": "6.1.2",
+      "level": 3,
+      "role": "evaluation"
+    },
+    {
+      "title": "Record Appends",
+      "number": "6.1.3",
+      "level": 3,
+      "role": "evaluation"
+    },
+    {
+      "title": "Real World Clusters",
+      "number": "6.2",
+      "level": 2,
+      "role": "evaluation"
+    },
+    {
+      "title": "Storage",
+      "number": "6.2.1",
+      "level": 3,
+      "role": "evaluation"
+    },
+    {
+      "title": "Metadata",
+      "number": "6.2.2",
+      "level": 3,
+      "role": "evaluation"
+    },
+    {
+      "title": "Read and Write Rates",
+      "number": "6.2.3",
+      "level": 3,
+      "role": "evaluation"
+    },
+    {
+      "title": "Master Load",
+      "number": "6.2.4",
+      "level": 3,
+      "role": "evaluation"
+    },
+    {
+      "title": "Recovery Time",
+      "number": "6.2.5",
+      "level": 3,
+      "role": "evaluation"
+    },
+    {
+      "title": "Workload Breakdown",
+      "number": "6.3",
+      "level": 2,
+      "role": "evaluation"
+    },
+    {
+      "title": "Methodology and Caveats",
+      "number": "6.3.1",
+      "level": 3,
+      "role": "evaluation"
+    },
+    {
+      "title": "Chunkserver Workload",
+      "number": "6.3.2",
+      "level": 3,
+      "role": "evaluation"
+    },
+    {
+      "title": "Appends versus Writes",
+      "number": "6.3.3",
+      "level": 3,
+      "role": "evaluation"
+    },
+    {
+      "title": "Master Workload",
+      "number": "6.3.4",
+      "level": 3,
+      "role": "evaluation"
+    },
+    {
+      "title": "Experiences",
+      "number": "7",
+      "level": 1,
+      "role": "evaluation"
+    },
+    {
+      "title": "Related Work",
+      "number": "8",
+      "level": 1,
+      "role": "related"
+    },
+    {
+      "title": "Conclusions",
+      "number": "9",
+      "level": 1,
+      "role": "conclusion"
+    },
+    {
+      "title": "Acknowledgments",
+      "number": "",
+      "level": 1,
+      "role": "ack"
+    }
+  ],
+  "tags": [
+    "storage"
+  ],
+  "topic": "Distributed systems",
+  "order": 6,
+  "addedAt": "2026-12-02"
+}

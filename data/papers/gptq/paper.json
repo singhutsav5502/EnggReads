@@ -1,0 +1,533 @@
+{
+  "digestVersion": 1,
+  "slug": "gptq",
+  "title": "GPTQ: Accurate Post-Training Quantization for Generative Pre-trained Transformers",
+  "authors": [
+    "Elias Frantar",
+    "Saleh Ashkboos",
+    "Torsten Hoefler",
+    "Dan Alistarh"
+  ],
+  "published": "2022-10-31",
+  "categories": [
+    "cs.LG"
+  ],
+  "url": "https://arxiv.org/abs/2210.17323",
+  "pdf": "https://arxiv.org/pdf/2210.17323",
+  "arxiv": "2210.17323",
+  "pages": 16,
+  "readingMinutes": 37,
+  "abstract": "Generative Pre-trained Transformer models, known as GPT or OPT, set themselves apart through breakthrough performance across complex language modelling tasks, but also by their extremely high computational and storage costs. Specifically, due to their massive size, even inference for large, highly-accurate GPT models may require multiple performant GPUs, which limits the usability of such models. While there is emerging work on relieving this pressure via model compression, the applicability and performance of existing compression techniques is limited by the scale and complexity of GPT models. In this paper, we address this challenge, and propose GPTQ, a new one-shot weight quantization method based on approximate second-order information, that is both highly-accurate and highly-efficient. Specifically, GPTQ can quantize GPT models with 175 billion parameters in approximately four GPU hours, reducing the bitwidth down to 3 or 4 bits per weight, with negligible accuracy degradation relative to the uncompressed baseline. Our method more than doubles the compression gains relative to previously-proposed one-shot quantization methods, preserving accuracy, allowing us for the first time to execute an 175 billion-parameter model inside a single GPU for generative inference. Moreover, we also show that our method can still provide reasonable accuracy in the extreme quantization regime, in which weights are quantized to 2-bit or even ternary quantization levels. We show experimentally that these improvements can be leveraged for end-to-end inference speedups over FP16, of around 3.25x when using high-end GPUs (NVIDIA A100) and 4.5x when using more cost-effective ones (NVIDIA A6000). The implementation is available at https://github.com/IST-DASLab/gptq.",
+  "tldr": [
+    "Generative Pre-trained Transformer models, known as GPT or OPT, set themselves apart through breakthrough performance across complex language modelling tasks, but also by their extremely high computational and storage costs.",
+    "In this paper, we address this challenge, and propose GPTQ, a new one-shot weight quantization method based on approximate second-order information, that is both highly-accurate and highly-efficient."
+  ],
+  "problem": [],
+  "coreIdea": [],
+  "contributions": [],
+  "howItWorks": [],
+  "methodMap": "",
+  "methodSteps": [],
+  "algorithms": [
+    {
+      "name": "Figure 2",
+      "caption": "GPTQ quantization procedure. Blocks of consecutive columns (bolded) are quantized at a given step, using the inverse Hessian information stored in the Cholesky decomposition, and the remaining weights (blue) are updated at the end of the step. The quantization procedure is applied recursively inside each block: the white middle column is currently being quantized.",
+      "page": 4,
+      "lines": [
+        {
+          "indent": 0,
+          "text": "Inverse Layer Hessian"
+        },
+        {
+          "indent": 1,
+          "text": "(Cholesky Form)"
+        },
+        {
+          "indent": 2,
+          "text": "computed initially"
+        },
+        {
+          "indent": 4,
+          "text": "quantized weights"
+        },
+        {
+          "indent": 0,
+          "text": "Weight Matrix / Block"
+        },
+        {
+          "indent": 0,
+          "text": "block i quantized recursively"
+        },
+        {
+          "indent": 2,
+          "text": "column-by-column"
+        },
+        {
+          "indent": 2,
+          "text": "unquantized weights"
+        },
+        {
+          "indent": 3,
+          "text": "that are updated"
+        }
+      ],
+      "diagram": "algo-1.svg",
+      "loops": 0,
+      "branches": 0
+    }
+  ],
+  "benefits": [],
+  "limitations": [],
+  "keyTerms": [
+    {
+      "term": "RTN",
+      "meaning": "round-to-nearest",
+      "uses": 46
+    },
+    {
+      "term": "OBQ",
+      "meaning": "Optimal Brain Quantization",
+      "uses": 17
+    },
+    {
+      "term": "PTQ",
+      "meaning": "post-training quantization",
+      "uses": 4
+    },
+    {
+      "term": "ERC",
+      "meaning": "European Research Council",
+      "uses": 1
+    },
+    {
+      "term": "LLMs",
+      "meaning": "large language models",
+      "uses": 1
+    },
+    {
+      "term": "OBS",
+      "meaning": "Optimal Brain Surgeon",
+      "uses": 1
+    }
+  ],
+  "figures": [
+    {
+      "kind": "figure",
+      "number": "1",
+      "label": "Figure 1",
+      "caption": "Quantizing OPT models to 4 and BLOOM models to 3 bit precision, comparing GPTQ with the FP16 baseline and round-to-nearest (RTN) (Yao et al., 2022; Dettmers et al., 2022).",
+      "type": "diagram",
+      "page": 2,
+      "image": "fig-f1.png",
+      "width": 867,
+      "height": 354,
+      "labels": [
+        "#params",
+        "in",
+        "billions",
+        "Perplexity",
+        "on",
+        "WikiText2",
+        "OPT",
+        "Model",
+        "Family",
+        "4bit",
+        "RTN",
+        "GPTQ",
+        "FP16",
+        "BLOOM",
+        "3bit"
+      ],
+      "mentions": [
+        {
+          "section": "Front matter",
+          "text": "We then evaluate those models on several language tasks including WikiText2 (Merity et al., 2016) (see Figure 1 as well as Tables 3 and 4), Penn Treebank (PTB) (Marcus et al., 1994) and C4 (Raffel et al., 2020) (both in Appendix A.3)."
+        },
+        {
+          "section": "Front matter",
+          "text": "One interesting trend (see also Figure 1) is that larger models generally (with the exception of OPT-66B 2 ) appear easier to quantize."
+        }
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "2",
+      "label": "Figure 2",
+      "caption": "GPTQ quantization procedure. Blocks of consecutive columns (bolded) are quantized at a given step, using the inverse Hessian information stored in the Cholesky decomposition, and the remaining weights (blue) are updated at the end of the step. The quantization procedure is applied recursively inside each block: the white middle column is currently being quantized.",
+      "type": "pseudocode",
+      "page": 4,
+      "image": "fig-f2.png",
+      "width": 478,
+      "height": 389,
+      "labels": [],
+      "mentions": [
+        {
+          "section": "Front matter",
+          "text": "is always the same for all rows (see Figure 2 for an illustration)."
+        },
+        {
+          "section": "Front matter",
+          "text": "Concretely, we apply the algorithm to B = 128 columns at a time, keeping updates contained to those columns and the corresponding B × B block of H - 1 (see also Figure 2)."
+        }
+      ]
+    },
+    {
+      "kind": "table",
+      "number": "2",
+      "label": "Table 2",
+      "caption": "GPTQ runtime for full quantization of the 4 largest OPT and BLOOM models.",
+      "type": "table",
+      "page": 7,
+      "image": "fig-t2.png",
+      "width": 943,
+      "height": 197,
+      "labels": [],
+      "mentions": [
+        {
+          "section": "Front matter",
+          "text": "Next we measure the full model quantization time (on a single NVIDIA A100 GPU) via GPTQ; the results are shown in Table 2."
+        }
+      ]
+    },
+    {
+      "kind": "table",
+      "number": "3",
+      "label": "Table 3",
+      "caption": "OPT perplexity results on WikiText2.",
+      "type": "table",
+      "page": 7,
+      "image": "fig-t3.png",
+      "width": 697,
+      "height": 223,
+      "labels": [],
+      "mentions": []
+    },
+    {
+      "kind": "table",
+      "number": "4",
+      "label": "Table 4",
+      "caption": "BLOOM perplexity results for WikiText2.",
+      "type": "table",
+      "page": 7,
+      "image": "fig-t4.png",
+      "width": 697,
+      "height": 223,
+      "labels": [],
+      "mentions": []
+    },
+    {
+      "kind": "table",
+      "number": "5",
+      "label": "Table 5",
+      "caption": "Results summary for OPT-175B and BLOOM-176B. \"g1024\" and \"g128\" denote results with groupings of size 1024 and 128, respectively.",
+      "type": "table",
+      "page": 8,
+      "image": "fig-t5.png",
+      "width": 883,
+      "height": 282,
+      "labels": [],
+      "mentions": [
+        {
+          "section": "Front matter",
+          "text": "Table 5 summarizes results across Wikitext-2, PTB, C4."
+        },
+        {
+          "section": "Front matter",
+          "text": "Figure 3 visualizes model performance on LAMBADA (and see also \"Lamb.\" results in Table 5)."
+        },
+        {
+          "section": "Front matter",
+          "text": "As shown in the last rows of Table 5, this can bring noticeable extra accuracy for the largest models at 3-bit."
+        }
+      ]
+    },
+    {
+      "kind": "table",
+      "number": "6",
+      "label": "Table 6",
+      "caption": "Average per-token latency (batch size 1) when generating sequences of length 128.",
+      "type": "table",
+      "page": 8,
+      "image": "fig-t6.png",
+      "width": 597,
+      "height": 113,
+      "labels": [],
+      "mentions": [
+        {
+          "section": "Front matter",
+          "text": "While dequantization consumes extra compute, the kernel has to access a lot less memory, leading to significant speedups, as shown in Table 6."
+        }
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "3",
+      "label": "Figure 3",
+      "caption": "The accuracy of OPT and BLOOM models post-GPTQ, measured on LAMBADA.",
+      "type": "results",
+      "page": 9,
+      "image": "fig-f3.png",
+      "width": 861,
+      "height": 318,
+      "labels": [],
+      "mentions": [
+        {
+          "section": "Front matter",
+          "text": "Figure 3 visualizes model performance on LAMBADA (and see also \"Lamb.\" results in Table 5)."
+        }
+      ]
+    },
+    {
+      "kind": "table",
+      "number": "7",
+      "label": "Table 7",
+      "caption": "2-bit GPTQ quantization results with varying group-sizes; perplexity on WikiText2.",
+      "type": "table",
+      "page": 9,
+      "image": "fig-t7.png",
+      "width": 955,
+      "height": 238,
+      "labels": [],
+      "mentions": [
+        {
+          "section": "Front matter",
+          "text": "Table 7 shows results on WikiText2 when quantizing the biggest models to 2-bit with varying group-sizes."
+        }
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "4",
+      "label": "Figure 4",
+      "caption": "GPTQ at 4-bit with different group-sizes on medium sized OPT models.",
+      "type": "diagram",
+      "page": 9,
+      "image": "fig-f4.png",
+      "width": 441,
+      "height": 250,
+      "labels": [
+        "#params",
+        "in",
+        "billions",
+        "Perplexity",
+        "on",
+        "WikiText2",
+        "OPT",
+        "Models",
+        "1.3B",
+        "to",
+        "30B",
+        "4bit",
+        "4bit/g1024",
+        "4bit/g128",
+        "FP16"
+      ],
+      "mentions": [
+        {
+          "section": "Front matter",
+          "text": "Further, as visualized in Figure 4, it significantly reduces the accuracy losses for medium sized models at 4-bit precision."
+        }
+      ]
+    },
+    {
+      "kind": "table",
+      "number": "8",
+      "label": "Table 8",
+      "caption": "Comparison of GPTQ relative to OBQ on BERT-base/SQuAD and OPT-125M/WikiText2.",
+      "type": "table",
+      "page": 13,
+      "image": "fig-t8.png",
+      "width": 700,
+      "height": 223,
+      "labels": [],
+      "mentions": [
+        {
+          "section": "Front matter",
+          "text": "The results are shown in Appendix Table 8."
+        }
+      ]
+    },
+    {
+      "kind": "diagram",
+      "number": "d1",
+      "label": "Diagram 1",
+      "caption": "Uncaptioned diagram",
+      "type": "diagram",
+      "page": 14,
+      "image": "fig-d1.png",
+      "width": 699,
+      "height": 223,
+      "labels": [
+        "BLOOM",
+        "Bits",
+        "560M",
+        "1.1B",
+        "1.7B",
+        "3B",
+        "7.1B",
+        "176B",
+        "full",
+        "RTN",
+        "GPTQ"
+      ],
+      "mentions": []
+    },
+    {
+      "kind": "diagram",
+      "number": "d2",
+      "label": "Diagram 2",
+      "caption": "Uncaptioned diagram",
+      "type": "diagram",
+      "page": 14,
+      "image": "fig-d2.png",
+      "width": 699,
+      "height": 223,
+      "labels": [
+        "BLOOM",
+        "Bits",
+        "560M",
+        "1.1B",
+        "1.7B",
+        "3B",
+        "7.1B",
+        "176B",
+        "full",
+        "RTN",
+        "GPTQ"
+      ],
+      "mentions": []
+    },
+    {
+      "kind": "diagram",
+      "number": "d3",
+      "label": "Diagram 3",
+      "caption": "Uncaptioned diagram",
+      "type": "diagram",
+      "page": 15,
+      "image": "fig-d3.png",
+      "width": 699,
+      "height": 223,
+      "labels": [
+        "BLOOM",
+        "Bits",
+        "560M",
+        "1.1B",
+        "1.7B",
+        "3B",
+        "7.1B",
+        "176B",
+        "full",
+        "RTN",
+        "GPTQ"
+      ],
+      "mentions": []
+    },
+    {
+      "kind": "diagram",
+      "number": "d4",
+      "label": "Diagram 4",
+      "caption": "Uncaptioned diagram",
+      "type": "diagram",
+      "page": 15,
+      "image": "fig-d4.png",
+      "width": 699,
+      "height": 223,
+      "labels": [
+        "BLOOM",
+        "Bits",
+        "560M",
+        "1.1B",
+        "1.7B",
+        "3B",
+        "7.1B",
+        "176B",
+        "full",
+        "RTN",
+        "GPTQ"
+      ],
+      "mentions": []
+    },
+    {
+      "kind": "diagram",
+      "number": "d5",
+      "label": "Diagram 5",
+      "caption": "Uncaptioned diagram",
+      "type": "diagram",
+      "page": 16,
+      "image": "fig-d5.png",
+      "width": 699,
+      "height": 223,
+      "labels": [
+        "BLOOM",
+        "Bits",
+        "560M",
+        "1.1B",
+        "1.7B",
+        "3B",
+        "7.1B",
+        "176B",
+        "full",
+        "RTN",
+        "GPTQ"
+      ],
+      "mentions": []
+    },
+    {
+      "kind": "diagram",
+      "number": "d6",
+      "label": "Diagram 6",
+      "caption": "Uncaptioned diagram",
+      "type": "diagram",
+      "page": 16,
+      "image": "fig-d6.png",
+      "width": 699,
+      "height": 223,
+      "labels": [
+        "BLOOM",
+        "Bits",
+        "560M",
+        "1.1B",
+        "1.7B",
+        "3B",
+        "7.1B",
+        "176B",
+        "full",
+        "RTN",
+        "GPTQ"
+      ],
+      "mentions": []
+    },
+    {
+      "kind": "diagram",
+      "number": "d7",
+      "label": "Diagram 7",
+      "caption": "Uncaptioned diagram",
+      "type": "diagram",
+      "page": 16,
+      "image": "fig-d7.png",
+      "width": 699,
+      "height": 223,
+      "labels": [
+        "BLOOM",
+        "Bits",
+        "560M",
+        "1.1B",
+        "1.7B",
+        "3B",
+        "7.1B",
+        "176B",
+        "full",
+        "RTN",
+        "GPTQ"
+      ],
+      "mentions": []
+    }
+  ],
+  "outline": [],
+  "tags": [
+    "quantization"
+  ],
+  "topic": "LLM inference",
+  "order": 38,
+  "addedAt": "2026-12-02"
+}

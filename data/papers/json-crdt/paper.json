@@ -1,0 +1,803 @@
+{
+  "digestVersion": 1,
+  "slug": "json-crdt",
+  "title": "A Conflict-Free Replicated JSON Datatype",
+  "authors": [
+    "Martin Kleppmann",
+    "Alastair R. Beresford"
+  ],
+  "published": "2016-08-13",
+  "categories": [
+    "cs.DC",
+    "cs.DB"
+  ],
+  "url": "https://arxiv.org/abs/1608.03960",
+  "pdf": "https://arxiv.org/pdf/1608.03960",
+  "arxiv": "1608.03960",
+  "pages": 17,
+  "readingMinutes": 66,
+  "abstract": "Many applications model their data in a general-purpose storage format such as JSON. This data structure is modified by the application as a result of user input. Such modifications are well understood if performed sequentially on a single copy of the data, but if the data is replicated and modified concurrently on multiple devices, it is unclear what the semantics should be. In this paper we present an algorithm and formal semantics for a JSON data structure that automatically resolves concurrent modifications such that no updates are lost, and such that all replicas converge towards the same state (a conflict-free replicated datatype or CRDT). It supports arbitrarily nested list and map types, which can be modified by insertion, deletion and assignment. The algorithm performs all merging client-side and does not depend on ordering guarantees from the network, making it suitable for deployment on mobile devices with poor network connectivity, in peer-to-peer networks, and in messaging systems with end-to-end encryption.",
+  "tldr": [
+    "Many applications model their data in a general-purpose storage format such as JSON.",
+    "In this paper we present an algorithm and formal semantics for a JSON data structure that automatically resolves concurrent modifications such that no updates are lost, and such that all replicas converge towards the same state (a conflict-free replicated datatype or CRDT)."
+  ],
+  "problem": [],
+  "coreIdea": [
+    "Our main contribution in this work is to define an algorithm and formal semantics for collaborative, concurrent editing of JSON data structures with automatic conflict resolution.",
+    "In the following examples we show some situations that might occur when JSON documents are concurrently modified, demonstrate how they are handled by our algorithm, and explain the rationale for our design decisions.",
+    "We show later that these rules ensure all replicas converge towards the same state.",
+    "In this paper we demonstrated how to compose CRDTs for ordered lists, maps and registers into a compound CRDT with a JSON data model."
+  ],
+  "contributions": [],
+  "howItWorks": [
+    {
+      "section": "Conflict-Free Replicated JSON Datatype",
+      "number": "A",
+      "text": "It supports arbitrarily nested list and map types, which can be modified by insertion, deletion and assignment."
+    },
+    {
+      "section": "Replication and Conflict Resolution",
+      "number": "1.2",
+      "text": "Our model allows each device to optimistically modify its local replica of the document, and to asynchronously propagate those edits to other replicas."
+    },
+    {
+      "section": "Our Contributions",
+      "number": "1.3",
+      "text": "Although similar algorithms have previously been defined for lists, maps and registers individually (see Section 2), to our knowledge this paper is the first to integrate all of these structures into an arbitrarily composable datatype that can be deployed on any network topology."
+    },
+    {
+      "section": "Operational Transformation",
+      "number": "2.1",
+      "text": "Most of them treat a document as a single ordered list (of characters, for example) and do not support nested tree structures that are required by many applications."
+    },
+    {
+      "section": "CRDTs",
+      "number": "2.2",
+      "text": "Conflict-free replicated datatypes (CRDTs) are a family of data structures that support concurrent modification and guarantee convergence of concurrent updates."
+    },
+    {
+      "section": "Other Approaches",
+      "number": "2.3",
+      "text": "Many replicated data systems need to deal with the problem of concurrent, conflicting modifications, but the solutions are often ad-hoc."
+    },
+    {
+      "section": "Concurrent Editing Examples",
+      "number": "3.1",
+      "text": "Here, p and q each independently create a new shopping list under the same map key \"grocery\", and add items to the list."
+    },
+    {
+      "section": "JSON Versus XML",
+      "number": "3.2",
+      "text": "JSON has two collection constructs that can be arbitrarily nested: maps for unordered key-value pairs, and lists for ordered sequences."
+    },
+    {
+      "section": "Document Editing API",
+      "number": "3.3",
+      "text": "The third line navigates to the key \"shopping\" and selects the head of the list, placing the cursor in a variable called head ."
+    },
+    {
+      "section": "Generating Operations",
+      "number": "4.2",
+      "text": "It is defined as follows: if operation o 2 was generated by replica p , then a causal dependency of o 2 is any operation o 1 that had already been applied on p at the time when o 2 was generated."
+    },
+    {
+      "section": "Applying Operations",
+      "number": "4.3",
+      "text": "These three rules for assign have a similar structure: first clearing the prior value at the cursor (as discussed in the next section), then adding the operation ID to the presence set, and finally incorporating the new value into the tree of local state."
+    },
+    {
+      "section": "Convergence",
+      "number": "4.4",
+      "text": "If the insertion intervals are different, then by Lemma 3 the operations cannot affect each other, and so they have the same effect regardless of their order."
+    }
+  ],
+  "methodMap": "map.svg",
+  "methodSteps": [
+    {
+      "title": "Replication and Conflict Resolution",
+      "number": "1.2",
+      "subsections": []
+    },
+    {
+      "title": "Our Contributions",
+      "number": "1.3",
+      "subsections": []
+    },
+    {
+      "title": "Operational Transformation",
+      "number": "2.1",
+      "subsections": []
+    },
+    {
+      "title": "CRDTs",
+      "number": "2.2",
+      "subsections": []
+    },
+    {
+      "title": "Other Approaches",
+      "number": "2.3",
+      "subsections": []
+    },
+    {
+      "title": "Concurrent Editing Examples",
+      "number": "3.1",
+      "subsections": []
+    },
+    {
+      "title": "JSON Versus XML",
+      "number": "3.2",
+      "subsections": []
+    },
+    {
+      "title": "Document Editing API",
+      "number": "3.3",
+      "subsections": []
+    },
+    {
+      "title": "Generating Operations",
+      "number": "4.2",
+      "subsections": []
+    }
+  ],
+  "algorithms": [
+    {
+      "name": "Fig 8",
+      "caption": "Example of programmatically constructing a JSON document.",
+      "page": 6,
+      "lines": [
+        {
+          "indent": 0,
+          "text": "doc:= {};"
+        },
+        {
+          "indent": 0,
+          "text": "doc.get(\"shopping\"):= [];"
+        },
+        {
+          "indent": 0,
+          "text": "let head = doc.get(\"shopping\").idx(0);"
+        },
+        {
+          "indent": 0,
+          "text": "head.insertAfter(\"eggs\");"
+        },
+        {
+          "indent": 0,
+          "text": "let eggs = doc.get(\"shopping\").idx(1);"
+        },
+        {
+          "indent": 0,
+          "text": "head.insertAfter(\"cheese\");"
+        },
+        {
+          "indent": 0,
+          "text": "eggs.insertAfter(\"milk\");"
+        },
+        {
+          "indent": 0,
+          "text": "// Final state:"
+        },
+        {
+          "indent": 0,
+          "text": "{\"shopping\": [\"cheese\", \"eggs\", \"milk\"]}"
+        }
+      ],
+      "diagram": "algo-1.svg",
+      "loops": 0,
+      "branches": 0
+    }
+  ],
+  "benefits": [],
+  "limitations": [
+    "Bayou's downside is that tentative transactions may be rolled back, requiring explicit handling by the application, whereas CRDTs are defined such that operations cannot fail after they have been performed on one replica.",
+    "We model only the semantics of those commands, and do not assume anything about the program in which the command language is embedded."
+  ],
+  "keyTerms": [
+    {
+      "term": "OT",
+      "meaning": "operational transformation",
+      "uses": 5
+    },
+    {
+      "term": "CSCW",
+      "meaning": "Computer Supported Cooperative Work",
+      "uses": 4
+    },
+    {
+      "term": "PODC",
+      "meaning": "Principles of Distributed Computing",
+      "uses": 3
+    },
+    {
+      "term": "LWW",
+      "meaning": "last writer wins",
+      "uses": 2
+    },
+    {
+      "term": "ECOOP",
+      "meaning": "European Conference on Object-Oriented Programming",
+      "uses": 1
+    }
+  ],
+  "figures": [
+    {
+      "kind": "figure",
+      "number": "1",
+      "label": "Figure 1",
+      "caption": "Concurrent assignment to the register at doc.get(\"key\") by replicas p and q .",
+      "type": "diagram",
+      "page": 4,
+      "image": "fig-f1.png",
+      "width": 449,
+      "height": 153,
+      "labels": [
+        "\"B\"",
+        "\"C\"}}",
+        "{\"key\"",
+        "{\"B",
+        "network",
+        "communication"
+      ],
+      "mentions": [
+        {
+          "section": "Concurrent Editing Examples",
+          "text": "Our first example is shown in Figure 1."
+        },
+        {
+          "section": "Concurrent Editing Examples",
+          "text": "In the case of Figure 1, concurrent assignments to the same map key were left to be resolved by the application, but in Figure 3, both values are lists and so they can be merged automatically."
+        }
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "2",
+      "label": "Figure 2",
+      "caption": "Modifying the contents of a nested map while concurrently the entire map is overwritten.",
+      "type": "diagram",
+      "page": 4,
+      "image": "fig-f2.png",
+      "width": 1041,
+      "height": 462,
+      "labels": [
+        "colors",
+        "blue",
+        "#0000ff",
+        "}}",
+        "{\"colors\"",
+        "{\"blue\"",
+        "\"#0000ff\"",
+        "\"red\"",
+        "\"#ff0000\"}}",
+        "{}}",
+        "{\"green\"",
+        "\"#00ff00\"}}",
+        "{\"red\"",
+        "\"#ff0000\"",
+        "\"green\"",
+        "network",
+        "communication",
+        "doc.get(\"colors\").get(\"red\"",
+        "doc.get(\"colors\"",
+        "{}",
+        "doc.get(\"colors\").get(\"green\"",
+        "\"#00ff00\""
+      ],
+      "mentions": [
+        {
+          "section": "Concurrent Editing Examples",
+          "text": "Figure 2 gives an example of concurrent edits at different levels of the JSON tree."
+        },
+        {
+          "section": "Concurrent Editing Examples",
+          "text": "Instead, we define merge semantics that preserve all changes, as shown in Figure 2: \"blue\" must be absent from the final map, since it was removed by blanking out the map, while \"red\" and \"green\" must be present, since they were explicitly added."
+        },
+        {
+          "section": "Concurrent Editing Examples",
+          "text": "This behavior is consistent with the example in Figure 2, but it is perhaps surprising."
+        },
+        {
+          "section": "Applying Operations",
+          "text": "Assignment and deletion operations require that prior state (the value being overwritten or deleted) is cleared, while also ensuring that concurrent modifications are not lost, as illustrated in Figure 2."
+        }
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "3",
+      "label": "Figure 3",
+      "caption": "Two replicas concurrently create ordered lists under the same map key.",
+      "type": "diagram",
+      "page": 4,
+      "image": "fig-f3.png",
+      "width": 555,
+      "height": 142,
+      "labels": [
+        "gg",
+        "ham\"",
+        "\"milk\"",
+        "\"flour\"]}",
+        "{\"grocery\"",
+        "\"eggs\"",
+        "\"ha",
+        "network",
+        "communication"
+      ],
+      "mentions": [
+        {
+          "section": "Concurrent Editing Examples",
+          "text": "Figure 3 illustrates another problem with maps: two replicas can concurrently insert the same map key."
+        },
+        {
+          "section": "Concurrent Editing Examples",
+          "text": "In the case of Figure 1, concurrent assignments to the same map key were left to be resolved by the application, but in Figure 3, both values are lists and so they can be merged automatically."
+        },
+        {
+          "section": "Concurrent Editing Examples",
+          "text": "Figure 5 demonstrates a variant of the situation in Figure 3, where two replicas concurrently insert the same map key, but they do so with different datatypes as values: p inserts a nested map, whereas q inserts a list."
+        },
+        {
+          "section": "JSON Versus XML",
+          "text": "If multiple children with the same key are concurrently created, existing algorithms would create duplicate children with the same key rather than merging them like in Figure 3."
+        }
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "4",
+      "label": "Figure 4",
+      "caption": "Concurrent editing of an ordered list of characters (i.e., a text document).",
+      "type": "diagram",
+      "page": 5,
+      "image": "fig-f4.png",
+      "width": 515,
+      "height": 502,
+      "labels": [
+        "Replica",
+        "\"a\"",
+        "\"b\"",
+        "\"c\"",
+        "\"x\"",
+        "\"y\"",
+        "\"z\"",
+        "network",
+        "comm",
+        "doc.idx(2).delete",
+        "doc.idx(1).insertAfter(\"x\""
+      ],
+      "mentions": [
+        {
+          "section": "Concurrent Editing Examples",
+          "text": "Other CRDTs could be substituted in its place: for example, a counter CRDT for a number that can only be incremented and decremented, or an ordered list of characters for a collaboratively editable string (see also Figure 4)."
+        },
+        {
+          "section": "Concurrent Editing Examples",
+          "text": "Figure 4 shows how a collaborative text editor can be implemented, by treating the document as a list of characters."
+        }
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "5",
+      "label": "Figure 5",
+      "caption": "Concurrently assigning values of different types to the same map key.",
+      "type": "diagram",
+      "page": 5,
+      "image": "fig-f5.png",
+      "width": 562,
+      "height": 475,
+      "labels": [
+        "{}",
+        "{\"a\"",
+        "{}}",
+        "{\"x\"",
+        "\"y\"}}",
+        "{mapT(\"a\"",
+        "\"y\"}",
+        "listT(\"a\"",
+        "\"z\"]}",
+        "network",
+        "communi",
+        "doc.get(\"a\"",
+        "doc.get(\"a\").get(\"x\"",
+        "\"y\""
+      ],
+      "mentions": [
+        {
+          "section": "Concurrent Editing Examples",
+          "text": "Figure 5 demonstrates a variant of the situation in Figure 3, where two replicas concurrently insert the same map key, but they do so with different datatypes as values: p inserts a nested map, whereas q inserts a list."
+        }
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "6",
+      "label": "Figure 6",
+      "caption": "One replica removes a list element, while another concurrently updates its contents.",
+      "type": "diagram",
+      "page": 5,
+      "image": "fig-f6.png",
+      "width": 306,
+      "height": 138,
+      "labels": [
+        "{\"todo\"",
+        "{\"do",
+        "twork",
+        "communication"
+      ],
+      "mentions": [
+        {
+          "section": "Concurrent Editing Examples",
+          "text": "Finally, Figure 6 shows a limitation of the principle of preserving all user input."
+        },
+        {
+          "section": "Convergence",
+          "text": "Our principle of not losing input due to concurrent modifications appears at first glance to be reasonable, but as illustrated in Figure 6, it leads to merged document states that may be surprising to application programmers who are more familiar with sequential programs."
+        }
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "7",
+      "label": "Figure 7",
+      "caption": "Syntax of command language for querying and modifying a document.",
+      "type": "diagram",
+      "page": 6,
+      "image": "fig-f7.png",
+      "width": 585,
+      "height": 245,
+      "labels": [
+        "EXPR.get(key",
+        "key",
+        "∈String",
+        "EXPR.idx(i",
+        "≥0",
+        "EXPR.keys",
+        "EXPR.values",
+        "VAR",
+        "∈VarString",
+        "VAL",
+        "∈Number",
+        "str",
+        "true",
+        "false",
+        "null",
+        "{}"
+      ],
+      "mentions": [
+        {
+          "section": "Document Editing API",
+          "text": "The syntax of the command language is given in Figure 7."
+        }
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "8",
+      "label": "Figure 8",
+      "caption": "Example of programmatically constructing a JSON document.",
+      "type": "example",
+      "page": 6,
+      "image": "fig-f8.png",
+      "width": 558,
+      "height": 332,
+      "labels": [
+        "Fig",
+        "Syntax",
+        "of",
+        "command",
+        "language",
+        "for",
+        "querying",
+        "and",
+        "modify",
+        "document",
+        "doc",
+        "{}",
+        "doc.get(\"shopping\"",
+        "let",
+        "head",
+        "doc.get(\"shopping\").idx(0",
+        "head.insertAfter(\"eggs\"",
+        "eggs",
+        "doc.get(\"shopping\").idx(1",
+        "head.insertAfter(\"cheese\"",
+        "eggs.insertAfter(\"milk\"",
+        "//",
+        "Final",
+        "state",
+        "{\"shopping\"",
+        "\"cheese\"",
+        "\"eggs\"",
+        "\"milk\"]}"
+      ],
+      "mentions": [
+        {
+          "section": "Document Editing API",
+          "text": "Figure 8 shows an example sequence of commands that constructs a new document representing a shopping list."
+        },
+        {
+          "section": "Expression Evaluation",
+          "text": "is a cursor representing the list element \"eggs\" in Figure 8, assuming that id 1 is the unique identifier of the operation that inserted this list element (we will discuss these identifiers in Section 4.2.1)."
+        }
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "9",
+      "label": "Figure 9",
+      "caption": "Rules for evaluating expressions.",
+      "type": "diagram",
+      "page": 8,
+      "image": "fig-f9.png",
+      "width": 582,
+      "height": 1136,
+      "labels": [
+        "cmd1",
+        "CMD",
+        "Ap",
+        "=⇒A′",
+        "EXEC",
+        "⟨cmd1",
+        "cmd2",
+        "⟩=⇒A′",
+        "⟨cmd2",
+        "expr",
+        "=⇒cur",
+        "LET",
+        "let",
+        "=⇒Ap",
+        "7→cu",
+        "=⇒cursor(⟨k1",
+        "GET",
+        "expr.get(key",
+        "=⇒curso",
+        "kn-1⟩",
+        "kn",
+        "IDX1",
+        "expr.id",
+        "k1",
+        "∈dom(ctx",
+        "ctx(k1",
+        "cursor(⟨k2",
+        "IDX2",
+        "ctx",
+        "cursor(⟨k1",
+        "k2",
+        "kn).id",
+        "∧ctx(next(k",
+        "k′",
+        "∧k′̸",
+        "tail",
+        "ctx(pres",
+        "IDX3",
+        "cursor(⟨⟩",
+        "ctx(pr"
+      ],
+      "mentions": [
+        {
+          "section": "Expression Evaluation",
+          "text": "Figure 9 gives the rules for evaluating EXPR expressions in the command language, which are evaluated in the context of the local replica state A p ."
+        },
+        {
+          "section": "Expression Evaluation",
+          "text": "The following rules in Figure 9 show how an expression is evaluated to a cursor, which unambiguously identifies a particular position in a JSON document by describing a path from the root of the document tree to some branch or leaf node."
+        },
+        {
+          "section": "Expression Evaluation",
+          "text": "The D OC rule in Figure 9 defines the simplest cursor cursor ( ⟨⟩ , doc ) , referencing the root of the document using the special atom doc ."
+        },
+        {
+          "section": "Convergence",
+          "text": "For example, the I DX 3 , 4 rules in Figure 9 get stuck if idx ( n ) tries to iterate past the end of a list, which would happen if n is greater than the number of non-deleted elements in the list; in a real implementation this would be a runtime error."
+        }
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "10",
+      "label": "Figure 10",
+      "caption": "Rules for generating, sending, and receiving operations.",
+      "type": "diagram",
+      "page": 10,
+      "image": "fig-f10.png",
+      "width": 593,
+      "height": 692,
+      "labels": [
+        "Ap",
+        "expr",
+        "=⇒cur",
+        "val",
+        "VA",
+        "MAKE-ASSIGN",
+        "ex",
+        "MAKE-INSERT",
+        "expr.in",
+        "MAKE-DELETE",
+        "ctr",
+        "max({0}",
+        "∪{ci",
+        "ci",
+        "pi",
+        "∈Ap(ops)}",
+        "MAKE-OP",
+        "makeOp",
+        "APPLY-LOCAL",
+        "apply(op",
+        "=⇒A′",
+        "queue",
+        "7→A",
+        "op",
+        "∈Ap(recv",
+        "op.id",
+        "/∈Ap(op",
+        "APPLY-REMOTE",
+        "yield",
+        "=⇒A",
+        "SEND",
+        "=⇒Ap",
+        "send",
+        "RECV",
+        "recv",
+        "YIELD",
+        "yie"
+      ],
+      "mentions": [
+        {
+          "section": "Generating Operations",
+          "text": "4.2.3 Semantics of Generating Operations The evaluation rules for commands are given in Figure 10."
+        }
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "12",
+      "label": "Figure 12",
+      "caption": "Rules for applying deletion operations to update the state of a replica.",
+      "type": "diagram",
+      "page": 12,
+      "image": "fig-f12.png",
+      "width": 612,
+      "height": 904,
+      "labels": [
+        "ctx",
+        "ea",
+        "DELETE",
+        "op(id",
+        "deps",
+        "curs",
+        "clearAny(deps",
+        "=⇒ctx",
+        "pres1",
+        "CLEAR-ELEM",
+        "clearElem(deps",
+        "clear(deps",
+        "mapT(k",
+        "=⇒",
+        "CLEAR-ANY",
+        "CLEAR-NONE",
+        "clear",
+        "regT(k",
+        "∈dom(ctx",
+        "concurrent",
+        "CLEAR-REG",
+        "ctx(ma",
+        "CLEAR-MAP1",
+        "∈keys(ctx",
+        "∧k",
+        "/∈done",
+        "clearElem",
+        "CLEAR-MAP2",
+        "clearMap(deps",
+        "do",
+        "CLEAR-MAP3",
+        "clearMap",
+        "listT(k",
+        "ctx(listT",
+        "CLEAR-LIST1",
+        "k̸",
+        "tail",
+        "ctx(next(k",
+        "next",
+        "clea"
+      ],
+      "mentions": [
+        {
+          "section": "Applying Operations",
+          "text": "The rules to handle this clearing process are given in Figure 12."
+        },
+        {
+          "section": "Convergence",
+          "text": "The rules in Figure 12 define how a deletion operation o d is applied: starting at the cursor in the operation, they recursively descend the subtree, removing o d . deps from the presence set pres ( k ) at all branch nodes in the subtree, and updating all registers to remove any values written by operations in o d . deps ."
+        }
+      ]
+    }
+  ],
+  "outline": [
+    {
+      "title": "Conflict-Free Replicated JSON Datatype",
+      "number": "A",
+      "level": 1,
+      "role": "method"
+    },
+    {
+      "title": "Replication and Conflict Resolution",
+      "number": "1.2",
+      "level": 2,
+      "role": "method"
+    },
+    {
+      "title": "Our Contributions",
+      "number": "1.3",
+      "level": 2,
+      "role": "method"
+    },
+    {
+      "title": "Operational Transformation",
+      "number": "2.1",
+      "level": 2,
+      "role": "method"
+    },
+    {
+      "title": "CRDTs",
+      "number": "2.2",
+      "level": 2,
+      "role": "method"
+    },
+    {
+      "title": "Other Approaches",
+      "number": "2.3",
+      "level": 2,
+      "role": "method"
+    },
+    {
+      "title": "Concurrent Editing Examples",
+      "number": "3.1",
+      "level": 2,
+      "role": "method"
+    },
+    {
+      "title": "JSON Versus XML",
+      "number": "3.2",
+      "level": 2,
+      "role": "method"
+    },
+    {
+      "title": "Document Editing API",
+      "number": "3.3",
+      "level": 2,
+      "role": "method"
+    },
+    {
+      "title": "Expression Evaluation",
+      "number": "4.1",
+      "level": 2,
+      "role": "evaluation"
+    },
+    {
+      "title": "Generating Operations",
+      "number": "4.2",
+      "level": 2,
+      "role": "method"
+    },
+    {
+      "title": "Applying Operations",
+      "number": "4.3",
+      "level": 2,
+      "role": "method"
+    },
+    {
+      "title": "Convergence",
+      "number": "4.4",
+      "level": 2,
+      "role": "method"
+    }
+  ],
+  "tags": [
+    "crdt",
+    "replication"
+  ],
+  "topic": "Distributed systems",
+  "order": 16,
+  "addedAt": "2026-12-02"
+}
