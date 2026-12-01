@@ -1,9 +1,36 @@
 {
-  "generatedAt": "2026-12-01T02:16:12.443168+00:00",
+  "generatedAt": "2026-12-01T20:13:12.666833+00:00",
   "feedCount": 37,
   "fetchedOk": 36,
   "postCount": 367,
   "posts": [
+    {
+      "id": "nubank:https://building.nu.com/nuspot-from-finding-information-to-getting-things-done-with-ai-2/",
+      "sourceId": "nubank",
+      "title": "NuSpot: from finding information to getting things done with AI",
+      "url": "https://building.nu.com/nuspot-from-finding-information-to-getting-things-done-with-ai-2/",
+      "publishedAt": "2026-12-01T17:13:39+00:00",
+      "excerpt": "How Nubank turned AskNu's knowledge search into an agentic orchestrator that resolves Nubankers' requests end-to-end The post NuSpot: from finding information to getting things done with AI appeared first on Building Nubank .",
+      "tags": [
+        "engineering",
+        "internal",
+        "backend"
+      ]
+    },
+    {
+      "id": "sentry:https://blog.sentry.io/sentry-tunnel-ad-blockers/",
+      "sourceId": "sentry",
+      "title": "Digging better tunnels: keeping Sentry events from getting lost to ad blockers",
+      "url": "https://blog.sentry.io/sentry-tunnel-ad-blockers/",
+      "publishedAt": "2026-12-01T09:00:00+00:00",
+      "excerpt": "Ad blockers drop Sentry requests. Here's how we rebuilt the JavaScript SDK tunnel with a DSN-derived path and runtime-level interception.",
+      "tags": [
+        "engineering",
+        "internal",
+        "reliability",
+        "frontend"
+      ]
+    },
     {
       "id": "cloudflare:https://blog.cloudflare.com/pq-is-still-safe/",
       "sourceId": "cloudflare",
@@ -20,6 +47,36 @@
       ]
     },
     {
+      "id": "datadog:https://www.datadoghq.com/blog/engineering/ebpf-profiling-application-context/",
+      "sourceId": "datadog",
+      "title": "Bringing application context to full-host eBPF profiling",
+      "url": "https://www.datadoghq.com/blog/engineering/ebpf-profiling-application-context/",
+      "publishedAt": "2026-12-01T00:00:00+00:00",
+      "excerpt": "Learn how we designed OpenTelemetry process and thread context sharing to connect full-host eBPF profiles with services, traces, and requests.",
+      "tags": [
+        "recommended",
+        "engineering",
+        "internal",
+        "reliability",
+        "infrastructure"
+      ]
+    },
+    {
+      "id": "github:https://blog.github.com/ai-and-ml/github-copilot/more-agents-fewer-blind-spots-inside-github-copilot-code-review/",
+      "sourceId": "github",
+      "title": "More agents, fewer blind spots: Inside GitHub Copilot code review",
+      "url": "https://blog.github.com/ai-and-ml/github-copilot/more-agents-fewer-blind-spots-inside-github-copilot-code-review/",
+      "publishedAt": "2026-11-30T17:30:00+00:00",
+      "excerpt": "How Copilot code review combines independent AI reviewers to find more bugs with less noise. The post More agents, fewer blind spots: Inside GitHub Copilot code review appeared first on The GitHub Blog .",
+      "tags": [
+        "recommended",
+        "engineering",
+        "internal",
+        "infrastructure",
+        "devops"
+      ]
+    },
+    {
       "id": "netflix:https://netflixtechblog.com/how-netflix-turns-low-fidelity-media-into-production-grade-hdr-with-glownet-a13b8b1ae8da?source=rss----2615bd06b42e---4",
       "sourceId": "netflix",
       "title": "How Netflix Turns Low-Fidelity Media into Production-Grade HDR with GlowNet",
@@ -33,6 +90,22 @@
         "infrastructure",
         "data",
         "ai"
+      ]
+    },
+    {
+      "id": "github:https://blog.github.com/security/vulnerability-research/private-vulnerability-reporting-is-reshaping-open-source-security-on-github/",
+      "sourceId": "github",
+      "title": "Private vulnerability reporting is reshaping open source security on GitHub",
+      "url": "https://blog.github.com/security/vulnerability-research/private-vulnerability-reporting-is-reshaping-open-source-security-on-github/",
+      "publishedAt": "2026-11-30T16:00:00+00:00",
+      "excerpt": "More repositories are opening a private channel for vulnerability reports\u2014and researchers are using it at record scale. Here\u2019s what the data tells us about adoption, response times, advisory metadata, and the work ahead. The post Private vu",
+      "tags": [
+        "recommended",
+        "engineering",
+        "internal",
+        "infrastructure",
+        "devops",
+        "security"
       ]
     },
     {
@@ -136,6 +209,36 @@
       ]
     },
     {
+      "id": "github:https://blog.github.com/news-insights/company-news/art-of-play-in-the-age-of-ai/",
+      "sourceId": "github",
+      "title": "Art of play in the age of AI",
+      "url": "https://blog.github.com/news-insights/company-news/art-of-play-in-the-age-of-ai/",
+      "publishedAt": "2026-11-25T16:00:00+00:00",
+      "excerpt": "Now that code ships faster than ever, you have more time to spend on projects just for the fun of it. Here\u2019s what we can learn through that process as developers. The post Art of play in the age of AI appeared first on The GitHub Blog .",
+      "tags": [
+        "recommended",
+        "engineering",
+        "internal",
+        "infrastructure",
+        "devops"
+      ]
+    },
+    {
+      "id": "github:https://blog.github.com/ai-and-ml/github-copilot/how-to-choose-the-next-safe-step-in-application-modernization/",
+      "sourceId": "github",
+      "title": "How to choose the next safe step in application modernization",
+      "url": "https://blog.github.com/ai-and-ml/github-copilot/how-to-choose-the-next-safe-step-in-application-modernization/",
+      "publishedAt": "2026-11-25T15:00:00+00:00",
+      "excerpt": "Learn how to assess a legacy application, choose a bounded modernization step, and reuse the method with a GitHub Copilot agent skill. The post How to choose the next safe step in application modernization appeared first on The GitHub Blog ",
+      "tags": [
+        "recommended",
+        "engineering",
+        "internal",
+        "infrastructure",
+        "devops"
+      ]
+    },
+    {
       "id": "sentry:https://blog.sentry.io/quadratic-webhook-autoscaler-ceiling/",
       "sourceId": "sentry",
       "title": "How one quadratic webhook handler pinned our autoscaler at its ceiling",
@@ -162,6 +265,21 @@
         "data",
         "mobile",
         "ai"
+      ]
+    },
+    {
+      "id": "github:https://blog.github.com/news-insights/company-news/these-are-the-gifts-developers-will-actually-want/",
+      "sourceId": "github",
+      "title": "These are the gifts developers will actually want",
+      "url": "https://blog.github.com/news-insights/company-news/these-are-the-gifts-developers-will-actually-want/",
+      "publishedAt": "2026-11-24T16:00:00+00:00",
+      "excerpt": "The developer you\u2019re shopping for hasn\u2019t shared their holiday wish list with you yet? Check out these gifts, plus our Black Friday discount all week long. The post These are the gifts developers will actually want appeared first on The GitH",
+      "tags": [
+        "recommended",
+        "engineering",
+        "internal",
+        "infrastructure",
+        "devops"
       ]
     },
     {
@@ -300,6 +418,21 @@
       ]
     },
     {
+      "id": "deliveroo:https://deliveroo.engineering/2026/11/23/the-life-of-an-undercover-academic-at-deliveroo.html",
+      "sourceId": "deliveroo",
+      "title": "The life of an undercover academic at Deliveroo: what moving from research to data science actually looks like",
+      "url": "https://deliveroo.engineering/2026/11/23/the-life-of-an-undercover-academic-at-deliveroo.html",
+      "publishedAt": "2026-11-23T00:00:00+00:00",
+      "excerpt": "We are Miguel and Giorgia. Miguel joined Deliveroo as a Senior Data Scientist in early 2026, working on rider pricing, logistics and delivery speed, and Giorgia joined at the end of 2025, working on Dispatcher, the model that matches riders",
+      "tags": [
+        "engineering",
+        "internal",
+        "data",
+        "ai",
+        "devops"
+      ]
+    },
+    {
       "id": "planetscale:https://planetscale.com/blog/why-you-shouldnt-do-app-level-sharding",
       "sourceId": "planetscale",
       "title": "Why you shouldn't do application-level sharding",
@@ -313,21 +446,6 @@
         "infrastructure",
         "reliability",
         "data",
-        "devops"
-      ]
-    },
-    {
-      "id": "deliveroo:https://deliveroo.engineering/2026/11/23/the-life-of-an-undercover-academic-at-deliveroo.html",
-      "sourceId": "deliveroo",
-      "title": "The life of an undercover academic at Deliveroo: what moving from research to data science actually looks like",
-      "url": "https://deliveroo.engineering/2026/11/23/the-life-of-an-undercover-academic-at-deliveroo.html",
-      "publishedAt": "2026-11-23T00:00:00+00:00",
-      "excerpt": "We are Miguel and Giorgia. Miguel joined Deliveroo as a Senior Data Scientist in early 2026, working on rider pricing, logistics and delivery speed, and Giorgia joined at the end of 2025, working on Dispatcher, the model that matches riders",
-      "tags": [
-        "engineering",
-        "internal",
-        "data",
-        "ai",
         "devops"
       ]
     },
@@ -406,6 +524,22 @@
         "devops",
         "ai",
         "reliability"
+      ]
+    },
+    {
+      "id": "github:https://blog.github.com/open-source/maintainers/the-best-things-in-open-source-are-built-together/",
+      "sourceId": "github",
+      "title": "The best things in open source are built together",
+      "url": "https://blog.github.com/open-source/maintainers/the-best-things-in-open-source-are-built-together/",
+      "publishedAt": "2026-11-19T16:00:00+00:00",
+      "excerpt": "Introducing Replica and the Open Source Accessibility Framework, new open source projects for collaboration and inclusion. The post The best things in open source are built together appeared first on The GitHub Blog .",
+      "tags": [
+        "recommended",
+        "engineering",
+        "internal",
+        "infrastructure",
+        "devops",
+        "frontend"
       ]
     },
     {
@@ -616,10 +750,25 @@
       ]
     },
     {
-      "id": "github:https://github.blog/engineering/engineering-principles/building-the-agent-host-protocol-for-sessions-that-continue-across-devices/",
+      "id": "github:https://blog.github.com/open-source/maintainers/maintainers-dont-need-more-ai-bug-reports-they-need-fixes/",
+      "sourceId": "github",
+      "title": "Maintainers don\u2019t need more AI bug reports. They need fixes.",
+      "url": "https://blog.github.com/open-source/maintainers/maintainers-dont-need-more-ai-bug-reports-they-need-fixes/",
+      "publishedAt": "2026-11-17T18:29:29+00:00",
+      "excerpt": "In the Codename MDASH pilot, GitHub and Microsoft turned thousands of raw AI findings into 99 checked, private reports with suggested fixes for six widely used open source projects. Maintainers have already fixed more than half. The post Ma",
+      "tags": [
+        "recommended",
+        "engineering",
+        "internal",
+        "infrastructure",
+        "devops"
+      ]
+    },
+    {
+      "id": "github:https://blog.github.com/engineering/engineering-principles/building-the-agent-host-protocol-for-sessions-that-continue-across-devices/",
       "sourceId": "github",
       "title": "Building the Agent Host Protocol for sessions that continue across devices",
-      "url": "https://github.blog/engineering/engineering-principles/building-the-agent-host-protocol-for-sessions-that-continue-across-devices/",
+      "url": "https://blog.github.com/engineering/engineering-principles/building-the-agent-host-protocol-for-sessions-that-continue-across-devices/",
       "publishedAt": "2026-11-17T18:20:40+00:00",
       "excerpt": "Discover how we built the open Agent Host Protocol to keep your agent sessions accessible across editors, apps, phones, and the cloud. The post Building the Agent Host Protocol for sessions that continue across devices appeared first on The",
       "tags": [
@@ -842,6 +991,21 @@
       ]
     },
     {
+      "id": "github:https://blog.github.com/news-insights/company-news/github-availability-report-october-2026/",
+      "sourceId": "github",
+      "title": "GitHub availability report: October 2026",
+      "url": "https://blog.github.com/news-insights/company-news/github-availability-report-october-2026/",
+      "publishedAt": "2026-11-13T00:20:16+00:00",
+      "excerpt": "In October, we experienced eight incidents that resulted in degraded performance across GitHub services. The post GitHub availability report: October 2026 appeared first on The GitHub Blog .",
+      "tags": [
+        "recommended",
+        "engineering",
+        "internal",
+        "infrastructure",
+        "devops"
+      ]
+    },
+    {
       "id": "fly:https://fly.io/blog/throwing-out-the-phonebook/",
       "sourceId": "fly",
       "title": "Throwing Out The Phonebook",
@@ -855,6 +1019,21 @@
         "internal",
         "devops",
         "databases"
+      ]
+    },
+    {
+      "id": "github:https://blog.github.com/ai-and-ml/github-copilot/build-once-run-on-any-agent-a-practical-guide-to-agent-skills/",
+      "sourceId": "github",
+      "title": "Build once, run on any agent: A practical guide to agent skills",
+      "url": "https://blog.github.com/ai-and-ml/github-copilot/build-once-run-on-any-agent-a-practical-guide-to-agent-skills/",
+      "publishedAt": "2026-11-12T22:54:52+00:00",
+      "excerpt": "Agent skills capture repeatable engineering work in files teams can review and reuse, while tools, project context, and permissions remain specific to the host that runs them. The post Build once, run on any agent: A practical guide to agen",
+      "tags": [
+        "recommended",
+        "engineering",
+        "internal",
+        "infrastructure",
+        "devops"
       ]
     },
     {
@@ -1157,21 +1336,6 @@
       ]
     },
     {
-      "id": "github:https://github.blog/engineering/architecture-optimization/inside-githubs-new-git-storage-architecture/",
-      "sourceId": "github",
-      "title": "Inside GitHub\u2019s new Git storage architecture",
-      "url": "https://github.blog/engineering/architecture-optimization/inside-githubs-new-git-storage-architecture/",
-      "publishedAt": "2026-11-05T20:23:21+00:00",
-      "excerpt": "GitHub's new Git storage architecture is built so thousands of agents can push to a single repository at once. Here's how it works. The post Inside GitHub\u2019s new Git storage architecture appeared first on The GitHub Blog .",
-      "tags": [
-        "recommended",
-        "engineering",
-        "internal",
-        "infrastructure",
-        "devops"
-      ]
-    },
-    {
       "id": "dropbox:https://dropbox.tech/machine-learning/how-two-engineer-side-projects-became-the-agent-taking-action-inside-dropbox",
       "sourceId": "dropbox",
       "title": "How two engineer side projects became the agent taking action inside Dropbox",
@@ -1282,20 +1446,6 @@
         "backend",
         "reliability",
         "databases"
-      ]
-    },
-    {
-      "id": "sentry:https://blog.sentry.io/performance-wins-traces-coding-agent/",
-      "sourceId": "sentry",
-      "title": "Finding performance wins in our own traces with a coding agent",
-      "url": "https://blog.sentry.io/performance-wins-traces-coding-agent/",
-      "publishedAt": "2026-11-03T09:00:00+00:00",
-      "excerpt": "How we used a coding agent and the Sentry MCP to find backend performance wins in Sentry's own traces and remove hundreds of millions of queries a week.",
-      "tags": [
-        "engineering",
-        "internal",
-        "reliability",
-        "frontend"
       ]
     },
     {
@@ -1569,21 +1719,6 @@
       ]
     },
     {
-      "id": "github:https://github.blog/engineering/architecture-optimization/the-bridge-to-agent-scale-git-infrastructure/",
-      "sourceId": "github",
-      "title": "The bridge to agent-scale Git infrastructure",
-      "url": "https://github.blog/engineering/architecture-optimization/the-bridge-to-agent-scale-git-infrastructure/",
-      "publishedAt": "2026-10-21T16:00:00+00:00",
-      "excerpt": "We moved a copy of 99.99999% of GitHub's repositories to Azure. Here's how per-reference quorums will bring over the rest, and how object storage lets reads scale independently. The post The bridge to agent-scale Git infrastructure appeared",
-      "tags": [
-        "recommended",
-        "engineering",
-        "internal",
-        "infrastructure",
-        "devops"
-      ]
-    },
-    {
       "id": "nubank:https://building.nu.com/from-support-to-root-cause-what-a-cx-person-really-does-at-nubank/",
       "sourceId": "nubank",
       "title": "From support to root cause: what a CX person really does at Nubank",
@@ -1673,19 +1808,6 @@
       ]
     },
     {
-      "id": "nubank:https://building.nu.com/the-code-was-the-easy-part-lessons-from-contributing-to-the-clojure-language/",
-      "sourceId": "nubank",
-      "title": "The code was the easy part: Lessons from contributing to the Clojure language",
-      "url": "https://building.nu.com/the-code-was-the-easy-part-lessons-from-contributing-to-the-clojure-language/",
-      "publishedAt": "2026-10-19T13:51:12+00:00",
-      "excerpt": "What two Clojure core contributions taught me about debugging, compatibility, and making technical reasoning understandable to others. The post The code was the easy part: Lessons from contributing to the Clojure language appeared first on ",
-      "tags": [
-        "engineering",
-        "internal",
-        "backend"
-      ]
-    },
-    {
       "id": "netflix:https://netflixtechblog.com/ontology-driven-observability-building-an-end-to-end-knowledge-graph-at-netflix-scale-421392cf5adf?source=rss----2615bd06b42e---4",
       "sourceId": "netflix",
       "title": "Ontology-Driven Observability: Building an End-to-End Knowledge Graph at Netflix Scale",
@@ -1720,21 +1842,6 @@
       ]
     },
     {
-      "id": "github:https://github.blog/engineering/platform-security/staying-evergreen-how-we-automated-secure-access-and-repo-hygiene-in-a-shared-org/",
-      "sourceId": "github",
-      "title": "Staying Evergreen: How we automated secure access and repo hygiene in a shared org",
-      "url": "https://github.blog/engineering/platform-security/staying-evergreen-how-we-automated-secure-access-and-repo-hygiene-in-a-shared-org/",
-      "publishedAt": "2026-10-15T18:00:00+00:00",
-      "excerpt": "Put native GitHub features to work to review outside collaborator access and archive stale repositories. The post Staying Evergreen: How we automated secure access and repo hygiene in a shared org appeared first on The GitHub Blog .",
-      "tags": [
-        "recommended",
-        "engineering",
-        "internal",
-        "infrastructure",
-        "devops"
-      ]
-    },
-    {
       "id": "netflix:https://netflixtechblog.com/integrating-netflixs-foundation-model-into-personalization-applications-cf176b5860eb?source=rss----2615bd06b42e---4",
       "sourceId": "netflix",
       "title": "Integrating Netflix\u2019s Foundation Model into Personalization applications",
@@ -1764,22 +1871,6 @@
         "infrastructure",
         "data",
         "frontend"
-      ]
-    },
-    {
-      "id": "github:https://github.blog/engineering/architecture-optimization/from-2500-requests-to-24-rebuilding-star-history-without-the-stargazers/",
-      "sourceId": "github",
-      "title": "From 2,500 requests to 24: Rebuilding star history without the stargazers",
-      "url": "https://github.blog/engineering/architecture-optimization/from-2500-requests-to-24-rebuilding-star-history-without-the-stargazers/",
-      "publishedAt": "2026-10-14T19:11:33+00:00",
-      "excerpt": "Our new repo star history API now provides trends without returning individual identities or requiring unbounded database work. These are the engineering tradeoffs we made. The post From 2,500 requests to 24: Rebuilding star history without",
-      "tags": [
-        "recommended",
-        "engineering",
-        "internal",
-        "infrastructure",
-        "devops",
-        "databases"
       ]
     },
     {
@@ -1910,21 +2001,6 @@
         "engineering",
         "internal",
         "infrastructure"
-      ]
-    },
-    {
-      "id": "github:https://github.blog/engineering/architecture-optimization/building-git-infrastructure-for-agent-scale-development/",
-      "sourceId": "github",
-      "title": "Building Git infrastructure for agent-scale development",
-      "url": "https://github.blog/engineering/architecture-optimization/building-git-infrastructure-for-agent-scale-development/",
-      "publishedAt": "2026-10-06T20:57:56+00:00",
-      "excerpt": "We're rebuilding GitHub's Git infrastructure while GitHub keeps running, creating a foundation for agent-scale software development. The post Building Git infrastructure for agent-scale development appeared first on The GitHub Blog .",
-      "tags": [
-        "recommended",
-        "engineering",
-        "internal",
-        "infrastructure",
-        "devops"
       ]
     },
     {
@@ -2253,22 +2329,6 @@
       ]
     },
     {
-      "id": "github:https://github.blog/engineering/architecture-optimization/improving-site-performance-by-shipping-more-css/",
-      "sourceId": "github",
-      "title": "Improving site performance by shipping more CSS",
-      "url": "https://github.blog/engineering/architecture-optimization/improving-site-performance-by-shipping-more-css/",
-      "publishedAt": "2026-09-25T15:00:00+00:00",
-      "excerpt": "How we fully migrated github.com away from CSS-in-JS. The post Improving site performance by shipping more CSS appeared first on The GitHub Blog .",
-      "tags": [
-        "recommended",
-        "engineering",
-        "internal",
-        "infrastructure",
-        "devops",
-        "frontend"
-      ]
-    },
-    {
       "id": "grab:https://engineering.grab.com/automated-merchant-review-summary-system-with-integrated-feedback",
       "sourceId": "grab",
       "title": "Automated merchant review summary system with integrated feedback",
@@ -2294,21 +2354,6 @@
         "engineering",
         "internal",
         "infrastructure"
-      ]
-    },
-    {
-      "id": "github:https://github.blog/engineering/user-experience/rendering-huge-pull-requests-in-the-github-copilot-app/",
-      "sourceId": "github",
-      "title": "Rendering huge pull requests in the GitHub Copilot app",
-      "url": "https://github.blog/engineering/user-experience/rendering-huge-pull-requests-in-the-github-copilot-app/",
-      "publishedAt": "2026-09-23T18:29:49+00:00",
-      "excerpt": "How we rebuilt the diff surface in the GitHub Copilot app to open a million-line pull request with hundreds of inline review comments. The post Rendering huge pull requests in the GitHub Copilot app appeared first on The GitHub Blog .",
-      "tags": [
-        "recommended",
-        "engineering",
-        "internal",
-        "infrastructure",
-        "devops"
       ]
     },
     {
@@ -2549,21 +2594,6 @@
       ]
     },
     {
-      "id": "github:https://github.blog/ai-and-ml/github-copilot/how-we-make-ai-coding-more-cost-efficient-without-sacrificing-task-quality/",
-      "sourceId": "github",
-      "title": "How we make AI coding more cost efficient without sacrificing task quality",
-      "url": "https://github.blog/ai-and-ml/github-copilot/how-we-make-ai-coding-more-cost-efficient-without-sacrificing-task-quality/",
-      "publishedAt": "2026-09-02T18:00:00+00:00",
-      "excerpt": "Why shorter outputs can cost more, and how GitHub Copilot reduces wasted work across the complete coding task. The post How we make AI coding more cost efficient without sacrificing task quality appeared first on The GitHub Blog .",
-      "tags": [
-        "recommended",
-        "engineering",
-        "internal",
-        "infrastructure",
-        "devops"
-      ]
-    },
-    {
       "id": "datadog:https://www.datadoghq.com/blog/engineering/rust-tracing-opentelemetry/",
       "sourceId": "datadog",
       "title": "Making Rust observability reliable at scale with OpenTelemetry",
@@ -2638,22 +2668,6 @@
         "frontend",
         "databases",
         "devops"
-      ]
-    },
-    {
-      "id": "github:https://github.blog/engineering/user-experience/your-alt-text-passes-automated-checks-that-doesnt-mean-its-any-good/",
-      "sourceId": "github",
-      "title": "Your alt text passes automated checks. That doesn\u2019t mean it\u2019s any good.",
-      "url": "https://github.blog/engineering/user-experience/your-alt-text-passes-automated-checks-that-doesnt-mean-its-any-good/",
-      "publishedAt": "2026-08-24T20:56:32+00:00",
-      "excerpt": "We built a plugin for the GitHub Accessibility Scanner to make sure your alt text is actually accessible. Here's how it works. The post Your alt text passes automated checks. That doesn\u2019t mean it\u2019s any good. appeared first on The GitHub Blo",
-      "tags": [
-        "recommended",
-        "engineering",
-        "internal",
-        "infrastructure",
-        "devops",
-        "frontend"
       ]
     },
     {
@@ -3080,21 +3094,6 @@
         "internal",
         "infrastructure",
         "mobile"
-      ]
-    },
-    {
-      "id": "datadog:https://www.datadoghq.com/blog/engineering/data-pipeline-completeness/",
-      "sourceId": "datadog",
-      "title": "How we measure data completeness at scale",
-      "url": "https://www.datadoghq.com/blog/engineering/data-pipeline-completeness/",
-      "publishedAt": "2026-07-01T00:00:00+00:00",
-      "excerpt": "Learn how Datadog helps ensure data completeness at scale, enabling accurate alerts and safer automated decisions across distributed pipelines.",
-      "tags": [
-        "recommended",
-        "engineering",
-        "internal",
-        "reliability",
-        "infrastructure"
       ]
     },
     {
