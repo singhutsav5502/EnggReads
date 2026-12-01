@@ -1,0 +1,13 @@
+# Papers to digest. One per line:
+#   <arXiv id | arXiv URL | PDF URL>  [slug=...] [tags=a,b] [added=YYYY-MM-DD] [url=canonical-link]
+# The build runs `python scripts/papers/digest.py --queue`, which digests anything new.
+# Re-digest everything (after changing the rules) with --force.
+#
+# arXiv examples:
+#   1706.03762 tags=ml,transformers
+#   https://arxiv.org/abs/2305.13245 tags=ml,inference
+
+https://raw.githubusercontent.com/papers-we-love/papers-we-love/main/distributed_systems/mapreduce-simplified-data-processing-on-large-clusters.pdf slug=mapreduce tags=distributed-systems,data added=2026-12-02 url=https://github.com/papers-we-love/papers-we-love/blob/main/distributed_systems/mapreduce-simplified-data-processing-on-large-clusters.pdf
+https://raw.githubusercontent.com/papers-we-love/papers-we-love/main/datastores/dynamo-amazons-highly-available-key-value-store.pdf slug=dynamo tags=distributed-systems,databases added=2026-12-02 url=https://github.com/papers-we-love/papers-we-love/blob/main/datastores/dynamo-amazons-highly-available-key-value-store.pdf
+https://raw.githubusercontent.com/papers-we-love/papers-we-love/main/distributed_systems/paxos-made-moderately-complex.pdf slug=paxos-made-moderately-complex tags=distributed-systems,consensus added=2026-12-02 url=https://github.com/papers-we-love/papers-we-love/blob/main/distributed_systems/paxos-made-moderately-complex.pdf
+https://raw.githubusercontent.com/papers-we-love/papers-we-love/main/digital_currency/bitcoin.pdf slug=bitcoin tags=distributed-systems,security added=2026-12-02 url=https://github.com/papers-we-love/papers-we-love/blob/main/digital_currency/bitcoin.pdf

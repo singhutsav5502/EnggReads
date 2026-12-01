@@ -1,0 +1,597 @@
+{
+  "digestVersion": 1,
+  "slug": "mapreduce",
+  "title": "MapReduce: Simplified Data Processing on Large Clusters",
+  "authors": [
+    "Jeffrey Dean",
+    "Sanjay Ghemawat"
+  ],
+  "published": "",
+  "categories": [],
+  "url": "https://github.com/papers-we-love/papers-we-love/blob/main/distributed_systems/mapreduce-simplified-data-processing-on-large-clusters.pdf",
+  "pdf": "https://raw.githubusercontent.com/papers-we-love/papers-we-love/main/distributed_systems/mapreduce-simplified-data-processing-on-large-clusters.pdf",
+  "arxiv": "",
+  "pages": 13,
+  "readingMinutes": 34,
+  "abstract": "MapReduce is a programming model and an associated implementation for processing and generating large data sets. Users specify a map function that processes a key/value pair to generate a set of intermediate key/value pairs, and a reduce function that merges all intermediate values associated with the same intermediate key. Many real world tasks are expressible in this model, as shown in the paper. Programs written in this functional style are automatically parallelized and executed on a large cluster of commodity machines. The run-time system takes care of the details of partitioning the input data, scheduling the program's execution across a set of machines, handling machine failures, and managing the required inter-machine communication. This allows programmers without any experience with parallel and distributed systems to easily utilize the resources of a large distributed system. Our implementation of MapReduce runs on a large cluster of commodity machines and is highly scalable: a typical MapReduce computation processes many terabytes of data on thousands of machines. Programmers find the system easy to use: hundreds of MapReduce programs have been implemented and upwards of one thousand MapReduce jobs are executed on Google's clusters every day.",
+  "tldr": [
+    "MapReduce is a programming model and an associated implementation for processing and generating large data sets.",
+    "Users specify a map function that processes a key/value pair to generate a set of intermediate key/value pairs, and a reduce function that merges all intermediate values associated with the same intermediate key."
+  ],
+  "problem": [
+    "The run-time system takes care of the details of partitioning the input data, scheduling the program's execution across a set of machines, handling machine failures, and managing the required inter-machine communication.",
+    "The issues of how to parallelize the computation, distribute the data, and handle failures conspire to obscure the original simple computation with large amounts of complex code to deal with these issues."
+  ],
+  "coreIdea": [
+    "As a reaction to this complexity, we designed a new abstraction that allows us to express the simple computations we were trying to perform but hides the messy details of parallelization, fault-tolerance, data distribution and load balancing in a library."
+  ],
+  "contributions": [
+    "The major contributions of this work are a simple and powerful interface that enables automatic parallelization and distribution of large-scale computations, combined with an implementation of this interface that achieves high performance on large clusters of commodity PCs."
+  ],
+  "howItWorks": [
+    {
+      "section": "Programming Model",
+      "number": "2",
+      "text": "The user of the MapReduce library expresses the computation as two functions: Map and Reduce ."
+    },
+    {
+      "section": "Example",
+      "number": "2.1",
+      "text": "The map function emits each word plus an associated count of occurrences (just '1' in this simple example)."
+    },
+    {
+      "section": "Types",
+      "number": "2.2",
+      "text": "Even though the previous pseudo-codeis written in terms of string inputs and outputs, conceptually the map and reduce functions supplied by the user have associated types:"
+    },
+    {
+      "section": "More Examples",
+      "number": "2.3",
+      "text": "Reverse Web-Link Graph: The map function outputs ⟨ target , source ⟩ pairs for each link to a target URL found in a page named source ."
+    },
+    {
+      "section": "Implementation",
+      "number": "3",
+      "text": "Each job consists of a set of tasks, and is mapped by the scheduler to a set of available machines within a cluster."
+    },
+    {
+      "section": "Execution Overview",
+      "number": "3.1",
+      "text": "The master picks idle workers and assigns each one a map task or a reduce task."
+    },
+    {
+      "section": "Master Data Structures",
+      "number": "3.2",
+      "text": "For each map task and reduce task, it stores the state ( idle , in-progress , or completed ), and the identity of the worker machine (for non-idle tasks)."
+    },
+    {
+      "section": "Fault Tolerance",
+      "number": "3.3",
+      "text": "When a map task is executed first by worker A and then later executed by worker B (because A failed), all workers executing reduce tasks are notified of the reexecution."
+    },
+    {
+      "section": "Locality",
+      "number": "3.4",
+      "text": "GFS divides each file into 64 MB blocks, and stores several copies of each block (typically 3 copies) on different machines."
+    },
+    {
+      "section": "Task Granularity",
+      "number": "3.5",
+      "text": "Having each worker perform many different tasks improves dynamic load balancing, and also speeds up recovery when a worker fails: the many map tasks it has completed can be spread out across all the other worker machines."
+    },
+    {
+      "section": "Backup Tasks",
+      "number": "3.6",
+      "text": "One of the common causes that lengthens the total time taken for a MapReduce operation is a \"straggler\": a machine that takes an unusually long time to complete one of the last few map or reduce tasks in the computation."
+    },
+    {
+      "section": "Refinements",
+      "number": "4",
+      "text": "Although the basic functionality provided by simply writing Map and Reduce functions is sufficient for most needs, we have found a few extensions useful."
+    }
+  ],
+  "methodMap": "map.svg",
+  "methodSteps": [
+    {
+      "title": "Programming Model",
+      "number": "2",
+      "subsections": [
+        "Example",
+        "Types",
+        "More Examples"
+      ]
+    },
+    {
+      "title": "Implementation",
+      "number": "3",
+      "subsections": [
+        "Execution Overview",
+        "Master Data Structures",
+        "Fault Tolerance",
+        "Locality",
+        "Task Granularity",
+        "Backup Tasks"
+      ]
+    },
+    {
+      "title": "Refinements",
+      "number": "4",
+      "subsections": [
+        "Partitioning Function",
+        "Ordering Guarantees",
+        "Combiner Function",
+        "Input and Output Types",
+        "Side-effects",
+        "Skipping Bad Records",
+        "Local Execution",
+        "Status Information",
+        "Counters"
+      ]
+    }
+  ],
+  "algorithms": [
+    {
+      "name": "Listing 1",
+      "caption": "Code in §2.1 Example",
+      "page": 2,
+      "lines": [
+        {
+          "indent": 0,
+          "text": "map(String key, String value):"
+        },
+        {
+          "indent": 1,
+          "text": "// key: document name"
+        },
+        {
+          "indent": 1,
+          "text": "// value: document contents"
+        },
+        {
+          "indent": 1,
+          "text": "for each word w in value:"
+        },
+        {
+          "indent": 2,
+          "text": "EmitIntermediate(w, \"1\");"
+        },
+        {
+          "indent": 0,
+          "text": "reduce(String key, Iterator values):"
+        },
+        {
+          "indent": 1,
+          "text": "// key: a word"
+        },
+        {
+          "indent": 1,
+          "text": "// values: a list of counts"
+        },
+        {
+          "indent": 1,
+          "text": "int result = 0;"
+        },
+        {
+          "indent": 1,
+          "text": "for each v in values:"
+        },
+        {
+          "indent": 2,
+          "text": "result += ParseInt(v);"
+        },
+        {
+          "indent": 1,
+          "text": "Emit(AsString(result));"
+        }
+      ],
+      "diagram": "algo-1.svg",
+      "loops": 2,
+      "branches": 0
+    },
+    {
+      "name": "Listing 2",
+      "caption": "Code in §4.9 Counters",
+      "page": 8,
+      "lines": [
+        {
+          "indent": 0,
+          "text": "Counter* uppercase;"
+        },
+        {
+          "indent": 0,
+          "text": "uppercase = GetCounter(\"uppercase\");"
+        },
+        {
+          "indent": 0,
+          "text": "map(String name, String contents):"
+        },
+        {
+          "indent": 1,
+          "text": "for each word w in contents:"
+        },
+        {
+          "indent": 2,
+          "text": "if(IsCapitalized(w)):"
+        },
+        {
+          "indent": 3,
+          "text": "uppercase->Increment();"
+        },
+        {
+          "indent": 2,
+          "text": "EmitIntermediate(w, \"1\");"
+        }
+      ],
+      "diagram": "algo-2.svg",
+      "loops": 1,
+      "branches": 1
+    }
+  ],
+  "benefits": [
+    "Our implementation of MapReduce runs on a large cluster of commodity machines and is highly scalable: a typical MapReduce computation processes many terabytes of data on thousands of machines.",
+    "Programmers find the system easy to use: hundreds of MapReduce programs have been implemented and upwards of one thousand MapReduce jobs are executed on Google's clusters every day.",
+    "We have found that this significantly reduces the time to complete large MapReduce operations.",
+    "The MapReduce programming model has been successfully used at Google for many different purposes.",
+    "Third, we have developed an implementation of MapReduce that scales to large clusters of machines comprising thousands of machines.",
+    "A number of optimizations in our system are therefore targeted at reducing the amount of data sent across the network: the locality optimization allows us to read data from local disks, and writing a single copy of the intermediate data to local disk saves network bandwidth."
+  ],
+  "limitations": [],
+  "keyTerms": [],
+  "figures": [
+    {
+      "kind": "figure",
+      "number": "1",
+      "label": "Figure 1",
+      "caption": "Execution overview",
+      "type": "architecture",
+      "page": 3,
+      "image": "fig-f1.png",
+      "width": 1121,
+      "height": 778,
+      "labels": [
+        "User",
+        "Program",
+        "Master",
+        "fork",
+        "worker",
+        "assign",
+        "map",
+        "reduce",
+        "split",
+        "output",
+        "file",
+        "write",
+        "read",
+        "local",
+        "Map",
+        "phase",
+        "Intermediate",
+        "files",
+        "on",
+        "disks",
+        "Input",
+        "remote",
+        "Reduce",
+        "Output"
+      ],
+      "mentions": [
+        {
+          "section": "Execution Overview",
+          "text": "Figure 1 shows the overall flow of a MapReduce operation in our implementation."
+        },
+        {
+          "section": "Execution Overview",
+          "text": "When the user program calls the MapReduce function, the following sequence of actions occurs (the numbered labels in Figure 1 correspond to the numbers in the list below):"
+        }
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "2",
+      "label": "Figure 2",
+      "caption": "Data transfer rate over time",
+      "type": "results",
+      "page": 8,
+      "image": "fig-f2.png",
+      "width": 467,
+      "height": 261,
+      "labels": [],
+      "mentions": [
+        {
+          "section": "Grep",
+          "text": "Figure 2 shows the progress of the computation over time."
+        }
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "3",
+      "label": "Figure 3",
+      "caption": "Data transfer rates over time for different executions of the sort program",
+      "type": "flow",
+      "page": 9,
+      "image": "fig-f3.png",
+      "width": 1070,
+      "height": 618,
+      "labels": [
+        "Input",
+        "MB/s",
+        "Shuffle",
+        "Seconds",
+        "Output",
+        "Done",
+        "Normal",
+        "execution",
+        "No",
+        "backup",
+        "tasks",
+        "killed"
+      ],
+      "mentions": [
+        {
+          "section": "Sort",
+          "text": "Figure 3 (a) shows the progress of a normal execution of the sort program."
+        },
+        {
+          "section": "Effect of Backup Tasks",
+          "text": "In Figure 3 (b), we show an execution of the sort program with backup tasks disabled."
+        },
+        {
+          "section": "Effect of Backup Tasks",
+          "text": "The execution flow is similar to that shown in Figure 3 (a), except that there is a very long tail where hardly any write activity occurs."
+        },
+        {
+          "section": "Machine Failures",
+          "text": "In Figure 3 (c), we show an execution of the sort program where we intentionally killed 200 out of 1746 worker processes several minutes into the computation."
+        }
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "4",
+      "label": "Figure 4",
+      "caption": "MapReduce instances over time",
+      "type": "results",
+      "page": 10,
+      "image": "fig-f4.png",
+      "width": 428,
+      "height": 424,
+      "labels": [],
+      "mentions": [
+        {
+          "section": "Experience",
+          "text": "Figure 4 shows the significant growth in the number of separate MapReduce programs checked into our primary source code management system over time, from 0 in early 2003 to almost 900 separate instances as of late September 2004."
+        }
+      ]
+    },
+    {
+      "kind": "table",
+      "number": "1",
+      "label": "Table 1",
+      "caption": "MapReduce jobs run in August 2004",
+      "type": "table",
+      "page": 10,
+      "image": "fig-t1.png",
+      "width": 466,
+      "height": 361,
+      "labels": [],
+      "mentions": [
+        {
+          "section": "Experience",
+          "text": "In Table 1, we show some statistics for a subset of MapReduce jobs run at Google in August 2004."
+        }
+      ]
+    }
+  ],
+  "outline": [
+    {
+      "title": "Abstract",
+      "number": "",
+      "level": 1,
+      "role": "abstract"
+    },
+    {
+      "title": "Introduction",
+      "number": "1",
+      "level": 1,
+      "role": "intro"
+    },
+    {
+      "title": "Programming Model",
+      "number": "2",
+      "level": 1,
+      "role": "method"
+    },
+    {
+      "title": "Example",
+      "number": "2.1",
+      "level": 2,
+      "role": "method"
+    },
+    {
+      "title": "Types",
+      "number": "2.2",
+      "level": 2,
+      "role": "method"
+    },
+    {
+      "title": "More Examples",
+      "number": "2.3",
+      "level": 2,
+      "role": "method"
+    },
+    {
+      "title": "Implementation",
+      "number": "3",
+      "level": 1,
+      "role": "method"
+    },
+    {
+      "title": "Execution Overview",
+      "number": "3.1",
+      "level": 2,
+      "role": "method"
+    },
+    {
+      "title": "Master Data Structures",
+      "number": "3.2",
+      "level": 2,
+      "role": "method"
+    },
+    {
+      "title": "Fault Tolerance",
+      "number": "3.3",
+      "level": 2,
+      "role": "method"
+    },
+    {
+      "title": "Locality",
+      "number": "3.4",
+      "level": 2,
+      "role": "method"
+    },
+    {
+      "title": "Task Granularity",
+      "number": "3.5",
+      "level": 2,
+      "role": "method"
+    },
+    {
+      "title": "Backup Tasks",
+      "number": "3.6",
+      "level": 2,
+      "role": "method"
+    },
+    {
+      "title": "Refinements",
+      "number": "4",
+      "level": 1,
+      "role": "method"
+    },
+    {
+      "title": "Partitioning Function",
+      "number": "4.1",
+      "level": 2,
+      "role": "method"
+    },
+    {
+      "title": "Ordering Guarantees",
+      "number": "4.2",
+      "level": 2,
+      "role": "method"
+    },
+    {
+      "title": "Combiner Function",
+      "number": "4.3",
+      "level": 2,
+      "role": "method"
+    },
+    {
+      "title": "Input and Output Types",
+      "number": "4.4",
+      "level": 2,
+      "role": "method"
+    },
+    {
+      "title": "Side-effects",
+      "number": "4.5",
+      "level": 2,
+      "role": "method"
+    },
+    {
+      "title": "Skipping Bad Records",
+      "number": "4.6",
+      "level": 2,
+      "role": "method"
+    },
+    {
+      "title": "Local Execution",
+      "number": "4.7",
+      "level": 2,
+      "role": "method"
+    },
+    {
+      "title": "Status Information",
+      "number": "4.8",
+      "level": 2,
+      "role": "method"
+    },
+    {
+      "title": "Counters",
+      "number": "4.9",
+      "level": 2,
+      "role": "method"
+    },
+    {
+      "title": "Performance",
+      "number": "5",
+      "level": 1,
+      "role": "evaluation"
+    },
+    {
+      "title": "Cluster Configuration",
+      "number": "5.1",
+      "level": 2,
+      "role": "evaluation"
+    },
+    {
+      "title": "Grep",
+      "number": "5.2",
+      "level": 2,
+      "role": "evaluation"
+    },
+    {
+      "title": "Sort",
+      "number": "5.3",
+      "level": 2,
+      "role": "evaluation"
+    },
+    {
+      "title": "Effect of Backup Tasks",
+      "number": "5.4",
+      "level": 2,
+      "role": "evaluation"
+    },
+    {
+      "title": "Machine Failures",
+      "number": "5.5",
+      "level": 2,
+      "role": "evaluation"
+    },
+    {
+      "title": "Experience",
+      "number": "6",
+      "level": 1,
+      "role": "evaluation"
+    },
+    {
+      "title": "Large-Scale Indexing",
+      "number": "6.1",
+      "level": 2,
+      "role": "evaluation"
+    },
+    {
+      "title": "Related Work",
+      "number": "7",
+      "level": 1,
+      "role": "related"
+    },
+    {
+      "title": "Conclusions",
+      "number": "8",
+      "level": 1,
+      "role": "conclusion"
+    },
+    {
+      "title": "Acknowledgements",
+      "number": "",
+      "level": 1,
+      "role": "ack"
+    }
+  ],
+  "tags": [
+    "distributed-systems",
+    "data"
+  ],
+  "addedAt": "2026-12-02"
+}

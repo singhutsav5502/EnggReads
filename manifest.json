@@ -1,11 +1,11 @@
 {
-  "name": "EnggReads",
-  "short_name": "EnggReads",
-  "description": "Internal engineering blogs in one reading list.",
+  "name": "Reads \u00b7 Utsav Singh",
+  "short_name": "Reads",
+  "description": "Engineering blogs and research papers, digested.",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#f6f3ee",
-  "theme_color": "#f6f3ee",
+  "background_color": "#f4f1ea",
+  "theme_color": "#0a7c8c",
   "icons": [
     {
       "src": "./favicon.svg",

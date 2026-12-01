@@ -1,11 +1,21 @@
 name: Fetch and deploy
 
+# EnggReads is served at https://utsv.work/reads/: the `thoughts` repo's deploy
+# checks this repo out and copies the site in (see thoughts/scripts/stage-enggreads.sh).
+# This workflow keeps the data fresh — feeds every six hours, plus any papers
+# queued in data/papers/queue.txt — and turns the old github.io URL into a redirect.
+
 on:
   push:
     branches: [main]
   schedule:
     - cron: "20 */6 * * *"
   workflow_dispatch:
+    inputs:
+      redigest:
+        description: "Re-digest every queued paper (after changing the digest rules)"
+        type: boolean
+        default: false
 
 concurrency:
   group: pages
@@ -27,25 +37,52 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+          cache: pip
+          cache-dependency-path: scripts/papers/requirements.txt
       - name: Fetch feeds
         continue-on-error: true
         run: python scripts/fetch-feeds.py
-      - name: Commit posts.json if it changed
+      - name: Digest queued papers
+        continue-on-error: true
+        run: |
+          pip install -r scripts/papers/requirements.txt
+          python scripts/papers/digest.py --queue ${{ inputs.redigest && '--force' || '' }}
+      - name: Commit data if it changed
+        id: commit
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/posts.json
+          git add data/posts.json data/papers
           if git diff --staged --quiet; then
-            echo "No feed changes"
+            echo "No data changes"
           else
-            git commit -m "Refresh aggregated posts"
+            git commit -m "Refresh feeds and paper digests"
             git push
+            echo "changed=true" >> "$GITHUB_OUTPUT"
           fi
-      - name: Stage site
+      # Optional: rebuild utsv.work right away instead of waiting for its schedule.
+      # Needs a fine-grained token with Contents: read & write on `thoughts`,
+      # saved here as the THOUGHTS_DISPATCH_TOKEN secret.
+      - name: Ask utsv.work to rebuild
+        if: steps.commit.outputs.changed == 'true' || github.event_name == 'push'
+        env:
+          TOKEN: ${{ secrets.THOUGHTS_DISPATCH_TOKEN }}
+        run: |
+          if [ -z "$TOKEN" ]; then
+            echo "THOUGHTS_DISPATCH_TOKEN not set; utsv.work picks this up on its next scheduled build."
+            exit 0
+          fi
+          curl -fsS -X POST \
+            -H "Authorization: Bearer $TOKEN" \
+            -H "Accept: application/vnd.github+json" \
+            https://api.github.com/repos/singhutsav5502/thoughts/dispatches \
+            -d '{"event_type":"enggreads-updated"}'
+      - name: Stage redirect to utsv.work/reads
         run: |
           mkdir _site
-          cp index.html styles.css app.js favicon.svg manifest.json .nojekyll _site/
-          cp -R data _site/data
+          cp redirect/index.html _site/index.html
+          cp redirect/index.html _site/404.html
+          touch _site/.nojekyll
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

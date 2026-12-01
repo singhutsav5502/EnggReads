@@ -1,0 +1,552 @@
+{
+  "digestVersion": 1,
+  "slug": "dynamo",
+  "title": "Dynamo: Amazon's Highly Available Key-value Store",
+  "authors": [
+    "Giuseppe DeCandia",
+    "Deniz Hastorun",
+    "Madan Jampani",
+    "Gunavardhan Kakulapati",
+    "Avinash Lakshman",
+    "Alex Pilchin",
+    "Swaminathan Sivasubramanian",
+    "Peter Vosshall",
+    "Werner Vogels"
+  ],
+  "published": "",
+  "categories": [],
+  "url": "https://github.com/papers-we-love/papers-we-love/blob/main/datastores/dynamo-amazons-highly-available-key-value-store.pdf",
+  "pdf": "https://raw.githubusercontent.com/papers-we-love/papers-we-love/main/datastores/dynamo-amazons-highly-available-key-value-store.pdf",
+  "arxiv": "",
+  "pages": 16,
+  "readingMinutes": 60,
+  "abstract": "Reliability at massive scale is one of the biggest challenges we face at Amazon.com, one of the largest e-commerce operations in the world; even the slightest outage has significant financial consequences and impacts customer trust. The Amazon.com platform, which provides services for many web sites worldwide, is implemented on top of an infrastructure of tens of thousands of servers and network components located in many datacenters around the world. At this scale, small and large components fail continuously and the way persistent state is managed in the face of these failures drives the reliability and scalability of the software systems. This paper presents the design and implementation of Dynamo, a highly available key-value storage system that some of Amazon's core services use to provide an \"always-on\" experience. To achieve this level of availability, Dynamo sacrifices consistency under certain failure scenarios. It makes extensive use of object versioning and application-assisted conflict resolution in a manner that provides a novel interface for developers to use.",
+  "tldr": [
+    "Reliability at massive scale is one of the biggest challenges we face at Amazon.com, one of the largest e-commerce operations in the world; even the slightest outage has significant financial consequences and impacts customer trust.",
+    "This paper presents the design and implementation of Dynamo, a highly available key-value storage system that some of Amazon's core services use to provide an \"always-on\" experience."
+  ],
+  "problem": [
+    "Dealing with failures in an infrastructure comprised of millions of components is our standard mode of operation; there are always a small but significant number of server and network components that are failing at any given time.",
+    "As such Amazon's software systems need to be constructed in a manner that treats failure handling as the normal case without impacting availability or performance.",
+    "Most of these services only store and retrieve data by primary key and do not require the complex querying and management functionality offered by an RDBMS."
+  ],
+  "coreIdea": [
+    "This paper presents the design and implementation of Dynamo, another highly available and scalable distributed data store built for Amazon's platform.",
+    "The main contribution of this work for the research community is the evaluation of how different techniques can be combined to provide a single highly-available system.",
+    "This paper described Dynamo, a highly available and scalable data store, used for storing state of a number of core services of Amazon.com's e-commerce platform."
+  ],
+  "contributions": [
+    "The main contribution of this work for the research community is the evaluation of how different techniques can be combined to provide a single highly-available system."
+  ],
+  "howItWorks": [
+    {
+      "section": "System Architecture",
+      "number": "4",
+      "text": "Describing the details of each of the solutions is not possible, so this paper focuses on the core distributed systems techniques used in Dynamo: partitioning, replication, versioning, membership, failure handling and scaling."
+    },
+    {
+      "section": "System Interface",
+      "number": "4.1",
+      "text": "Dynamo stores objects associated with a key through a simple interface; it exposes two operations: get() and put()."
+    },
+    {
+      "section": "Partitioning Algorithm",
+      "number": "4.2",
+      "text": "Each data item identified by a key is assigned to a node by hashing the data item's key to yield its position on the ring, and then walking the ring clockwise to find the first node with a position larger than the item's position."
+    },
+    {
+      "section": "Replication",
+      "number": "4.3",
+      "text": "The list of nodes that is responsible for storing a particular key is called the preference list ."
+    },
+    {
+      "section": "Data Versioning",
+      "number": "4.4",
+      "text": "To this end, Dynamo employs the following clock truncation scheme: Along with each (node, counter) pair, Dynamo stores a timestamp that indicates the last time the node updated the data item."
+    },
+    {
+      "section": "Execution of get () and put () operations",
+      "number": "4.5",
+      "text": "The coordinator then sends the new version (along with the new vector clock) to the N highest-ranked reachable nodes."
+    },
+    {
+      "section": "Handling Failures: Hinted Handoff",
+      "number": "4.6",
+      "text": "Once the transfer succeeds, D may delete the object from its local store without decreasing the total number of replicas in the system."
+    },
+    {
+      "section": "Handling permanent failures: Replica",
+      "number": "4.7",
+      "text": "Dynamo uses Merkle trees for anti-entropy as follows: Each node maintains a separate Merkle tree for each key range (the set of keys covered by a virtual node) it hosts."
+    },
+    {
+      "section": "Ring Membership",
+      "number": "4.8.1",
+      "text": "This allows each node to forward a key's read/write operations to the right set of nodes directly."
+    },
+    {
+      "section": "External Discovery",
+      "number": "4.8.2",
+      "text": "In this scenario, nodes A and B would each consider itself a member of the ring, yet neither would be immediately aware of the other."
+    },
+    {
+      "section": "Failure Detection",
+      "number": "4.8.3",
+      "text": "Failure detection in Dynamo is used to avoid attempts to communicate with unreachable peers during get() and put() operations and when transferring partitions and hinted replicas."
+    },
+    {
+      "section": "Adding/Removing Storage Nodes",
+      "number": "4.9",
+      "text": "Finally, by adding a confirmation round between the source and the destination, it is made sure that the destination node does not receive any duplicate transfers for a given key range."
+    }
+  ],
+  "methodMap": "map.svg",
+  "methodSteps": [
+    {
+      "title": "System Architecture",
+      "number": "4",
+      "subsections": [
+        "System Interface",
+        "Partitioning Algorithm",
+        "Replication",
+        "Data Versioning",
+        "Execution of get () and put () operations",
+        "Handling Failures: Hinted Handoff",
+        "Handling permanent failures: Replica",
+        "Adding/Removing Storage Nodes"
+      ]
+    },
+    {
+      "title": "Implementation",
+      "number": "5",
+      "subsections": []
+    }
+  ],
+  "algorithms": [],
+  "benefits": [
+    "To achieve this level of availability, Dynamo sacrifices consistency under certain failure scenarios.",
+    "Dynamo is used to manage the state of services that have very high reliability requirements and need tight control over the tradeoffs between availability, consistency, cost-effectiveness and performance.",
+    "Many Amazon internal services have used Dynamo for the past two years and it has provided significant levels of availability to its applications.",
+    "Dynamo has provided the desired levels of availability and performance and has been successful in handling server failures, data center failures and network partitions.",
+    "Dynamo is incrementally scalable and allows service owners to scale up and down based on their current",
+    "Dynamo allows service owners to customize their storage system to meet their desired performance, durability and consistency SLAs by allowing them to tune the parameters N, R, and W."
+  ],
+  "limitations": [
+    "Third, applications that use Dynamo do not require support for hierarchical namespaces (a norm in many file systems) or complex relational schema (supported by traditional databases).",
+    "For these services, Dynamo provides the ability to trade-off durability guarantees for performance.",
+    "As noted earlier, Dynamo is designed to tradeoff consistency for availability.",
+    "This limitation might be overcome by introducing hierarchical extensions to Dynamo."
+  ],
+  "keyTerms": [
+    {
+      "term": "SLA",
+      "meaning": "Service Level Agreement",
+      "uses": 8
+    }
+  ],
+  "figures": [
+    {
+      "kind": "figure",
+      "number": "1",
+      "label": "Figure 1",
+      "caption": "Service-oriented architecture of Amazon's platform",
+      "type": "architecture",
+      "page": 3,
+      "image": "fig-f1.png",
+      "width": 478,
+      "height": 546,
+      "labels": [],
+      "mentions": [
+        {
+          "section": "Service Level Agreements (SLA)",
+          "text": "Figure 1 shows an abstract view of the architecture of Amazon's platform, where dynamic web content is generated by page rendering components which in turn query many other services."
+        }
+      ]
+    },
+    {
+      "kind": "table",
+      "number": "1",
+      "label": "Table 1",
+      "caption": "Summary of techniques used in Dynamo and their advantages.",
+      "type": "table",
+      "page": 5,
+      "image": "fig-t1.png",
+      "width": 578,
+      "height": 594,
+      "labels": [],
+      "mentions": [
+        {
+          "section": "System Architecture",
+          "text": "Table 1 presents a summary of the list of techniques Dynamo uses and their respective advantages."
+        }
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "2",
+      "label": "Figure 2",
+      "caption": "Partitioning and replication of keys in Dynamo ring.",
+      "type": "diagram",
+      "page": 5,
+      "image": "fig-f2.png",
+      "width": 277,
+      "height": 280,
+      "labels": [],
+      "mentions": [
+        {
+          "section": "Replication",
+          "text": "In Figure 2, node B replicates the key k at nodes C and D in addition to storing it locally."
+        },
+        {
+          "section": "Handling Failures: Hinted Handoff",
+          "text": "Consider the example of Dynamo configuration given in Figure 2 with N=3."
+        },
+        {
+          "section": "Adding/Removing Storage Nodes",
+          "text": "us consider a simple bootstrapping scenario where node X is added to the ring shown in Figure 2 between A and B."
+        }
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "3",
+      "label": "Figure 3",
+      "caption": "Version evolution of an object over time.",
+      "type": "results",
+      "page": 7,
+      "image": "fig-f3.png",
+      "width": 441,
+      "height": 478,
+      "labels": [],
+      "mentions": [
+        {
+          "section": "Data Versioning",
+          "text": "To illustrate the use of vector clocks, let us consider the example shown in Figure 3."
+        }
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "4",
+      "label": "Figure 4",
+      "caption": "Average and 99.9 percentiles of latencies for read and write requests during our peak request season of December 2006. The intervals between consecutive ticks in the x-axis correspond to 12 hours. Latencies follow a diurnal pattern similar to the request rate and 99.9 percentile latencies are an order of magnitude higher than averages",
+      "type": "results",
+      "page": 10,
+      "image": "fig-f4.png",
+      "width": 616,
+      "height": 431,
+      "labels": [],
+      "mentions": [
+        {
+          "section": "Balancing Performance and Durability",
+          "text": "Figure 4 shows the average and 99.9 th percentile latencies of Dynamo's read and write operations during a period of 30 days."
+        }
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "5",
+      "label": "Figure 5",
+      "caption": "Comparison of performance of 99.9th percentile latencies for buffered vs. non-buffered writes over a period of 24 hours. The intervals between consecutive ticks in the x-axis correspond to one hour.",
+      "type": "results",
+      "page": 10,
+      "image": "fig-f5.png",
+      "width": 597,
+      "height": 406,
+      "labels": [],
+      "mentions": [
+        {
+          "section": "Balancing Performance and Durability",
+          "text": "This optimization has resulted in lowering the 99.9 th percentile latency by a factor of 5 during peak traffic even for a very small buffer of a thousand objects (see Figure 5)."
+        }
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "6",
+      "label": "Figure 6",
+      "caption": "Fraction of nodes that are out-of-balance (i.e., nodes whose request load is above a certain threshold from the average system load) and their corresponding request load. The interval between ticks in x-axis corresponds to a time period of 30 minutes.",
+      "type": "architecture",
+      "page": 11,
+      "image": "fig-f6.png",
+      "width": 587,
+      "height": 340,
+      "labels": [],
+      "mentions": [
+        {
+          "section": "Ensuring Uniform Load distribution",
+          "text": "Figure 6 presents the fraction of nodes that are \"out-of-balance\" (henceforth, \"imbalance ratio\") during this time period."
+        }
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "7",
+      "label": "Figure 7",
+      "caption": "Partitioning and placement of keys in the three strategies. A, B, and C depict the three unique nodes that form the preference list for the key k1 on the consistent hashing ring (N=3). The shaded area indicates the key range for which nodes A, B, and C form the preference list. Dark arrows indicate the token locations for various nodes.",
+      "type": "results",
+      "page": 12,
+      "image": "fig-f7.png",
+      "width": 1019,
+      "height": 391,
+      "labels": [],
+      "mentions": [
+        {
+          "section": "Ensuring Uniform Load distribution",
+          "text": "Figure 7 illustrates this strategy for N=3."
+        }
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "8",
+      "label": "Figure 8",
+      "caption": "Comparison of the load distribution efficiency of different strategies for system with 30 nodes and N=3 with equal amount of metadata maintained at each node. The values of the system size and number of replicas are based on the typical configuration deployed for majority of our services.",
+      "type": "architecture",
+      "page": 13,
+      "image": "fig-f8.png",
+      "width": 571,
+      "height": 370,
+      "labels": [
+        "Size",
+        "of",
+        "metadata",
+        "maintained",
+        "at",
+        "each",
+        "node",
+        "in",
+        "abstract",
+        "units",
+        "Efficieny",
+        "mean",
+        "load/max",
+        "load",
+        "Strategy"
+      ],
+      "mentions": [
+        {
+          "section": "Ensuring Uniform Load distribution",
+          "text": "The results are given in Figure 8."
+        }
+      ]
+    },
+    {
+      "kind": "table",
+      "number": "2",
+      "label": "Table 2",
+      "caption": "Performance of client-driven and server-driven coordination approaches. 99.9th percentile read latency (ms)",
+      "type": "table",
+      "page": 14,
+      "image": "fig-t2.png",
+      "width": 609,
+      "height": 151,
+      "labels": [],
+      "mentions": [
+        {
+          "section": "Client-driven or Server-driven",
+          "text": "Table 2 shows the latency improvements at the 99.9 th percentile and averages that were observed for a period of 24 hours using client-driven coordination compared to the server-driven approach."
+        }
+      ]
+    }
+  ],
+  "outline": [
+    {
+      "title": "Abstract",
+      "number": "",
+      "level": 1,
+      "role": "abstract"
+    },
+    {
+      "title": "Categories and Subject Descriptors",
+      "number": "",
+      "level": 1,
+      "role": "meta"
+    },
+    {
+      "title": "General Terms",
+      "number": "",
+      "level": 1,
+      "role": "meta"
+    },
+    {
+      "title": "Introduction",
+      "number": "1",
+      "level": 1,
+      "role": "intro"
+    },
+    {
+      "title": "Background",
+      "number": "2",
+      "level": 1,
+      "role": "background"
+    },
+    {
+      "title": "System Assumptions and Requirements",
+      "number": "2.1",
+      "level": 2,
+      "role": "background"
+    },
+    {
+      "title": "Service Level Agreements (SLA)",
+      "number": "2.2",
+      "level": 2,
+      "role": "background"
+    },
+    {
+      "title": "Design Considerations",
+      "number": "2.3",
+      "level": 2,
+      "role": "background"
+    },
+    {
+      "title": "Peer to Peer Systems",
+      "number": "3.1",
+      "level": 2,
+      "role": "related"
+    },
+    {
+      "title": "Distributed File Systems and Databases",
+      "number": "3.2",
+      "level": 2,
+      "role": "related"
+    },
+    {
+      "title": "Discussion",
+      "number": "3.3",
+      "level": 2,
+      "role": "conclusion"
+    },
+    {
+      "title": "System Architecture",
+      "number": "4",
+      "level": 1,
+      "role": "method"
+    },
+    {
+      "title": "System Interface",
+      "number": "4.1",
+      "level": 2,
+      "role": "method"
+    },
+    {
+      "title": "Partitioning Algorithm",
+      "number": "4.2",
+      "level": 2,
+      "role": "method"
+    },
+    {
+      "title": "Replication",
+      "number": "4.3",
+      "level": 2,
+      "role": "method"
+    },
+    {
+      "title": "Data Versioning",
+      "number": "4.4",
+      "level": 2,
+      "role": "method"
+    },
+    {
+      "title": "Execution of get () and put () operations",
+      "number": "4.5",
+      "level": 2,
+      "role": "method"
+    },
+    {
+      "title": "Handling Failures: Hinted Handoff",
+      "number": "4.6",
+      "level": 2,
+      "role": "method"
+    },
+    {
+      "title": "Handling permanent failures: Replica",
+      "number": "4.7",
+      "level": 2,
+      "role": "method"
+    },
+    {
+      "title": "Ring Membership",
+      "number": "4.8.1",
+      "level": 3,
+      "role": "method"
+    },
+    {
+      "title": "External Discovery",
+      "number": "4.8.2",
+      "level": 3,
+      "role": "method"
+    },
+    {
+      "title": "Failure Detection",
+      "number": "4.8.3",
+      "level": 3,
+      "role": "method"
+    },
+    {
+      "title": "Adding/Removing Storage Nodes",
+      "number": "4.9",
+      "level": 2,
+      "role": "method"
+    },
+    {
+      "title": "Implementation",
+      "number": "5",
+      "level": 1,
+      "role": "method"
+    },
+    {
+      "title": "Experiences & Lessons Learned",
+      "number": "6",
+      "level": 1,
+      "role": "evaluation"
+    },
+    {
+      "title": "Balancing Performance and Durability",
+      "number": "6.1",
+      "level": 2,
+      "role": "evaluation"
+    },
+    {
+      "title": "Ensuring Uniform Load distribution",
+      "number": "6.2",
+      "level": 2,
+      "role": "evaluation"
+    },
+    {
+      "title": "Divergent Versions: When and How",
+      "number": "6.3",
+      "level": 2,
+      "role": "evaluation"
+    },
+    {
+      "title": "Client-driven or Server-driven",
+      "number": "6.4",
+      "level": 2,
+      "role": "evaluation"
+    },
+    {
+      "title": "Discussion",
+      "number": "6.6",
+      "level": 2,
+      "role": "conclusion"
+    },
+    {
+      "title": "Conclusions",
+      "number": "7",
+      "level": 1,
+      "role": "conclusion"
+    },
+    {
+      "title": "Acknowledgements",
+      "number": "",
+      "level": 1,
+      "role": "ack"
+    }
+  ],
+  "tags": [
+    "distributed-systems",
+    "databases"
+  ],
+  "addedAt": "2026-12-02"
+}
