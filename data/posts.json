@@ -1,9 +1,26 @@
 {
-  "generatedAt": "2026-12-01T20:13:12.666833+00:00",
+  "generatedAt": "2026-12-01T21:42:36.289565+00:00",
   "feedCount": 37,
   "fetchedOk": 36,
   "postCount": 367,
   "posts": [
+    {
+      "id": "pinterest:https://medium.com/pinterest-engineering/shared-pools-individual-limits-how-pinterest-budgets-ai-tools-d2d35f4390ae?source=rss----4c5a5f6279b6---4",
+      "sourceId": "pinterest",
+      "title": "Shared Pools, Individual Limits: How Pinterest Budgets AI Tools",
+      "url": "https://medium.com/pinterest-engineering/shared-pools-individual-limits-how-pinterest-budgets-ai-tools-d2d35f4390ae?source=rss----4c5a5f6279b6---4",
+      "publishedAt": "2026-12-01T20:31:01+00:00",
+      "excerpt": "Author: Tan Wang | Staff Software Engineer, Agent Platform Introduction At Pinterest, we want engineers to leverage AI and have the flexible funding to do so. Builders need budget to develop, test, and iterate on our products, without needi",
+      "tags": [
+        "engineering",
+        "internal",
+        "data",
+        "ai",
+        "reliability",
+        "security",
+        "databases"
+      ]
+    },
     {
       "id": "nubank:https://building.nu.com/nuspot-from-finding-information-to-getting-things-done-with-ai-2/",
       "sourceId": "nubank",
@@ -2501,20 +2518,6 @@
         "infrastructure",
         "reliability",
         "frontend"
-      ]
-    },
-    {
-      "id": "pinterest:https://medium.com/pinterest-engineering/evolving-pinterests-embedding-retrieval-platform-aede4e831e01?source=rss----4c5a5f6279b6---4",
-      "sourceId": "pinterest",
-      "title": "Evolving Pinterest\u2019s Embedding Retrieval Platform",
-      "url": "https://medium.com/pinterest-engineering/evolving-pinterests-embedding-retrieval-platform-aede4e831e01?source=rss----4c5a5f6279b6---4",
-      "publishedAt": "2026-09-11T15:01:03+00:00",
-      "excerpt": "Authors: Bowen Zhou | Staff Software Engineer; Shan Gao | Senior Software Engineer; Jingwen Hu | Software Engineer II; Wenjiang Chu | Staff Software Engineer The Billion-Embedding Challenge At Pinterest, the \u201csignal\u201d is our lifeblood. Wheth",
-      "tags": [
-        "engineering",
-        "internal",
-        "data",
-        "ai"
       ]
     },
     {
