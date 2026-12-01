@@ -1458,9 +1458,25 @@ def save_paper(result: dict, added: str) -> None:
         "algorithms": len(result["algorithms"]),
         "url": result["url"],
         "tags": result.get("tags", []),
+        "topic": result.get("topic", ""),
+        "order": result.get("order", 0),
     }
     papers = sorted(existing.values(), key=lambda p: (p["addedAt"], p["slug"]), reverse=True)
     INDEX.write_text(json.dumps({"papers": papers}, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+
+
+def retag(slug: str, tags: list[str], topic: str, order: int) -> None:
+    """Keep index.json in step with queue.txt for papers that are already digested."""
+    index = load_index()
+    changed = False
+    for p in index["papers"]:
+        if p["slug"] == slug:
+            for k, v in (("tags", tags), ("topic", topic), ("order", order)):
+                if p.get(k) != v:
+                    p[k] = v
+                    changed = True
+    if changed:
+        INDEX.write_text(json.dumps(index, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
 
 def parse_queue() -> list[dict]:
@@ -1468,12 +1484,17 @@ def parse_queue() -> list[dict]:
     items = []
     if not QUEUE.exists():
         return items
+    topic = ""
     for raw in QUEUE.read_text(encoding="utf-8").splitlines():
+        heading = re.match(r"^\s*\[(.+?)\]\s*$", raw)
+        if heading:  # "[Distributed systems]" starts a topic group
+            topic = heading.group(1).strip()
+            continue
         line = raw.split("#", 1)[0].strip()
         if not line:
             continue
         parts = line.split()
-        item = {"source": parts[0]}
+        item = {"source": parts[0], "topic": topic, "order": len(items) + 1}
         for p in parts[1:]:
             if "=" in p:
                 k, v = p.split("=", 1)
@@ -1482,12 +1503,25 @@ def parse_queue() -> list[dict]:
     return items
 
 
-def run_one(source: str, slug: str | None, url: str | None, tags: list[str], added: str, force: bool) -> bool:
+_last_arxiv = 0.0
+
+
+def run_one(source: str, slug: str | None, url: str | None, tags: list[str], added: str, force: bool,
+            topic: str = "", order: int = 0) -> bool:
+    global _last_arxiv
     m = ARXIV_ID.search(source.strip())
-    guess = slug or (slugify(m.group(1)) if m and not Path(source).exists() else None)
+    is_arxiv = bool(m) and not Path(source).exists()
+    guess = slug or (slugify(m.group(1)) if is_arxiv else None)
     if guess and not force and (PAPERS_DIR / guess / "paper.json").exists():
+        retag(guess, tags, topic, order)
         print(f"skip {source} (already digested as {guess})")
         return True
+    if is_arxiv:  # arXiv asks for a few seconds between automated requests
+        import time
+        wait = 3.5 - (time.monotonic() - _last_arxiv)
+        if wait > 0:
+            time.sleep(wait)
+        _last_arxiv = time.monotonic()
     print(f"digest {source}")
     pdf, meta = resolve(source)
     if slug:
@@ -1498,6 +1532,8 @@ def run_one(source: str, slug: str | None, url: str | None, tags: list[str], add
     tmp = PAPERS_DIR / ".work"
     result = digest(pdf, meta, tmp)
     result["tags"] = tags
+    result["topic"] = topic
+    result["order"] = order
     final = PAPERS_DIR / result["slug"]
     final.mkdir(parents=True, exist_ok=True)
     for old in final.iterdir():
@@ -1532,7 +1568,8 @@ def main() -> int:
         for item in parse_queue():
             try:
                 run_one(item["source"], item.get("slug"), item.get("url"),
-                        [t for t in item.get("tags", "").split(",") if t], item.get("added", today), args.force)
+                        [t for t in item.get("tags", "").split(",") if t], item.get("added", today), args.force,
+                        item.get("topic", ""), item["order"])
             except Exception as err:
                 ok = False
                 print(f"  failed: {item['source']}: {err}", file=sys.stderr)
