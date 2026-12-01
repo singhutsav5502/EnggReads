@@ -1,0 +1,445 @@
+{
+  "digestVersion": 1,
+  "slug": "bitcoin",
+  "title": "Bitcoin: A Peer-to-Peer Electronic Cash System",
+  "authors": [
+    "Satoshi Nakamoto"
+  ],
+  "published": "",
+  "categories": [],
+  "url": "https://github.com/papers-we-love/papers-we-love/blob/main/digital_currency/bitcoin.pdf",
+  "pdf": "https://raw.githubusercontent.com/papers-we-love/papers-we-love/main/digital_currency/bitcoin.pdf",
+  "arxiv": "",
+  "pages": 9,
+  "readingMinutes": 13,
+  "abstract": "A purely peer-to-peer version of electronic cash would allow online payments to be sent directly from one party to another without going through a financial institution. Digital signatures provide part of the solution, but the main benefits are lost if a trusted third party is still required to prevent double-spending. We propose a solution to the double-spending problem using a peer-to-peer network. The network timestamps transactions by hashing them into an ongoing chain of hash-based proof-of-work, forming a record that cannot be changed without redoing the proof-of-work. The longest chain not only serves as proof of the sequence of events witnessed, but proof that it came from the largest pool of CPU power. As long as a majority of CPU power is controlled by nodes that are not cooperating to attack the network, they'll generate the longest chain and outpace attackers. The network itself requires minimal structure. Messages are broadcast on a best effort basis, and nodes can leave and rejoin the network at will, accepting the longest proof-of-work chain as proof of what happened while they were gone.",
+  "tldr": [
+    "A purely peer-to-peer version of electronic cash would allow online payments to be sent directly from one party to another without going through a financial institution.",
+    "We propose a solution to the double-spending problem using a peer-to-peer network."
+  ],
+  "problem": [
+    "Digital signatures provide part of the solution, but the main benefits are lost if a trusted third party is still required to prevent double-spending."
+  ],
+  "coreIdea": [
+    "In this paper, we propose a solution to the double-spending problem using a peer-to-peer distributed timestamp server to generate computational proof of the chronological order of transactions.",
+    "The solution we propose begins with a timestamp server.",
+    "For our timestamp network, we implement the proof-of-work by incrementing a nonce in the block until a value is found that gives the block's hash the required zero bits.",
+    "To solve this, we proposed a peer-to-peer network using proof-of-work to record a public history of transactions that quickly becomes computationally impractical for an attacker to change if honest nodes control a majority of CPU power."
+  ],
+  "contributions": [],
+  "howItWorks": [
+    {
+      "section": "Transactions",
+      "number": "2",
+      "text": "After each transaction, the coin must be returned to the mint to issue a new coin, and only coins issued directly from the mint are trusted not to be double-spent."
+    },
+    {
+      "section": "Timestamp Server",
+      "number": "3",
+      "text": "Each timestamp includes the previous timestamp in its hash, forming a chain, with each additional timestamp reinforcing the ones before it."
+    },
+    {
+      "section": "Proof-of-Work",
+      "number": "4",
+      "text": "The proof-of-work involves scanning for a value that when hashed, such as with SHA-256, the hash begins with a number of zero bits."
+    },
+    {
+      "section": "Network",
+      "number": "5",
+      "text": "If two nodes broadcast different versions of the next block simultaneously, some nodes may receive one or the other first."
+    },
+    {
+      "section": "Incentive",
+      "number": "6",
+      "text": "By convention, the first transaction in a block is a special transaction that starts a new coin owned by the creator of the block."
+    },
+    {
+      "section": "Reclaiming Disk Space",
+      "number": "7",
+      "text": "If we suppose blocks are generated every 10 minutes, 80 bytes * 6 * 24 * 365 = 4.2MB per year."
+    },
+    {
+      "section": "Simplified Payment Verification",
+      "number": "8",
+      "text": "Businesses that receive frequent payments will probably still want to run their own nodes for more independent security and quicker verification."
+    },
+    {
+      "section": "Combining and Splitting Value",
+      "number": "9",
+      "text": "Although it would be possible to handle coins individually, it would be unwieldy to make a separate transaction for every cent in a transfer."
+    },
+    {
+      "section": "Privacy",
+      "number": "10",
+      "text": "As an additional firewall, a new key pair should be used for each transaction to keep them from being linked to a common owner."
+    },
+    {
+      "section": "Calculations",
+      "number": "11",
+      "text": "The receiver generates a new key pair and gives the public key to the sender shortly before signing."
+    }
+  ],
+  "methodMap": "map.svg",
+  "methodSteps": [
+    {
+      "title": "Transactions",
+      "number": "2",
+      "subsections": []
+    },
+    {
+      "title": "Timestamp Server",
+      "number": "3",
+      "subsections": []
+    },
+    {
+      "title": "Proof-of-Work",
+      "number": "4",
+      "subsections": []
+    },
+    {
+      "title": "Network",
+      "number": "5",
+      "subsections": []
+    },
+    {
+      "title": "Incentive",
+      "number": "6",
+      "subsections": []
+    },
+    {
+      "title": "Reclaiming Disk Space",
+      "number": "7",
+      "subsections": []
+    },
+    {
+      "title": "Simplified Payment Verification",
+      "number": "8",
+      "subsections": []
+    },
+    {
+      "title": "Combining and Splitting Value",
+      "number": "9",
+      "subsections": []
+    },
+    {
+      "title": "Privacy",
+      "number": "10",
+      "subsections": []
+    }
+  ],
+  "algorithms": [
+    {
+      "name": "Listing 1",
+      "caption": "Code in §11. Calculations",
+      "page": 7,
+      "lines": [
+        {
+          "indent": 0,
+          "text": "#include <math.h>"
+        },
+        {
+          "indent": 0,
+          "text": "double AttackerSuccessProbability(double q, int z)"
+        },
+        {
+          "indent": 0,
+          "text": "{"
+        },
+        {
+          "indent": 0,
+          "text": "double p = 1.0 - q;"
+        },
+        {
+          "indent": 0,
+          "text": "double lambda = z * (q / p);"
+        },
+        {
+          "indent": 0,
+          "text": "double sum = 1.0;"
+        },
+        {
+          "indent": 0,
+          "text": "int i, k;"
+        },
+        {
+          "indent": 0,
+          "text": "for(k = 0; k <= z; k++)"
+        },
+        {
+          "indent": 0,
+          "text": "{"
+        },
+        {
+          "indent": 0,
+          "text": "double poisson = exp(-lambda);"
+        },
+        {
+          "indent": 0,
+          "text": "for(i = 1; i <= k; i++)"
+        },
+        {
+          "indent": 0,
+          "text": "poisson *= lambda / i;"
+        },
+        {
+          "indent": 0,
+          "text": "sum -= poisson * (1 - pow(q / p, z - k));"
+        },
+        {
+          "indent": 0,
+          "text": "}"
+        },
+        {
+          "indent": 0,
+          "text": "return sum;"
+        },
+        {
+          "indent": 0,
+          "text": "}"
+        }
+      ],
+      "diagram": "algo-1.svg",
+      "loops": 2,
+      "branches": 0
+    }
+  ],
+  "benefits": [],
+  "limitations": [
+    "They do not need to be identified, since messages are not routed to any particular place and only need to be delivered on a best effort basis."
+  ],
+  "keyTerms": [],
+  "figures": [
+    {
+      "kind": "diagram",
+      "number": "d1",
+      "label": "Diagram 1",
+      "caption": "Uncaptioned diagram in §2. Transactions",
+      "type": "diagram",
+      "page": 2,
+      "image": "fig-d1.png",
+      "width": 625,
+      "height": 369,
+      "labels": [
+        "Transaction",
+        "Owner",
+        "1's",
+        "Public",
+        "Key",
+        "0's",
+        "Signature",
+        "Hash",
+        "2's",
+        "Verify",
+        "3's",
+        "Private",
+        "Sign"
+      ],
+      "mentions": []
+    },
+    {
+      "kind": "diagram",
+      "number": "d2",
+      "label": "Diagram 2",
+      "caption": "Uncaptioned diagram in §3. Timestamp Server",
+      "type": "diagram",
+      "page": 2,
+      "image": "fig-d2.png",
+      "width": 569,
+      "height": 156,
+      "labels": [
+        "Block",
+        "Item",
+        "Hash"
+      ],
+      "mentions": []
+    },
+    {
+      "kind": "diagram",
+      "number": "d3",
+      "label": "Diagram 3",
+      "caption": "Uncaptioned diagram in §7. Reclaiming Disk Space",
+      "type": "diagram",
+      "page": 4,
+      "image": "fig-d3.png",
+      "width": 346,
+      "height": 371,
+      "labels": [
+        "Block",
+        "Header",
+        "Hash",
+        "Prev",
+        "Nonce",
+        "Hash01",
+        "Hash0",
+        "Hash1",
+        "Hash2",
+        "Hash3",
+        "Hash23",
+        "Root",
+        "Tx0",
+        "Tx1",
+        "Tx2",
+        "Tx3"
+      ],
+      "mentions": []
+    },
+    {
+      "kind": "diagram",
+      "number": "d4",
+      "label": "Diagram 4",
+      "caption": "Uncaptioned diagram in §7. Reclaiming Disk Space",
+      "type": "diagram",
+      "page": 4,
+      "image": "fig-d4.png",
+      "width": 343,
+      "height": 371,
+      "labels": [
+        "Block",
+        "Hash01",
+        "Hash2",
+        "Tx3",
+        "Hash23",
+        "Header",
+        "Hash",
+        "Root",
+        "Prev",
+        "Nonce",
+        "Hash3"
+      ],
+      "mentions": []
+    },
+    {
+      "kind": "diagram",
+      "number": "d5",
+      "label": "Diagram 5",
+      "caption": "Uncaptioned diagram in §8. Simplified Payment Verification",
+      "type": "diagram",
+      "page": 5,
+      "image": "fig-d5.png",
+      "width": 893,
+      "height": 389,
+      "labels": [
+        "Hash01",
+        "Hash2",
+        "Hash3",
+        "Hash23",
+        "Block",
+        "Header",
+        "Merkle",
+        "Root",
+        "Prev",
+        "Hash",
+        "Nonce",
+        "Branch",
+        "for",
+        "Tx3",
+        "Longest",
+        "Proof-of-Work",
+        "Chain"
+      ],
+      "mentions": []
+    },
+    {
+      "kind": "diagram",
+      "number": "d6",
+      "label": "Diagram 6",
+      "caption": "Uncaptioned diagram in §9. Combining and Splitting Value",
+      "type": "diagram",
+      "page": 5,
+      "image": "fig-d6.png",
+      "width": 282,
+      "height": 176,
+      "labels": [
+        "Transaction",
+        "In",
+        "Out"
+      ],
+      "mentions": []
+    }
+  ],
+  "outline": [
+    {
+      "title": "Abstract",
+      "number": "",
+      "level": 1,
+      "role": "abstract"
+    },
+    {
+      "title": "Introduction",
+      "number": "1",
+      "level": 1,
+      "role": "intro"
+    },
+    {
+      "title": "Transactions",
+      "number": "2",
+      "level": 1,
+      "role": "method"
+    },
+    {
+      "title": "Timestamp Server",
+      "number": "3",
+      "level": 1,
+      "role": "method"
+    },
+    {
+      "title": "Proof-of-Work",
+      "number": "4",
+      "level": 1,
+      "role": "method"
+    },
+    {
+      "title": "Network",
+      "number": "5",
+      "level": 1,
+      "role": "method"
+    },
+    {
+      "title": "Incentive",
+      "number": "6",
+      "level": 1,
+      "role": "method"
+    },
+    {
+      "title": "Reclaiming Disk Space",
+      "number": "7",
+      "level": 1,
+      "role": "method"
+    },
+    {
+      "title": "Simplified Payment Verification",
+      "number": "8",
+      "level": 1,
+      "role": "method"
+    },
+    {
+      "title": "Combining and Splitting Value",
+      "number": "9",
+      "level": 1,
+      "role": "method"
+    },
+    {
+      "title": "Privacy",
+      "number": "10",
+      "level": 1,
+      "role": "method"
+    },
+    {
+      "title": "Calculations",
+      "number": "11",
+      "level": 1,
+      "role": "method"
+    },
+    {
+      "title": "Conclusion",
+      "number": "12",
+      "level": 1,
+      "role": "conclusion"
+    }
+  ],
+  "tags": [
+    "distributed-systems",
+    "security"
+  ],
+  "addedAt": "2026-12-02"
+}

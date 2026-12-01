@@ -1,10 +1,45 @@
 # EnggReads
 
-A quiet, mobile-first reading list of company **internal engineering** blogs — how teams actually build, operate, and scale systems (infra, SRE, platform, data pipelines, architecture, incident writeups). Not product marketing, not research-news, not “what’s new in our product.”
+A quiet, mobile-first reading list of company **internal engineering** blogs — how teams actually build, operate, and scale systems (infra, SRE, platform, data pipelines, architecture, incident writeups) — plus **research papers, digested**.
 
-Posts stay on each company’s site. EnggReads indexes public RSS/Atom feeds.
+Posts stay on each company's site. EnggReads indexes public RSS/Atom feeds.
 
-Live site (after Pages is enabled): [https://singhutsav5502.github.io/EnggReads/](https://singhutsav5502.github.io/EnggReads/)
+Live at **[utsv.work/reads](https://utsv.work/reads/)**. The old `singhutsav5502.github.io/EnggReads/` URL redirects there.
+
+## Paper digests
+
+`scripts/papers/digest.py` reads a paper and writes a structured digest — **deterministically, with no LLM**. Every sentence in a digest is quoted from the paper and picked by fixed scoring rules, so nothing is invented, and the same PDF always produces byte-identical output.
+
+For each paper it extracts:
+
+- **TL;DR, problem, core idea, stated contributions** — sentences scored by cue phrases ("we propose", "the key idea", "however, existing…") and where they sit (abstract, intro, method).
+- **How it works** — the method sections as a pipeline diagram (`map.svg`) plus the key sentence from each section.
+- **Algorithms** — `Algorithm N` blocks, monospaced listings, and pseudocode typeset inside figures, with indentation recovered from the layout. Each gets a generated structure diagram (`algo-N.svg`): loops and branches as nested frames.
+- **Benefits and limitations** — claims about what the design buys, and admitted costs, assumptions, and future work.
+- **Key terms** — abbreviations the paper defines ("Service Level Agreement (SLA)").
+- **Figures and tables** — cropped from the PDF (`fig-*.png`) using the caption, drawn frames, and column layout, then paired with every sentence that refers to them and the labels drawn inside them. Large uncaptioned diagrams are picked up too.
+
+### Add a paper
+
+Add a line to `data/papers/queue.txt` and push — the workflow digests anything new:
+
+```text
+1706.03762 tags=ml,transformers
+https://arxiv.org/abs/2305.13245 tags=ml
+https://example.com/paper.pdf slug=my-paper url=https://example.com/paper
+```
+
+Or run it locally:
+
+```bash
+pip install -r scripts/papers/requirements.txt
+python scripts/papers/digest.py 1706.03762            # arXiv id or URL
+python scripts/papers/digest.py paper.pdf --slug dynamo --url https://...
+python scripts/papers/digest.py --queue               # everything in queue.txt
+python scripts/papers/digest.py --queue --force       # re-digest after changing the rules
+```
+
+Output lands in `data/papers/<slug>/` and `data/papers/index.json`. `pymupdf` is pinned so digests stay byte-identical across machines.
 
 ## Local preview
 
@@ -15,13 +50,11 @@ python -m http.server 8080
 
 Open [http://localhost:8080](http://localhost:8080).
 
-## GitHub Pages
+## Deploy
 
-This repo deploys with GitHub Actions (`Fetch and deploy`):
+utsv.work is built from the [`thoughts`](https://github.com/singhutsav5502/thoughts) repo. Its deploy checks this repo out and copies the site into `/reads/` (`thoughts/scripts/stage-enggreads.sh`), and rebuilds every six hours.
 
-1. **Settings → Pages → Source:** GitHub Actions
-2. Push to `main`, or run **Actions → Fetch and deploy → Run workflow**
-3. The workflow refreshes feeds about every six hours and publishes the site
+This repo's `Fetch and deploy` workflow refreshes feeds every six hours, digests queued papers, commits the data, and publishes a redirect at the old github.io URL. To push changes to utsv.work immediately instead of on the next scheduled build, add a `THOUGHTS_DISPATCH_TOKEN` secret: a fine-grained token with *Contents: read and write* on `thoughts`.
 
 ## Add a blog
 

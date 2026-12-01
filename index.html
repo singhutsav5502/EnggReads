@@ -2,89 +2,119 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta
-      name="viewport"
-      content="width=device-width, initial-scale=1, viewport-fit=cover"
-    />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta
       name="description"
-      content="Internal engineering blogs — how teams actually build, operate, and scale systems."
+      content="EnggReads — internal engineering blogs and research papers, digested. How teams actually build, operate, and scale systems."
     />
-    <meta name="theme-color" content="#f6f3ee" />
-    <meta name="color-scheme" content="light dark" />
-    <meta name="apple-mobile-web-app-capable" content="yes" />
-    <meta
-      name="apple-mobile-web-app-status-bar-style"
-      content="black-translucent"
-    />
-    <title>EnggReads</title>
+    <meta name="theme-color" content="#0a7c8c" />
+    <meta name="color-scheme" content="light" />
+    <title>Reads · Utsav Singh</title>
+    <link rel="canonical" href="https://utsv.work/reads/" />
     <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
     <link rel="manifest" href="./manifest.json" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=IBM+Plex+Mono&family=IBM+Plex+Sans:wght@400;600&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="./styles.css" />
   </head>
   <body>
-    <a class="skip" href="#feed">Skip to reading</a>
+    <a class="skip" href="#main">Skip to reading</a>
 
-    <header class="top">
-      <div class="brand">
-        <p class="logo">EnggReads</p>
-        <p class="status" id="status">Internal engineering blogs</p>
-      </div>
-      <button
-        class="ghost"
-        id="theme-btn"
-        type="button"
-        aria-label="Switch theme"
-      >
-        Theme
-      </button>
+    <header class="site">
+      <nav aria-label="Primary">
+        <a class="brand" href="https://utsv.work/">Utsav Singh</a>
+        <a class="navlink" href="https://utsv.work/blog/">Writing</a>
+        <a class="navlink active" href="./" aria-current="page">Reads</a>
+        <div class="icons">
+          <a href="https://github.com/singhutsav5502" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+            <svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.012 8.012 0 0 0 16 8c0-4.42-3.58-8-8-8z"></path></svg>
+          </a>
+          <a href="https://www.linkedin.com/in/utsav-work/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+            <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path fill="currentColor" d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"></path></svg>
+          </a>
+          <a href="https://twitter.com/uts5501" target="_blank" rel="noopener noreferrer" aria-label="X">
+            <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"></path></svg>
+          </a>
+        </div>
+      </nav>
     </header>
 
-    <p class="lede">
-      How teams actually build, operate, and scale systems internally — infra,
-      SRE, platform, data pipelines, architecture, and incident writeups. Not
-      product news.
-    </p>
+    <main id="main" tabindex="-1">
+      <section class="intro rise" id="intro">
+        <p class="eyebrow">EnggReads</p>
+        <h1>Reads</h1>
+        <p class="lede">
+          How teams actually build, operate, and scale systems — internal engineering blogs, plus research papers
+          taken apart into their core logic, algorithms, and diagrams.
+        </p>
+        <p class="status" id="status">Loading…</p>
+      </section>
 
-    <div class="controls">
-      <label class="search">
-        <span class="sr-only">Search posts</span>
-        <input
-          id="q"
-          type="search"
-          placeholder="Search"
-          autocomplete="off"
-          enterkeyhint="search"
-        />
-      </label>
-      <button class="ghost" id="sources-btn" type="button">Sources</button>
-    </div>
+      <div class="tabs rise rise-delay-1" role="tablist" aria-label="Sections" id="tabs">
+        <a role="tab" href="#blogs" id="tab-blogs" aria-selected="true">Blogs</a>
+        <a role="tab" href="#papers" id="tab-papers" aria-selected="false">Papers</a>
+      </div>
 
-    <nav class="filters" id="filters" aria-label="Genres"></nav>
-    <p class="count" id="count">Loading…</p>
+      <!-- Blogs -->
+      <section id="view-blogs" class="view" aria-labelledby="tab-blogs">
+        <div class="controls">
+          <label class="search">
+            <span class="sr-only">Search posts</span>
+            <input id="q" type="search" placeholder="Search posts" autocomplete="off" enterkeyhint="search" />
+          </label>
+          <button class="btn btn-ghost small" id="sources-btn" type="button">Sources</button>
+        </div>
+        <nav class="filters" id="filters" aria-label="Genres"></nav>
+        <p class="count meta" id="count">Loading…</p>
+        <div class="split">
+          <aside class="rail" aria-label="Companies">
+            <p class="meta rail-label">Sources</p>
+            <ul id="company-list"></ul>
+          </aside>
+          <div id="feed" class="feed"></div>
+        </div>
+      </section>
 
-    <div class="page">
-      <aside class="rail" aria-label="Companies">
-        <p class="rail-label">Sources</p>
-        <ul id="company-list"></ul>
-      </aside>
-      <main id="feed" tabindex="-1"></main>
-    </div>
+      <!-- Papers -->
+      <section id="view-papers" class="view" hidden aria-labelledby="tab-papers">
+        <p class="note">
+          Every digest is <strong>extracted, not generated</strong>: sentences are quoted from the paper and chosen by
+          fixed rules, figures are cropped from the PDF, and the diagrams are built from the paper's own structure. The
+          same paper always gives the same digest.
+        </p>
+        <div class="controls">
+          <label class="search">
+            <span class="sr-only">Search papers</span>
+            <input id="pq" type="search" placeholder="Search papers" autocomplete="off" enterkeyhint="search" />
+          </label>
+        </div>
+        <p class="count meta" id="pcount"></p>
+        <div id="paper-list" class="feed papers"></div>
+      </section>
 
-    <footer class="foot">
-      Internal engineering blogs only. Original posts stay on each company’s site.
+      <!-- One paper -->
+      <article id="view-paper" class="view paper" hidden></article>
+    </main>
+
+    <footer class="site">
+      <div class="inner">
+        <p>Original posts stay on each company's site. Papers link to their source.</p>
+        <div class="links">
+          <a href="https://github.com/singhutsav5502/EnggReads" target="_blank" rel="noopener noreferrer">Source</a>
+          <a href="https://utsv.work/blog/">Writing</a>
+          <a href="https://utsv.work/">utsv.work</a>
+        </div>
+      </div>
     </footer>
 
     <dialog class="sheet" id="sources-sheet">
       <form method="dialog" class="sheet-head">
         <p>Sources</p>
-        <button class="ghost" value="close" aria-label="Close">Close</button>
+        <button class="btn btn-ghost small" value="close" aria-label="Close">Close</button>
       </form>
       <ul id="sheet-list"></ul>
     </dialog>

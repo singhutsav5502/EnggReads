@@ -1,0 +1,812 @@
+{
+  "digestVersion": 1,
+  "slug": "paxos-made-moderately-complex",
+  "title": "Paxos Made Moderately Complex",
+  "authors": [
+    "Robbert van Renesse"
+  ],
+  "published": "",
+  "categories": [],
+  "url": "https://github.com/papers-we-love/papers-we-love/blob/main/distributed_systems/paxos-made-moderately-complex.pdf",
+  "pdf": "https://raw.githubusercontent.com/papers-we-love/papers-we-love/main/distributed_systems/paxos-made-moderately-complex.pdf",
+  "arxiv": "",
+  "pages": 15,
+  "readingMinutes": 36,
+  "abstract": "For anybody who has ever tried to implement it, Paxos is by no means a simple protocol, even though it is based on relatively simple invariants. This paper provides imperative pseudo-code for the full Paxos (or Multi-Paxos) protocol without shying away from discussing various implementation details. The initial description avoids optimizations that complicate comprehension. Next we discuss liveness, and list various optimizations that make the protocol practical.",
+  "tldr": [
+    "For anybody who has ever tried to implement it, Paxos is by no means a simple protocol, even though it is based on relatively simple invariants.",
+    "This paper provides imperative pseudo-code for the full Paxos (or Multi-Paxos) protocol without shying away from discussing various implementation details."
+  ],
+  "problem": [],
+  "coreIdea": [
+    "In this paper we presented Paxos as a collection of five kinds of processes, each with a simple operational specification."
+  ],
+  "contributions": [],
+  "howItWorks": [
+    {
+      "section": "How and Why Paxos Works",
+      "number": "2",
+      "text": "When this message arrives, the leader becomes active and spawns commanders for each of the slots for which it has a proposal, but must select proposals that satisfy Invariant C2."
+    },
+    {
+      "section": "When Paxos Works",
+      "number": "3",
+      "text": "If a ballot gets preempted, the next ballot uses a timeout that is multiplied by some factor larger than one."
+    },
+    {
+      "section": "Paxos Made Pragmatic",
+      "number": "4",
+      "text": "We have described a simple version of the Paxos protocol with the intention to make it understandable, but the described protocol is not practical."
+    },
+    {
+      "section": "State Reduction",
+      "number": "4.1",
+      "text": "Finally, note that the leader maintains proposals for all slots and starts new commanders upon turning active for each slot for which it has a proposal, even if those slots already have been decided."
+    },
+    {
+      "section": "Garbage Collection",
+      "number": "4.2",
+      "text": "When all replicas have learned that some slot has been decided, then there is no longer a good reason for an acceptor to maintain the corresponding pvalues in its accepted set."
+    },
+    {
+      "section": "Co-location",
+      "number": "4.3",
+      "text": "That is, each machine that runs a replica also runs a leader."
+    },
+    {
+      "section": "Read-only Commands",
+      "number": "4.4",
+      "text": "One simple optimization is for a leader to send a chosen readonly command to only a single replica instead of to all replicas. 4 After all, the state of none of the replicas needs to change, but one of the replicas has to"
+    }
+  ],
+  "methodMap": "map.svg",
+  "methodSteps": [
+    {
+      "title": "How and Why Paxos Works",
+      "number": "2",
+      "subsections": []
+    },
+    {
+      "title": "When Paxos Works",
+      "number": "3",
+      "subsections": []
+    },
+    {
+      "title": "Paxos Made Pragmatic",
+      "number": "4",
+      "subsections": [
+        "State Reduction",
+        "Garbage Collection",
+        "Co-location",
+        "Read-only Commands"
+      ]
+    }
+  ],
+  "algorithms": [
+    {
+      "name": "Figure 1",
+      "caption": "Pseudo code for a replica.",
+      "page": 2,
+      "lines": [
+        {
+          "indent": 0,
+          "text": "process Replica(leaders, initial state)"
+        },
+        {
+          "indent": 1,
+          "text": "var state:= initial state, slot num:= 1;"
+        },
+        {
+          "indent": 1,
+          "text": "var proposals:= ∅, decisions:= ∅;"
+        },
+        {
+          "indent": 1,
+          "text": "function propose(p)"
+        },
+        {
+          "indent": 3,
+          "text": "if ̸ ∃ s: ⟨s, p⟩∈ decisions then"
+        },
+        {
+          "indent": 4,
+          "text": "s ′:= min {s | s ∈ N + ∧̸"
+        },
+        {
+          "indent": 7,
+          "text": "∃ p ′: ⟨s, p ′⟩∈ proposals ∪ decisions};"
+        },
+        {
+          "indent": 4,
+          "text": "proposals:= proposals ∪{⟨s ′, p⟩};"
+        },
+        {
+          "indent": 4,
+          "text": "∀ λ ∈ leaders: send(λ, ⟨propose, s ′, p⟩);"
+        },
+        {
+          "indent": 3,
+          "text": "end if"
+        },
+        {
+          "indent": 1,
+          "text": "end function"
+        },
+        {
+          "indent": 1,
+          "text": "function perform(⟨κ, cid, op⟩)"
+        },
+        {
+          "indent": 3,
+          "text": "if ∃ s: s < slot num ∧"
+        },
+        {
+          "indent": 8,
+          "text": "⟨s, ⟨κ, cid, op⟩⟩∈ decisions then"
+        },
+        {
+          "indent": 4,
+          "text": "slot num:= slot num + 1;"
+        },
+        {
+          "indent": 3,
+          "text": "else"
+        },
+        {
+          "indent": 4,
+          "text": "⟨next, result⟩:= op(state);"
+        },
+        {
+          "indent": 4,
+          "text": "atomic"
+        },
+        {
+          "indent": 5,
+          "text": "state:= next;"
+        },
+        {
+          "indent": 5,
+          "text": "slot num:= slot num + 1;"
+        },
+        {
+          "indent": 4,
+          "text": "end atomic"
+        },
+        {
+          "indent": 4,
+          "text": "send(κ, ⟨response, cid, result⟩);"
+        },
+        {
+          "indent": 3,
+          "text": "end if"
+        },
+        {
+          "indent": 1,
+          "text": "end function"
+        },
+        {
+          "indent": 1,
+          "text": "for ever"
+        },
+        {
+          "indent": 3,
+          "text": "switch receive()"
+        },
+        {
+          "indent": 4,
+          "text": "case ⟨request, p⟩:"
+        },
+        {
+          "indent": 5,
+          "text": "propose(p);"
+        },
+        {
+          "indent": 4,
+          "text": "case ⟨decision, s, p⟩:"
+        },
+        {
+          "indent": 5,
+          "text": "decisions:= decisions ∪{⟨s, p⟩};"
+        },
+        {
+          "indent": 5,
+          "text": "while ∃ p ′: ⟨slot num, p ′⟩∈ decisions do"
+        },
+        {
+          "indent": 6,
+          "text": "if ∃ p ′′: ⟨slot num, p ′′⟩∈ proposals ∧"
+        },
+        {
+          "indent": 8,
+          "text": "p ′′ ̸ = p ′ then"
+        },
+        {
+          "indent": 8,
+          "text": "propose(p ′′);"
+        },
+        {
+          "indent": 6,
+          "text": "end if"
+        },
+        {
+          "indent": 6,
+          "text": "perform(p ′);"
+        },
+        {
+          "indent": 5,
+          "text": "end while;"
+        },
+        {
+          "indent": 3,
+          "text": "end switch"
+        },
+        {
+          "indent": 1,
+          "text": "end for"
+        },
+        {
+          "indent": 0,
+          "text": "end process"
+        }
+      ],
+      "diagram": "algo-1.svg",
+      "loops": 2,
+      "branches": 7
+    },
+    {
+      "name": "Figure 2",
+      "caption": "Pseudo code for an acceptor.",
+      "page": 5,
+      "lines": [
+        {
+          "indent": 0,
+          "text": "process Acceptor()"
+        },
+        {
+          "indent": 1,
+          "text": "var ballot num:= ⊥, accepted:= ∅;"
+        },
+        {
+          "indent": 1,
+          "text": "for ever"
+        },
+        {
+          "indent": 2,
+          "text": "switch receive()"
+        },
+        {
+          "indent": 3,
+          "text": "case ⟨p1a, λ, b⟩:"
+        },
+        {
+          "indent": 4,
+          "text": "if b > ballot num then"
+        },
+        {
+          "indent": 5,
+          "text": "ballot num:= b;"
+        },
+        {
+          "indent": 4,
+          "text": "end if;"
+        },
+        {
+          "indent": 4,
+          "text": "send(λ, ⟨p1b, self(), ballot num, accepted⟩);"
+        },
+        {
+          "indent": 3,
+          "text": "end case"
+        },
+        {
+          "indent": 3,
+          "text": "case ⟨p2a, λ, ⟨b, s, p⟩⟩:"
+        },
+        {
+          "indent": 4,
+          "text": "if b ≥ ballot num then"
+        },
+        {
+          "indent": 5,
+          "text": "ballot num:= b;"
+        },
+        {
+          "indent": 5,
+          "text": "accepted:= accepted ∪{⟨b, s, p⟩};"
+        },
+        {
+          "indent": 4,
+          "text": "end if"
+        },
+        {
+          "indent": 4,
+          "text": "send(λ, ⟨p2b, self(), ballot num⟩);"
+        },
+        {
+          "indent": 3,
+          "text": "end case"
+        },
+        {
+          "indent": 2,
+          "text": "end switch"
+        },
+        {
+          "indent": 1,
+          "text": "end for"
+        },
+        {
+          "indent": 0,
+          "text": "end process"
+        }
+      ],
+      "diagram": "algo-2.svg",
+      "loops": 1,
+      "branches": 5
+    },
+    {
+      "name": "Figure 3",
+      "caption": "(a) Pseudo code for a commander. Here λ is the identifier of its leader, acceptors the set of acceptor identifiers, replicas the set of replicas, and ⟨ b, s, p ⟩ the pvalue the commander is responsible for. (b) Pseudo code for a scout. Here λ is the identifier of its leader, acceptors the identifiers of the acceptors, and b the desired ballot number.",
+      "page": 6,
+      "lines": [
+        {
+          "indent": 1,
+          "text": "for ever"
+        },
+        {
+          "indent": 8,
+          "text": "for ever"
+        },
+        {
+          "indent": 2,
+          "text": "switch receive()"
+        },
+        {
+          "indent": 8,
+          "text": "switch receive()"
+        },
+        {
+          "indent": 3,
+          "text": "case ⟨p2b, α, b ′⟩:"
+        },
+        {
+          "indent": 8,
+          "text": "case ⟨p1b, α, b ′, r⟩:"
+        },
+        {
+          "indent": 4,
+          "text": "if b ′ = b then"
+        },
+        {
+          "indent": 8,
+          "text": "if b ′ = b then"
+        },
+        {
+          "indent": 5,
+          "text": "waitfor:= waitfor -{α};"
+        },
+        {
+          "indent": 8,
+          "text": "pvalues:= pvalues ∪ r;"
+        },
+        {
+          "indent": 5,
+          "text": "if | waitfor | < | acceptors | / 2 then"
+        },
+        {
+          "indent": 8,
+          "text": "waitfor:= waitfor -{α};"
+        },
+        {
+          "indent": 6,
+          "text": "∀ ρ ∈ replicas:"
+        },
+        {
+          "indent": 8,
+          "text": "if | waitfor | < | acceptors | / 2 then"
+        },
+        {
+          "indent": 8,
+          "text": "send(ρ, ⟨decision, s, p⟩);"
+        },
+        {
+          "indent": 8,
+          "text": "send(λ, ⟨adopted, b, pvalues⟩);"
+        },
+        {
+          "indent": 6,
+          "text": "exit();"
+        },
+        {
+          "indent": 8,
+          "text": "exit();"
+        },
+        {
+          "indent": 5,
+          "text": "end if;"
+        },
+        {
+          "indent": 8,
+          "text": "end if;"
+        },
+        {
+          "indent": 4,
+          "text": "else"
+        },
+        {
+          "indent": 8,
+          "text": "else"
+        },
+        {
+          "indent": 5,
+          "text": "send(λ, ⟨preempted, b ′⟩);"
+        },
+        {
+          "indent": 8,
+          "text": "send(λ, ⟨preempted, b ′⟩);"
+        },
+        {
+          "indent": 5,
+          "text": "exit();"
+        },
+        {
+          "indent": 8,
+          "text": "exit();"
+        },
+        {
+          "indent": 4,
+          "text": "end if;"
+        },
+        {
+          "indent": 8,
+          "text": "end if;"
+        },
+        {
+          "indent": 3,
+          "text": "end case"
+        },
+        {
+          "indent": 8,
+          "text": "end case"
+        },
+        {
+          "indent": 2,
+          "text": "end switch"
+        },
+        {
+          "indent": 8,
+          "text": "end switch"
+        },
+        {
+          "indent": 1,
+          "text": "end for"
+        },
+        {
+          "indent": 8,
+          "text": "end for"
+        },
+        {
+          "indent": 0,
+          "text": "end process"
+        },
+        {
+          "indent": 8,
+          "text": "end process"
+        },
+        {
+          "indent": 8,
+          "text": "(a) (b)"
+        }
+      ],
+      "diagram": "algo-3.svg",
+      "loops": 2,
+      "branches": 10
+    },
+    {
+      "name": "Figure 4",
+      "caption": "Pseudo code skeleton for a leader. Here acceptors is the set of acceptor identifiers, and replicas the set of replica identifiers.",
+      "page": 8,
+      "lines": [
+        {
+          "indent": 0,
+          "text": "process Leader(acceptors, replicas)"
+        },
+        {
+          "indent": 1,
+          "text": "var ballot num = (0, self()), active = false, proposals = ∅;"
+        },
+        {
+          "indent": 1,
+          "text": "spawn(Scout(self(), acceptors, ballot num));"
+        },
+        {
+          "indent": 1,
+          "text": "for ever"
+        },
+        {
+          "indent": 2,
+          "text": "switch receive()"
+        },
+        {
+          "indent": 3,
+          "text": "case ⟨propose, s, p⟩:"
+        },
+        {
+          "indent": 4,
+          "text": "if ̸ ∃ p ′: ⟨s, p ′⟩∈ proposals then"
+        },
+        {
+          "indent": 5,
+          "text": "proposals:= proposals ∪{⟨s, p⟩};"
+        },
+        {
+          "indent": 5,
+          "text": "if active then"
+        },
+        {
+          "indent": 6,
+          "text": "spawn(Commander(self(), acceptors, replicas, ⟨ballot num, s, p⟩);"
+        },
+        {
+          "indent": 5,
+          "text": "end if"
+        },
+        {
+          "indent": 4,
+          "text": "end if"
+        },
+        {
+          "indent": 3,
+          "text": "end case"
+        },
+        {
+          "indent": 3,
+          "text": "case ⟨adopted, ballot num, pvals⟩:"
+        },
+        {
+          "indent": 4,
+          "text": "proposals:= proposals ⊕ pmax(pvals);"
+        },
+        {
+          "indent": 4,
+          "text": "∀⟨s, p⟩∈ proposals: spawn(Commander(self(), acceptors, replicas, ⟨ballot num, s, p⟩);"
+        },
+        {
+          "indent": 4,
+          "text": "active:= true;"
+        },
+        {
+          "indent": 3,
+          "text": "end case"
+        },
+        {
+          "indent": 3,
+          "text": "case ⟨preempted, ⟨r ′, λ ′⟩⟩:"
+        },
+        {
+          "indent": 4,
+          "text": "if(r ′, λ ′) > ballot num then"
+        },
+        {
+          "indent": 5,
+          "text": "active:= false;"
+        },
+        {
+          "indent": 5,
+          "text": "ballot num:= (r ′ + 1, self());"
+        },
+        {
+          "indent": 5,
+          "text": "spawn(Scout(self(), acceptors, ballot num));"
+        },
+        {
+          "indent": 4,
+          "text": "end if"
+        },
+        {
+          "indent": 3,
+          "text": "end case"
+        },
+        {
+          "indent": 2,
+          "text": "end switch"
+        },
+        {
+          "indent": 1,
+          "text": "end for"
+        },
+        {
+          "indent": 0,
+          "text": "end process"
+        }
+      ],
+      "diagram": "algo-4.svg",
+      "loops": 1,
+      "branches": 7
+    }
+  ],
+  "benefits": [],
+  "limitations": [
+    "We do not need to assume that we know what those bounds are—only that such bounds exist.",
+    "The Paxos protocol does not treat read-only commands any different from other commands, and this leads to more overhead than necessary."
+  ],
+  "keyTerms": [
+    {
+      "term": "SMR",
+      "meaning": "State Machine Replication",
+      "uses": 2
+    }
+  ],
+  "figures": [
+    {
+      "kind": "figure",
+      "number": "1",
+      "label": "Figure 1",
+      "caption": "Pseudo code for a replica.",
+      "type": "pseudocode",
+      "page": 2,
+      "image": "fig-f1.png",
+      "width": 534,
+      "height": 1217,
+      "labels": [],
+      "mentions": [
+        {
+          "section": "How and Why Paxos Works",
+          "text": "Figure 1 shows pseudo-code for a replica."
+        },
+        {
+          "section": "How and Why Paxos Works",
+          "text": "Returning to Figure 1, a replica runs in an infinite loop, receiving requests in messages."
+        }
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "2",
+      "label": "Figure 2",
+      "caption": "Pseudo code for an acceptor.",
+      "type": "pseudocode",
+      "page": 5,
+      "image": "fig-f2.png",
+      "width": 556,
+      "height": 619,
+      "labels": [],
+      "mentions": [
+        {
+          "section": "How and Why Paxos Works",
+          "text": "Figure 2 shows pseudo-code for an acceptor."
+        }
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "3",
+      "label": "Figure 3",
+      "caption": "(a) Pseudo code for a commander. Here λ is the identifier of its leader, acceptors the set of acceptor identifiers, replicas the set of replicas, and ⟨ b, s, p ⟩ the pvalue the commander is responsible for. (b) Pseudo code for a scout. Here λ is the identifier of its leader, acceptors the identifiers of the acceptors, and b the desired ballot number.",
+      "type": "pseudocode",
+      "page": 6,
+      "image": "fig-f3.png",
+      "width": 1065,
+      "height": 592,
+      "labels": [],
+      "mentions": [
+        {
+          "section": "How and Why Paxos Works",
+          "text": "Figure 3(a) shows the pseudo-code for a commander."
+        },
+        {
+          "section": "How and Why Paxos Works",
+          "text": "Figure 3(b) shows the pseudo-code for a scout."
+        }
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "4",
+      "label": "Figure 4",
+      "caption": "Pseudo code skeleton for a leader. Here acceptors is the set of acceptor identifiers, and replicas the set of replica identifiers.",
+      "type": "pseudocode",
+      "page": 8,
+      "image": "fig-f4.png",
+      "width": 1045,
+      "height": 844,
+      "labels": [],
+      "mentions": [
+        {
+          "section": "How and Why Paxos Works",
+          "text": "Figure 4 shows the main code of a leader."
+        }
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "5",
+      "label": "Figure 5",
+      "caption": "The time diagram shows a client, two replicas, a leader (with a scout and a commander), and three acceptors, with time progressing downward. Arrows represent messages. Dashed arrows are messages that end up being ignored. The leader first runs a scout to become active. Later, when a replica proposes a command (in response to a client's request), the leader runs a commander, which notifies the replicas upon learning a decision.",
+      "type": "flow",
+      "page": 10,
+      "image": "fig-f5.png",
+      "width": 870,
+      "height": 709,
+      "labels": [],
+      "mentions": [
+        {
+          "section": "How and Why Paxos Works",
+          "text": "Figure 5 shows an example of a leader spawning a scout to become active, and a client sending a request to a replica, which in turns sends a proposal to an active leader."
+        }
+      ]
+    }
+  ],
+  "outline": [
+    {
+      "title": "Abstract",
+      "number": "",
+      "level": 1,
+      "role": "abstract"
+    },
+    {
+      "title": "Introduction",
+      "number": "1",
+      "level": 1,
+      "role": "intro"
+    },
+    {
+      "title": "How and Why Paxos Works",
+      "number": "2",
+      "level": 1,
+      "role": "method"
+    },
+    {
+      "title": "When Paxos Works",
+      "number": "3",
+      "level": 1,
+      "role": "method"
+    },
+    {
+      "title": "Paxos Made Pragmatic",
+      "number": "4",
+      "level": 1,
+      "role": "method"
+    },
+    {
+      "title": "State Reduction",
+      "number": "4.1",
+      "level": 2,
+      "role": "method"
+    },
+    {
+      "title": "Garbage Collection",
+      "number": "4.2",
+      "level": 2,
+      "role": "method"
+    },
+    {
+      "title": "Co-location",
+      "number": "4.3",
+      "level": 2,
+      "role": "method"
+    },
+    {
+      "title": "Read-only Commands",
+      "number": "4.4",
+      "level": 2,
+      "role": "method"
+    },
+    {
+      "title": "Exercises",
+      "number": "5",
+      "level": 1,
+      "role": "appendix"
+    },
+    {
+      "title": "Conclusion",
+      "number": "6",
+      "level": 1,
+      "role": "conclusion"
+    }
+  ],
+  "tags": [
+    "distributed-systems",
+    "consensus"
+  ],
+  "addedAt": "2026-12-02"
+}

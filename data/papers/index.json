@@ -1,0 +1,82 @@
+{
+  "papers": [
+    {
+      "slug": "paxos-made-moderately-complex",
+      "title": "Paxos Made Moderately Complex",
+      "authors": [
+        "Robbert van Renesse"
+      ],
+      "published": "",
+      "addedAt": "2026-12-02",
+      "tldr": "For anybody who has ever tried to implement it, Paxos is by no means a simple protocol, even though it is based on relatively simple invariants.",
+      "readingMinutes": 36,
+      "figures": 5,
+      "algorithms": 4,
+      "url": "https://github.com/papers-we-love/papers-we-love/blob/main/distributed_systems/paxos-made-moderately-complex.pdf",
+      "tags": [
+        "distributed-systems",
+        "consensus"
+      ]
+    },
+    {
+      "slug": "mapreduce",
+      "title": "MapReduce: Simplified Data Processing on Large Clusters",
+      "authors": [
+        "Jeffrey Dean",
+        "Sanjay Ghemawat"
+      ],
+      "published": "",
+      "addedAt": "2026-12-02",
+      "tldr": "MapReduce is a programming model and an associated implementation for processing and generating large data sets.",
+      "readingMinutes": 34,
+      "figures": 5,
+      "algorithms": 2,
+      "url": "https://github.com/papers-we-love/papers-we-love/blob/main/distributed_systems/mapreduce-simplified-data-processing-on-large-clusters.pdf",
+      "tags": [
+        "distributed-systems",
+        "data"
+      ]
+    },
+    {
+      "slug": "dynamo",
+      "title": "Dynamo: Amazon's Highly Available Key-value Store",
+      "authors": [
+        "Giuseppe DeCandia",
+        "Deniz Hastorun",
+        "Madan Jampani",
+        "Gunavardhan Kakulapati",
+        "Avinash Lakshman",
+        "Alex Pilchin"
+      ],
+      "published": "",
+      "addedAt": "2026-12-02",
+      "tldr": "Reliability at massive scale is one of the biggest challenges we face at Amazon.com, one of the largest e-commerce operations in the world; even the slightest outage has significant financial consequences and impacts customer trust.",
+      "readingMinutes": 60,
+      "figures": 10,
+      "algorithms": 0,
+      "url": "https://github.com/papers-we-love/papers-we-love/blob/main/datastores/dynamo-amazons-highly-available-key-value-store.pdf",
+      "tags": [
+        "distributed-systems",
+        "databases"
+      ]
+    },
+    {
+      "slug": "bitcoin",
+      "title": "Bitcoin: A Peer-to-Peer Electronic Cash System",
+      "authors": [
+        "Satoshi Nakamoto"
+      ],
+      "published": "",
+      "addedAt": "2026-12-02",
+      "tldr": "A purely peer-to-peer version of electronic cash would allow online payments to be sent directly from one party to another without going through a financial institution.",
+      "readingMinutes": 13,
+      "figures": 6,
+      "algorithms": 1,
+      "url": "https://github.com/papers-we-love/papers-we-love/blob/main/digital_currency/bitcoin.pdf",
+      "tags": [
+        "distributed-systems",
+        "security"
+      ]
+    }
+  ]
+}

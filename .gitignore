@@ -4,3 +4,7 @@ node_modules/
 *.log
 .idea/
 .vscode/
+
+# paper digester scratch
+data/papers/.work/
+__pycache__/
