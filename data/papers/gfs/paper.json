@@ -1,10 +1,11 @@
 {
-  "digestVersion": 1,
+  "digestVersion": 2,
   "slug": "gfs",
   "title": "The Google File System",
   "authors": [
     "Sanjay Ghemawat",
-    "Howard Gobioff"
+    "Howard Gobioff",
+    "Shun-Tak Leung"
   ],
   "published": "",
   "categories": [],
@@ -12,7 +13,7 @@
   "pdf": "https://raw.githubusercontent.com/papers-we-love/papers-we-love/main/datastores/the-google-file-system.pdf",
   "arxiv": "",
   "pages": 15,
-  "readingMinutes": 60,
+  "readingMinutes": 59,
   "abstract": "We have designed and implemented the Google File System, a scalable distributed file system for large distributed data-intensive applications. It provides fault tolerance while running on inexpensive commodity hardware, and it delivers high aggregate performance to a large number of clients. While sharing many of the same goals as previous distributed file systems, our design has been driven by observations of our application workloads and technological environment, both current and anticipated, that reflect a marked departure from some earlier file system assumptions. This has led us to reexamine traditional choices and explore radically different design points. The file system has successfully met our storage needs. It is widely deployed within Google as the storage platform for the generation and processing of data used by our service as well as research and development efforts that require large data sets. The largest cluster to date provides hundreds of terabytes of storage across thousands of disks on over a thousand machines, and it is concurrently accessed by hundreds of clients. In this paper, we present file system interface extensions designed to support distributed applications, discuss many aspects of our design, and report measurements from both micro-benchmarks and real world use.",
   "tldr": [
     "We have designed and implemented the Google File System, a scalable distributed file system for large distributed data-intensive applications.",
@@ -37,7 +38,7 @@
     {
       "section": "Architecture",
       "number": "2.3",
-      "text": "A GFS cluster consists of a single master and multiple chunkservers and is accessed by multiple clients , as shown in Figure 1."
+      "text": "A GFS cluster consists of a single master and multiple chunkservers and is accessed by multiple clients, as shown in Figure 1."
     },
     {
       "section": "Single Master",
@@ -134,7 +135,7 @@
   "limitations": [
     "Chunk creation may succeed on some chunkservers but not others, leaving replicas that the master does not know exist.",
     "This agrees with our assumption that the size of the master's memory does not limit the system's capacity in practice.",
-    "Earlier we had some problems with Linux 2.2 kernels due to the cost of fsync() .",
+    "Earlier we had some problems with Linux 2.2 kernels due to the cost of fsync().",
     "We believe that improvements in our networking stack will lift the current limitation on the write throughput seen by an individual client."
   ],
   "keyTerms": [
@@ -176,7 +177,7 @@
       "mentions": [
         {
           "section": "Architecture",
-          "text": "A GFS cluster consists of a single master and multiple chunkservers and is accessed by multiple clients , as shown in Figure 1."
+          "text": "A GFS cluster consists of a single master and multiple chunkservers and is accessed by multiple clients, as shown in Figure 1."
         },
         {
           "section": "Single Master",
@@ -248,31 +249,12 @@
       "number": "3",
       "label": "Figure 3",
       "caption": "Aggregate Throughputs. Top curves show theoretical limits imposed by our network topology. Bottom curves show measured throughputs. They have error bars that show 95% confidence intervals, which are illegible in some cases because of low variance in measurements.",
-      "type": "architecture",
+      "type": "results",
       "page": 12,
       "image": "fig-f3.png",
       "width": 1074,
       "height": 363,
-      "labels": [
-        "Number",
-        "of",
-        "clients",
-        "Read",
-        "rate",
-        "MB/s",
-        "Network",
-        "limit",
-        "Aggregate",
-        "read",
-        "Reads",
-        "Write",
-        "write",
-        "Writes",
-        "Append",
-        "append",
-        "Record",
-        "appends"
-      ],
+      "labels": [],
       "mentions": [
         {
           "section": "Reads",

@@ -1,5 +1,5 @@
 {
-  "digestVersion": 1,
+  "digestVersion": 2,
   "slug": "pagedattention-vllm",
   "title": "Efficient Memory Management for Large Language Model Serving with PagedAttention",
   "authors": [
@@ -22,21 +22,21 @@
   "pdf": "https://arxiv.org/pdf/2309.06180",
   "arxiv": "2309.06180",
   "pages": 16,
-  "readingMinutes": 45,
-  "abstract": "High throughput serving of large language models (LLMs) requires batching sufficiently many requests at a time. However, existing systems struggle because the key-value cache (KV cache) memory for each request is huge and grows and shrinks dynamically. When managed inefficiently, this memory can be significantly wasted by fragmentation and redundant duplication, limiting the batch size. To address this problem, we propose PagedAttention, an attention algorithm inspired by the classical virtual memory and paging techniques in operating systems. On top of it, we build vLLM, an LLM serving system that achieves (1) near-zero waste in KV cache memory and (2) flexible sharing of KV cache within and across requests to further reduce memory usage. Our evaluations show that vLLM improves the throughput of popular LLMs by 2-4 × with the same level of latency compared to the state-of-the-art systems, such as FasterTransformer and Orca. The improvement is more pronounced with longer sequences, larger models, and more complex decoding algorithms. vLLM's source code is publicly available at https://github.com/vllm-project/vllm .",
+  "readingMinutes": 42,
+  "abstract": "High throughput serving of large language models (LLMs) requires batching sufficiently many requests at a time. However, existing systems struggle because the key-value cache (KV cache) memory for each request is huge and grows and shrinks dynamically. When managed inefficiently, this memory can be significantly wasted by fragmentation and redundant duplication, limiting the batch size. To address this problem, we propose PagedAttention, an attention algorithm inspired by the classical virtual memory and paging techniques in operating systems. On top of it, we build vLLM, an LLM serving system that achieves (1) near-zero waste in KV cache memory and (2) flexible sharing of KV cache within and across requests to further reduce memory usage. Our evaluations show that vLLM improves the throughput of popular LLMs by 2-4× with the same level of latency compared to the state-of-the-art systems, such as FasterTransformer and Orca. The improvement is more pronounced with longer sequences, larger models, and more complex decoding algorithms. vLLM's source code is publicly available at https://github.com/vllm-project/vllm.",
   "tldr": [
     "High throughput serving of large language models (LLMs) requires batching sufficiently many requests at a time.",
     "To address this problem, we propose PagedAttention, an attention algorithm inspired by the classical virtual memory and paging techniques in operating systems."
   ],
   "problem": [
     "However, existing systems struggle because the key-value cache (KV cache) memory for each request is huge and grows and shrinks dynamically.",
-    "These characteristics make the existing systems' approach significantly inefficient in two ways: First, the existing systems [ 31 , 60 ] suffer from internal and external memory fragmentation.",
+    "These characteristics make the existing systems' approach significantly inefficient in two ways: First, the existing systems suffer from internal and external memory fragmentation.",
     "Second, the existing systems cannot exploit the opportunities for memory sharing."
   ],
   "coreIdea": [
     "On top of it, we build vLLM, an LLM serving system that achieves (1) near-zero waste in KV cache memory and (2) flexible sharing of KV cache within and across requests to further reduce memory usage.",
-    "To address the above limitations, we propose PagedAttention , an attention algorithm inspired by the operating system's (OS) solution to memory fragmentation and sharing: virtual memory with paging .",
-    "In this work, we develop a new attention algorithm, PagedAttention , and build an LLM serving engine, vLLM , to tackle the challenges outlined in §3.",
+    "To address the above limitations, we propose PagedAttention, an attention algorithm inspired by the operating system's (OS) solution to memory fragmentation and sharing: virtual memory with paging.",
+    "In this work, we develop a new attention algorithm, PagedAttention, and build an LLM serving engine, vLLM, to tackle the challenges outlined in §3.",
     "This paper proposes PagedAttention, a new attention algorithm that allows attention keys and values to be stored in non-contiguous paged memory, and presents vLLM, a high-throughput LLM serving system with efficient memory management enabled by PagedAttention."
   ],
   "contributions": [],
@@ -49,7 +49,7 @@
     {
       "section": "Memory Management in Existing Systems",
       "number": "3.1",
-      "text": "Even with compaction, the pre-allocated chunk space for each request prevents memory sharing specific to decoding algorithms in existing memory management systems."
+      "text": "Since most operators in current deep learning frameworks require tensors to be stored in contiguous memory, previous LLM serving systems also store the KV cache of one request as a contiguous tensor across the different positions."
     },
     {
       "section": "Method",
@@ -59,12 +59,12 @@
     {
       "section": "PagedAttention",
       "number": "4.1",
-      "text": "Specifically, PagedAttention partitions the KV cache of each sequence into KV blocks ."
+      "text": "Specifically, PagedAttention partitions the KV cache of each sequence into KV blocks."
     },
     {
       "section": "KV Cache Manager",
       "number": "4.2",
-      "text": "The KV block manager also maintains block tables —the mapping between logical and physical KV blocks of each request."
+      "text": "The KV block manager also maintains block tables—the mapping between logical and physical KV blocks of each request."
     },
     {
       "section": "Decoding with PagedAttention and vLLM",
@@ -89,7 +89,7 @@
     {
       "section": "Implementation",
       "number": "5",
-      "text": "The frontend extends the OpenAI API [ 34 ] interface, allowing users to customize sampling parameters for each request, such as the maximum sequence length and the beam width k ."
+      "text": "The frontend extends the OpenAI API interface, allowing users to customize sampling parameters for each request, such as the maximum sequence length and the beam width k."
     },
     {
       "section": "Kernel-level Optimization",
@@ -99,7 +99,7 @@
     {
       "section": "Supporting Various Decoding Algorithms",
       "number": "5.2",
-      "text": "It then adds new tokens to these sequences in every iteration with append , and deletes sequences that meet a stopping condition using free ."
+      "text": "It then adds new tokens to these sequences in every iteration with append, and deletes sequences that meet a stopping condition using free."
     }
   ],
   "methodMap": "map.svg",
@@ -132,36 +132,13 @@
       ]
     }
   ],
-  "algorithms": [
-    {
-      "name": "Figure 5",
-      "caption": "Illustration of the PagedAttention algorithm, where the attention key and values vectors are stored as non-contiguous blocks in the memory. block size ( B ). Denote the key block K j = ( k ( j - 1 ) B + 1 , . . . ,k jB ) and value block V j = ( v ( j - 1 ) B + 1 , . . . , v jB ) . The attention computation in Eq. 4 can be transformed into the following blockwise computation:",
-      "page": 5,
-      "lines": [
-        {
-          "indent": 0,
-          "text": "years ago our fathers"
-        },
-        {
-          "indent": 0,
-          "text": "brought forth"
-        },
-        {
-          "indent": 0,
-          "text": "Four score and seven"
-        }
-      ],
-      "diagram": "algo-1.svg",
-      "loops": 0,
-      "branches": 0
-    }
-  ],
+  "algorithms": [],
   "benefits": [
-    "Our evaluations show that vLLM improves the throughput of popular LLMs by 2-4 × with the same level of latency compared to the state-of-the-art systems, such as FasterTransformer and Orca.",
-    "Our evaluations on various models and workloads show that vLLM improves the LLM serving throughput by 2-4 × compared to the state-of-the-art systems [ 31 , 60 ], without affecting the model accuracy at all.",
+    "Our evaluations show that vLLM improves the throughput of popular LLMs by 2-4× with the same level of latency compared to the state-of-the-art systems, such as FasterTransformer and Orca.",
+    "Our evaluations on various models and workloads show that vLLM improves the LLM serving throughput by 2-4× compared to the state-of-the-art systems, without affecting the model accuracy at all.",
     "We show 6.1% - 9.8% memory saving on parallel sampling and 37.6% - 55.2% on beam search.",
     "Despite the overhead, PagedAttention makes vLLM significantly outperform FasterTransformer in end-to-end performance (§6).",
-    "Our experiments show that vLLM achieves 2-4 × throughput improvements over the state-of-the-art systems."
+    "Our experiments show that vLLM achieves 2-4× throughput improvements over the state-of-the-art systems."
   ],
   "limitations": [
     "To understand the tradeoffs between the two methods, we evaluate their end-to-end performance and microbenchmark their overheads, as presented in Fig. 19.",
@@ -185,29 +162,13 @@
       "kind": "figure",
       "number": "1",
       "label": "Figure 1",
-      "caption": "Left: Memory layout when serving an LLM with 13B parameters on NVIDIA A100. The parameters (gray) persist in GPU memory throughout serving. The memory for the KV cache (red) is (de)allocated per serving request. A small amount of memory (yellow) is used ephemerally for activation. Right: vLLM smooths out the rapid growth curve of KV cache memory seen in existing systems [ 31 , 60 ], leading to a notable boost in serving throughput.",
-      "type": "architecture",
+      "caption": "Left: Memory layout when serving an LLM with 13B parameters on NVIDIA A100. The parameters (gray) persist in GPU memory throughout serving. The memory for the KV cache (red) is (de)allocated per serving request. A small amount of memory (yellow) is used ephemerally for activation. Right: vLLM smooths out the rapid growth curve of KV cache memory seen in existing systems [31, 60], leading to a notable boost in serving throughput.",
+      "type": "results",
       "page": 1,
       "image": "fig-f1.png",
       "width": 304,
       "height": 334,
-      "labels": [
-        "Memory",
-        "usage",
-        "GB",
-        "Parameter",
-        "size",
-        "Existing",
-        "systems",
-        "vLLM",
-        "Batch",
-        "requests",
-        "0.4k",
-        "0.8k",
-        "1.2k",
-        "Throughput",
-        "token/s"
-      ],
+      "labels": [],
       "mentions": [
         {
           "section": "Introduction",
@@ -224,28 +185,12 @@
       "number": "2",
       "label": "Figure 2",
       "caption": "Average percentage of memory wastes in different LLM serving systems during the experiment in §6.2.",
-      "type": "architecture",
+      "type": "results",
       "page": 2,
       "image": "fig-f2.png",
       "width": 586,
       "height": 344,
-      "labels": [
-        "Orca",
-        "Max",
-        "Pow2",
-        "Oracle",
-        "vLLM",
-        "KV",
-        "cache",
-        "usage",
-        "Token",
-        "states",
-        "Reservation",
-        "Internal",
-        "frag",
-        "External",
-        "Others"
-      ],
+      "labels": [],
       "mentions": [
         {
           "section": "Introduction",
@@ -367,13 +312,24 @@
       "kind": "figure",
       "number": "5",
       "label": "Figure 5",
-      "caption": "Illustration of the PagedAttention algorithm, where the attention key and values vectors are stored as non-contiguous blocks in the memory. block size ( B ). Denote the key block K j = ( k ( j - 1 ) B + 1 , . . . ,k jB ) and value block V j = ( v ( j - 1 ) B + 1 , . . . , v jB ) . The attention computation in Eq. 4 can be transformed into the following blockwise computation:",
-      "type": "pseudocode",
+      "caption": "Illustration of the PagedAttention algorithm, where the attention key and values vectors are stored as non-contiguous blocks in the memory. block size (B). Denote the key block Kj = (k(j-1)B+1, . . . ,kjB) and value block Vj = (v(j-1)B+1, . . . , vjB). The attention computation in Eq. 4 can be transformed into the following blockwise computation:",
+      "type": "example",
       "page": 5,
       "image": "fig-f5.png",
       "width": 236,
       "height": 200,
-      "labels": [],
+      "labels": [
+        "years",
+        "ago",
+        "our",
+        "fathers",
+        "brought",
+        "forth",
+        "Four",
+        "score",
+        "and",
+        "seven"
+      ],
       "mentions": [
         {
           "section": "PagedAttention",
@@ -424,7 +380,7 @@
       "mentions": [
         {
           "section": "Decoding with PagedAttention and vLLM",
-          "text": "Next, we walk through an example, as in Fig. 6, to demonstrate how vLLM executes PagedAttention and manages the memory during the decoding process of a single input sequence: 1 ○ As in OS's virtual memory, vLLM does not require reserving the memory for the maximum possible generated sequence length initially."
+          "text": "Next, we walk through an example, as in Fig. 6, to demonstrate how vLLM executes PagedAttention and manages the memory during the decoding process of a single input sequence: 1○ As in OS's virtual memory, vLLM does not require reserving the memory for the maximum possible generated sequence length initially."
         }
       ]
     },
@@ -433,12 +389,34 @@
       "number": "7",
       "label": "Figure 7",
       "caption": "Storing the KV cache of two requests at the same time in vLLM.",
-      "type": "results",
+      "type": "diagram",
       "page": 6,
       "image": "fig-f7.png",
       "width": 737,
       "height": 275,
-      "labels": [],
+      "labels": [
+        "Four",
+        "score",
+        "and",
+        "seven",
+        "years",
+        "ago",
+        "our",
+        "fathers",
+        "brought",
+        "Block",
+        "of",
+        "times",
+        "It",
+        "was",
+        "the",
+        "best",
+        "Physical",
+        "KV",
+        "blocks",
+        "Logical",
+        "Request"
+      ],
       "mentions": [
         {
           "section": "Decoding with PagedAttention and vLLM",
@@ -611,7 +589,7 @@
         },
         {
           "section": "Experimental Setup",
-          "text": "As shown in Fig. 11, the ShareGPT dataset has 8.4 × longer input prompts and 5.8 × longer outputs on average than the Alpaca dataset, with higher variance."
+          "text": "As shown in Fig. 11, the ShareGPT dataset has 8.4× longer input prompts and 5.8× longer outputs on average than the Alpaca dataset, with higher variance."
         }
       ]
     },
@@ -678,7 +656,7 @@
       "mentions": [
         {
           "section": "Basic Sampling",
-          "text": "For example, as shown in Fig. 13a, for OPT-13B vLLM processes 2 . 2 × more requests at the same time than Orca (Oracle) and 4 . 3 × more requests than Orca (Max)."
+          "text": "For example, as shown in Fig. 13a, for OPT-13B vLLM processes 2.2× more requests at the same time than Orca (Oracle) and 4.3× more requests than Orca (Max)."
         },
         {
           "section": "Basic Sampling",
@@ -723,12 +701,21 @@
       "number": "15",
       "label": "Figure 15",
       "caption": "Average amount of memory saving from sharing KV blocks, when serving OPT-13B for the Alpaca trace.",
-      "type": "results",
+      "type": "diagram",
       "page": 11,
       "image": "fig-f15.png",
       "width": 558,
       "height": 173,
-      "labels": [],
+      "labels": [
+        "Output",
+        "sequences",
+        "Memory",
+        "saving",
+        "ll",
+        "li",
+        "Beam",
+        "width"
+      ],
       "mentions": [
         {
           "section": "Parallel Sampling and Beam Search",
@@ -764,11 +751,11 @@
       "mentions": [
         {
           "section": "Shared prefix",
-          "text": "As shown in Fig. 16 (a), vLLM achieves 1 . 67 × higher throughput than Orca (Oracle) when the one-shot prefix is shared."
+          "text": "As shown in Fig. 16 (a), vLLM achieves 1.67× higher throughput than Orca (Oracle) when the one-shot prefix is shared."
         },
         {
           "section": "Shared prefix",
-          "text": "Furthermore, when more examples are shared (Fig. 16 (b)), vLLM achieves 3 . 58 × higher throughput than Orca (Oracle)."
+          "text": "Furthermore, when more examples are shared (Fig. 16 (b)), vLLM achieves 3.58× higher throughput than Orca (Oracle)."
         }
       ]
     },
@@ -786,7 +773,7 @@
       "mentions": [
         {
           "section": "Chatbot",
-          "text": "Fig. 17 shows that vLLM can sustain 2 × higher request rates compared to the three Orca baselines."
+          "text": "Fig. 17 shows that vLLM can sustain 2× higher request rates compared to the three Orca baselines."
         }
       ]
     },

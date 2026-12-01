@@ -1,5 +1,5 @@
 {
-  "digestVersion": 1,
+  "digestVersion": 2,
   "slug": "gpipe",
   "title": "GPipe: Efficient Training of Giant Neural Networks using Pipeline Parallelism",
   "authors": [
@@ -23,8 +23,8 @@
   "pdf": "https://arxiv.org/pdf/1811.06965",
   "arxiv": "1811.06965",
   "pages": 11,
-  "readingMinutes": 21,
-  "abstract": "Scaling up deep neural network capacity has been known as an effective approach to improving model quality for several different machine learning tasks. In many cases, increasing model capacity beyond the memory limit of a single accelerator has required developing special algorithms or infrastructure. These solutions are often architecture-specific and do not transfer to other tasks. To address the need for efficient and task-independent model parallelism, we introduce GPipe, a pipeline parallelism library that allows scaling any network that can be expressed as a sequence of layers. By pipelining different sub-sequences of layers on separate accelerators, GPipe provides the flexibility of scaling a variety of different networks to gigantic sizes efficiently. Moreover, GPipe utilizes a novel batchsplitting pipelining algorithm, resulting in almost linear speedup when a model is partitioned across multiple accelerators. We demonstrate the advantages of GPipe by training large-scale neural networks on two different tasks with distinct network architectures: (i) Image Classification : We train a 557-million-parameter AmoebaNet model and attain a top-1 accuracy of 84.4% on ImageNet-2012, (ii) Multilingual Neural Machine Translation : We train a single 6-billion-parameter, 128-layer Transformer model on a corpus spanning over 100 languages and achieve better quality than all bilingual models.",
+  "readingMinutes": 19,
+  "abstract": "Scaling up deep neural network capacity has been known as an effective approach to improving model quality for several different machine learning tasks. In many cases, increasing model capacity beyond the memory limit of a single accelerator has required developing special algorithms or infrastructure. These solutions are often architecture-specific and do not transfer to other tasks. To address the need for efficient and task-independent model parallelism, we introduce GPipe, a pipeline parallelism library that allows scaling any network that can be expressed as a sequence of layers. By pipelining different sub-sequences of layers on separate accelerators, GPipe provides the flexibility of scaling a variety of different networks to gigantic sizes efficiently. Moreover, GPipe utilizes a novel batchsplitting pipelining algorithm, resulting in almost linear speedup when a model is partitioned across multiple accelerators. We demonstrate the advantages of GPipe by training large-scale neural networks on two different tasks with distinct network architectures: (i) Image Classification: We train a 557-million-parameter AmoebaNet model and attain a top-1 accuracy of 84.4% on ImageNet-2012, (ii) Multilingual Neural Machine Translation: We train a single 6-billion-parameter, 128-layer Transformer model on a corpus spanning over 100 languages and achieve better quality than all bilingual models.",
   "tldr": [
     "Scaling up deep neural network capacity has been known as an effective approach to improving model quality for several different machine learning tasks.",
     "To address the need for efficient and task-independent model parallelism, we introduce GPipe, a pipeline parallelism library that allows scaling any network that can be expressed as a sequence of layers."
@@ -34,7 +34,7 @@
     "However, efficient model parallelism algorithms are extremely hard to design and implement, which often requires the practitioner to make difficult choices among scaling capacity, flexibility (or specificity to particular tasks and architectures) and training efficiency."
   ],
   "coreIdea": [
-    "We demonstrate the advantages of GPipe by training large-scale neural networks on two different tasks with distinct network architectures: (i) Image Classification : We train a 557-million-parameter AmoebaNet model and attain a top-1 accuracy of 84.4% on ImageNet-2012, (ii) Multilingual Neural Machine Translation : We train a single 6-billion-parameter, 128-layer Transformer model on a corpus spanning over 100 languages and achieve better quality than all bilingual models.",
+    "We demonstrate the advantages of GPipe by training large-scale neural networks on two different tasks with distinct network architectures: (i) Image Classification: We train a 557-million-parameter AmoebaNet model and attain a top-1 accuracy of 84.4% on ImageNet-2012, (ii) Multilingual Neural Machine Translation: We train a single 6-billion-parameter, 128-layer Transformer model on a corpus spanning over 100 languages and achieve better quality than all bilingual models.",
     "To address these challenges, we introduce GPipe, a flexible library that enables efficient training of large neural networks.",
     "Based on this partitioned setup, we propose a novel pipeline parallelism algorithm with batch splitting.",
     "We demonstrate the flexibility and efficiency of GPipe on image classification and machine translation."
@@ -44,12 +44,12 @@
     {
       "section": "The GPipe Library",
       "number": "2",
-      "text": "F k is the composite forward computation function of the k -th cell."
+      "text": "Fk is the composite forward computation function of the k-th cell."
     },
     {
       "section": "Interface",
       "number": "2.1",
-      "text": "Each layer L i is composed of a forward computation function f i , and a corresponding set of parameters w i ."
+      "text": "Each layer Li is composed of a forward computation function fi, and a corresponding set of parameters wi."
     },
     {
       "section": "Algorithm",
@@ -69,7 +69,7 @@
     {
       "section": "Design Features and Trade-Offs",
       "number": "6",
-      "text": "The core idea of model parallelism involves partitioning a network into different computational units, which are then placed on different devices [ 42 , 43 , 44 , 45 ]."
+      "text": "The core idea of model parallelism involves partitioning a network into different computational units, which are then placed on different devices."
     }
   ],
   "methodMap": "map.svg",
@@ -103,7 +103,7 @@
     "By pipelining different sub-sequences of layers on separate accelerators, GPipe provides the flexibility of scaling a variety of different networks to gigantic sizes efficiently.",
     "Owing to re-materialization in back-propagation and batch splitting, GPipe reduces the intermediate activation memory requirements from 6.26GB to 3.46GB, enabling a 318M-parameter model on a single accelerator.",
     "With model parallelism, we were able to scale AmoebaNet to 1.8 billion parameters on 8 accelerators, 25x more than what is possible without GPipe.",
-    "With 128 partitions, GPipe allows scaling Transformer up to 83.9B parameters, a 298 × increase than what is possible on a single accelerator.",
+    "With 128 partitions, GPipe allows scaling Transformer up to 83.9B parameters, a 298× increase than what is possible on a single accelerator.",
     "In this work, we introduce GPipe, a scalable model-parallelism library for training giant neural networks.",
     "We leverage GPipe to train large-scale convolutional and transformer-based models and demonstrate strong empirical results on both image classification and multilingual machine translation."
   ],
@@ -135,8 +135,8 @@
       "kind": "figure",
       "number": "1",
       "label": "Figure 1",
-      "caption": "(a) Strong correlation between top-1 accuracy on ImageNet 2012 validation dataset [ 5 ] and model size for representative state-of-the-art image classification models in recent years [ 6 , 7 , 8 , 9 , 10 , 11 , 12 ]. There has been a 36 × increase in the model capacity. Red dot depicts 84 . 4% top-1 accuracy for the 550M parameter AmoebaNet model. (b) Average improvement in translation quality (BLEU) compared against bilingual baselines on our massively multilingual in-house corpus, with increasing model size. Each point, T ( L, H, A ) , depicts the performance of a Transformer with L encoder and L decoder layers, a feed-forward hidden dimension of H and A attention heads. Red dot depicts the performance of a 128-layer 6B parameter Transformer.",
-      "type": "architecture",
+      "caption": "(a) Strong correlation between top-1 accuracy on ImageNet 2012 validation dataset [5] and model size for representative state-of-the-art image classification models in recent years [6, 7, 8, 9, 10, 11, 12]. There has been a 36× increase in the model capacity. Red dot depicts 84.4% top-1 accuracy for the 550M parameter AmoebaNet model. (b) Average improvement in translation quality (BLEU) compared against bilingual baselines on our massively multilingual in-house corpus, with increasing model size. Each point, T(L, H, A), depicts the performance of a Transformer with L encoder and L decoder layers, a feed-forward hidden dimension of H and A attention heads. Red dot depicts the performance of a 128-layer 6B parameter Transformer.",
+      "type": "results",
       "page": 2,
       "image": "fig-f1.png",
       "width": 945,
@@ -149,7 +149,7 @@
         },
         {
           "section": "Introduction",
-          "text": "A similar phenomenon can also be observed in the context of natural language processing (Figure 1b) where simple shallow models of sentence representations [1, 2] are outperformed by their deeper and larger counterparts [3, 4]."
+          "text": "A similar phenomenon can also be observed in the context of natural language processing (Figure 1b) where simple shallow models of sentence representations are outperformed by their deeper and larger counterparts."
         }
       ]
     },
@@ -157,7 +157,7 @@
       "kind": "figure",
       "number": "2",
       "label": "Figure 2",
-      "caption": "(a) An example neural network with sequential layers is partitioned across four accelerators. F k is the composite forward computation function of the k -th cell. B k is the back-propagation function, which depends on both B k +1 from the upper layer and F k . (b) The naive model parallelism strategy leads to severe under-utilization due to the sequential dependency of the network. (c) Pipeline parallelism divides the input mini-batch into smaller micro-batches, enabling different accelerators to work on different micro-batches simultaneously. Gradients are applied synchronously at the end.",
+      "caption": "(a) An example neural network with sequential layers is partitioned across four accelerators. Fk is the composite forward computation function of the k-th cell. Bk is the back-propagation function, which depends on both Bk+1 from the upper layer and Fk. (b) The naive model parallelism strategy leads to severe under-utilization due to the sequential dependency of the network. (c) Pipeline parallelism divides the input mini-batch into smaller micro-batches, enabling different accelerators to work on different micro-batches simultaneously. Gradients are applied synchronously at the end.",
       "type": "architecture",
       "page": 3,
       "image": "fig-f2.png",
@@ -183,7 +183,7 @@
       "kind": "table",
       "number": "1",
       "label": "Table 1",
-      "caption": "Maximum model size of AmoebaNet supported by GPipe under different scenarios. Naive-1 refers to the sequential version without GPipe. Pipeline- k means k partitions with GPipe on k accelerators. AmoebaNet-D (L, D): AmoebaNet model with L normal cell layers and filter size D . Transformer-L: Transformer model with L layers, 2048 model and 8192 hidden dimensions. Each model parameter needs 12 bytes since we applied RMSProp during training.",
+      "caption": "Maximum model size of AmoebaNet supported by GPipe under different scenarios. Naive-1 refers to the sequential version without GPipe. Pipeline-k means k partitions with GPipe on k accelerators. AmoebaNet-D (L, D): AmoebaNet model with L normal cell layers and filter size D . Transformer-L: Transformer model with L layers, 2048 model and 8192 hidden dimensions. Each model parameter needs 12 bytes since we applied RMSProp during training.",
       "type": "table",
       "page": 4,
       "image": "fig-t1.png",
@@ -201,7 +201,7 @@
       "kind": "table",
       "number": "2",
       "label": "Table 2",
-      "caption": "Normalized training throughput using GPipe with different # of partitions K and different # of micro-batches M on TPUs. Performance increases with more micro-batches. There is an almost linear speedup with the number of accelerators for Transformer model when M ≫ K . Batch size was adjusted to fit memory if necessary.",
+      "caption": "Normalized training throughput using GPipe with different # of partitions K and different # of micro-batches M on TPUs. Performance increases with more micro-batches. There is an almost linear speedup with the number of accelerators for Transformer model when M ≫ K. Batch size was adjusted to fit memory if necessary.",
       "type": "table",
       "page": 5,
       "image": "fig-t2.png",
@@ -229,7 +229,7 @@
       "mentions": [
         {
           "section": "Performance Analyses",
-          "text": "As shown in Table 3, we observe 2 . 7 × speedup for AmoebaNet-D (18, 128) when we increase the number of partitions from 2 to 8 ."
+          "text": "As shown in Table 3, we observe 2.7× speedup for AmoebaNet-D (18, 128) when we increase the number of partitions from 2 to 8."
         }
       ]
     },
@@ -237,7 +237,7 @@
       "kind": "table",
       "number": "4",
       "label": "Table 4",
-      "caption": "Image classification accuracy using AmoebaNet-B (18, 512) first trained on ImageNet 2012 then fine-tuned on others. Please refer to the supplementary material for a detailed description of our training setup. Our fine-tuned results were averaged across 5 fine-tuning runs. Baseline results from Real et al . [ 12 ] and Cubuk et al . [ 26 ] were directly trained from scratch. *Mahajan et al .'s model [ 27 ] achieved 85 . 4% top-1 accuracy but it was pretrained on non-public Instagram data. Ngiam et al . [ 28 ] achieved better results by pre-training with data from a private dataset (JFT-300M).",
+      "caption": "Image classification accuracy using AmoebaNet-B (18, 512) first trained on ImageNet 2012 then fine-tuned on others. Please refer to the supplementary material for a detailed description of our training setup. Our fine-tuned results were averaged across 5 fine-tuning runs. Baseline results from Real et al. [12] and Cubuk et al. [26] were directly trained from scratch. *Mahajan et al.'s model [27] achieved 85.4% top-1 accuracy but it was pretrained on non-public Instagram data. Ngiam et al. [28] achieved better results by pre-training with data from a private dataset (JFT-300M).",
       "type": "table",
       "page": 6,
       "image": "fig-t4.png",
@@ -255,8 +255,8 @@
       "kind": "figure",
       "number": "3",
       "label": "Figure 3",
-      "caption": "Translation quality across all languages with increasing multilingual model capacity. Languages are arranged in the order of decreasing training dataset size from left to right. T ( L, H, A ) , depicts the performance of a Transformer with L encoder and L decoder layers, a feed-forward hidden dimension of H and A attention heads. We notice that increasing the model capacity, from 400M params ( T (6 , 8192 , 16) ) to 1.3B ( T (24 , 8192 , 16) ), and further, to 6B ( T (64 , 16384 , 32) ), leads to significant quality improvements across all languages. We also notice huge quality improvements for low-resource languages (right side of the plot), when compared against bilingual baselines, highlighting the significant transfer gains resulting from training a multilingual model.",
-      "type": "architecture",
+      "caption": "Translation quality across all languages with increasing multilingual model capacity. Languages are arranged in the order of decreasing training dataset size from left to right. T(L, H, A), depicts the performance of a Transformer with L encoder and L decoder layers, a feed-forward hidden dimension of H and A attention heads. We notice that increasing the model capacity, from 400M params (T(6, 8192, 16)) to 1.3B (T(24, 8192, 16)), and further, to 6B (T(64, 16384, 32)), leads to significant quality improvements across all languages. We also notice huge quality improvements for low-resource languages (right side of the plot), when compared against bilingual baselines, highlighting the significant transfer gains resulting from training a multilingual model.",
+      "type": "results",
       "page": 7,
       "image": "fig-f3.png",
       "width": 955,
@@ -265,11 +265,11 @@
       "mentions": [
         {
           "section": "Massive Massively Multilingual Machine Translation",
-          "text": "In Figure 3, we compare its performance against a 1.3B-parameter deep model, T (24 , 8192 , 16) , a 1.3B-parameter wide model, T (12 , 16384 , 32) , a 3Bparameter model, T (32 , 16384 , 32) and a 6B-parameter model, T (64 , 16384 , 32) ."
+          "text": "In Figure 3, we compare its performance against a 1.3B-parameter deep model, T(24, 8192, 16), a 1.3B-parameter wide model, T(12, 16384, 32), a 3Bparameter model, T(32, 16384, 32) and a 6B-parameter model, T(64, 16384, 32)."
         },
         {
           "section": "Massive Massively Multilingual Machine Translation",
-          "text": "The model dimension is fixed to 1024 . 2 https://github.com/google-research/bert/blob/master/multilingual.md From Figure 3, we can observe that increasing the model capacity from 400M to 1.3B parameters significantly improves performance across all languages."
+          "text": "The model dimension is fixed to 1024. 2https://github.com/google-research/bert/blob/master/multilingual.md From Figure 3, we can observe that increasing the model capacity from 400M to 1.3B parameters significantly improves performance across all languages."
         },
         {
           "section": "Massive Massively Multilingual Machine Translation",

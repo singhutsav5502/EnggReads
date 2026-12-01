@@ -1,9 +1,11 @@
 {
-  "digestVersion": 1,
+  "digestVersion": 2,
   "slug": "zookeeper",
   "title": "ZooKeeper: Wait-free coordination for Internet-scale systems",
   "authors": [
     "Patrick Hunt",
+    "Mahadev Konar",
+    "Flavio P. Junqueira",
     "Benjamin Reed"
   ],
   "published": "",
@@ -22,10 +24,10 @@
     "Leases, however, only bound the impact of slow or faulty clients, whereas ZooKeeper watches avoid the problem altogether."
   ],
   "coreIdea": [
+    "To guarantee that update operations satisfy linearizability, we implement a leader-based atomic broadcast protocol, called Zab.",
     "To validate our approach we show how we implement some coordination primitives with ZooKeeper.",
     "To summarize, in this paper our main contributions are: Coordination kernel: We propose a wait-free coordination service with relaxed consistency guarantees for use in distributed systems.",
-    "In particular, we describe our design and implementation of a coordination kernel , which we have used in many critical applications to implement various coordination techniques.",
-    "Coordination recipes: We show how ZooKeeper can be used to build higher level coordination primitives, even blocking and strongly consistent primitives, that are often used in distributed applications."
+    "In particular, we describe our design and implementation of a coordination kernel, which we have used in many critical applications to implement various coordination techniques."
   ],
   "contributions": [
     "To summarize, in this paper our main contributions are: Coordination kernel: We propose a wait-free coordination service with relaxed consistency guarantees for use in distributed systems."
@@ -54,12 +56,12 @@
     {
       "section": "Examples of primitives",
       "number": "2.4",
-      "text": "For example, if a process watching z c is notified of a change to z c and before it can issue a read for z c there are three more changes to z c , the process does not receive three more notification events."
+      "text": "For example, if a process watching zc is notified of a change to zc and before it can issue a read for zc there are three more changes to zc, the process does not receive three more notification events."
     },
     {
       "section": "ZooKeeper Applications",
       "number": "3",
-      "text": "We show the primitives of each example in bold ."
+      "text": "We show the primitives of each example in bold."
     },
     {
       "section": "ZooKeeper Implementation",
@@ -123,7 +125,7 @@
       "lines": [
         {
           "indent": 0,
-          "text": "1 n = create(l + \" /write- \", EPHEMERAL|SEQUENTIAL)"
+          "text": "1 n = create(l + \"/write-\", EPHEMERAL|SEQUENTIAL)"
         },
         {
           "indent": 0,
@@ -157,7 +159,7 @@
       "lines": [
         {
           "indent": 0,
-          "text": "1 n = create(l + \" /read- \", EPHEMERAL|SEQUENTIAL)"
+          "text": "1 n = create(l + \"/read-\", EPHEMERAL|SEQUENTIAL)"
         },
         {
           "indent": 0,
@@ -191,7 +193,7 @@
       "lines": [
         {
           "indent": 0,
-          "text": "1 n = create(l + \" /lock- \", EPHEMERAL|SEQUENTIAL)"
+          "text": "1 n = create(l + \"/lock-\", EPHEMERAL|SEQUENTIAL)"
         },
         {
           "indent": 0,
@@ -221,8 +223,8 @@
   ],
   "benefits": [
     "The ZooKeeper interface enables a high-performance service implementation.",
-    "In addition to the wait-free property, ZooKeeper provides a per client guarantee of FIFO execution of requests and linearizability for all requests that change the ZooKeeper state.",
     "We were able to implement ZooKeeper using a simple pipelined architecture that allows us to have hundreds or thousands of requests outstanding while still achieving low latency.",
+    "Coordination recipes: We show how ZooKeeper can be used to build higher level coordination primitives, even blocking and strongly consistent primitives, that are often used in distributed applications.",
     "The contention for CPU lowers ZooKeeper throughput to substantially less than the atomic broadcast component in isolation.",
     "Even with these larger requests, the throughput of ZooKeeper is more than 3 times higher than the published throughput of Chubby.",
     "ZooKeeper achieves throughput values of hundreds of thousands of operations per second for read-dominant workloads by using fast reads with watches, both of which served by local replicas."
@@ -263,7 +265,7 @@
       "mentions": [
         {
           "section": "Service overview",
-          "text": "To illustrate, in Figure 1 we have two subtrees, one for Application 1 ( /app1 ) and another for Application 2 ( /app2 )."
+          "text": "To illustrate, in Figure 1 we have two subtrees, one for Application 1 (/app1) and another for Application 2 (/app2)."
         }
       ]
     },
@@ -271,7 +273,7 @@
       "kind": "figure",
       "number": "2",
       "label": "Figure 2",
-      "caption": "Workload for one ZK server with the Fetching Service. Each point represents a one-second sample. Figure 2 shows the read and write traffic for a Zoo- Keeper server used by FS through a period of three days. To generate this graph, we count the number of operations for every second during the period, and each point corresponds to the number of operations in that second. We observe that the read traffic is much higher compared to the write traffic. During periods in which the rate is higher than 1 , 000 operations per second, the read:write",
+      "caption": "Workload for one ZK server with the Fetching Service. Each point represents a one-second sample. Figure 2 shows the read and write traffic for a Zoo- Keeper server used by FS through a period of three days. To generate this graph, we count the number of operations for every second during the period, and each point corresponds to the number of operations in that second. We observe that the read traffic is much higher compared to the write traffic. During periods in which the rate is higher than 1, 000 operations per second, the read:write",
       "type": "results",
       "page": 7,
       "image": "fig-f2.png",
@@ -290,7 +292,7 @@
       "number": "3",
       "label": "Figure 3",
       "caption": "The layout of Yahoo! Message Broker (YMB) structures in ZooKeeper",
-      "type": "architecture",
+      "type": "flow",
       "page": 7,
       "image": "fig-f3.png",
       "width": 540,
@@ -357,14 +359,12 @@
       "number": "5",
       "label": "Figure 5",
       "caption": "The throughput performance of a saturated system as the ratio of reads to writes vary.",
-      "type": "architecture",
+      "type": "results",
       "page": 10,
       "image": "fig-f5.png",
       "width": 366,
       "height": 261,
-      "labels": [
-        "servers"
-      ],
+      "labels": [],
       "mentions": [
         {
           "section": "Throughput",
@@ -399,46 +399,12 @@
       "number": "6",
       "label": "Figure 6",
       "caption": "Throughput of a saturated system, varying the ratio of reads to writes when all clients connect to the leader.",
-      "type": "architecture",
+      "type": "results",
       "page": 11,
       "image": "fig-f6.png",
       "width": 551,
       "height": 436,
-      "labels": [
-        "tiple",
-        "ZooKeeper",
-        "ensembles",
-        "This",
-        "performance",
-        "trade",
-        "off",
-        "between",
-        "replication",
-        "and",
-        "partitioning",
-        "has",
-        "been",
-        "previously",
-        "observed",
-        "by",
-        "Gray",
-        "et",
-        "al",
-        "Operations",
-        "per",
-        "second",
-        "Percentage",
-        "of",
-        "read",
-        "requests",
-        "Throughput",
-        "saturated",
-        "system",
-        "all",
-        "to",
-        "leader",
-        "servers"
-      ],
+      "labels": [],
       "mentions": [
         {
           "section": "Throughput",
@@ -451,7 +417,7 @@
       "number": "7",
       "label": "Figure 7",
       "caption": "Average throughput of the atomic broadcast component in isolation. Error bars denote the minimum and maximum values.",
-      "type": "architecture",
+      "type": "results",
       "page": 11,
       "image": "fig-f7.png",
       "width": 363,

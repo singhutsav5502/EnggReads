@@ -1,5 +1,5 @@
 {
-  "digestVersion": 1,
+  "digestVersion": 2,
   "slug": "adam",
   "title": "Adam: A Method for Stochastic Optimization",
   "authors": [
@@ -14,27 +14,72 @@
   "pdf": "https://arxiv.org/pdf/1412.6980",
   "arxiv": "1412.6980",
   "pages": 15,
-  "readingMinutes": 36,
+  "readingMinutes": 21,
   "abstract": "We introduce Adam, an algorithm for first-order gradient-based optimization of stochastic objective functions, based on adaptive estimates of lower-order moments. The method is straightforward to implement, is computationally efficient, has little memory requirements, is invariant to diagonal rescaling of the gradients, and is well suited for problems that are large in terms of data and/or parameters. The method is also appropriate for non-stationary objectives and problems with very noisy and/or sparse gradients. The hyper-parameters have intuitive interpretations and typically require little tuning. Some connections to related algorithms, on which Adam was inspired, are discussed. We also analyze the theoretical convergence properties of the algorithm and provide a regret bound on the convergence rate that is comparable to the best known results under the online convex optimization framework. Empirical results demonstrate that Adam works well in practice and compares favorably to other stochastic optimization methods. Finally, we discuss AdaMax, a variant of Adam based on the infinity norm.",
   "tldr": [
     "We introduce Adam, an algorithm for first-order gradient-based optimization of stochastic objective functions, based on adaptive estimates of lower-order moments.",
     "The method is straightforward to implement, is computationally efficient, has little memory requirements, is invariant to diagonal rescaling of the gradients, and is well suited for problems that are large in terms of data and/or parameters."
   ],
   "problem": [],
-  "coreIdea": [],
+  "coreIdea": [
+    "We propose Adam, a method for efficient stochastic optimization that only requires first-order gradients with little memory requirement.",
+    "Overall, we show that Adam is a versatile algorithm that scales to large-scale high-dimensional machine learning problems."
+  ],
   "contributions": [],
-  "howItWorks": [],
-  "methodMap": "",
-  "methodSteps": [],
+  "howItWorks": [
+    {
+      "section": "Algorithm",
+      "number": "2",
+      "text": "The algorithm updates exponential moving averages of the gradient (mt) and the squared gradient (vt) where the hyper-parameters β1, β2 ∈ [0, 1) control the exponential decay rates of these moving averages."
+    },
+    {
+      "section": "Initialization Bias Correction",
+      "number": "3",
+      "text": "First note that the update at timestep t of the exponential moving average vt = β2 · vt-1 + (1 - β2) · g2 t (where g2 t indicates the elementwise square gt ⊙ gt) can be written as a function of the gradients at all previous timesteps:"
+    },
+    {
+      "section": "Convergence Analysis",
+      "number": "4",
+      "text": "At each time t, our goal is to predict the parameter θt and evaluate it on a previously unknown cost function ft."
+    },
+    {
+      "section": "Extensions",
+      "number": "7",
+      "text": "In Adam, the update rule for individual weights is to scale their gradients inversely proportional to a (scaled) L2 norm of their individual current and past gradients."
+    }
+  ],
+  "methodMap": "map.svg",
+  "methodSteps": [
+    {
+      "title": "Algorithm",
+      "number": "2",
+      "subsections": []
+    },
+    {
+      "title": "Initialization Bias Correction",
+      "number": "3",
+      "subsections": []
+    },
+    {
+      "title": "Convergence Analysis",
+      "number": "4",
+      "subsections": []
+    },
+    {
+      "title": "Extensions",
+      "number": "7",
+      "subsections": []
+    }
+  ],
   "algorithms": [
     {
       "name": "Algorithm 1",
-      "caption": "Adam , our proposed algorithm for stochastic optimization. See section 2 for details,",
+      "caption": "Adam, our proposed algorithm for stochastic optimization. See section 2 for details,",
       "page": 2,
       "lines": [
         {
           "indent": 0,
-          "text": "and for a slightly more efficient(but less clear) order of computation. g 2"
+          "text": "and for a slightly more efficient(but less clear) order of computation. g2"
         },
         {
           "indent": 1,
@@ -42,7 +87,7 @@
         },
         {
           "indent": 0,
-          "text": "square g t ⊙ g t . Good default settings for the tested machine learning problems are α = 0 . 001,"
+          "text": "square gt ⊙ gt. Good default settings for the tested machine learning problems are α = 0.001,"
         }
       ],
       "diagram": "algo-1.svg",
@@ -51,20 +96,20 @@
     },
     {
       "name": "Algorithm 2",
-      "caption": "AdaMax , a variant of Adam based on the infinity norm. See section 7.1 for details.",
+      "caption": "AdaMax, a variant of Adam based on the infinity norm. See section 7.1 for details.",
       "page": 9,
       "lines": [
         {
           "indent": 0,
-          "text": "Good default settings for the tested machine learning problems are α = 0 . 002, β 1 = 0 . 9 and"
+          "text": "Good default settings for the tested machine learning problems are α = 0.002, β1 = 0.9 and"
         },
         {
           "indent": 0,
-          "text": "β 2 = 0 . 999 . With β t"
+          "text": "β2 = 0.999. With βt"
         },
         {
           "indent": 8,
-          "text": "1 we denote β 1 to the power t . Here, (α/ (1 - β t"
+          "text": "1 we denote β1 to the power t. Here, (α/(1 - βt"
         },
         {
           "indent": 8,
@@ -80,7 +125,7 @@
         },
         {
           "indent": 0,
-          "text": "Require: β 1, β 2 ∈ [0, 1): Exponential decay rates"
+          "text": "Require: β1, β2 ∈ [0, 1): Exponential decay rates"
         },
         {
           "indent": 0,
@@ -88,15 +133,15 @@
         },
         {
           "indent": 0,
-          "text": "Require: θ 0: Initial parameter vector"
+          "text": "Require: θ0: Initial parameter vector"
         },
         {
           "indent": 1,
-          "text": "m 0 ← 0(Initialize 1 st moment vector)"
+          "text": "m0 ← 0(Initialize 1st moment vector)"
         },
         {
           "indent": 1,
-          "text": "u 0 ← 0(Initialize the exponentially weighted infinity norm)"
+          "text": "u0 ← 0(Initialize the exponentially weighted infinity norm)"
         },
         {
           "indent": 1,
@@ -104,7 +149,7 @@
         },
         {
           "indent": 1,
-          "text": "while θ t not converged do"
+          "text": "while θt not converged do"
         },
         {
           "indent": 2,
@@ -112,23 +157,23 @@
         },
         {
           "indent": 2,
-          "text": "g t ←∇ θ f t(θ t - 1) (Get gradients w.r.t. stochastic objective at timestep t)"
+          "text": "gt ←∇θft(θt-1) (Get gradients w.r.t. stochastic objective at timestep t)"
         },
         {
           "indent": 2,
-          "text": "m t ← β 1 · m t - 1 + (1 - β 1) · g t(Update biased first moment estimate)"
+          "text": "mt ← β1 · mt-1 + (1 - β1) · gt(Update biased first moment estimate)"
         },
         {
           "indent": 2,
-          "text": "u t ← max(β 2 · u t - 1, | g t |) (Update the exponentially weighted infinity norm)"
+          "text": "ut ← max(β2 · ut-1, |gt|) (Update the exponentially weighted infinity norm)"
         },
         {
           "indent": 2,
-          "text": "θ t ← θ t - 1 - (α/ (1 - β t"
+          "text": "θt ← θt-1 - (α/(1 - βt"
         },
         {
           "indent": 8,
-          "text": "1)) · m t /u t(Update parameters)"
+          "text": "1)) · mt/ut(Update parameters)"
         },
         {
           "indent": 1,
@@ -136,7 +181,7 @@
         },
         {
           "indent": 1,
-          "text": "return θ t(Resulting parameters)"
+          "text": "return θt(Resulting parameters)"
         }
       ],
       "diagram": "algo-2.svg",
@@ -144,8 +189,17 @@
       "branches": 0
     }
   ],
-  "benefits": [],
-  "limitations": [],
+  "benefits": [
+    "According to Figure 1, we found that the Adam yields similar convergence as SGD with momentum and both converge faster than Adagrad.",
+    "Similar to Adagrad, Adam can take advantage of sparse features and obtain faster convergence rate than normal SGD with momentum.",
+    "Figure 2 shows our results; Adam shows better convergence than other methods.",
+    "Interestingly, although both Adam and Adagrad make rapid progress lowering the cost in the initial stage of the training, shown in Figure 3 (left), Adam and SGD eventually converge considerably faster than Adagrad for CNNs shown in Figure 3 (right).",
+    "In summary, Adam performed equal or better than RMSProp, regardless of hyper-parameter setting.",
+    "Overall, we found Adam to be robust and well-suited to a wide range of non-convex optimization problems in the field machine learning."
+  ],
+  "limitations": [
+    "Due to the cost of updating curvature information, SFO is 5-10x slower per iteration compared to Adam, and has a memory requirement that is linear in the number minibatches."
+  ],
   "keyTerms": [
     {
       "term": "SGD",
@@ -202,11 +256,11 @@
       ],
       "mentions": [
         {
-          "section": "Front matter",
+          "section": "Experiments",
           "text": "According to Figure 1, we found that the Adam yields similar convergence as SGD with momentum and both converge faster than Adagrad."
         },
         {
-          "section": "Front matter",
+          "section": "Experiments",
           "text": "In figure 1, Adagrad outperforms SGD with Nesterov momentum by a large margin both with and without dropout noise."
         }
       ]
@@ -224,11 +278,11 @@
       "labels": [],
       "mentions": [
         {
-          "section": "Front matter",
+          "section": "Experiments",
           "text": "Figure 2 shows that Adam makes faster progress in terms of both the number of iterations and wall-clock time."
         },
         {
-          "section": "Front matter",
+          "section": "Experiments",
           "text": "Figure 2 shows our results; Adam shows better convergence than other methods."
         }
       ]
@@ -238,32 +292,15 @@
       "number": "3",
       "label": "Figure 3",
       "caption": "Convolutional neural networks training cost. (left) Training cost for the first three epochs. (right) Training cost over 45 epochs. CIFAR-10 with c64-c64-c128-1000 architecture.",
-      "type": "architecture",
+      "type": "results",
       "page": 7,
       "image": "fig-f3.png",
       "width": 886,
       "height": 450,
-      "labels": [
-        "iterations",
-        "over",
-        "entire",
-        "dataset",
-        "training",
-        "cost",
-        "CIFAR10",
-        "ConvNet",
-        "First",
-        "Epoches",
-        "AdaGrad",
-        "AdaGrad+dropout",
-        "SGDNesterov",
-        "SGDNesterov+dropout",
-        "Adam",
-        "Adam+dropout"
-      ],
+      "labels": [],
       "mentions": [
         {
-          "section": "Front matter",
+          "section": "Experiments",
           "text": "Interestingly, although both Adam and Adagrad make rapid progress lowering the cost in the initial stage of the training, shown in Figure 3 (left), Adam and SGD eventually converge considerably faster than Adagrad for CNNs shown in Figure 3 (right)."
         }
       ]
@@ -272,38 +309,83 @@
       "kind": "figure",
       "number": "4",
       "label": "Figure 4",
-      "caption": "Effect of bias-correction terms (red line) versus no bias correction terms (green line) after 10 epochs (left) and 100 epochs (right) on the loss (y-axes) when learning a Variational Auto- Encoder (VAE) (Kingma & Welling, 2013), for different settings of stepsize α (x-axes) and hyperparameters β 1 and β 2 .",
-      "type": "flow",
+      "caption": "Effect of bias-correction terms (red line) versus no bias correction terms (green line) after 10 epochs (left) and 100 epochs (right) on the loss (y-axes) when learning a Variational Auto- Encoder (VAE) (Kingma & Welling, 2013), for different settings of stepsize α (x-axes) and hyperparameters β1 and β2.",
+      "type": "results",
       "page": 8,
       "image": "fig-f4.png",
       "width": 968,
       "height": 515,
-      "labels": [
-        "Published",
-        "as",
-        "conference",
-        "paper",
-        "at",
-        "ICLR",
-        "β1=0",
-        "β1=0.9",
-        "β2=0.99",
-        "β2=0.999",
-        "β2=0.9999",
-        "after",
-        "epochs",
-        "log10(α",
-        "Loss"
-      ],
+      "labels": [],
       "mentions": [
         {
-          "section": "Front matter",
-          "text": "In Figure 4, values β 2 close to 1 indeed lead to instabilities in training when no bias correction term was present, especially at first few epochs of the training."
+          "section": "Experiments",
+          "text": "In Figure 4, values β2 close to 1 indeed lead to instabilities in training when no bias correction term was present, especially at first few epochs of the training."
         }
       ]
     }
   ],
-  "outline": [],
+  "outline": [
+    {
+      "title": "Abstract",
+      "number": "",
+      "level": 1,
+      "role": "abstract"
+    },
+    {
+      "title": "Introduction",
+      "number": "1",
+      "level": 1,
+      "role": "intro"
+    },
+    {
+      "title": "Algorithm",
+      "number": "2",
+      "level": 1,
+      "role": "method"
+    },
+    {
+      "title": "Initialization Bias Correction",
+      "number": "3",
+      "level": 1,
+      "role": "method"
+    },
+    {
+      "title": "Convergence Analysis",
+      "number": "4",
+      "level": 1,
+      "role": "method"
+    },
+    {
+      "title": "Related Work",
+      "number": "5",
+      "level": 1,
+      "role": "related"
+    },
+    {
+      "title": "Experiments",
+      "number": "6",
+      "level": 1,
+      "role": "evaluation"
+    },
+    {
+      "title": "Extensions",
+      "number": "7",
+      "level": 1,
+      "role": "method"
+    },
+    {
+      "title": "Conclusion",
+      "number": "8",
+      "level": 1,
+      "role": "conclusion"
+    },
+    {
+      "title": "Acknowledgments",
+      "number": "9",
+      "level": 1,
+      "role": "ack"
+    }
+  ],
   "tags": [
     "optimization"
   ],

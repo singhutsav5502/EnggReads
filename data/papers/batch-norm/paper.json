@@ -1,5 +1,5 @@
 {
-  "digestVersion": 1,
+  "digestVersion": 2,
   "slug": "batch-norm",
   "title": "Batch Normalization: Accelerating Deep Network Training by Reducing Internal Covariate Shift",
   "authors": [
@@ -14,18 +14,18 @@
   "pdf": "https://arxiv.org/pdf/1502.03167",
   "arxiv": "1502.03167",
   "pages": 11,
-  "readingMinutes": 29,
-  "abstract": "Training Deep Neural Networks is complicated by the fact that the distribution of each layer's inputs changes during training, as the parameters of the previous layers change. This slows down the training by requiring lower learning rates and careful parameter initialization, and makes it notoriously hard to train models with saturating nonlinearities. We refer to this phenomenon as internal covariate shift , and address the problem by normalizing layer inputs. Our method draws its strength from making normalization a part of the model architecture and performing the normalization for each training mini-batch . Batch Normalization allows us to use much higher learning rates and be less careful about initialization. It also acts as a regularizer, in some cases eliminating the need for Dropout. Applied to a state-of-the-art image classification model, Batch Normalization achieves the same accuracy with 14 times fewer training steps, and beats the original model by a significant margin. Using an ensemble of batchnormalized networks, we improve upon the best published result on ImageNet classification: reaching 4.9% top-5 validation error (and 4.8% test error), exceeding the accuracy of human raters.",
+  "readingMinutes": 26,
+  "abstract": "Training Deep Neural Networks is complicated by the fact that the distribution of each layer's inputs changes during training, as the parameters of the previous layers change. This slows down the training by requiring lower learning rates and careful parameter initialization, and makes it notoriously hard to train models with saturating nonlinearities. We refer to this phenomenon as internal covariate shift, and address the problem by normalizing layer inputs. Our method draws its strength from making normalization a part of the model architecture and performing the normalization for each training mini-batch. Batch Normalization allows us to use much higher learning rates and be less careful about initialization. It also acts as a regularizer, in some cases eliminating the need for Dropout. Applied to a state-of-the-art image classification model, Batch Normalization achieves the same accuracy with 14 times fewer training steps, and beats the original model by a significant margin. Using an ensemble of batchnormalized networks, we improve upon the best published result on ImageNet classification: reaching 4.9% top-5 validation error (and 4.8% test error), exceeding the accuracy of human raters.",
   "tldr": [
     "Training Deep Neural Networks is complicated by the fact that the distribution of each layer's inputs changes during training, as the parameters of the previous layers change.",
-    "Our method draws its strength from making normalization a part of the model architecture and performing the normalization for each training mini-batch ."
+    "Our method draws its strength from making normalization a part of the model architecture and performing the normalization for each training mini-batch."
   ],
   "problem": [
     "The change in the distributions of layers' inputs presents a problem because the layers need to continuously adapt to the new distribution.",
     "However, since x is affected by W, b and the parameters of all the layers below, changes to those parameters during training will likely move many dimensions of x into the saturated regime of the nonlinearity and slow down the convergence."
   ],
   "coreIdea": [
-    "We propose a new mechanism, which we call Batch Normalization , that takes a step towards reducing internal covariate shift, and in doing so dramatically accelerates the training of deep neural nets.",
+    "We propose a new mechanism, which we call Batch Normalization, that takes a step towards reducing internal covariate shift, and in doing so dramatically accelerates the training of deep neural nets.",
     "We present the BN Transform in Algorithm 1.",
     "We demonstrate in Fig. 4 that batch normalization allows us to set new state-of-the-art by a healthy margin on the ImageNet classification challenge benchmarks.",
     "We presented an algorithm for constructing, training, and performing inference with batch-normalized networks."
@@ -85,7 +85,7 @@
         },
         {
           "indent": 1,
-          "text": "ulate any activation. In the notation y = BN γ,β(x), we"
+          "text": "ulate any activation. In the notation y = BNγ,β(x), we"
         },
         {
           "indent": 0,
@@ -150,22 +150,13 @@
       "kind": "figure",
       "number": "1",
       "label": "Figure 1",
-      "caption": "(a) The test accuracy of the MNIST network trained with and without Batch Normalization, vs. the number of training steps. Batch Normalization helps the network train faster and achieve higher accuracy. (b, c) The evolution of input distributions to a typical sigmoid, over the course of training, shown as { 15 , 50 , 85 } th",
-      "type": "flow",
+      "caption": "(a) The test accuracy of the MNIST network trained with and without Batch Normalization, vs. the number of training steps. Batch Normalization helps the network train faster and achieve higher accuracy. (b, c) The evolution of input distributions to a typical sigmoid, over the course of training, shown as {15, 50, 85}th",
+      "type": "results",
       "page": 6,
       "image": "fig-f1.png",
       "width": 549,
       "height": 142,
-      "labels": [
-        "10K",
-        "20K",
-        "30K",
-        "40K",
-        "50K",
-        "Without",
-        "BN",
-        "With"
-      ],
+      "labels": [],
       "mentions": [
         {
           "section": "Activations over time",
@@ -182,27 +173,12 @@
       "number": "2",
       "label": "Figure 2",
       "caption": "Single crop validation accuracy of Inception and its batch-normalized variants, vs. the number of training steps.",
-      "type": "flow",
+      "type": "results",
       "page": 7,
       "image": "fig-f2.png",
       "width": 616,
       "height": 318,
-      "labels": [
-        "5M",
-        "10M",
-        "15M",
-        "20M",
-        "25M",
-        "30M",
-        "Inception",
-        "BN-Baseline",
-        "BN-x5",
-        "BN-x30",
-        "BN-x5-Sigmoid",
-        "Steps",
-        "to",
-        "match"
-      ],
+      "labels": [],
       "mentions": [
         {
           "section": "Single-Network Classification",
@@ -215,27 +191,34 @@
       "number": "3",
       "label": "Figure 3",
       "caption": "For Inception and the batch-normalized variants, the number of training steps required to reach the maximum accuracy of Inception (72.2%), and the maximum accuracy achieved by the network.",
-      "type": "flow",
+      "type": "results",
       "page": 7,
       "image": "fig-f3.png",
       "width": 562,
       "height": 260,
-      "labels": [
-        "Model",
-        "Steps",
-        "to",
-        "Max",
-        "accuracy",
-        "Inception",
-        "BN-Baseline",
-        "BN-x5",
-        "BN-x30",
-        "BN-x5-Sigmoid"
-      ],
+      "labels": [],
       "mentions": [
         {
           "section": "Single-Network Classification",
           "text": "The Figure 3 shows, for each network, the number of training steps required to reach the same 72.2% accuracy, as well as the maximum validation accuracy reached by the network and the number of steps to reach it."
+        }
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "4",
+      "label": "Figure 4",
+      "caption": "Batch-Normalized Inception comparison with previous state of the art on the provided validation set comprising 50000 images. *BN-Inception ensemble has reached 4.82% top-5 error on the 100000 images of the test set of the ImageNet as reported by the test server.",
+      "type": "results",
+      "page": 8,
+      "image": "fig-f4.png",
+      "width": 873,
+      "height": 79,
+      "labels": [],
+      "mentions": [
+        {
+          "section": "Ensemble Classification",
+          "text": "We demonstrate in Fig. 4 that batch normalization allows us to set new state-of-the-art by a healthy margin on the ImageNet classification challenge benchmarks."
         }
       ]
     }

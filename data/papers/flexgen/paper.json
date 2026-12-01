@@ -1,5 +1,5 @@
 {
-  "digestVersion": 1,
+  "digestVersion": 2,
   "slug": "flexgen",
   "title": "FlexGen: High-Throughput Generative Inference of Large Language Models with a Single GPU",
   "authors": [
@@ -28,8 +28,8 @@
   "pdf": "https://arxiv.org/pdf/2303.06865",
   "arxiv": "2303.06865",
   "pages": 23,
-  "readingMinutes": 34,
-  "abstract": "The high computational and memory requirements of large language model (LLM) inference make it feasible only with multiple high-end accelerators. Motivated by the emerging demand for latency-insensitive tasks with batched processing, this paper initiates the study of high-throughput LLM inference using limited resources, such as a single commodity GPU. We present FlexGen, a high-throughput generation engine for running LLMs with limited GPU memory. FlexGen can be flexibly configured under various hardware resource constraints by aggregating memory and computation from the GPU, CPU, and disk. By solving a linear programming problem, it searches for efficient patterns to store and access tensors. FlexGen further compresses the weights and the attention cache to 4 bits with negligible accuracy loss. These techniques enable FlexGen to have a larger space of batch size choices and thus significantly increase maximum throughput. As a result, when running OPT-175B on a single 16GB GPU, FlexGen achieves significantly higher throughput compared to state-of-the-art offloading systems, reaching a generation throughput of 1 token/s for the first time with an effective batch size of 144 . On the HELM benchmark, FlexGen can benchmark a 30B model with a 16GB GPU on 7 representative sub-scenarios in 21 hours. The code is available at https: 1 Stanford University 2 UC Berkeley 3 ETH Zurich 4 Yandex 5 HSE University 6 Meta 7 Carnegie Mellon University. Correspondence to: Ying Sheng < ying1123@stanford.edu > . Proceedings of the 40 th International Conference on Machine Learning , Honolulu, Hawaii, USA. PMLR 202, 2023. Copyright 2023 by the author(s). This version has an extended author list compared to the one archived in ICML. 2 8 2 9 2 10 three offloading-based systems for OPT-175B (left) and OPT-30B (right) on a single NVIDIA T4 (16 GB) GPU with 208 GB CPU DRAM and 1.5TB SSD. FlexGen achieves a new Pareto-optimal frontier with 100 × higher maximum throughput for OPT-175B. Other systems cannot further increase throughput due to out-ofmemory issues. \"(c)\" denotes compression.",
+  "readingMinutes": 31,
+  "abstract": "The high computational and memory requirements of large language model (LLM) inference make it feasible only with multiple high-end accelerators. Motivated by the emerging demand for latency-insensitive tasks with batched processing, this paper initiates the study of high-throughput LLM inference using limited resources, such as a single commodity GPU. We present FlexGen, a high-throughput generation engine for running LLMs with limited GPU memory. FlexGen can be flexibly configured under various hardware resource constraints by aggregating memory and computation from the GPU, CPU, and disk. By solving a linear programming problem, it searches for efficient patterns to store and access tensors. FlexGen further compresses the weights and the attention cache to 4 bits with negligible accuracy loss. These techniques enable FlexGen to have a larger space of batch size choices and thus significantly increase maximum throughput. As a result, when running OPT-175B on a single 16GB GPU, FlexGen achieves significantly higher throughput compared to state-of-the-art offloading systems, reaching a generation throughput of 1 token/s for the first time with an effective batch size of 144. On the HELM benchmark, FlexGen can benchmark a 30B model with a 16GB GPU on 7 representative sub-scenarios in 21 hours. The code is available at https: 1Stanford University 2UC Berkeley 3ETH Zurich 4Yandex 5HSE University 6Meta 7Carnegie Mellon University. Correspondence to: Ying Sheng <ying1123@stanford.edu>. Proceedings of the 40 th International Conference on Machine Learning, Honolulu, Hawaii, USA. PMLR 202, 2023. Copyright 2023 by the author(s). This version has an extended author list compared to the one archived in ICML. three offloading-based systems for OPT-175B (left) and OPT-30B (right) on a single NVIDIA T4 (16 GB) GPU with 208 GB CPU DRAM and 1.5TB SSD. FlexGen achieves a new Pareto-optimal frontier with 100× higher maximum throughput for OPT-175B. Other systems cannot further increase throughput due to out-ofmemory issues. \"(c)\" denotes compression.",
   "tldr": [
     "The high computational and memory requirements of large language model (LLM) inference make it feasible only with multiple high-end accelerators.",
     "We present FlexGen, a high-throughput generation engine for running LLMs with limited GPU memory."
@@ -43,7 +43,7 @@
     "To address these challenges, we present FlexGen, an offloading framework for high-throughput LLM inference.",
     "Besides, we propose another more advanced and I/O-optimal schedule, but only implement the simpler block schedule due to the practical implementation difficulty of the optimal one.",
     "Now we develop an analytical cost model to estimate the execution time given these algorithm parameters and hardware specifications.",
-    "We show that both the weights and KV cache can be directly quantized into 4-bit integers without any retraining or calibration on OPT-175B, all while preserving similar accuracy (Section 6.2 )."
+    "We show that both the weights and KV cache can be directly quantized into 4-bit integers without any retraining or calibration on OPT-175B, all while preserving similar accuracy (Section 6.2)."
   ],
   "contributions": [],
   "howItWorks": [
@@ -55,12 +55,12 @@
     {
       "section": "Search Space",
       "number": "4.2",
-      "text": "The product of the GPU batch size and the number of GPU batches is called block size (or effective batch size )."
+      "text": "The product of the GPU batch size and the number of GPU batches is called block size (or effective batch size)."
     },
     {
       "section": "Cost Model and Policy Search",
       "number": "4.3",
-      "text": "In practice, the percentage cannot be an arbitrary real number between 0 and 1 , because the tensor cannot be split arbitrarily."
+      "text": "In practice, the percentage cannot be an arbitrary real number between 0 and 1, because the tensor cannot be split arbitrarily."
     },
     {
       "section": "Extension to Multiple GPUs",
@@ -70,7 +70,7 @@
     {
       "section": "Approximate Methods",
       "number": "5",
-      "text": "For each group, we compute the min and max of the group elements and quantize each element x into b -bit integers by x quant = round"
+      "text": "For each group, we compute the min and max of the group elements and quantize each element x into b-bit integers by xquant = round"
     }
   ],
   "methodMap": "map.svg",
@@ -93,15 +93,15 @@
   "algorithms": [],
   "benefits": [
     "These techniques enable FlexGen to have a larger space of batch size choices and thus significantly increase maximum throughput.",
-    "As a result, when running OPT-175B on a single 16GB GPU, FlexGen achieves significantly higher throughput compared to state-of-the-art offloading systems, reaching a generation throughput of 1 token/s for the first time with an effective batch size of 144 .",
-    "FlexGen achieves a new Pareto-optimal frontier with 100 × higher maximum throughput for OPT-175B.",
+    "As a result, when running OPT-175B on a single 16GB GPU, FlexGen achieves significantly higher throughput compared to state-of-the-art offloading systems, reaching a generation throughput of 1 token/s for the first time with an effective batch size of 144.",
+    "FlexGen achieves a new Pareto-optimal frontier with 100× higher maximum throughput for OPT-175B.",
     "Compared with existing strategies, our solution unifies the placement of weights, activations, and the KV cache, enabling a dramatically higher batch size upper bound, which is key to achieving high throughput.",
-    "Compared to DeepSpeed Zero-Inference ( Aminabadi et al. , 2022 ) and Hugging Face Accelerate ( HuggingFace , 2022 ), two state-of-the-art offloading-based inference systems, FlexGen often allows a batch size that is orders of magnitude larger.",
+    "Compared to DeepSpeed Zero-Inference (Aminabadi et al., 2022) and Hugging Face Accelerate (HuggingFace, 2022), two state-of-the-art offloading-based inference systems, FlexGen often allows a batch size that is orders of magnitude larger.",
     "FlexGen sets a new Pareto-optimal frontier that significantly outperforms baselines."
   ],
   "limitations": [
     "DeepSpeed has a higher memory overhead and cannot fit OPT-6.7B into the GPU, so it uses slower CPU offloading.",
-    "We configure these systems to achieve maximum throughput under various latency constraints and draw their latency-throughput tradeoff curves in Fig. 1 .",
+    "We configure these systems to achieve maximum throughput under various latency constraints and draw their latency-throughput tradeoff curves in Fig. 1.",
     "Generation throughput (token/s) counts the time cost of both prefill and decoding while decoding throughput only counts the time cost of decoding assuming prefill is done."
   ],
   "keyTerms": [
@@ -126,23 +126,13 @@
       "kind": "figure",
       "number": "1",
       "label": "Figure 1",
-      "caption": "The total latency for a block and throughput trade-offs of three offloading-based systems for OPT-175B (left) and OPT-30B (right) on a single NVIDIA T4 (16 GB) GPU with 208 GB CPU DRAM and 1.5TB SSD. FlexGen achieves a new Pareto-optimal frontier with 100 × higher maximum throughput for OPT-175B. Other systems cannot further increase throughput due to out-ofmemory issues. \"(c)\" denotes compression.",
-      "type": "architecture",
+      "caption": "The total latency for a block and throughput trade-offs of three offloading-based systems for OPT-175B (left) and OPT-30B (right) on a single NVIDIA T4 (16 GB) GPU with 208 GB CPU DRAM and 1.5TB SSD. FlexGen achieves a new Pareto-optimal frontier with 100× higher maximum throughput for OPT-175B. Other systems cannot further increase throughput due to out-ofmemory issues. \"(c)\" denotes compression.",
+      "type": "results",
       "page": 1,
       "image": "fig-f1.png",
       "width": 523,
       "height": 277,
-      "labels": [
-        "Latency",
-        "OPT-175B",
-        "FlexGen",
-        "DeepSpeed",
-        "Accelerate",
-        "OPT-30B",
-        "Generation",
-        "throughput",
-        "token/s"
-      ],
+      "labels": [],
       "mentions": [
         {
           "section": "Introduction",
@@ -150,7 +140,7 @@
         },
         {
           "section": "Offloading",
-          "text": "We configure these systems to achieve maximum throughput under various latency constraints and draw their latency-throughput tradeoff curves in Fig. 1 ."
+          "text": "We configure these systems to achieve maximum throughput under various latency constraints and draw their latency-throughput tradeoff curves in Fig. 1."
         }
       ]
     },
@@ -178,7 +168,7 @@
         },
         {
           "section": "Search Space",
-          "text": "Intuitively, there are two orders to traverse the graph in Fig. 2 : row-by-row and column-bycolumn."
+          "text": "Intuitively, there are two orders to traverse the graph in Fig. 2: row-by-row and column-bycolumn."
         }
       ]
     },
@@ -206,11 +196,11 @@
       "mentions": [
         {
           "section": "Search Space",
-          "text": "All existing systems ( Aminabadi et al. , 2022 ; HuggingFace , 2022 ) traverse the graph row-by-row, as shown in Fig. 3 (a)."
+          "text": "All existing systems (Aminabadi et al., 2022; HuggingFace, 2022) traverse the graph row-by-row, as shown in Fig. 3(a)."
         },
         {
           "section": "Search Space",
-          "text": "Taking all this into consideration, we converge to a zig-zag block schedule, as shown in Fig. 3 (b)."
+          "text": "Taking all this into consideration, we converge to a zig-zag block schedule, as shown in Fig. 3(b)."
         }
       ]
     },
@@ -228,7 +218,7 @@
       "mentions": [
         {
           "section": "Offloading",
-          "text": "As shown in Table 2 , FlexGen outperforms all baselines in all cases."
+          "text": "As shown in Table 2, FlexGen outperforms all baselines in all cases."
         }
       ]
     },
@@ -250,7 +240,7 @@
         },
         {
           "section": "Offloading",
-          "text": "In Table 3 , FlexGen does not achieve linear scaling on generation throughput (which counts both prefill and decoding time costs)."
+          "text": "In Table 3, FlexGen does not achieve linear scaling on generation throughput (which counts both prefill and decoding time costs)."
         }
       ]
     },
@@ -258,7 +248,7 @@
       "kind": "table",
       "number": "4",
       "label": "Table 4",
-      "caption": "Ablation study of proposed techniques. The numbers are generation throughput on 1 GPU with prompt length 512. The gray tuple denotes a policy (GPU batch size × #GPU-batch, wg , wc ). More see Appendix A.4 .",
+      "caption": "Ablation study of proposed techniques. The numbers are generation throughput on 1 GPU with prompt length 512. The gray tuple denotes a policy (GPU batch size × #GPU-batch, wg, wc). More see Appendix A.4.",
       "type": "table",
       "page": 9,
       "image": "fig-t4.png",
@@ -286,7 +276,7 @@
       "mentions": [
         {
           "section": "Approximations",
-          "text": "As shown in Table 5 , \"4- bit\" means using group-wise quantization to compress both weights and KV cache into 4-bit integers."
+          "text": "As shown in Table 5, \"4- bit\" means using group-wise quantization to compress both weights and KV cache into 4-bit integers."
         }
       ]
     },
@@ -304,7 +294,7 @@
       "mentions": [
         {
           "section": "Approximations",
-          "text": "As shown in Fig. 4 , we find that the throughput of FlexGen with a single T4 outperforms the per-GPU throughput of the Petals cluster under all tested network conditions."
+          "text": "As shown in Fig. 4, we find that the throughput of FlexGen with a single T4 outperforms the per-GPU throughput of the Petals cluster under all tested network conditions."
         }
       ]
     }

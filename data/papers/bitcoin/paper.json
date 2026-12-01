@@ -1,5 +1,5 @@
 {
-  "digestVersion": 1,
+  "digestVersion": 2,
   "slug": "bitcoin",
   "title": "Bitcoin: A Peer-to-Peer Electronic Cash System",
   "authors": [
@@ -438,8 +438,10 @@
     }
   ],
   "tags": [
-    "distributed-systems",
+    "consensus",
     "security"
   ],
+  "topic": "Distributed systems",
+  "order": 15,
   "addedAt": "2026-12-02"
 }

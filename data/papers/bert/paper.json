@@ -1,5 +1,5 @@
 {
-  "digestVersion": 1,
+  "digestVersion": 2,
   "slug": "bert",
   "title": "BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding",
   "authors": [
@@ -16,21 +16,21 @@
   "pdf": "https://arxiv.org/pdf/1810.04805",
   "arxiv": "1810.04805",
   "pages": 16,
-  "readingMinutes": 26,
-  "abstract": "We introduce a new language representation model called BERT , which stands for B idirectional E ncoder R epresentations from T ransformers. Unlike recent language representation models ( Peters et al. , 2018a ; Radford et al. , 2018 ), BERT is designed to pretrain deep bidirectional representations from unlabeled text by jointly conditioning on both left and right context in all layers. As a result, the pre-trained BERT model can be finetuned with just one additional output layer to create state-of-the-art models for a wide range of tasks, such as question answering and language inference, without substantial taskspecific architecture modifications. BERT is conceptually simple and empirically powerful. It obtains new state-of-the-art results on eleven natural language processing tasks, including pushing the GLUE score to 80.5% (7.7% point absolute improvement), MultiNLI accuracy to 86.7% (4.6% absolute improvement), SQuAD v1.1 question answering Test F1 to 93.2 (1.5 point absolute improvement) and SQuAD v2.0 Test F1 to 83.1 (5.1 point absolute improvement).",
+  "readingMinutes": 24,
+  "abstract": "We introduce a new language representation model called BERT, which stands for Bidirectional Encoder Representations from Transformers. Unlike recent language representation models (Peters et al., 2018a; Radford et al., 2018), BERT is designed to pretrain deep bidirectional representations from unlabeled text by jointly conditioning on both left and right context in all layers. As a result, the pre-trained BERT model can be finetuned with just one additional output layer to create state-of-the-art models for a wide range of tasks, such as question answering and language inference, without substantial taskspecific architecture modifications. BERT is conceptually simple and empirically powerful. It obtains new state-of-the-art results on eleven natural language processing tasks, including pushing the GLUE score to 80.5% (7.7% point absolute improvement), MultiNLI accuracy to 86.7% (4.6% absolute improvement), SQuAD v1.1 question answering Test F1 to 93.2 (1.5 point absolute improvement) and SQuAD v2.0 Test F1 to 83.1 (5.1 point absolute improvement).",
   "tldr": [
-    "We introduce a new language representation model called BERT , which stands for B idirectional E ncoder R epresentations from T ransformers.",
-    "Unlike recent language representation models ( Peters et al. , 2018a ; Radford et al. , 2018 ), BERT is designed to pretrain deep bidirectional representations from unlabeled text by jointly conditioning on both left and right context in all layers."
+    "We introduce a new language representation model called BERT, which stands for Bidirectional Encoder Representations from Transformers.",
+    "Unlike recent language representation models (Peters et al., 2018a; Radford et al., 2018), BERT is designed to pretrain deep bidirectional representations from unlabeled text by jointly conditioning on both left and right context in all layers."
   ],
   "problem": [
     "We argue that current techniques restrict the power of the pre-trained representations, especially for the fine-tuning approaches."
   ],
   "coreIdea": [
     "We introduce BERT and its detailed implementation in this section.",
-    "As we show in Figure 1 , C is used for next sentence prediction (NSP). 5 Despite its simplicity, we demonstrate in Section 5.1 that pre-training towards this task is very beneficial to both QA and NLI. 6"
+    "As we show in Figure 1, C is used for next sentence prediction (NSP).5 Despite its simplicity, we demonstrate in Section 5.1 that pre-training towards this task is very beneficial to both QA and NLI. 6"
   ],
   "contributions": [
-    "We demonstrate the importance of bidirectional pre-training for language representations. Unlike Radford et al. ( 2018 ), which uses unidirectional language models for pre-training, BERT uses masked language models to enable pretrained deep bidirectional representations.",
+    "We demonstrate the importance of bidirectional pre-training for language representations. Unlike Radford et al. (2018), which uses unidirectional language models for pre-training, BERT uses masked language models to enable pretrained deep bidirectional representations.",
     "We show that pre-trained representations reduce the need for many heavily-engineered taskspecific architectures. BERT is the first finetuning based representation model that achieves state-of-the-art performance on a large suite of sentence-level and token-level tasks, outperforming many task-specific architectures.",
     "BERT advances the state of the art for eleven NLP tasks. The code and pre-trained models are available at https://github.com/"
   ],
@@ -38,17 +38,17 @@
     {
       "section": "BERT",
       "number": "3",
-      "text": "Critically, however, the BERT Transformer uses bidirectional self-attention, while the GPT Transformer uses constrained self-attention where every token can only attend to context to its left. 4"
+      "text": "Critically, however, the BERT Transformer uses bidirectional self-attention, while the GPT Transformer uses constrained self-attention where every token can only attend to context to its left.4"
     },
     {
       "section": "Pre-training BERT",
       "number": "3.1",
-      "text": "Specifically, when choosing the sentences A and B for each pretraining example, 50% of the time B is the actual next sentence that follows A (labeled as IsNext ), and 50% of the time it is a random sentence from the corpus (labeled as NotNext )."
+      "text": "Specifically, when choosing the sentences A and B for each pretraining example, 50% of the time B is the actual next sentence that follows A (labeled as IsNext), and 50% of the time it is a random sentence from the corpus (labeled as NotNext)."
     },
     {
       "section": "Fine-tuning BERT",
       "number": "3.2",
-      "text": "For applications involving text pairs, a common pattern is to independently encode text pairs before applying bidirectional cross attention, such as Parikh et al. ( 2016 ); Seo et al. ( 2017 )."
+      "text": "For applications involving text pairs, a common pattern is to independently encode text pairs before applying bidirectional cross attention, such as Parikh et al. (2016); Seo et al. (2017)."
     }
   ],
   "methodMap": "map.svg",
@@ -96,11 +96,11 @@
         },
         {
           "indent": 4,
-          "text": "T 1 T [SEP]"
+          "text": "T1 T[SEP]"
         },
         {
           "indent": 7,
-          "text": "... T N T 1 ' ... T M '"
+          "text": "... TN T1' ... TM'"
         },
         {
           "indent": 8,
@@ -108,11 +108,11 @@
         },
         {
           "indent": 8,
-          "text": "T 1 T [SEP]"
+          "text": "T1 T[SEP]"
         },
         {
           "indent": 8,
-          "text": "... T N T 1 ' ... T M '"
+          "text": "... TN T1' ... TM'"
         },
         {
           "indent": 8,
@@ -124,19 +124,19 @@
         },
         {
           "indent": 0,
-          "text": "E [CLS] E 1 E [SEP]"
+          "text": "E[CLS] E1 E[SEP]"
         },
         {
           "indent": 7,
-          "text": "... E N E 1 ' ... E M '"
+          "text": "... EN E1' ... EM'"
         },
         {
           "indent": 8,
-          "text": "E [CLS] E 1 E [SEP]"
+          "text": "E[CLS] E1 E[SEP]"
         },
         {
           "indent": 8,
-          "text": "... E N E 1 ' ... E M '"
+          "text": "... EN E1' ... EM'"
         },
         {
           "indent": 7,
@@ -205,12 +205,12 @@
     }
   ],
   "benefits": [
-    "In this paper, we improve the fine-tuning based approaches by proposing BERT: B idirectional E ncoder R epresentations from T ransformers.",
-    "Unlike Radford et al. ( 2018 ), which uses unidirectional language models for pre-training, BERT uses masked language models to enable pretrained deep bidirectional representations.",
+    "In this paper, we improve the fine-tuning based approaches by proposing BERT: Bidirectional Encoder Representations from Transformers.",
+    "Unlike Radford et al. (2018), which uses unidirectional language models for pre-training, BERT uses masked language models to enable pretrained deep bidirectional representations.",
     "BERT is the first finetuning based representation model that achieves state-of-the-art performance on a large suite of sentence-level and token-level tasks, outperforming many task-specific architectures.",
-    "Both BERT BASE and BERT LARGE outperform all systems on all tasks by a substantial margin, obtaining 4.5% and 7.0% respective average accuracy improvement over the prior state of the art.",
+    "Both BERTBASE and BERTLARGE outperform all systems on all tasks by a substantial margin, obtaining 4.5% and 7.0% respective average accuracy improvement over the prior state of the art.",
     "For the largest and most widely reported GLUE task, MNLI, BERT obtains a 4.6% absolute accuracy improvement.",
-    "We find that BERT LARGE significantly outperforms BERT BASE across all tasks, especially those with very little training data."
+    "We find that BERTLARGE significantly outperforms BERTBASE across all tasks, especially those with very little training data."
   ],
   "limitations": [
     "Although this allows us to obtain a bidirectional pre-trained model, a downside is that we are creating a mismatch between pre-training and fine-tuning, since the [MASK] token does not appear during fine-tuning."
@@ -271,15 +271,15 @@
         },
         {
           "section": "BERT",
-          "text": "As shown in Figure 1 , we denote input embedding as E , the final hidden vector of the special [CLS] token as C ∈ R H , and the final hidden vector for the i th input token as T i ∈ R H ."
+          "text": "As shown in Figure 1, we denote input embedding as E, the final hidden vector of the special [CLS] token as C ∈ RH, and the final hidden vector for the ith input token as Ti ∈ RH."
         },
         {
           "section": "Pre-training BERT",
-          "text": "This step is presented in the left part of Figure 1 ."
+          "text": "This step is presented in the left part of Figure 1."
         },
         {
           "section": "Pre-training BERT",
-          "text": "As we show in Figure 1 , C is used for next sentence prediction (NSP). 5 Despite its simplicity, we demonstrate in Section 5.1 that pre-training towards this task is very beneficial to both QA and NLI. 6"
+          "text": "As we show in Figure 1, C is used for next sentence prediction (NSP).5 Despite its simplicity, we demonstrate in Section 5.1 that pre-training towards this task is very beneficial to both QA and NLI. 6"
         }
       ]
     },
@@ -336,7 +336,7 @@
       "mentions": [
         {
           "section": "BERT",
-          "text": "A visualization of this construction can be seen in Figure 2 ."
+          "text": "A visualization of this construction can be seen in Figure 2."
         }
       ]
     },
@@ -344,7 +344,7 @@
       "kind": "table",
       "number": "1",
       "label": "Table 1",
-      "caption": "GLUE Test results, scored by the evaluation server ( https://gluebenchmark.com/leaderboard ). The number below each task denotes the number of training examples. The \"Average\" column is slightly different than the official GLUE score, since we exclude the problematic WNLI set. 8 BERT and OpenAI GPT are singlemodel, single task. F1 scores are reported for QQP and MRPC, Spearman correlations are reported for STS-B, and accuracy scores are reported for the other tasks. We exclude entries that use BERT as one of their components.",
+      "caption": "GLUE Test results, scored by the evaluation server (https://gluebenchmark.com/leaderboard). The number below each task denotes the number of training examples. The \"Average\" column is slightly different than the official GLUE score, since we exclude the problematic WNLI set.8 BERT and OpenAI GPT are singlemodel, single task. F1 scores are reported for QQP and MRPC, Spearman correlations are reported for STS-B, and accuracy scores are reported for the other tasks. We exclude entries that use BERT as one of their components.",
       "type": "table",
       "page": 6,
       "image": "fig-t1.png",
@@ -354,7 +354,7 @@
       "mentions": [
         {
           "section": "GLUE",
-          "text": "Results are presented in Table 1 ."
+          "text": "Results are presented in Table 1."
         }
       ]
     },
@@ -372,7 +372,7 @@
       "mentions": [
         {
           "section": "GLUE",
-          "text": "Table 2 shows top leaderboard entries as well as results from top published systems ( Seo et al. , 2017 ; Clark and Gardner , 2018 ; Peters et al. , 2018a ; Hu et al. , 2018 )."
+          "text": "Table 2 shows top leaderboard entries as well as results from top published systems (Seo et al., 2017; Clark and Gardner, 2018; Peters et al., 2018a; Hu et al., 2018)."
         }
       ]
     },
@@ -390,7 +390,7 @@
       "mentions": [
         {
           "section": "GLUE",
-          "text": "The results compared to prior leaderboard entries and top published work ( Sun et al. , 2018 ; Wang et al. , 2018b ) are shown in Table 3 , excluding systems that use BERT as one of their components."
+          "text": "The results compared to prior leaderboard entries and top published work (Sun et al., 2018; Wang et al., 2018b) are shown in Table 3, excluding systems that use BERT as one of their components."
         }
       ]
     },
@@ -398,7 +398,7 @@
       "kind": "table",
       "number": "4",
       "label": "Table 4",
-      "caption": "SWAG Dev and Test accuracies. † Human performance is measured with 100 samples, as reported in the SWAG paper.",
+      "caption": "SWAG Dev and Test accuracies. †Human performance is measured with 100 samples, as reported in the SWAG paper.",
       "type": "table",
       "page": 7,
       "image": "fig-t4.png",
@@ -408,7 +408,7 @@
       "mentions": [
         {
           "section": "SWAG",
-          "text": "Results are presented in Table 4 ."
+          "text": "Results are presented in Table 4."
         }
       ]
     },
@@ -416,7 +416,7 @@
       "kind": "table",
       "number": "5",
       "label": "Table 5",
-      "caption": "Ablation over the pre-training tasks using the BERT BASE architecture. \"No NSP\" is trained without the next sentence prediction task. \"LTR & No NSP\" is trained as a left-to-right LM without the next sentence prediction, like OpenAI GPT. \"+ BiLSTM\" adds a randomly initialized BiLSTM on top of the \"LTR + No NSP\" model during fine-tuning.",
+      "caption": "Ablation over the pre-training tasks using the BERTBASE architecture. \"No NSP\" is trained without the next sentence prediction task. \"LTR & No NSP\" is trained as a left-to-right LM without the next sentence prediction, like OpenAI GPT. \"+ BiLSTM\" adds a randomly initialized BiLSTM on top of the \"LTR + No NSP\" model during fine-tuning.",
       "type": "table",
       "page": 8,
       "image": "fig-t5.png",
@@ -426,7 +426,7 @@
       "mentions": [
         {
           "section": "Effect of Pre-training Tasks",
-          "text": "In Table 5 , we show that removing NSP hurts performance significantly on QNLI, MNLI, and SQuAD 1.1."
+          "text": "In Table 5, we show that removing NSP hurts performance significantly on QNLI, MNLI, and SQuAD 1.1."
         }
       ]
     },
@@ -444,7 +444,7 @@
       "mentions": [
         {
           "section": "Effect of Model Size",
-          "text": "It has long been known that increasing the model size will lead to continual improvements on large-scale tasks such as machine translation and language modeling, which is demonstrated by the LM perplexity of held-out training data shown in Table 6 ."
+          "text": "It has long been known that increasing the model size will lead to continual improvements on large-scale tasks such as machine translation and language modeling, which is demonstrated by the LM perplexity of held-out training data shown in Table 6."
         }
       ]
     },
@@ -462,7 +462,7 @@
       "mentions": [
         {
           "section": "Feature-based Approach with BERT",
-          "text": "Results are presented in Table 7 ."
+          "text": "Results are presented in Table 7."
         }
       ]
     }

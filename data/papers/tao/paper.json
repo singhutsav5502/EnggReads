@@ -1,5 +1,5 @@
 {
-  "digestVersion": 1,
+  "digestVersion": 2,
   "slug": "tao",
   "title": "TAO: Facebook's Distributed Data Store for the Social Graph",
   "authors": [
@@ -7,7 +7,11 @@
     "Zach Amsden",
     "George Cabrera",
     "Prasad Chakka",
-    "Peter Dimov"
+    "Peter Dimov",
+    "Dmitri Petrov",
+    "Lovro Puzar",
+    "Yee Jiun Song",
+    "Venkat Venkataramani"
   ],
   "published": "",
   "categories": [],
@@ -15,7 +19,7 @@
   "pdf": "https://raw.githubusercontent.com/papers-we-love/papers-we-love/main/datastores/tao-facebook-distributed-datastore.pdf",
   "arxiv": "",
   "pages": 12,
-  "readingMinutes": 38,
+  "readingMinutes": 37,
   "abstract": "We introduce a simple data model and API tailored for serving the social graph, and TAO, an implementation of this model. TAO is a geographically distributed data store that provides efficient and timely access to the social graph for Facebook's demanding workload using a fixed set of queries. It is deployed at Facebook, replacing memcache for many data types that fit its model. The system runs on thousands of machines, is widely distributed, and provides access to many petabytes of data. TAO can process a billion reads and millions of writes each second.",
   "tldr": [
     "We introduce a simple data model and API tailored for serving the social graph, and TAO, an implementation of this model.",
@@ -27,7 +31,7 @@
   ],
   "coreIdea": [
     "In this paper we introduce TAO, a read-optimized graph data store we have built to handle a demanding Facebook workload.",
-    "We describe objects and associations, a data model and API that we use to access the graph (§ 3).",
+    "We describe objects and associations, a data model and API that we use to access the graph (§3).",
     "Second, we describe the objects and associations data model for Facebook's social graph, and the API that serves it."
   ],
   "contributions": [],
@@ -40,12 +44,12 @@
     {
       "section": "Objects and Associations",
       "number": "3.1",
-      "text": "Each association has a 32-bit time field, which plays a central role in queries 1 ."
+      "text": "Each association has a 32-bit time field, which plays a central role in queries1."
     },
     {
       "section": "Object API",
       "number": "3.2",
-      "text": "TAO's object API provides operations to allocate a new object and id , and to retrieve, update, or delete the object associated with an id ."
+      "text": "TAO's object API provides operations to allocate a new object and id, and to retrieve, update, or delete the object associated with an id."
     },
     {
       "section": "Association API",
@@ -55,7 +59,7 @@
     {
       "section": "Association Query API",
       "number": "3.4",
-      "text": "Association List: (id1, atype) → [ a new ... a old ] For example, the list ( i , COMMENT) has edges to the example's comments about i , most recent first."
+      "text": "For the example shown in Figure 1 we can map some possible queries to the TAO API as follows:"
     },
     {
       "section": "TAO Architecture",
@@ -70,7 +74,7 @@
     {
       "section": "Caching Layer",
       "number": "4.2",
-      "text": "Each request maps to a single cache server using a sharding scheme similar to the one described in § 4.1."
+      "text": "Each request maps to a single cache server using a sharding scheme similar to the one described in §4.1."
     },
     {
       "section": "Client Communication Stack",
@@ -220,7 +224,7 @@
         },
         {
           "section": "Objects and Associations",
-          "text": "Object: (id) → (otype, (key � value) ∗ ) Assoc.: (id1, atype, id2) → (time, (key � value) ∗ ) Figure 1b shows how TAO objects and associations might encode the example, with some data and times omitted for clarity."
+          "text": "Object: (id) → (otype, (key � value)∗) Assoc.: (id1, atype, id2) → (time, (key � value)∗) Figure 1b shows how TAO objects and associations might encode the example, with some data and times omitted for clarity."
         },
         {
           "section": "Objects and Associations",
@@ -290,7 +294,7 @@
       "kind": "figure",
       "number": "4",
       "label": "Figure 4",
-      "caption": "assoc count frequency in our production environment. 1% of returned counts were ≥ 512K.",
+      "caption": "assoc count frequency in our production environment. 1% of returned counts were ≥512K.",
       "type": "results",
       "page": 9,
       "image": "fig-f4.png",
@@ -300,7 +304,7 @@
       "mentions": [
         {
           "section": "Production Workload",
-          "text": "Figure 4 shows the distribution of the return values from assoc count . 45% of calls return zero."
+          "text": "Figure 4 shows the distribution of the return values from assoc count. 45% of calls return zero."
         }
       ]
     },
@@ -313,12 +317,12 @@
       "page": 9,
       "image": "fig-f5.png",
       "width": 585,
-      "height": 354,
+      "height": 399,
       "labels": [],
       "mentions": [
         {
           "section": "Production Workload",
-          "text": "Figure 5 shows the distribution of the number of asso- 1 2 4 8 2 5 2 7 2 9 2 11 2 13 2 15 2 17 2 19 2 21 2 23 2 25 2 27"
+          "text": "Figure 5 shows the distribution of the number of asso- 1 2 4 8 25 27 29 211 213 215 217 219 221 223 225 227"
         }
       ]
     },

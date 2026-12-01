@@ -1,5 +1,5 @@
 {
-  "digestVersion": 1,
+  "digestVersion": 2,
   "slug": "sglang",
   "title": "SGLang: Efficient Execution of Structured Language Model Programs",
   "authors": [
@@ -25,8 +25,8 @@
   "pdf": "https://arxiv.org/pdf/2312.07104",
   "arxiv": "2312.07104",
   "pages": 20,
-  "readingMinutes": 26,
-  "abstract": "Large language models (LLMs) are increasingly used for complex tasks that require multiple generation calls, advanced prompting techniques, control flow, and structured inputs/outputs. However, efficient systems are lacking for programming and executing these applications. We introduce SGLang, a system for efficient execution of complex language model programs. SGLang consists of a frontend language and a runtime. The frontend simplifies programming with primitives for generation and parallelism control. The runtime accelerates execution with novel optimizations like RadixAttention for KV cache reuse and compressed finite state machines for faster structured output decoding. Experiments show that SGLang achieves up to 6 . 4 × higher throughput compared to state-of-the-art inference systems on various large language and multi-modal models on tasks including agent control, logical reasoning, few-shot learning benchmarks, JSON decoding, retrieval-augmented generation pipelines, and multi-turn chat. The code is publicly available at https://github.com/sgl-project/sglang .",
+  "readingMinutes": 24,
+  "abstract": "Large language models (LLMs) are increasingly used for complex tasks that require multiple generation calls, advanced prompting techniques, control flow, and structured inputs/outputs. However, efficient systems are lacking for programming and executing these applications. We introduce SGLang, a system for efficient execution of complex language model programs. SGLang consists of a frontend language and a runtime. The frontend simplifies programming with primitives for generation and parallelism control. The runtime accelerates execution with novel optimizations like RadixAttention for KV cache reuse and compressed finite state machines for faster structured output decoding. Experiments show that SGLang achieves up to 6.4× higher throughput compared to state-of-the-art inference systems on various large language and multi-modal models on tasks including agent control, logical reasoning, few-shot learning benchmarks, JSON decoding, retrieval-augmented generation pipelines, and multi-turn chat. The code is publicly available at https://github.com/sgl-project/sglang.",
   "tldr": [
     "Large language models (LLMs) are increasingly used for complex tasks that require multiple generation calls, advanced prompting techniques, control flow, and structured inputs/outputs.",
     "We introduce SGLang, a system for efficient execution of complex language model programs."
@@ -37,17 +37,17 @@
     "However, existing systems only decode one token at a time, leading to suboptimal decoding speeds."
   ],
   "coreIdea": [
-    "To address these challenges, we present SGLang, a S tructured G eneration Lang uage for LLMs. The core idea is to systematically exploit the multi-call structure in LM programs for efficient execution.",
+    "To address these challenges, we present SGLang, a Structured Generation Language for LLMs. The core idea is to systematically exploit the multi-call structure in LM programs for efficient execution.",
     "We introduce SGLang as a domain-specific language embedded in Python.",
     "On the runtime side, we propose several novel optimizations to accelerate the execution of SGLang programs.",
-    "Lastly, SGLang also supports API-only models like OpenAI's GPT-4, and we introduce the third technique , API speculative execution, to optimize multi-call programs for API-only models."
+    "Lastly, SGLang also supports API-only models like OpenAI's GPT-4, and we introduce the third technique, API speculative execution, to optimize multi-call programs for API-only models."
   ],
   "contributions": [],
   "howItWorks": [
     {
       "section": "Programming Model",
       "number": "2",
-      "text": "It then checks if the essay is related to the image using select , storing the result in s[\"related\"] ."
+      "text": "It then checks if the essay is related to the image using select, storing the result in s[\"related\"]."
     },
     {
       "section": "Efficient KV Cache Reuse with RadixAttention",
@@ -100,7 +100,7 @@
         },
         {
           "indent": 0,
-          "text": "@ function"
+          "text": "@function"
         },
         {
           "indent": 0,
@@ -140,7 +140,7 @@
         },
         {
           "indent": 1,
-          "text": "forks = s. fork(len(dimensions))"
+          "text": "forks = s.fork(len(dimensions))"
         },
         {
           "indent": 1,
@@ -156,7 +156,7 @@
         },
         {
           "indent": 2,
-          "text": "f += assistant(\"Judgment:\" + gen(\"judgment\", stop= \"END\"))"
+          "text": "f += assistant(\"Judgment:\" + gen(\"judgment\", stop=\"END\"))"
         },
         {
           "indent": 1,
@@ -164,7 +164,7 @@
         },
         {
           "indent": 1,
-          "text": "judgment = \"\\n\" . join(f[\"judgment\"] for f in forks)"
+          "text": "judgment = \"\\n\".join(f[\"judgment\"] for f in forks)"
         },
         {
           "indent": 1,
@@ -176,7 +176,7 @@
         },
         {
           "indent": 1,
-          "text": "s += assistant(judgment + \"In summary,\" + gen(\"summary\", stop= \".\")"
+          "text": "s += assistant(judgment + \"In summary,\" + gen(\"summary\", stop=\".\")"
         },
         {
           "indent": 8,
@@ -196,7 +196,7 @@
         },
         {
           "indent": 0,
-          "text": "state = multi_dimensional_judge. run(...)"
+          "text": "state = multi_dimensional_judge.run(...)"
         },
         {
           "indent": 0,
@@ -291,10 +291,10 @@
     }
   ],
   "benefits": [
-    "Experiments show that SGLang achieves up to 6 . 4 × higher throughput compared to state-of-the-art inference systems on various large language and multi-modal models on tasks including agent control, logical reasoning, few-shot learning benchmarks, JSON decoding, retrieval-augmented generation pipelines, and multi-turn chat.",
-    "This complexity significantly reduces the readability of even simple programs ( Sec. 2 ).",
-    "Experimental results show that SGLang achieves up to 6 . 4 × higher throughput across a wide range of workloads, models, and hardware setups, compared to existing programming and inference systems, including Guidance [ 13 ], vLLM [ 23 ], and LMQL [ 4 ].",
-    "These include extending SGLang to support additional output modalities, adapting RadixAttention to operate across multiple levels of the memory hierarchy (e.g., DRAM, Disk) [ 43 ], enabling fuzzy semantic matching within RadixAttention, providing higherlevel primitives atop SGLang, fixing starvation in cache-aware scheduling [ 42 ], and enhancing the SGLang compiler to perform advanced static optimizations such as scheduling and memory planning.",
+    "Experiments show that SGLang achieves up to 6.4× higher throughput compared to state-of-the-art inference systems on various large language and multi-modal models on tasks including agent control, logical reasoning, few-shot learning benchmarks, JSON decoding, retrieval-augmented generation pipelines, and multi-turn chat.",
+    "This complexity significantly reduces the readability of even simple programs (Sec. 2).",
+    "Experimental results show that SGLang achieves up to 6.4× higher throughput across a wide range of workloads, models, and hardware setups, compared to existing programming and inference systems, including Guidance, vLLM, and LMQL.",
+    "These include extending SGLang to support additional output modalities, adapting RadixAttention to operate across multiple levels of the memory hierarchy (e.g., DRAM, Disk), enabling fuzzy semantic matching within RadixAttention, providing higherlevel primitives atop SGLang, fixing starvation in cache-aware scheduling, and enhancing the SGLang compiler to perform advanced static optimizations such as scheduling and memory planning.",
     "We introduce SGLang, a framework for efficient programming and executing structured language model programs.",
     "SGLang significantly improves the throughput and latency of complex LM programs through novel optimizations like RadixAttention, compressed finite state machines, and a language interpreter."
   ],
@@ -306,7 +306,7 @@
     {
       "term": "KV",
       "meaning": "Key-Value",
-      "uses": 43
+      "uses": 42
     },
     {
       "term": "LLMs",
@@ -330,35 +330,16 @@
       "number": "1",
       "label": "Figure 1",
       "caption": "System architecture: An interpreter executes language primitives with optimized runtime.",
-      "type": "architecture",
+      "type": "results",
       "page": 2,
       "image": "fig-f1.png",
       "width": 909,
       "height": 99,
-      "labels": [
-        "Interpreter",
-        "SGLang",
-        "Client",
-        "Frontend",
-        "Language",
-        "primitives",
-        "Sec",
-        "Runtime",
-        "Backend",
-        "Optimizations",
-        "RadixAttention",
-        "Compressed",
-        "finite",
-        "state",
-        "machines",
-        "API",
-        "speculative",
-        "execution"
-      ],
+      "labels": [],
       "mentions": [
         {
           "section": "Introduction",
-          "text": "As shown in Fig. 1 , it has two parts: a front-end language and a back-end runtime."
+          "text": "As shown in Fig. 1, it has two parts: a front-end language and a back-end runtime."
         }
       ]
     },
@@ -366,7 +347,7 @@
       "kind": "figure",
       "number": "2",
       "label": "Figure 2",
-      "caption": "The implementation of a multi-dimensional essay judge in SGLang utilizes the branch-solve-merge prompting technique [ 40 ]. Primitives provided by SGLang are shown in red.",
+      "caption": "The implementation of a multi-dimensional essay judge in SGLang utilizes the branch-solve-merge prompting technique [40]. Primitives provided by SGLang are shown in red.",
       "type": "diagram",
       "page": 3,
       "image": "fig-f2.png",
@@ -417,7 +398,7 @@
       "mentions": [
         {
           "section": "Programming Model",
-          "text": "Fig. 2 shows a program that evaluates an essay about an image using the branch-solve-merge prompting method [ 40 ]."
+          "text": "Fig. 2 shows a program that evaluates an essay about an image using the branch-solve-merge prompting method."
         },
         {
           "section": "Programming Model",
@@ -452,7 +433,7 @@
       "number": "3",
       "label": "Figure 3",
       "caption": "Examples of RadixAttention operations with an LRU eviction policy, illustrated across nine time points. The figure demonstrates the dynamic evolution of the radix tree in response to various requests. These requests include two chat sessions, a batch of few-shot learning inquiries, and a self-consistency sampling. Each tree edge carries a label denoting a substring or a sequence of tokens. The nodes are color-coded to reflect different states: green for newly added nodes, blue for cached nodes accessed during the time point, and red for nodes that have been evicted. In step (1), the radix tree is initially empty. In step (2), the server processes an incoming user message \"Hello\" and responds with the LLM output \"Hi\". The system prompt \"You are a helpful assistant\", the user message \"Hello!\", and the LLM reply \"Hi!\" are consolidated into the tree as a single edge linked to a new node. In step (3), a new prompt arrives and the server finds the prefix of the prompt (i.e., the first",
-      "type": "architecture",
+      "type": "flow",
       "page": 5,
       "image": "fig-f3.png",
       "width": 945,
@@ -529,36 +510,17 @@
       "kind": "figure",
       "number": "5",
       "label": "Figure 5",
-      "caption": "Normalized throughput on Llama-7B models. Higher is better. pattern: s += context + \"name:\" + gen(\"name\", stop=\"\\n\") + \"job:\" + gen(\"job\", stop=\"\\n\") . Naively, the two gen primitives correspond to two API calls, meaning that the user needs to pay for the input token fee on the context twice. In SGLang, we can enable speculative execution on the first call and let it continue the generation of a few more tokens by ignoring the stop condition. The interpreter keeps the additional generation outputs and matches and reuses them with later primitives. In certain cases, with careful prompt engineering, the model can correctly match the template with high accuracy, saving us the latency and input costs of one API call.",
-      "type": "architecture",
+      "caption": "Normalized throughput on Llama-7B models. Higher is better. pattern: s += context + \"name:\" + gen(\"name\", stop=\"\\n\") + \"job:\" + gen(\"job\", stop=\"\\n\"). Naively, the two gen primitives correspond to two API calls, meaning that the user needs to pay for the input token fee on the context twice. In SGLang, we can enable speculative execution on the first call and let it continue the generation of a few more tokens by ignoring the stop condition. The interpreter keeps the additional generation outputs and matches and reuses them with later primitives. In certain cases, with careful prompt engineering, the model can correctly match the template with high accuracy, saving us the latency and input costs of one API call.",
+      "type": "results",
       "page": 7,
       "image": "fig-f5.png",
       "width": 877,
       "height": 122,
-      "labels": [
-        "MMLU",
-        "ReAct",
-        "Generative",
-        "Tree",
-        "of",
-        "Skeleton",
-        "LLM",
-        "Judge",
-        "HellaSwag",
-        "JSON",
-        "Multi",
-        "Turn",
-        "DSPy",
-        "RAG",
-        "SGLang",
-        "vLLM",
-        "Guidance",
-        "LMQL"
-      ],
+      "labels": [],
       "mentions": [
         {
           "section": "End-to-End Performance",
-          "text": "The latency and throughput results are shown in Fig. 5 and Fig. 6 ."
+          "text": "The latency and throughput results are shown in Fig. 5 and Fig. 6."
         }
       ]
     },
@@ -576,7 +538,7 @@
       "mentions": [
         {
           "section": "End-to-End Performance",
-          "text": "The latency and throughput results are shown in Fig. 5 and Fig. 6 ."
+          "text": "The latency and throughput results are shown in Fig. 5 and Fig. 6."
         }
       ]
     },
@@ -612,7 +574,7 @@
       "mentions": [
         {
           "section": "End-to-End Performance",
-          "text": "As shown in Table 2 , SGLang provides throughput up to 6 × higher on these benchmarks."
+          "text": "As shown in Table 2, SGLang provides throughput up to 6× higher on these benchmarks."
         }
       ]
     },
@@ -621,56 +583,20 @@
       "number": "8",
       "label": "Figure 8",
       "caption": "(a)(b) Cache hit rate ablation study. (c) RadixAttention ablation study. Results on API models. We test a prompt that extracts three fields from a Wikipedia page using OpenAI's GPT-3.5 model. By using few-shot prompting, the accuracy of API speculative execution is high, and it reduces the cost of input tokens by about threefold due to the extraction of three fields.",
-      "type": "architecture",
+      "type": "results",
       "page": 9,
       "image": "fig-f8.png",
       "width": 955,
       "height": 236,
-      "labels": [
-        "Cache",
-        "Hit",
-        "Rate",
-        "Batch",
-        "Size",
-        "Throughput",
-        "tokens",
-        "Total",
-        "Latency",
-        "First",
-        "Token",
-        "LLM",
-        "Judge",
-        "Tree",
-        "of",
-        "Thought",
-        "MMLU",
-        "Multi-Turn",
-        "Chat(short",
-        "Normalized",
-        "No",
-        "Structure",
-        "FCFS",
-        "Schedule",
-        "Random",
-        "Frontend",
-        "Parallelism",
-        "Hint",
-        "Full",
-        "Optimization",
-        "0.4k",
-        "0.6k",
-        "0.8k",
-        "1.0k",
-        "1.2k"
-      ],
+      "labels": [],
       "mentions": [
         {
           "section": "Ablation Study",
-          "text": "Fig. 8 (a)(b) shows the relationship between cache hit rate and performance metrics (first token latency, total latency, batch size, and throughput) on the tree-of-thought benchmark."
+          "text": "Fig. 8(a)(b) shows the relationship between cache hit rate and performance metrics (first token latency, total latency, batch size, and throughput) on the tree-of-thought benchmark."
         },
         {
           "section": "Ablation Study",
-          "text": "As shown in Fig. 8 (c), \"No Cache\" means not using any cache, \"No Tree-Structure\" means using a simple table-based cache instead of a tree-structured cache, \"FCFS Schedule\" means using a first-come-first-serve policy instead of our cache-aware scheduling, \"Random Schedule\" means using a random order to schedule requests, \"No Frontend Parallelism\" means disabling parallelism in the interpreter, \"No Frontend Hint\" means disabling sending the fork hints from the interpreters, and \"Full optimizations\" means we turn on all optimizations."
+          "text": "As shown in Fig. 8(c), \"No Cache\" means not using any cache, \"No Tree-Structure\" means using a simple table-based cache instead of a tree-structured cache, \"FCFS Schedule\" means using a first-come-first-serve policy instead of our cache-aware scheduling, \"Random Schedule\" means using a random order to schedule requests, \"No Frontend Parallelism\" means disabling parallelism in the interpreter, \"No Frontend Hint\" means disabling sending the fork hints from the interpreters, and \"Full optimizations\" means we turn on all optimizations."
         }
       ]
     }

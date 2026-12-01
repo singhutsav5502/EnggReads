@@ -1,5 +1,5 @@
 {
-  "digestVersion": 1,
+  "digestVersion": 2,
   "slug": "ddpm",
   "title": "Denoising Diffusion Probabilistic Models",
   "authors": [
@@ -16,17 +16,17 @@
   "pdf": "https://arxiv.org/pdf/2006.11239",
   "arxiv": "2006.11239",
   "pages": 25,
-  "readingMinutes": 26,
-  "abstract": "We present high quality image synthesis results using diffusion probabilistic models, a class of latent variable models inspired by considerations from nonequilibrium thermodynamics. Our best results are obtained by training on a weighted variational bound designed according to a novel connection between diffusion probabilistic models and denoising score matching with Langevin dynamics, and our models naturally admit a progressive lossy decompression scheme that can be interpreted as a generalization of autoregressive decoding. On the unconditional CIFAR10 dataset, we obtain an Inception score of 9.46 and a state-of-the-art FID score of 3.17. On 256x256 LSUN, we obtain sample quality similar to ProgressiveGAN. Our implementation is available at https://github.com/hojonathanho/diffusion .",
+  "readingMinutes": 18,
+  "abstract": "We present high quality image synthesis results using diffusion probabilistic models, a class of latent variable models inspired by considerations from nonequilibrium thermodynamics. Our best results are obtained by training on a weighted variational bound designed according to a novel connection between diffusion probabilistic models and denoising score matching with Langevin dynamics, and our models naturally admit a progressive lossy decompression scheme that can be interpreted as a generalization of autoregressive decoding. On the unconditional CIFAR10 dataset, we obtain an Inception score of 9.46 and a state-of-the-art FID score of 3.17. On 256x256 LSUN, we obtain sample quality similar to ProgressiveGAN. Our implementation is available at https://github.com/hojonathanho/diffusion.",
   "tldr": [
     "We present high quality image synthesis results using diffusion probabilistic models, a class of latent variable models inspired by considerations from nonequilibrium thermodynamics.",
     "Our best results are obtained by training on a weighted variational bound designed according to a novel connection between diffusion probabilistic models and denoising score matching with Langevin dynamics, and our models naturally admit a progressive lossy decompression scheme that can be interpreted as a generalization of autoregressive decoding."
   ],
   "problem": [],
   "coreIdea": [
-    "This paper presents progress in diffusion probabilistic models [ 53 ].",
+    "This paper presents progress in diffusion probabilistic models.",
     "We show that diffusion models actually are capable of generating high quality samples, sometimes better than the published results on other types of generative models (Section 4).",
-    "In addition, we show that a certain parameterization of diffusion models reveals an equivalence with denoising score matching over multiple noise levels during training and with annealed Langevin dynamics during sampling (Section 3.2) [ 55 , 61 ].",
+    "In addition, we show that a certain parameterization of diffusion models reveals an equivalence with denoising score matching over multiple noise levels during training and with annealed Langevin dynamics during sampling (Section 3.2).",
     "We present a more refined analysis of this phenomenon in the language of lossy compression, and we show that the sampling procedure of diffusion models is a type of progressive decoding that resembles autoregressive decoding along a bit ordering that vastly generalizes what is normally possible with autoregressive models."
   ],
   "contributions": [],
@@ -34,12 +34,12 @@
     {
       "section": "Diffusion models and denoising autoencoders",
       "number": "3",
-      "text": "One must choose the variances β t of the forward process and the model architecture and Gaussian distribution parameterization of the reverse process."
+      "text": "One must choose the variances βt of the forward process and the model architecture and Gaussian distribution parameterization of the reverse process."
     },
     {
-      "section": "Forward process and L T",
+      "section": "Forward process and LT",
       "number": "3.1",
-      "text": "We ignore the fact that the forward process variances β t are learnable by reparameterization and instead fix them to constants (see Section 4 for details)."
+      "text": "We ignore the fact that the forward process variances βt are learnable by reparameterization and instead fix them to constants (see Section 4 for details)."
     },
     {
       "section": "Simplified training objective",
@@ -50,7 +50,7 @@
   "methodMap": "map.svg",
   "methodSteps": [
     {
-      "title": "Forward process and L T",
+      "title": "Forward process and LT",
       "number": "3.1",
       "subsections": []
     },
@@ -76,7 +76,7 @@
       "number": "1",
       "label": "Figure 1",
       "caption": "Generated samples on CelebA-HQ 256 × 256 (left) and unconditional CIFAR10 (right)",
-      "type": "results",
+      "type": "example",
       "page": 1,
       "image": "fig-f1.png",
       "width": 576,
@@ -85,7 +85,7 @@
       "mentions": [
         {
           "section": "Sample quality",
-          "text": "See Fig. 1 for CIFAR10 and CelebA-HQ 256 × 256 samples, Fig. 3 and Fig. 4 for LSUN 256 × 256 samples [ 71 ], and Appendix D for more."
+          "text": "See Fig. 1 for CIFAR10 and CelebA-HQ 256 × 256 samples, Fig. 3 and Fig. 4 for LSUN 256 × 256 samples, and Appendix D for more."
         }
       ]
     },
@@ -133,7 +133,7 @@
       "kind": "figure",
       "number": "3",
       "label": "Figure 3",
-      "caption": "LSUN Church samples. FID= 7 . 89 Figure 4: LSUN Bedroom samples. FID= 4 . 90",
+      "caption": "LSUN Church samples. FID=7.89 Figure 4: LSUN Bedroom samples. FID=4.90",
       "type": "example",
       "page": 6,
       "image": "fig-f3.png",
@@ -143,7 +143,7 @@
       "mentions": [
         {
           "section": "Sample quality",
-          "text": "See Fig. 1 for CIFAR10 and CelebA-HQ 256 × 256 samples, Fig. 3 and Fig. 4 for LSUN 256 × 256 samples [ 71 ], and Appendix D for more."
+          "text": "See Fig. 1 for CIFAR10 and CelebA-HQ 256 × 256 samples, Fig. 3 and Fig. 4 for LSUN 256 × 256 samples, and Appendix D for more."
         }
       ]
     },
@@ -151,7 +151,7 @@
       "kind": "figure",
       "number": "5",
       "label": "Figure 5",
-      "caption": "Unconditional CIFAR10 test set rate-distortion vs. time. Distortion is measured in root mean squared error on a [0 , 255] scale. See Table 4 for details.",
+      "caption": "Unconditional CIFAR10 test set rate-distortion vs. time. Distortion is measured in root mean squared error on a [0, 255] scale. See Table 4 for details.",
       "type": "results",
       "page": 7,
       "image": "fig-f5.png",
@@ -169,7 +169,7 @@
       "kind": "figure",
       "number": "6",
       "label": "Figure 6",
-      "caption": "Unconditional CIFAR10 progressive generation ( ˆ x 0 over time, from left to right). Extended samples and sample quality metrics over time in the appendix (Figs. 10 and 14).",
+      "caption": "Unconditional CIFAR10 progressive generation (ˆx0 over time, from left to right). Extended samples and sample quality metrics over time in the appendix (Figs. 10 and 14).",
       "type": "results",
       "page": 7,
       "image": "fig-f6.png",
@@ -182,7 +182,7 @@
       "kind": "figure",
       "number": "7",
       "label": "Figure 7",
-      "caption": "When conditioned on the same latent, CelebA-HQ 256 × 256 samples share high-level attributes. Bottom-right quadrants are x t , and other quadrants are samples from p θ ( x 0 | x t ) .",
+      "caption": "When conditioned on the same latent, CelebA-HQ 256 × 256 samples share high-level attributes. Bottom-right quadrants are xt, and other quadrants are samples from pθ(x0|xt).",
       "type": "example",
       "page": 7,
       "image": "fig-f7.png",
@@ -192,7 +192,7 @@
       "mentions": [
         {
           "section": "Progressive coding",
-          "text": "Figure 7 shows stochastic predictions x 0 ∼ p θ ( x 0 | x t ) with x t frozen for various t ."
+          "text": "Figure 7 shows stochastic predictions x0 ∼ pθ(x0|xt) with xt frozen for various t."
         }
       ]
     },
@@ -214,7 +214,7 @@
         },
         {
           "section": "Interpolation",
-          "text": "Fig. 8 (right) shows interpolations and reconstructions of original CelebA-HQ 256 × 256 images ( t = 500 )."
+          "text": "Fig. 8 (right) shows interpolations and reconstructions of original CelebA-HQ 256 × 256 images (t = 500)."
         }
       ]
     }
@@ -245,7 +245,7 @@
       "role": "method"
     },
     {
-      "title": "Forward process and L T",
+      "title": "Forward process and LT",
       "number": "3.1",
       "level": 2,
       "role": "method"

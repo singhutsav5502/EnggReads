@@ -1,5 +1,5 @@
 {
-  "digestVersion": 1,
+  "digestVersion": 2,
   "slug": "chubby",
   "title": "The Chubby lock service for loosely-coupled distributed systems",
   "authors": [],
@@ -17,8 +17,8 @@
   ],
   "problem": [
     "In the latter case, it achieved a significant improvement in availability in systems that no longer required human intervention on failure.",
-    "The original design for master fail-over ( § 2.9) requires the master to write new sessions to the database as they are created.",
-    "A new master must now wait a full worst-case lease timeout before allowing operations to proceed, since it cannot know whether all sessions have checked in ( § 2.9, ¶ 6)."
+    "Paxos maintains safety without timing assumptions, but clocks must be introduced to ensure liveness; this overcomes the impossibility result of Fischer et al. [5, §1].",
+    "The original design for master fail-over (§2.9) requires the master to write new sessions to the database as they are created."
   ],
   "coreIdea": [
     "This paper describes a lock service called Chubby.",
@@ -56,7 +56,7 @@
     {
       "section": "API",
       "number": "2.6",
-      "text": "Ideally, the primary obtains a sequencer with GetSequencer() , which it then passes to servers it communicates with; they should confirm with CheckSequencer() that it is still the primary."
+      "text": "Ideally, the primary obtains a sequencer with GetSequencer(), which it then passes to servers it communicates with; they should confirm with CheckSequencer() that it is still the primary."
     },
     {
       "section": "Caching",
@@ -71,7 +71,7 @@
     {
       "section": "Fail-overs",
       "number": "2.9",
-      "text": "It first picks a new client epoch number , which clients are required to present on every call."
+      "text": "It first picks a new client epoch number, which clients are required to present on every call."
     },
     {
       "section": "Database implementation",
@@ -81,12 +81,12 @@
     {
       "section": "Backup",
       "number": "2.11",
-      "text": "The use of a separate building ensures both that the backup will survive building damage, and that the backups introduce no cyclic dependencies in the system; a GFS cell in the same building potentially might rely on the Chubby cell for electing its master."
+      "text": "Every few hours, the master of each Chubby cell writes a snapshot of its database to a GFS file server in a different building."
     },
     {
       "section": "Mirroring",
       "number": "2.12",
-      "text": "A special cell, named global , contains a subtree /ls/global/master that is mirrored to the subtree /ls/ cell /slave in every other Chubby cell."
+      "text": "A special cell, named global, contains a subtree /ls/global/master that is mirrored to the subtree /ls/cell/slave in every other Chubby cell."
     }
   ],
   "methodMap": "map.svg",

@@ -1,5 +1,5 @@
 {
-  "digestVersion": 1,
+  "digestVersion": 2,
   "slug": "resnet",
   "title": "Deep Residual Learning for Image Recognition",
   "authors": [
@@ -16,27 +16,29 @@
   "pdf": "https://arxiv.org/pdf/1512.03385",
   "arxiv": "1512.03385",
   "pages": 12,
-  "readingMinutes": 24,
-  "abstract": "Deeper neural networks are more difficult to train. We present a residual learning framework to ease the training of networks that are substantially deeper than those used previously. We explicitly reformulate the layers as learning residual functions with reference to the layer inputs, instead of learning unreferenced functions. We provide comprehensive empirical evidence showing that these residual networks are easier to optimize, and can gain accuracy from considerably increased depth. On the ImageNet dataset we evaluate residual nets with a depth of up to 152 layers—8 × deeper than VGG nets [41] but still having lower complexity. An ensemble of these residual nets achieves 3.57% error on the ImageNet test set. This result won the 1st place on the ILSVRC 2015 classification task. We also present analysis on CIFAR-10 with 100 and 1000 layers. The depth of representations is of central importance for many visual recognition tasks. Solely due to our extremely deep representations, we obtain a 28% relative improvement on the COCO object detection dataset. Deep residual nets are foundations of our submissions to ILSVRC & COCO 2015 competitions 1 , where we also won the 1st places on the tasks of ImageNet detection, ImageNet localization, COCO detection, and COCO segmentation.",
+  "readingMinutes": 22,
+  "abstract": "Deeper neural networks are more difficult to train. We present a residual learning framework to ease the training of networks that are substantially deeper than those used previously. We explicitly reformulate the layers as learning residual functions with reference to the layer inputs, instead of learning unreferenced functions. We provide comprehensive empirical evidence showing that these residual networks are easier to optimize, and can gain accuracy from considerably increased depth. On the ImageNet dataset we evaluate residual nets with a depth of up to 152 layers—8× deeper than VGG nets but still having lower complexity. An ensemble of these residual nets achieves 3.57% error on the ImageNet test set. This result won the 1st place on the ILSVRC 2015 classification task. We also present analysis on CIFAR-10 with 100 and 1000 layers. The depth of representations is of central importance for many visual recognition tasks. Solely due to our extremely deep representations, we obtain a 28% relative improvement on the COCO object detection dataset. Deep residual nets are foundations of our submissions to ILSVRC & COCO 2015 competitions1, where we also won the 1st places on the tasks of ImageNet detection, ImageNet localization, COCO detection, and COCO segmentation.",
   "tldr": [
     "Deeper neural networks are more difficult to train.",
     "We present a residual learning framework to ease the training of networks that are substantially deeper than those used previously."
   ],
   "problem": [
-    "But experiments show that our current solvers on hand are unable to find solutions that F ( x ) � + � x x"
+    "On the ImageNet dataset we evaluate residual nets with a depth of up to 152 layers—8× deeper than VGG nets but still having lower complexity.",
+    "This problem, however, has been largely addressed by normalized initialization and intermediate normalization layers, which enable networks with tens of layers to start converging for stochastic gradient descent (SGD) with backpropagation.",
+    "But experiments show that our current solvers on hand are unable to find solutions that F(x)�+�x x"
   ],
   "coreIdea": [
+    "We present comprehensive experiments on ImageNet to show the degradation problem and evaluate our method.",
     "We show that: 1) Our extremely deep residual nets are easy to optimize, but the counterpart \"plain\" nets (that simply stack layers) exhibit higher training error when the depth increases; 2) Our deep residual nets can easily enjoy accuracy gains from greatly increased depth, producing results substantially better than previous networks.",
     "We present successfully trained models on this dataset with over 100 layers, and explore models with over 1000 layers.",
-    "We show by experiments (Fig. 7) that the learned residual functions in general have small responses, suggesting that identity mappings provide reasonable preconditioning.",
-    "To provide instances for discussion, we describe two models for ImageNet as follows."
+    "We show by experiments (Fig. 7) that the learned residual functions in general have small responses, suggesting that identity mappings provide reasonable preconditioning."
   ],
   "contributions": [],
   "howItWorks": [
     {
       "section": "Residual Learning",
       "number": "3.1",
-      "text": "Let us consider H ( x ) as an underlying mapping to be fit by a few stacked layers (not necessarily the entire net), with x denoting the inputs to the first of these layers."
+      "text": "Let us consider H(x) as an underlying mapping to be fit by a few stacked layers (not necessarily the entire net), with x denoting the inputs to the first of these layers."
     },
     {
       "section": "Identity Mapping by Shortcuts",
@@ -51,7 +53,7 @@
     {
       "section": "Implementation",
       "number": "3.4",
-      "text": "The learning rate starts from 0.1 and is divided by 10 when the error plateaus, and the models are trained for up to 60 × 10 4 iterations."
+      "text": "We adopt batch normalization (BN) right after each convolution and before activation, following."
     }
   ],
   "methodMap": "map.svg",
@@ -80,7 +82,7 @@
   "algorithms": [],
   "benefits": [
     "We provide comprehensive empirical evidence showing that these residual networks are easier to optimize, and can gain accuracy from considerably increased depth.",
-    "Our method shows no optimization difficulty , and this 10 3 -layer network is able to achieve training error < 0.1% (Fig. 6, right)."
+    "Our method shows no optimization difficulty, and this 103-layer network is able to achieve training error <0.1% (Fig. 6, right)."
   ],
   "limitations": [
     "We do not observe the degradation problem and thus enjoy significant accuracy gains from considerably increased depth."
@@ -150,7 +152,7 @@
       "mentions": [
         {
           "section": "Introduction",
-          "text": "The formulation of F ( x )+ x can be realized by feedforward neural networks with \"shortcut connections\" (Fig. 2)."
+          "text": "The formulation of F(x)+x can be realized by feedforward neural networks with \"shortcut connections\" (Fig. 2)."
         },
         {
           "section": "Introduction",
@@ -162,7 +164,7 @@
         },
         {
           "section": "Identity Mapping by Shortcuts",
-          "text": "For the example in Fig. 2 that has two layers, F = W 2 σ ( W 1 x ) in which σ denotes 2 This hypothesis, however, is still an open question."
+          "text": "For the example in Fig. 2 that has two layers, F = W2σ(W1x) in which σ denotes 2This hypothesis, however, is still an open question."
         }
       ]
     },
@@ -170,7 +172,7 @@
       "kind": "figure",
       "number": "3",
       "label": "Figure 3",
-      "caption": "Example network architectures for ImageNet. Left : the VGG-19 model [41] (19.6 billion FLOPs) as a reference. Middle : a plain network with 34 parameter layers (3.6 billion FLOPs). Right : a residual network with 34 parameter layers (3.6 billion FLOPs). The dotted shortcuts increase dimensions. Table 1 shows more details and other variants.",
+      "caption": "Example network architectures for ImageNet. Left: the VGG-19 model [41] (19.6 billion FLOPs) as a reference. Middle: a plain network with 34 parameter layers (3.6 billion FLOPs). Right: a residual network with 34 parameter layers (3.6 billion FLOPs). The dotted shortcuts increase dimensions. Table 1 shows more details and other variants.",
       "type": "architecture",
       "page": 4,
       "image": "fig-f3.png",
@@ -195,7 +197,7 @@
       "mentions": [
         {
           "section": "Network Architectures",
-          "text": "Our plain baselines (Fig. 3, middle) are mainly inspired by the philosophy of VGG nets [41] (Fig. 3, left)."
+          "text": "Our plain baselines (Fig. 3, middle) are mainly inspired by the philosophy of VGG nets (Fig. 3, left)."
         },
         {
           "section": "Network Architectures",
@@ -203,7 +205,7 @@
         },
         {
           "section": "Network Architectures",
-          "text": "It is worth noticing that our model has fewer filters and lower complexity than VGG nets [41] (Fig. 3, left)."
+          "text": "It is worth noticing that our model has fewer filters and lower complexity than VGG nets (Fig. 3, left)."
         },
         {
           "section": "Network Architectures",
@@ -245,7 +247,7 @@
       "kind": "figure",
       "number": "4",
       "label": "Figure 4",
-      "caption": "Training on ImageNet . Thin curves denote training error, and bold curves denote validation error of the center crops. Left: plain networks of 18 and 34 layers. Right: ResNets of 18 and 34 layers. In this plot, the residual networks have no extra parameter compared to their plain counterparts.",
+      "caption": "Training on ImageNet. Thin curves denote training error, and bold curves denote validation error of the center crops. Left: plain networks of 18 and 34 layers. Right: ResNets of 18 and 34 layers. In this plot, the residual networks have no extra parameter compared to their plain counterparts.",
       "type": "results",
       "page": 5,
       "image": "fig-f4.png",
@@ -297,7 +299,7 @@
         },
         {
           "section": "ImageNet Classification",
-          "text": "ResNet reduces the top-1 error by 3.5% (Table 2), resulting from the successfully reduced training error (Fig. 4 right vs . left)."
+          "text": "ResNet reduces the top-1 error by 3.5% (Table 2), resulting from the successfully reduced training error (Fig. 4 right vs. left)."
         }
       ]
     },
@@ -353,7 +355,7 @@
       "kind": "table",
       "number": "5",
       "label": "Table 5",
-      "caption": "Error rates (%) of ensembles . The top-5 error is on the test set of ImageNet and reported by the test server.",
+      "caption": "Error rates (%) of ensembles. The top-5 error is on the test set of ImageNet and reported by the test server.",
       "type": "table",
       "page": 6,
       "image": "fig-t5.png",
@@ -375,7 +377,7 @@
       "kind": "figure",
       "number": "5",
       "label": "Figure 5",
-      "caption": "A deeper residual function F for ImageNet. Left: a building block (on 56 × 56 feature maps) as in Fig. 3 for ResNet- 34. Right: a \"bottleneck\" building block for ResNet-50/101/152.",
+      "caption": "A deeper residual function F for ImageNet. Left: a building block (on 56×56 feature maps) as in Fig. 3 for ResNet- 34. Right: a \"bottleneck\" building block for ResNet-50/101/152.",
       "type": "diagram",
       "page": 6,
       "image": "fig-f5.png",
@@ -395,7 +397,7 @@
         },
         {
           "section": "ImageNet Classification",
-          "text": "For each residual function F , we use a stack of 3 layers instead of 2 (Fig. 5)."
+          "text": "For each residual function F, we use a stack of 3 layers instead of 2 (Fig. 5)."
         },
         {
           "section": "ImageNet Classification",
@@ -411,7 +413,7 @@
       "kind": "table",
       "number": "6",
       "label": "Table 6",
-      "caption": "Classification error on the CIFAR-10 test set. All methods are with data augmentation. For ResNet-110, we run it 5 times and show \"best (mean ± std)\" as in [43].",
+      "caption": "Classification error on the CIFAR-10 test set. All methods are with data augmentation. For ResNet-110, we run it 5 times and show \"best (mean±std)\" as in [43].",
       "type": "table",
       "page": 7,
       "image": "fig-t6.png",
@@ -421,7 +423,7 @@
       "mentions": [
         {
           "section": "CIFAR-10 and Analysis",
-          "text": "networks such as FitNet [35] and Highway [42] (Table 6), yet is among the state-of-the-art results (6.43%, Table 6)."
+          "text": "networks such as FitNet and Highway (Table 6), yet is among the state-of-the-art results (6.43%, Table 6)."
         },
         {
           "section": "CIFAR-10 and Analysis",
@@ -433,7 +435,7 @@
       "kind": "figure",
       "number": "6",
       "label": "Figure 6",
-      "caption": "Training on CIFAR-10 . Dashed lines denote training error, and bold lines denote testing error. Left : plain networks. The error of plain-110 is higher than 60% and not displayed. Middle : ResNets. Right : ResNets with 110 and 1202 layers.",
+      "caption": "Training on CIFAR-10. Dashed lines denote training error, and bold lines denote testing error. Left: plain networks. The error of plain-110 is higher than 60% and not displayed. Middle: ResNets. Right: ResNets with 110 and 1202 layers.",
       "type": "results",
       "page": 8,
       "image": "fig-f6.png",
@@ -455,7 +457,7 @@
         },
         {
           "section": "CIFAR-10 and Analysis",
-          "text": "Our method shows no optimization difficulty , and this 10 3 -layer network is able to achieve training error < 0.1% (Fig. 6, right)."
+          "text": "Our method shows no optimization difficulty, and this 103-layer network is able to achieve training error <0.1% (Fig. 6, right)."
         }
       ]
     },
@@ -463,7 +465,7 @@
       "kind": "figure",
       "number": "7",
       "label": "Figure 7",
-      "caption": "Standard deviations (std) of layer responses on CIFAR- 10. The responses are the outputs of each 3 × 3 layer, after BN and before nonlinearity. Top : the layers are shown in their original order. Bottom : the responses are ranked in descending order.",
+      "caption": "Standard deviations (std) of layer responses on CIFAR- 10. The responses are the outputs of each 3×3 layer, after BN and before nonlinearity. Top: the layers are shown in their original order. Bottom: the responses are ranked in descending order.",
       "type": "diagram",
       "page": 8,
       "image": "fig-f7.png",
@@ -516,7 +518,7 @@
       "mentions": [
         {
           "section": "Object Detection on PASCAL and MS COCO",
-          "text": "Table 7 and 8 show the object detection baseline results on PASCAL VOC 2007 and 2012 [5] and COCO [26]."
+          "text": "Table 7 and 8 show the object detection baseline results on PASCAL VOC 2007 and 2012 and COCO."
         }
       ]
     },
@@ -542,7 +544,7 @@
       "page": 5,
       "image": "fig-d1.png",
       "width": 776,
-      "height": 366,
+      "height": 375,
       "labels": [
         "name",
         "output",
@@ -582,7 +584,8 @@
         "3.6×109",
         "3.8×109",
         "7.6×109",
-        "11.3×109"
+        "11.3×109",
+        "ildi"
       ],
       "mentions": []
     },

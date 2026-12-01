@@ -1,5 +1,5 @@
 {
-  "digestVersion": 1,
+  "digestVersion": 2,
   "slug": "spanner",
   "title": "Spanner: Google's Globally-Distributed Database",
   "authors": [
@@ -30,7 +30,7 @@
   "pdf": "https://raw.githubusercontent.com/papers-we-love/papers-we-love/main/datastores/spanner-google's-globally-distributed-database.pdf",
   "arxiv": "",
   "pages": 14,
-  "readingMinutes": 41,
+  "readingMinutes": 39,
   "abstract": "Spanner is Google's scalable, multi-version, globallydistributed, and synchronously-replicated database. It is the first system to distribute data at global scale and support externally-consistent distributed transactions. This paper describes how Spanner is structured, its feature set, the rationale underlying various design decisions, and a novel time API that exposes clock uncertainty. This API and its implementation are critical to supporting external consistency and a variety of powerful features: nonblocking reads in the past, lock-free read-only transactions, and atomic schema changes, across all of Spanner.",
   "tldr": [
     "Spanner is Google's scalable, multi-version, globallydistributed, and synchronously-replicated database.",
@@ -47,17 +47,17 @@
     {
       "section": "Implementation",
       "number": "2",
-      "text": "A Spanner deployment is called a universe ."
+      "text": "A Spanner deployment is called a universe."
     },
     {
       "section": "Spanserver Software Stack",
       "number": "2.1",
-      "text": "At the bottom, each spanserver is responsible for between 100 and 1000 instances of a data structure called a tablet ."
+      "text": "At the bottom, each spanserver is responsible for between 100 and 1000 instances of a data structure called a tablet."
     },
     {
       "section": "Directories and Placement",
       "number": "2.2",
-      "text": "For example, an application might store each end-user's data in its own directory, which would enable user A 's data to have three replicas in Europe, and user B 's data to have five replicas in North America."
+      "text": "For example, an application might store each end-user's data in its own directory, which would enable user A's data to have three replicas in Europe, and user B's data to have five replicas in North America."
     },
     {
       "section": "Data Model",
@@ -72,7 +72,7 @@
     {
       "section": "Concurrency Control",
       "number": "4",
-      "text": "These features enable, for example, the guarantee that a whole-database audit read at a timestamp t will see exactly the effects of every transaction that has committed as of t ."
+      "text": "These features enable, for example, the guarantee that a whole-database audit read at a timestamp t will see exactly the effects of every transaction that has committed as of t."
     },
     {
       "section": "Timestamp Management",
@@ -92,12 +92,12 @@
     {
       "section": "Serving Reads at a Timestamp",
       "number": "4.1.3",
-      "text": "Every participant leader (for a group g ) for a transaction T i assigns a prepare timestamp s prepare"
+      "text": "Every participant leader (for a group g) for a transaction Ti assigns a prepare timestamp sprepare"
     },
     {
       "section": "Assigning Timestamps to RO Transactions",
       "number": "4.1.4",
-      "text": "To reduce the chances of blocking, Spanner should assign the oldest timestamp that preserves external consistency."
+      "text": "A read-only transaction executes in two phases: assign a timestamp sread, and then execute the transaction's reads as snapshot reads at sread."
     },
     {
       "section": "Details",
@@ -179,11 +179,12 @@
     "Spanner automatically reshards data across machines as the amount of data or the number of servers changes, and it automatically migrates data across machines (even across datacenters) to balance load and in response to failures.",
     "Spanner is designed to scale up to millions of machines across hundreds of datacenters and trillions of database rows.",
     "Applications can use Spanner for high availability, even in the face of wide-area natural disasters, by replicating their data within or even across continents.",
-    "These features are enabled by the fact that Spanner assigns globally-meaningful commit timestamps to transactions, even though transactions may be distributed.",
+    "These features enable Spanner to support consistent backups, consistent MapReduce executions, and atomic schema updates, all at global scale, and even in the presence of ongoing transactions.",
     "To summarize, Spanner combines and extends on ideas from two research communities: from the database community, a familiar, easy-to-use, semi-relational interface, transactions, and an SQL-based query language; from the systems community, scalability, automatic sharding, fault tolerance, consistent replication, external consistency, and wide-area distribution."
   ],
   "limitations": [
-    "Longer term, there are a couple of features that we plan to investigate."
+    "Longer term, there are a couple of features that we plan to investigate.",
+    "In addition, we plan to eventually support direct changes of Paxos configurations."
   ],
   "keyTerms": [],
   "figures": [
@@ -245,7 +246,7 @@
       "kind": "figure",
       "number": "4",
       "label": "Figure 4",
-      "caption": "Example Spanner schema for photo metadata, and the interleaving implied by INTERLEAVE IN .",
+      "caption": "Example Spanner schema for photo metadata, and the interleaving implied by INTERLEAVE IN.",
       "type": "example",
       "page": 5,
       "image": "fig-f4.png",
@@ -263,7 +264,7 @@
       "kind": "table",
       "number": "1",
       "label": "Table 1",
-      "caption": "TrueTime API. The argument t is of type TTstamp .",
+      "caption": "TrueTime API. The argument t is of type TTstamp.",
       "type": "table",
       "page": 5,
       "image": "fig-t1.png",

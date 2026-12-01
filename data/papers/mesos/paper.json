@@ -1,5 +1,5 @@
 {
-  "digestVersion": 1,
+  "digestVersion": 2,
   "slug": "mesos",
   "title": "Mesos: A Platform for Fine-Grained Resource Sharing in the Data Center",
   "authors": [
@@ -26,13 +26,14 @@
   ],
   "problem": [
     "Unfortunately, because these frameworks are developed independently, there is no way to perform finegrained sharing across frameworks, making it difficult to share clusters and data efficiently between them.",
-    "The scheduler would need to provide a sufficiently expressive API to capture all frameworks' requirements, and to solve an online optimization problem for millions of tasks."
+    "The scheduler would need to provide a sufficiently expressive API to capture all frameworks' requirements, and to solve an online optimization problem for millions of tasks.",
+    "Third, many existing frameworks implement their own sophisticated scheduling, and moving this functionality to a global scheduler would require expensive refactoring."
   ],
   "coreIdea": [
     "In this paper, we propose Mesos, a thin resource sharing layer that enables fine-grained sharing across diverse cluster computing frameworks, by giving frameworks a common interface for accessing cluster resources.",
     "We present our implementation of Mesos in Section 5 and evaluate it in Section 6.",
-    "In the rest of this section, we describe how Mesos performs two key functions: resource allocation ( § 3.3) and resource isolation ( § 3.4).",
-    "When different frameworks prefer different nodes, we show that Mesos can emulate a centralized scheduler that performs fair sharing across frameworks ( § 4.3)."
+    "In the rest of this section, we describe how Mesos performs two key functions: resource allocation (§3.3) and resource isolation (§3.4).",
+    "When different frameworks prefer different nodes, we show that Mesos can emulate a centralized scheduler that performs fair sharing across frameworks (§4.3)."
   ],
   "contributions": [],
   "howItWorks": [
@@ -79,7 +80,7 @@
     {
       "section": "Mesos Behavior",
       "number": "4",
-      "text": "In short, we find that Mesos performs very well when frameworks can scale up and down elastically, tasks durations are homogeneous, and frameworks prefer all nodes equally ( § 4.2)."
+      "text": "In short, we find that Mesos performs very well when frameworks can scale up and down elastically, tasks durations are homogeneous, and frameworks prefer all nodes equally (§4.2)."
     },
     {
       "section": "Homogeneous Tasks",
@@ -266,16 +267,12 @@
       "number": "4",
       "label": "Figure 4",
       "caption": "Data flow of a logistic regression job in Dryad vs. Spark. Solid lines show data flow within the framework. Dashed lines show reads from a distributed file system. Spark reuses in-memory data across iterations to improve efficiency.",
-      "type": "architecture",
+      "type": "results",
       "page": 9,
       "image": "fig-f4.png",
       "width": 547,
       "height": 286,
-      "labels": [
-        "f(x,w",
-        "Dryad",
-        "Spark"
-      ],
+      "labels": [],
       "mentions": []
     },
     {
@@ -295,7 +292,7 @@
       "kind": "figure",
       "number": "5",
       "label": "Figure 5",
-      "caption": "Comparison of cluster shares (fraction of CPUs) over time for each of the frameworks in the Mesos and static partitioning macrobenchmark scenarios. On Mesos, frameworks can scale up when their demand is high and that of other frameworks is low, and thus finish jobs faster. Note that the plots' time axes are different ( e.g., the large Hadoop mix takes 3200s with static partitioning).",
+      "caption": "Comparison of cluster shares (fraction of CPUs) over time for each of the frameworks in the Mesos and static partitioning macrobenchmark scenarios. On Mesos, frameworks can scale up when their demand is high and that of other frameworks is low, and thus finish jobs faster. Note that the plots' time axes are different (e.g., the large Hadoop mix takes 3200s with static partitioning).",
       "type": "results",
       "page": 10,
       "image": "fig-f5.png",

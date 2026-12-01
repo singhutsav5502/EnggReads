@@ -1,8 +1,11 @@
 {
-  "digestVersion": 1,
+  "digestVersion": 2,
   "slug": "harvest-yield",
   "title": "Harvest, Yield, and Scalable Tolerant Systems",
-  "authors": [],
+  "authors": [
+    "Armando Fox",
+    "Eric A. Brewer"
+  ],
   "published": "",
   "categories": [],
   "url": "https://github.com/papers-we-love/papers-we-love/blob/main/distributed_systems/harvest-yield-and-scalable-tolerant-systems.pdf",
@@ -10,16 +13,18 @@
   "arxiv": "",
   "pages": 5,
   "readingMinutes": 12,
-  "abstract": "The cost of reconciling consistency and state management with high availability is highly magnified by the unprecedented scale and robustness requirements of today's Internet applications. We propose two strategies for improving overall availability using simple mechanisms that scale over large applications whose output behavior tolerates graceful degradation. We characterize this degradation in terms of harvest and yield , and map it directly onto engineering mechanisms that enhance availability by improving fault isolation, and in some cases also simplify programming. By collecting examples of related techniques in the literature and illustrating the surprising range of applications that can benefit from these approaches, we hope to motivate a broader research program in this area.",
+  "abstract": "The cost of reconciling consistency and state management with high availability is highly magnified by the unprecedented scale and robustness requirements of today's Internet applications. We propose two strategies for improving overall availability using simple mechanisms that scale over large applications whose output behavior tolerates graceful degradation. We characterize this degradation in terms of harvest and yield, and map it directly onto engineering mechanisms that enhance availability by improving fault isolation, and in some cases also simplify programming. By collecting examples of related techniques in the literature and illustrating the surprising range of applications that can benefit from these approaches, we hope to motivate a broader research program in this area.",
   "tldr": [
     "The cost of reconciling consistency and state management with high availability is highly magnified by the unprecedented scale and robustness requirements of today's Internet applications.",
     "We propose two strategies for improving overall availability using simple mechanisms that scale over large applications whose output behavior tolerates graceful degradation."
   ],
-  "problem": [],
+  "problem": [
+    "The approaches were developed in the context of cluster computing, where it is well accepted that one of the major challenges is the nontrivial software engineering required to automate partial-failure handling in order to keep system management tractable."
+  ],
   "coreIdea": [
     "In this paper we propose two general directions for future work in building large-scale robust systems.",
     "Both strategies we propose for improving availability with simple mechanisms rely on the ability to broaden our notion of \"correct behavior\" for the target application, and then exploit the tradeoffs in the CAP principle to improve availability at large scale.",
-    "Traditionally, the boundary between subsystems with differing state management requirements and data semantics has been characterized via narrow interface layers; we propose that in some cases it is possible to do even better, if we can identify orthogonal mechanisms .",
+    "Traditionally, the boundary between subsystems with differing state management requirements and data semantics has been characterized via narrow interface layers; we propose that in some cases it is possible to do even better, if we can identify orthogonal mechanisms.",
     "We presented two implemented examples of mapping harvest degradation onto specific mechanisms that provide engineering tractability, availability through redundancy, or some other desired operational feature."
   ],
   "contributions": [],
@@ -42,7 +47,7 @@
     {
       "section": "Related Uses of Orthogonal Mechanisms",
       "number": "5.2",
-      "text": "Composition of orthogonal subsystems shifts the burden of checking for possibly harmful interactions from runtime to compile time, and deployment of orthogonal guard mechanisms improves robustness for the runtime interactions that do occur, by providing improved fault containment."
+      "text": "Orthogonal privacy and data integrity is exemplified by the Secure Socket Layer (SSL) protocol: an initial out-of-band handshake establishes a secure channel, which can then be used as the substrate of any stream connection."
     }
   ],
   "methodMap": "map.svg",

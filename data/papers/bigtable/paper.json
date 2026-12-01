@@ -1,5 +1,5 @@
 {
-  "digestVersion": 1,
+  "digestVersion": 2,
   "slug": "bigtable",
   "title": "Bigtable: A Distributed Storage System for Structured Data",
   "authors": [
@@ -7,6 +7,8 @@
     "Jeffrey Dean",
     "Sanjay Ghemawat",
     "Wilson C. Hsieh",
+    "Deborah A. Wallach",
+    "Mike Burrows",
     "Tushar Chandra",
     "Andrew Fikes",
     "Robert E. Gruber"
@@ -17,7 +19,7 @@
   "pdf": "https://raw.githubusercontent.com/papers-we-love/papers-we-love/main/datastores/bigtable-a-distributed-storage-system-for-structured-data.pdf",
   "arxiv": "",
   "pages": 14,
-  "readingMinutes": 43,
+  "readingMinutes": 42,
   "abstract": "Bigtable is a distributed storage system for managing structured data that is designed to scale to a very large size: petabytes of data across thousands of commodity servers. Many projects at Google store data in Bigtable, including web indexing, Google Earth, and Google Finance. These applications place very different demands on Bigtable, both in terms of data size (from URLs to web pages to satellite imagery) and latency requirements (from backend bulk processing to real-time data serving). Despite these varied demands, Bigtable has successfully provided a flexible, high-performance solution for all of these Google products. In this paper we describe the simple data model provided by Bigtable, which gives clients dynamic control over data layout and format, and we describe the design and implementation of Bigtable.",
   "tldr": [
     "Bigtable is a distributed storage system for managing structured data that is designed to scale to a very large size: petabytes of data across thousands of commodity servers.",
@@ -32,7 +34,7 @@
     {
       "section": "Data Model",
       "number": "2",
-      "text": "Each row range is called a tablet , which is the unit of distribution and load balancing."
+      "text": "Each row range is called a tablet, which is the unit of distribution and load balancing."
     },
     {
       "section": "API",
@@ -62,12 +64,12 @@
     {
       "section": "Tablet Serving",
       "number": "5.3",
-      "text": "Of these updates, the recently committed ones are stored in memory in a sorted buffer called a memtable ; the older updates are stored in a sequence of SSTables."
+      "text": "Of these updates, the recently committed ones are stored in memory in a sorted buffer called a memtable; the older updates are stored in a sequence of SSTables."
     },
     {
       "section": "Compactions",
       "number": "5.4",
-      "text": "A merging compaction that rewrites all SSTables into exactly one SSTable is called a major compaction ."
+      "text": "A merging compaction that rewrites all SSTables into exactly one SSTable is called a major compaction."
     },
     {
       "section": "Refinements",
@@ -82,7 +84,7 @@
     {
       "section": "Google Analytics",
       "number": "8.1",
-      "text": "The raw click table ( ̃200 TB) maintains a row for each end-user session."
+      "text": "The raw click table (̃200 TB) maintains a row for each end-user session."
     },
     {
       "section": "Google Earth",
@@ -238,9 +240,9 @@
     "Despite these varied demands, Bigtable has successfully provided a flexible, high-performance solution for all of these Google products.",
     "Bigtable is designed to reliably scale to petabytes of data and thousands of machines.",
     "Bigtable has achieved several goals: wide applicability, scalability, high performance, and high availability.",
-    "Bigtable does not support a full relational data model; instead, it provides clients with a simple data model that supports dynamic control over data layout and format, and allows clients to reason about the locality properties of the data represented in the underlying storage.",
     "Our users like the performance and high availability provided by the Bigtable implementation, and that they can scale the capacity of their clusters by simply adding more machines to the system as their resource demands change over time.",
-    "Nevertheless, the fact that many Google products successfully use Bigtable demonstrates that our design works well in practice."
+    "Nevertheless, the fact that many Google products successfully use Bigtable demonstrates that our design works well in practice.",
+    "As our service clusters scale, we will need to deal with more resource-sharing issues within Bigtable itself."
   ],
   "limitations": [
     "If the client's cache is stale, the location algorithm could take up to six round-trips, because stale cache entries are only discovered upon misses (assuming that METADATA tablets do not move very frequently).",
@@ -258,13 +260,22 @@
       "kind": "figure",
       "number": "1",
       "label": "Figure 1",
-      "caption": "A slice of an example table that stores Web pages. The row name is a reversed URL. The contents column family contains the page contents, and the anchor column family contains the text of any anchors that reference the page. CNN's home page is referenced by both the Sports Illustrated and the MY-look home pages, so the row contains columns named anchor:cnnsi.com and anchor:my.look.ca . Each anchor cell has one version; the contents column has three versions, at timestamps t 3 , t 5 , and t 6 .",
-      "type": "results",
+      "caption": "A slice of an example table that stores Web pages. The row name is a reversed URL. The contents column family contains the page contents, and the anchor column family contains the text of any anchors that reference the page. CNN's home page is referenced by both the Sports Illustrated and the MY-look home pages, so the row contains columns named anchor:cnnsi.com and anchor:my.look.ca. Each anchor cell has one version; the contents column has three versions, at timestamps t3, t5, and t6.",
+      "type": "example",
       "page": 2,
       "image": "fig-f1.png",
       "width": 716,
       "height": 167,
-      "labels": [],
+      "labels": [
+        "\"CNN.com\"",
+        "\"CNN\"",
+        "\"<html>...\"",
+        "t9",
+        "t6",
+        "t3",
+        "t5",
+        "8t"
+      ],
       "mentions": [
         {
           "section": "Data Model",
@@ -272,7 +283,7 @@
         },
         {
           "section": "Data Model",
-          "text": "Another useful column family for this table is anchor ; each column key in this family represents a single anchor, as shown in Figure 1."
+          "text": "Another useful column family for this table is anchor; each column key in this family represents a single anchor, as shown in Figure 1."
         }
       ]
     },
@@ -382,7 +393,7 @@
       "mentions": [
         {
           "section": "Tablet Location",
-          "text": "We use a three-level hierarchy analogous to that of a B + - tree [10] to store tablet location information (Figure 4)."
+          "text": "We use a three-level hierarchy analogous to that of a B+- tree to store tablet location information (Figure 4)."
         }
       ]
     },
