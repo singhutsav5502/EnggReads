@@ -1,0 +1,711 @@
+{
+  "digestVersion": 2,
+  "slug": "zero",
+  "title": "ZeRO: Memory Optimizations Toward Training Trillion Parameter Models",
+  "authors": [
+    "Samyam Rajbhandari",
+    "Jeff Rasley",
+    "Olatunji Ruwase",
+    "Yuxiong He"
+  ],
+  "published": "2019-10-04",
+  "categories": [
+    "cs.LG",
+    "cs.DC",
+    "stat.ML"
+  ],
+  "url": "https://arxiv.org/abs/1910.02054",
+  "pdf": "https://arxiv.org/pdf/1910.02054",
+  "arxiv": "1910.02054",
+  "pages": 24,
+  "readingMinutes": 38,
+  "abstract": "Large deep learning models offer significant accuracy gains, but training billions to trillions of parameters is challenging. Existing solutions such as data and model parallelisms exhibit fundamental limitations to fit these models into limited device memory, while obtaining computation, communication and development efficiency. We develop a novel solution, Zero Redundancy Optimizer (ZeRO), to optimize memory, vastly improving training speed while increasing the model size that can be efficiently trained. ZeRO eliminates memory redundancies in data- and model-parallel training while retaining low communication volume and high computational granularity, allowing us to scale the model size proportional to the number of devices with sustained high efficiency. Our analysis on memory requirements and communication volume demonstrates: ZeRO has the potential to scale beyond 1 Trillion parameters using today's hardware. We implement and evaluate ZeRO: it trains large models of over 100B parameter with super-linear speedup on 400 GPUs, achieving throughput of 15 Petaflops. This represents an 8x increase in model size and 10x increase in achievable performance over state-of-the-art. In terms of usability, ZeRO can train large models of up to 13B parameters (e.g., larger than Megatron GPT 8.3B and T5 11B) without requiring model parallelism which is harder for scientists to apply. Last but not the least, researchers have used the system breakthroughs of ZeRO to create the world's largest language model (17B parameters) with record breaking accuracy.",
+  "tldr": [
+    "Large deep learning models offer significant accuracy gains, but training billions to trillions of parameters is challenging.",
+    "We develop a novel solution, Zero Redundancy Optimizer (ZeRO), to optimize memory, vastly improving training speed while increasing the model size that can be efficiently trained."
+  ],
+  "problem": [
+    "Existing solutions such as data and model parallelisms exhibit fundamental limitations to fit these models into limited device memory, while obtaining computation, communication and development efficiency.",
+    "So, how can we overcome the limitations of existing solutions and train large models more efficiently?",
+    "MP approaches today often need some work from model developers to revise their model, system developers to work out distributed operators, and existing work like Megatron-LM only supports a limited set of operators and models."
+  ],
+  "coreIdea": [
+    "We implement and evaluate ZeRO: it trains large models of over 100B parameter with super-linear speedup on 400 GPUs, achieving throughput of 15 Petaflops.",
+    "We develop ZeRO— Zero Redundancy Optimizer — to optimize memory efficiency on both while obtaining high compute and communication efficiency.",
+    "As these two parts face different challenges, we develop and discuss their solutions correspondingly.",
+    "We implement and evaluate a subset of optimizations in ZeRO called ZeRO-100B — Pos+g of ZeRO-DP plus ZeRO-R — that allow us to achieve this goal."
+  ],
+  "contributions": [],
+  "howItWorks": [
+    {
+      "section": "Model States: Optimizer States, Gradients and Parameters",
+      "number": "3.1",
+      "text": "Adam requires storing two optimizer states, i) the time averaged momentum and ii) variance of the gradients to compute the updates."
+    },
+    {
+      "section": "Residual Memory Consumption",
+      "number": "3.2",
+      "text": "For example, a GPT-like model with 100 billion parameters requires around 60 GB of memory for batch size 32, even when using activation checkpointing."
+    },
+    {
+      "section": "ZeRO: Insights and Overview",
+      "number": "4",
+      "text": "We present an overview of the optimizations and the insights behind, which allows ZeRO to reduce memory footprint while remaining efficient."
+    },
+    {
+      "section": "Insights and Overview: ZeRO-DP",
+      "number": "4.1",
+      "text": "For example, parameters corresponding to each layer is only needed during the forward propagation and backward propagation of the layer."
+    },
+    {
+      "section": "Reducing Activation Memory",
+      "number": "4.2.1",
+      "text": "Two key insights are: a) MP partitions the model states but often requires replication of the activation memory."
+    },
+    {
+      "section": "Managing Temporary buffers",
+      "number": "4.2.2",
+      "text": "ZeRO-R uses constant size buffers to avoid temporary buffers from blowing up as the model size increases, while making them large enough to remain efficient."
+    },
+    {
+      "section": "Managing fragmented Memory",
+      "number": "4.2.3",
+      "text": "During the forward propagation activation checkpoints are long lived but the activations that recomputed are short lived."
+    },
+    {
+      "section": "Deep Dive into ZeRO-DP",
+      "number": "5",
+      "text": "Thus, each data parallel process only needs to store and update Nd of the total optimizer states and then only update Nd of the parameters."
+    },
+    {
+      "section": "Pg: Gradient Partitioning",
+      "number": "5.2",
+      "text": "As each data parallel process only updates its corresponding parameter partition, it only needs the reduced gradients for the corresponding parameters."
+    },
+    {
+      "section": "Pp: Parameter Partitioning",
+      "number": "5.3",
+      "text": "While this may seem to incur significant communication overhead at first glance, we show that this approach only increases the total communication volume of a baseline DP system to 1.5x, while enabling memory reduction proportional to Nd."
+    },
+    {
+      "section": "Implication on Model Size",
+      "number": "5.4",
+      "text": "The three phases of partitioning Pos, Pos+g, and Pos+g+p reduces the memory consumption of each data parallel process on model states by up to 4x, 8x, and Nd respectively."
+    },
+    {
+      "section": "Pa: Partitioned Activation Checkpointing",
+      "number": "6.1",
+      "text": "If we checkpoint a single activation for each transformer layer, it would require about 33 GB of memory per GPU just to store the activation checkpoints."
+    }
+  ],
+  "methodMap": "map.svg",
+  "methodSteps": [
+    {
+      "title": "ZeRO: Insights and Overview",
+      "number": "4",
+      "subsections": [
+        "Insights and Overview: ZeRO-DP"
+      ]
+    },
+    {
+      "title": "Deep Dive into ZeRO-DP",
+      "number": "5",
+      "subsections": [
+        "Pg: Gradient Partitioning",
+        "Pp: Parameter Partitioning",
+        "Implication on Model Size",
+        "Pa: Partitioned Activation Checkpointing",
+        "CB: Constant Size Buffers",
+        "MD: Memory Defragmentation"
+      ]
+    },
+    {
+      "title": "Communication Analysis of ZeRO-DP",
+      "number": "7",
+      "subsections": [
+        "Data Parallel Communication Volume"
+      ]
+    },
+    {
+      "title": "Communication Analysis of ZeRO-R",
+      "number": "8",
+      "subsections": []
+    },
+    {
+      "title": "Step Towards 1 Trillion Parameters",
+      "number": "9",
+      "subsections": []
+    }
+  ],
+  "algorithms": [],
+  "benefits": [
+    "This represents an 8x increase in model size and 10x increase in achievable performance over state-of-the-art.",
+    "Therefore, our focus for this implementation is to efficiently support models with 10x parameters (∼100B parameters) than state-of-the-art (SOTA) while still being within reach of the compute capabilities of current hardware.",
+    "Our results show that ZeRO-100B can efficiently train models with up to 170B parameters, 8x bigger than SOTA, up to 10x faster and with improved usability.",
+    "ZeRO-100B achieves up to 10x speedup over baseline, significantly outperforming on large models.",
+    "While our implementation, ZeRO-100B, enables 8x increase in model sizes, over 10x in throughput improvement, achieves super-linear speedups on modern GPU clusters, and trains the largest model in the world, it is still just a tip of the iceberg.",
+    "ZeRO in its entirety has the potential to increase the model size by yet another order of magnitude, enabling the training of trillion parameter models of the future."
+  ],
+  "limitations": [
+    "The only caveat is the performance drop between C4 and C5 for 60B parameter model.",
+    "Through open sourcing and community feedback, we plan to make ZeRO fully accessible to the DL community to catalyze the evolution and democratization of large model training at scale."
+  ],
+  "keyTerms": [
+    {
+      "term": "DP",
+      "meaning": "data parallelism",
+      "uses": 85
+    },
+    {
+      "term": "MP",
+      "meaning": "Model Parallelism",
+      "uses": 66
+    },
+    {
+      "term": "PP",
+      "meaning": "Pipeline Parallelism",
+      "uses": 12
+    },
+    {
+      "term": "SOTA",
+      "meaning": "state-of-the-art",
+      "uses": 10
+    },
+    {
+      "term": "DL",
+      "meaning": "Deep Learning",
+      "uses": 8
+    },
+    {
+      "term": "DDP",
+      "meaning": "distributed data parallel",
+      "uses": 1
+    },
+    {
+      "term": "NLP",
+      "meaning": "Natural Language Processing",
+      "uses": 1
+    }
+  ],
+  "figures": [
+    {
+      "kind": "figure",
+      "number": "1",
+      "label": "Figure 1",
+      "caption": "Comparing the per-device memory consumption of model states, with three stages of ZeRO-DP optimizations. Ψ denotes model size (number of parameters), K denotes the memory multiplier of optimizer states, and Nd denotes DP degree. In the example, we assume a model size of Ψ = 7.5B and DP of Nd = 64 with K = 12 based on mixed-precision training with Adam optimizer.",
+      "type": "architecture",
+      "page": 3,
+      "image": "fig-f1.png",
+      "width": 989,
+      "height": 469,
+      "labels": [],
+      "mentions": [
+        {
+          "section": "Extended Introduction",
+          "text": "ZeRO-DP has three main optimization stages (as depicted in Figure 1), which correspond to the partitioning of optimizer states, gradients, and parameters."
+        },
+        {
+          "section": "Deep Dive into ZeRO-DP",
+          "text": "Figure 1 quantifies and visualizes the memory requirement with and without ZeRO-DP."
+        },
+        {
+          "section": "Deep Dive into ZeRO-DP",
+          "text": "Memory Savings: As shown in Figure 1, the memory consumption after optimizing state partition reduces from 4Ψ + KΨ to 4Ψ + KΨ Nd."
+        },
+        {
+          "section": "Deep Dive into ZeRO-DP",
+          "text": "As the concrete example depicted in Figure 1, a 7.5 B parameter model requires 31.4GB of memory using Pos with 64-way DP (Nd = 64), while requiring 120 GB with standard DP."
+        }
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "2",
+      "label": "Figure 2",
+      "caption": "ZeRO training throughput and speedup w.r.t SOTA baseline for varying model sizes. For ZeRO, the MP always fit in a node, while for baseline, models larger than 40B require MP across nodes.",
+      "type": "results",
+      "page": 4,
+      "image": "fig-f2.png",
+      "width": 989,
+      "height": 411,
+      "labels": [],
+      "mentions": [
+        {
+          "section": "Extended Introduction",
+          "text": "The results show: Model Size Combined with MP, ZeRO-100B runs 170B parameter models efficiently, while the existing system like using Megatron alone cannot scale efficiently beyond 40B parameters, as shown in Figure 2."
+        },
+        {
+          "section": "Extended Introduction",
+          "text": "As shown in Figure 2, ZeRO runs 100B parameter models on a 400 Nvidia V100 GPU cluster with over"
+        },
+        {
+          "section": "Speed and Model Size",
+          "text": "Figure 2 shows throughput per GPU for varying model sizes using ZeRO-100B with MP versus using Megatron MP alone."
+        },
+        {
+          "section": "Memory and Performance Analysis",
+          "text": "18 Figure 2 Figures 3, 4 Layers HD Layers HD 1.5B 48 1600 1.16B-2.5B 24,34,54 1920 8B 72 3072 4B 64 2304 40B-60B 88,132 4096 6B-8B 52,72 3072 80B-170B 100,125,150 8192 10B-13B 50,54,58,62 4096 140B-170B 175,212 8192 60B 75 8192"
+        }
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "3",
+      "label": "Figure 3",
+      "caption": "Superlinear scalability and per GPU training throughput of a 60B parameter model using ZeRO-100B.",
+      "type": "results",
+      "page": 5,
+      "image": "fig-f3.png",
+      "width": 989,
+      "height": 466,
+      "labels": [],
+      "mentions": [
+        {
+          "section": "Super-Linear Scalability",
+          "text": "Figure 3 shows scalability results for a 60B parameter model going from 64 to 400 GPUs and we expect this trend to continue further for more GPUs."
+        }
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "4",
+      "label": "Figure 4",
+      "caption": "Max model throughput with ZeRO-DP.",
+      "type": "results",
+      "page": 16,
+      "image": "fig-f4.png",
+      "width": 972,
+      "height": 347,
+      "labels": [],
+      "mentions": [
+        {
+          "section": "Democratizing Large Model Training",
+          "text": "Fig. 4 shows that ZeRO-100B can train models with up to 13B parameters without MP on 128 GPUs, achieving throughput over 40 TFlops per GPU on average."
+        }
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "5",
+      "label": "Figure 5",
+      "caption": "SOTA Turing-NLG enabled by ZeRO.",
+      "type": "diagram",
+      "page": 16,
+      "image": "fig-f5.png",
+      "width": 408,
+      "height": 312,
+      "labels": [],
+      "mentions": [
+        {
+          "section": "Turing-NLG, the SOTA language model with 17B parameters",
+          "text": "Turing- NLG was trained end-to-end using ZeRO-100B and Fig. 5 shows the validation perplexity over 300K iterations compared to previous SOTA, Megatron-LM 8.3B parameter model."
+        }
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "6",
+      "label": "Figure 6",
+      "caption": "Max model size .",
+      "type": "architecture",
+      "page": 16,
+      "image": "fig-f6.png",
+      "width": 955,
+      "height": 249,
+      "labels": [],
+      "mentions": [
+        {
+          "section": "Memory and Performance Analysis",
+          "text": "Maximum Model Size Figure 6 shows the largest trainable model by enabling different ZeRO optimizations for a fixed batch size and MP of 16."
+        }
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "7",
+      "label": "Figure 7",
+      "caption": "Max cache allocated.",
+      "type": "diagram",
+      "page": 16,
+      "image": "fig-f7.png",
+      "width": 955,
+      "height": 249,
+      "labels": [],
+      "mentions": [
+        {
+          "section": "Memory and Performance Analysis",
+          "text": "Max Cached Memory Figure 7 shows the maximum memory cached by PyTorch during each training iteration for a 40B and a 100B parameter model."
+        }
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "8",
+      "label": "Figure 8",
+      "caption": "Throughput per GPU.",
+      "type": "results",
+      "page": 16,
+      "image": "fig-f8.png",
+      "width": 955,
+      "height": 249,
+      "labels": [],
+      "mentions": [
+        {
+          "section": "Memory and Performance Analysis",
+          "text": "In Figure 8, Pa+cpu is needed for 170B model to execute without running out of memory."
+        },
+        {
+          "section": "Memory and Performance Analysis",
+          "text": "Max Achievable Performance Figure 8 shows the best achievable performance for different set of optimizations."
+        },
+        {
+          "section": "Memory and Performance Analysis",
+          "text": "Despite lower memory consumption, C5 incurs activation movement to and from the CPU, this will result in worse performance in most cases, except for a few where the model is so large that the model simply cannot run without C5 or the batch size that can run without C5 is very small (such as model with 170B parameters in Figure 8)."
+        }
+      ]
+    },
+    {
+      "kind": "table",
+      "number": "3",
+      "label": "Table 3",
+      "caption": "ZeRO configurations",
+      "type": "table",
+      "page": 18,
+      "image": "fig-t3.png",
+      "width": 403,
+      "height": 198,
+      "labels": [],
+      "mentions": []
+    },
+    {
+      "kind": "table",
+      "number": "4",
+      "label": "Table 4",
+      "caption": "Configurations for different model sizes, number of layers, and hidden dimensions (HD) across Figures 2, 3, 4.",
+      "type": "table",
+      "page": 19,
+      "image": "fig-t4.png",
+      "width": 743,
+      "height": 227,
+      "labels": [],
+      "mentions": [
+        {
+          "section": "Pa: Partitioned Activation Checkpointing",
+          "text": "Consider training a 100B model shown in Table 4 with a batch size of 32, sequence length of 1024 and a MP degree of 16."
+        },
+        {
+          "section": "Implementation and Methodology",
+          "text": "Table 4 shows the configuration parameters used in our experiments with additional details in AE Appendix."
+        }
+      ]
+    },
+    {
+      "kind": "diagram",
+      "number": "d1",
+      "label": "Diagram 1",
+      "caption": "Uncaptioned diagram in §5.2 Pg: Gradient Partitioning",
+      "type": "diagram",
+      "page": 11,
+      "image": "fig-d1.png",
+      "width": 925,
+      "height": 248,
+      "labels": [
+        "DP",
+        "7.5B",
+        "Model",
+        "GB",
+        "128B",
+        "1T",
+        "Pos",
+        "Pos+g",
+        "Pos+g+p"
+      ],
+      "mentions": []
+    },
+    {
+      "kind": "diagram",
+      "number": "d2",
+      "label": "Diagram 2",
+      "caption": "Uncaptioned diagram in §6.3 MD: Memory Defragmentation",
+      "type": "diagram",
+      "page": 13,
+      "image": "fig-d2.png",
+      "width": 771,
+      "height": 223,
+      "labels": [
+        "Max",
+        "Theoretical",
+        "Model",
+        "Size",
+        "Measured",
+        "Baseline",
+        "Pos",
+        "Pos+g",
+        "Pos+g+p",
+        "ZeRO-DP",
+        "2B",
+        "7.6B",
+        "14.4B",
+        "128B",
+        "1.3B",
+        "6.2B",
+        "4B",
+        "15.2B",
+        "28.8B",
+        "256B",
+        "2.5B",
+        "12.5B",
+        "8B",
+        "30.4B",
+        "57.6B",
+        "0.5T",
+        "5B",
+        "25B",
+        "16B",
+        "60.8B",
+        "115.2B",
+        "1T",
+        "10B",
+        "50B",
+        "32B",
+        "121.6B",
+        "230.4B",
+        "2T",
+        "20B",
+        "100B"
+      ],
+      "mentions": []
+    }
+  ],
+  "outline": [
+    {
+      "title": "Abstract",
+      "number": "",
+      "level": 1,
+      "role": "abstract"
+    },
+    {
+      "title": "Extended Introduction",
+      "number": "1",
+      "level": 1,
+      "role": "intro"
+    },
+    {
+      "title": "Data, Model and Pipeline Parallelism",
+      "number": "2.1",
+      "level": 2,
+      "role": "related"
+    },
+    {
+      "title": "Non-parallelism based approach to reduce memory",
+      "number": "2.2",
+      "level": 2,
+      "role": "related"
+    },
+    {
+      "title": "Reducing Activation Memory",
+      "number": "2.2.1",
+      "level": 3,
+      "role": "related"
+    },
+    {
+      "title": "CPU Offload",
+      "number": "2.2.2",
+      "level": 3,
+      "role": "related"
+    },
+    {
+      "title": "Memory Efficient Optimizer",
+      "number": "2.2.3",
+      "level": 3,
+      "role": "related"
+    },
+    {
+      "title": "Training Optimizers",
+      "number": "2.3",
+      "level": 2,
+      "role": "related"
+    },
+    {
+      "title": "Model States: Optimizer States, Gradients and Parameters",
+      "number": "3.1",
+      "level": 2,
+      "role": "method"
+    },
+    {
+      "title": "Residual Memory Consumption",
+      "number": "3.2",
+      "level": 2,
+      "role": "method"
+    },
+    {
+      "title": "ZeRO: Insights and Overview",
+      "number": "4",
+      "level": 1,
+      "role": "method"
+    },
+    {
+      "title": "Insights and Overview: ZeRO-DP",
+      "number": "4.1",
+      "level": 2,
+      "role": "method"
+    },
+    {
+      "title": "Reducing Activation Memory",
+      "number": "4.2.1",
+      "level": 3,
+      "role": "method"
+    },
+    {
+      "title": "Managing Temporary buffers",
+      "number": "4.2.2",
+      "level": 3,
+      "role": "method"
+    },
+    {
+      "title": "Managing fragmented Memory",
+      "number": "4.2.3",
+      "level": 3,
+      "role": "method"
+    },
+    {
+      "title": "Deep Dive into ZeRO-DP",
+      "number": "5",
+      "level": 1,
+      "role": "method"
+    },
+    {
+      "title": "Pg: Gradient Partitioning",
+      "number": "5.2",
+      "level": 2,
+      "role": "method"
+    },
+    {
+      "title": "Pp: Parameter Partitioning",
+      "number": "5.3",
+      "level": 2,
+      "role": "method"
+    },
+    {
+      "title": "Implication on Model Size",
+      "number": "5.4",
+      "level": 2,
+      "role": "method"
+    },
+    {
+      "title": "Pa: Partitioned Activation Checkpointing",
+      "number": "6.1",
+      "level": 2,
+      "role": "method"
+    },
+    {
+      "title": "CB: Constant Size Buffers",
+      "number": "6.2",
+      "level": 2,
+      "role": "method"
+    },
+    {
+      "title": "MD: Memory Defragmentation",
+      "number": "6.3",
+      "level": 2,
+      "role": "method"
+    },
+    {
+      "title": "Communication Analysis of ZeRO-DP",
+      "number": "7",
+      "level": 1,
+      "role": "method"
+    },
+    {
+      "title": "Data Parallel Communication Volume",
+      "number": "7.1",
+      "level": 2,
+      "role": "method"
+    },
+    {
+      "title": "Communication Volume with Pos+g",
+      "number": "7.2.1",
+      "level": 3,
+      "role": "method"
+    },
+    {
+      "title": "Communication Volume with Pos+g+p",
+      "number": "7.2.2",
+      "level": 3,
+      "role": "method"
+    },
+    {
+      "title": "Communication Analysis of ZeRO-R",
+      "number": "8",
+      "level": 1,
+      "role": "method"
+    },
+    {
+      "title": "Step Towards 1 Trillion Parameters",
+      "number": "9",
+      "level": 1,
+      "role": "method"
+    },
+    {
+      "title": "Implementation and Evaluation",
+      "number": "10",
+      "level": 1,
+      "role": "evaluation"
+    },
+    {
+      "title": "Implementation and Methodology",
+      "number": "10.1",
+      "level": 2,
+      "role": "evaluation"
+    },
+    {
+      "title": "Speed and Model Size",
+      "number": "10.2",
+      "level": 2,
+      "role": "evaluation"
+    },
+    {
+      "title": "Super-Linear Scalability",
+      "number": "10.3",
+      "level": 2,
+      "role": "evaluation"
+    },
+    {
+      "title": "Democratizing Large Model Training",
+      "number": "10.4",
+      "level": 2,
+      "role": "evaluation"
+    },
+    {
+      "title": "Memory and Performance Analysis",
+      "number": "10.5",
+      "level": 2,
+      "role": "evaluation"
+    },
+    {
+      "title": "Turing-NLG, the SOTA language model with 17B parameters",
+      "number": "10.6",
+      "level": 2,
+      "role": "evaluation"
+    },
+    {
+      "title": "Concluding Remarks",
+      "number": "11",
+      "level": 1,
+      "role": "conclusion"
+    },
+    {
+      "title": "Acknowledgement",
+      "number": "",
+      "level": 1,
+      "role": "ack"
+    }
+  ],
+  "tags": [
+    "memory",
+    "data-parallel"
+  ],
+  "topic": "Distributed training",
+  "order": 31,
+  "addedAt": "2026-12-02"
+}

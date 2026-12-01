@@ -1,0 +1,581 @@
+{
+  "digestVersion": 2,
+  "slug": "bert",
+  "title": "BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding",
+  "authors": [
+    "Jacob Devlin",
+    "Ming-Wei Chang",
+    "Kenton Lee",
+    "Kristina Toutanova"
+  ],
+  "published": "2018-10-11",
+  "categories": [
+    "cs.CL"
+  ],
+  "url": "https://arxiv.org/abs/1810.04805",
+  "pdf": "https://arxiv.org/pdf/1810.04805",
+  "arxiv": "1810.04805",
+  "pages": 16,
+  "readingMinutes": 24,
+  "abstract": "We introduce a new language representation model called BERT, which stands for Bidirectional Encoder Representations from Transformers. Unlike recent language representation models (Peters et al., 2018a; Radford et al., 2018), BERT is designed to pretrain deep bidirectional representations from unlabeled text by jointly conditioning on both left and right context in all layers. As a result, the pre-trained BERT model can be finetuned with just one additional output layer to create state-of-the-art models for a wide range of tasks, such as question answering and language inference, without substantial taskspecific architecture modifications. BERT is conceptually simple and empirically powerful. It obtains new state-of-the-art results on eleven natural language processing tasks, including pushing the GLUE score to 80.5% (7.7% point absolute improvement), MultiNLI accuracy to 86.7% (4.6% absolute improvement), SQuAD v1.1 question answering Test F1 to 93.2 (1.5 point absolute improvement) and SQuAD v2.0 Test F1 to 83.1 (5.1 point absolute improvement).",
+  "tldr": [
+    "We introduce a new language representation model called BERT, which stands for Bidirectional Encoder Representations from Transformers.",
+    "Unlike recent language representation models (Peters et al., 2018a; Radford et al., 2018), BERT is designed to pretrain deep bidirectional representations from unlabeled text by jointly conditioning on both left and right context in all layers."
+  ],
+  "problem": [
+    "We argue that current techniques restrict the power of the pre-trained representations, especially for the fine-tuning approaches."
+  ],
+  "coreIdea": [
+    "We introduce BERT and its detailed implementation in this section.",
+    "As we show in Figure 1, C is used for next sentence prediction (NSP).5 Despite its simplicity, we demonstrate in Section 5.1 that pre-training towards this task is very beneficial to both QA and NLI. 6"
+  ],
+  "contributions": [
+    "We demonstrate the importance of bidirectional pre-training for language representations. Unlike Radford et al. (2018), which uses unidirectional language models for pre-training, BERT uses masked language models to enable pretrained deep bidirectional representations.",
+    "We show that pre-trained representations reduce the need for many heavily-engineered taskspecific architectures. BERT is the first finetuning based representation model that achieves state-of-the-art performance on a large suite of sentence-level and token-level tasks, outperforming many task-specific architectures.",
+    "BERT advances the state of the art for eleven NLP tasks. The code and pre-trained models are available at https://github.com/"
+  ],
+  "howItWorks": [
+    {
+      "section": "BERT",
+      "number": "3",
+      "text": "Critically, however, the BERT Transformer uses bidirectional self-attention, while the GPT Transformer uses constrained self-attention where every token can only attend to context to its left.4"
+    },
+    {
+      "section": "Pre-training BERT",
+      "number": "3.1",
+      "text": "Specifically, when choosing the sentences A and B for each pretraining example, 50% of the time B is the actual next sentence that follows A (labeled as IsNext), and 50% of the time it is a random sentence from the corpus (labeled as NotNext)."
+    },
+    {
+      "section": "Fine-tuning BERT",
+      "number": "3.2",
+      "text": "For applications involving text pairs, a common pattern is to independently encode text pairs before applying bidirectional cross attention, such as Parikh et al. (2016); Seo et al. (2017)."
+    }
+  ],
+  "methodMap": "map.svg",
+  "methodSteps": [
+    {
+      "title": "Pre-training BERT",
+      "number": "3.1",
+      "subsections": []
+    },
+    {
+      "title": "Fine-tuning BERT",
+      "number": "3.2",
+      "subsections": []
+    }
+  ],
+  "algorithms": [
+    {
+      "name": "Figure 1",
+      "caption": "Overall pre-training and fine-tuning procedures for BERT. Apart from output layers, the same architectures are used in both pre-training and fine-tuning. The same pre-trained model parameters are used to initialize models for different down-stream tasks. During fine-tuning, all parameters are fine-tuned. [CLS] is a special symbol added in front of every input example, and [SEP] is a special separator token (e.g. separating questions/answers).",
+      "page": 3,
+      "lines": [
+        {
+          "indent": 8,
+          "text": "MNLI"
+        },
+        {
+          "indent": 8,
+          "text": "NER"
+        },
+        {
+          "indent": 8,
+          "text": "SQuAD"
+        },
+        {
+          "indent": 0,
+          "text": "NSP Mask LM Mask LM"
+        },
+        {
+          "indent": 8,
+          "text": "Start/End Span"
+        },
+        {
+          "indent": 1,
+          "text": "C"
+        },
+        {
+          "indent": 4,
+          "text": "T1 T[SEP]"
+        },
+        {
+          "indent": 7,
+          "text": "... TN T1' ... TM'"
+        },
+        {
+          "indent": 8,
+          "text": "C"
+        },
+        {
+          "indent": 8,
+          "text": "T1 T[SEP]"
+        },
+        {
+          "indent": 8,
+          "text": "... TN T1' ... TM'"
+        },
+        {
+          "indent": 8,
+          "text": "BERT"
+        },
+        {
+          "indent": 8,
+          "text": "BERT BERT"
+        },
+        {
+          "indent": 0,
+          "text": "E[CLS] E1 E[SEP]"
+        },
+        {
+          "indent": 7,
+          "text": "... EN E1' ... EM'"
+        },
+        {
+          "indent": 8,
+          "text": "E[CLS] E1 E[SEP]"
+        },
+        {
+          "indent": 8,
+          "text": "... EN E1' ... EM'"
+        },
+        {
+          "indent": 7,
+          "text": "..."
+        },
+        {
+          "indent": 8,
+          "text": "..."
+        },
+        {
+          "indent": 8,
+          "text": "..."
+        },
+        {
+          "indent": 8,
+          "text": "..."
+        },
+        {
+          "indent": 1,
+          "text": "[CLS] Tok 1 [SEP]"
+        },
+        {
+          "indent": 8,
+          "text": "Tok N Tok 1"
+        },
+        {
+          "indent": 8,
+          "text": "TokM"
+        },
+        {
+          "indent": 8,
+          "text": "[CLS] Tok 1 [SEP]"
+        },
+        {
+          "indent": 8,
+          "text": "Tok N Tok 1"
+        },
+        {
+          "indent": 8,
+          "text": "TokM"
+        },
+        {
+          "indent": 2,
+          "text": "Masked Sentence A Masked Sentence B"
+        },
+        {
+          "indent": 8,
+          "text": "Question Paragraph"
+        },
+        {
+          "indent": 8,
+          "text": "Question Answer Pair"
+        },
+        {
+          "indent": 5,
+          "text": "Unlabeled Sentence A and B Pair"
+        },
+        {
+          "indent": 8,
+          "text": "Pre-training Fine-Tuning"
+        }
+      ],
+      "diagram": "algo-1.svg",
+      "loops": 0,
+      "branches": 0
+    }
+  ],
+  "benefits": [
+    "In this paper, we improve the fine-tuning based approaches by proposing BERT: Bidirectional Encoder Representations from Transformers.",
+    "Unlike Radford et al. (2018), which uses unidirectional language models for pre-training, BERT uses masked language models to enable pretrained deep bidirectional representations.",
+    "BERT is the first finetuning based representation model that achieves state-of-the-art performance on a large suite of sentence-level and token-level tasks, outperforming many task-specific architectures.",
+    "Both BERTBASE and BERTLARGE outperform all systems on all tasks by a substantial margin, obtaining 4.5% and 7.0% respective average accuracy improvement over the prior state of the art.",
+    "For the largest and most widely reported GLUE task, MNLI, BERT obtains a 4.6% absolute accuracy improvement.",
+    "We find that BERTLARGE significantly outperforms BERTBASE across all tasks, especially those with very little training data."
+  ],
+  "limitations": [
+    "Although this allows us to obtain a bidirectional pre-trained model, a downside is that we are creating a mismatch between pre-training and fine-tuning, since the [MASK] token does not appear during fine-tuning."
+  ],
+  "keyTerms": [
+    {
+      "term": "NSP",
+      "meaning": "Next Sentence Prediction",
+      "uses": 18
+    },
+    {
+      "term": "GLUE",
+      "meaning": "General Language Understanding Evaluation",
+      "uses": 13
+    },
+    {
+      "term": "LTR",
+      "meaning": "Left-to-Right",
+      "uses": 10
+    },
+    {
+      "term": "QA",
+      "meaning": "Question Answering",
+      "uses": 3
+    },
+    {
+      "term": "SWAG",
+      "meaning": "Situations With Adversarial Generations",
+      "uses": 3
+    },
+    {
+      "term": "NER",
+      "meaning": "Named Entity Recognition",
+      "uses": 2
+    },
+    {
+      "term": "NLI",
+      "meaning": "Natural Language Inference",
+      "uses": 2
+    }
+  ],
+  "figures": [
+    {
+      "kind": "figure",
+      "number": "1",
+      "label": "Figure 1",
+      "caption": "Overall pre-training and fine-tuning procedures for BERT. Apart from output layers, the same architectures are used in both pre-training and fine-tuning. The same pre-trained model parameters are used to initialize models for different down-stream tasks. During fine-tuning, all parameters are fine-tuned. [CLS] is a special symbol added in front of every input example, and [SEP] is a special separator token (e.g. separating questions/answers).",
+      "type": "pseudocode",
+      "page": 3,
+      "image": "fig-f1.png",
+      "width": 1091,
+      "height": 447,
+      "labels": [],
+      "mentions": [
+        {
+          "section": "BERT",
+          "text": "The question-answering example in Figure 1 will serve as a running example for this section."
+        },
+        {
+          "section": "BERT",
+          "text": "As shown in Figure 1, we denote input embedding as E, the final hidden vector of the special [CLS] token as C ∈ RH, and the final hidden vector for the ith input token as Ti ∈ RH."
+        },
+        {
+          "section": "Pre-training BERT",
+          "text": "This step is presented in the left part of Figure 1."
+        },
+        {
+          "section": "Pre-training BERT",
+          "text": "As we show in Figure 1, C is used for next sentence prediction (NSP).5 Despite its simplicity, we demonstrate in Section 5.1 that pre-training towards this task is very beneficial to both QA and NLI. 6"
+        }
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "2",
+      "label": "Figure 2",
+      "caption": "BERT input representation. The input embeddings are the sum of the token embeddings, the segmentation embeddings and the position embeddings.",
+      "type": "diagram",
+      "page": 5,
+      "image": "fig-f2.png",
+      "width": 870,
+      "height": 271,
+      "labels": [
+        "CLS",
+        "he",
+        "likes",
+        "play",
+        "##ing",
+        "SEP",
+        "my",
+        "dog",
+        "is",
+        "cute",
+        "Input",
+        "E[CLS",
+        "Ehe",
+        "Elikes",
+        "Eplay",
+        "E##ing",
+        "E[SEP",
+        "Emy",
+        "Edog",
+        "Eis",
+        "Ecute",
+        "Token",
+        "Embeddings",
+        "EA",
+        "EB",
+        "Segment",
+        "E0",
+        "E6",
+        "E7",
+        "E8",
+        "E9",
+        "E10",
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5",
+        "Position"
+      ],
+      "mentions": [
+        {
+          "section": "BERT",
+          "text": "A visualization of this construction can be seen in Figure 2."
+        }
+      ]
+    },
+    {
+      "kind": "table",
+      "number": "1",
+      "label": "Table 1",
+      "caption": "GLUE Test results, scored by the evaluation server (https://gluebenchmark.com/leaderboard). The number below each task denotes the number of training examples. The \"Average\" column is slightly different than the official GLUE score, since we exclude the problematic WNLI set.8 BERT and OpenAI GPT are singlemodel, single task. F1 scores are reported for QQP and MRPC, Spearman correlations are reported for STS-B, and accuracy scores are reported for the other tasks. We exclude entries that use BERT as one of their components.",
+      "type": "table",
+      "page": 6,
+      "image": "fig-t1.png",
+      "width": 1091,
+      "height": 236,
+      "labels": [],
+      "mentions": [
+        {
+          "section": "GLUE",
+          "text": "Results are presented in Table 1."
+        }
+      ]
+    },
+    {
+      "kind": "table",
+      "number": "2",
+      "label": "Table 2",
+      "caption": "SQuAD 1.1 results. The BERT ensemble is 7x systems which use different pre-training checkpoints and fine-tuning seeds.",
+      "type": "table",
+      "page": 7,
+      "image": "fig-t2.png",
+      "width": 491,
+      "height": 334,
+      "labels": [],
+      "mentions": [
+        {
+          "section": "GLUE",
+          "text": "Table 2 shows top leaderboard entries as well as results from top published systems (Seo et al., 2017; Clark and Gardner, 2018; Peters et al., 2018a; Hu et al., 2018)."
+        }
+      ]
+    },
+    {
+      "kind": "table",
+      "number": "3",
+      "label": "Table 3",
+      "caption": "SQuAD 2.0 results. We exclude entries that use BERT as one of their components.",
+      "type": "table",
+      "page": 7,
+      "image": "fig-t3.png",
+      "width": 535,
+      "height": 419,
+      "labels": [],
+      "mentions": [
+        {
+          "section": "GLUE",
+          "text": "The results compared to prior leaderboard entries and top published work (Sun et al., 2018; Wang et al., 2018b) are shown in Table 3, excluding systems that use BERT as one of their components."
+        }
+      ]
+    },
+    {
+      "kind": "table",
+      "number": "4",
+      "label": "Table 4",
+      "caption": "SWAG Dev and Test accuracies. †Human performance is measured with 100 samples, as reported in the SWAG paper.",
+      "type": "table",
+      "page": 7,
+      "image": "fig-t4.png",
+      "width": 345,
+      "height": 268,
+      "labels": [],
+      "mentions": [
+        {
+          "section": "SWAG",
+          "text": "Results are presented in Table 4."
+        }
+      ]
+    },
+    {
+      "kind": "table",
+      "number": "5",
+      "label": "Table 5",
+      "caption": "Ablation over the pre-training tasks using the BERTBASE architecture. \"No NSP\" is trained without the next sentence prediction task. \"LTR & No NSP\" is trained as a left-to-right LM without the next sentence prediction, like OpenAI GPT. \"+ BiLSTM\" adds a randomly initialized BiLSTM on top of the \"LTR + No NSP\" model during fine-tuning.",
+      "type": "table",
+      "page": 8,
+      "image": "fig-t5.png",
+      "width": 540,
+      "height": 214,
+      "labels": [],
+      "mentions": [
+        {
+          "section": "Effect of Pre-training Tasks",
+          "text": "In Table 5, we show that removing NSP hurts performance significantly on QNLI, MNLI, and SQuAD 1.1."
+        }
+      ]
+    },
+    {
+      "kind": "table",
+      "number": "6",
+      "label": "Table 6",
+      "caption": "Ablation over BERT model size. #L = the number of layers; #H = hidden size; #A = number of attention heads. \"LM (ppl)\" is the masked LM perplexity of held-out training data.",
+      "type": "table",
+      "page": 9,
+      "image": "fig-t6.png",
+      "width": 471,
+      "height": 251,
+      "labels": [],
+      "mentions": [
+        {
+          "section": "Effect of Model Size",
+          "text": "It has long been known that increasing the model size will lead to continual improvements on large-scale tasks such as machine translation and language modeling, which is demonstrated by the LM perplexity of held-out training data shown in Table 6."
+        }
+      ]
+    },
+    {
+      "kind": "table",
+      "number": "7",
+      "label": "Table 7",
+      "caption": "CoNLL-2003 Named Entity Recognition results. Hyperparameters were selected using the Dev set. The reported Dev and Test scores are averaged over 5 random restarts using those hyperparameters.",
+      "type": "table",
+      "page": 9,
+      "image": "fig-t7.png",
+      "width": 489,
+      "height": 405,
+      "labels": [],
+      "mentions": [
+        {
+          "section": "Feature-based Approach with BERT",
+          "text": "Results are presented in Table 7."
+        }
+      ]
+    }
+  ],
+  "outline": [
+    {
+      "title": "Abstract",
+      "number": "",
+      "level": 1,
+      "role": "abstract"
+    },
+    {
+      "title": "Introduction",
+      "number": "1",
+      "level": 1,
+      "role": "intro"
+    },
+    {
+      "title": "Related Work",
+      "number": "2",
+      "level": 1,
+      "role": "related"
+    },
+    {
+      "title": "Unsupervised Feature-based Approaches",
+      "number": "2.1",
+      "level": 2,
+      "role": "related"
+    },
+    {
+      "title": "Unsupervised Fine-tuning Approaches",
+      "number": "2.2",
+      "level": 2,
+      "role": "related"
+    },
+    {
+      "title": "Transfer Learning from Supervised Data",
+      "number": "2.3",
+      "level": 2,
+      "role": "related"
+    },
+    {
+      "title": "BERT",
+      "number": "3",
+      "level": 1,
+      "role": "method"
+    },
+    {
+      "title": "Pre-training BERT",
+      "number": "3.1",
+      "level": 2,
+      "role": "method"
+    },
+    {
+      "title": "Fine-tuning BERT",
+      "number": "3.2",
+      "level": 2,
+      "role": "method"
+    },
+    {
+      "title": "Experiments",
+      "number": "4",
+      "level": 1,
+      "role": "evaluation"
+    },
+    {
+      "title": "GLUE",
+      "number": "4.1",
+      "level": 2,
+      "role": "evaluation"
+    },
+    {
+      "title": "SWAG",
+      "number": "4.4",
+      "level": 2,
+      "role": "evaluation"
+    },
+    {
+      "title": "Ablation Studies",
+      "number": "5",
+      "level": 1,
+      "role": "evaluation"
+    },
+    {
+      "title": "Effect of Pre-training Tasks",
+      "number": "5.1",
+      "level": 2,
+      "role": "evaluation"
+    },
+    {
+      "title": "Effect of Model Size",
+      "number": "5.2",
+      "level": 2,
+      "role": "evaluation"
+    },
+    {
+      "title": "Feature-based Approach with BERT",
+      "number": "5.3",
+      "level": 2,
+      "role": "evaluation"
+    },
+    {
+      "title": "Conclusion",
+      "number": "6",
+      "level": 1,
+      "role": "conclusion"
+    }
+  ],
+  "tags": [
+    "transformers",
+    "nlp"
+  ],
+  "topic": "ML foundations",
+  "order": 22,
+  "addedAt": "2026-12-02"
+}

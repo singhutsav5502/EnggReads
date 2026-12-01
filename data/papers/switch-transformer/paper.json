@@ -1,0 +1,1516 @@
+{
+  "digestVersion": 2,
+  "slug": "switch-transformer",
+  "title": "Switch Transformers: Scaling to Trillion Parameter Models with Simple and Efficient Sparsity",
+  "authors": [
+    "William Fedus",
+    "Barret Zoph",
+    "Noam Shazeer"
+  ],
+  "published": "2021-01-11",
+  "categories": [
+    "cs.LG",
+    "cs.AI"
+  ],
+  "url": "https://arxiv.org/abs/2101.03961",
+  "pdf": "https://arxiv.org/pdf/2101.03961",
+  "arxiv": "2101.03961",
+  "pages": 40,
+  "readingMinutes": 50,
+  "abstract": "In deep learning, models typically reuse the same parameters for all inputs. Mixture of Experts (MoE) models defy this and instead select different parameters for each incoming example. The result is a sparsely-activated model—with an outrageous number of parameters—but a constant computational cost. However, despite several notable successes of MoE, widespread adoption has been hindered by complexity, communication costs, and training instability. We address these with the introduction of the Switch Transformer. We simplify the MoE routing algorithm and design intuitive improved models with reduced communication and computational costs. Our proposed training techniques mitigate the instabilities, and we show large sparse models may be trained, for the first time, with lower precision (bfloat16) formats. We design models based offT5-Base and T5-Large (Raffel et al., 2019) to obtain up to 7x increases in pre-training speed with the same computational resources. These improvements extend into multilingual settings where we measure gains over the mT5-Base version across all 101 languages. Finally, we advance the current scale of language models by pre-training up to trillion parameter models on the \"Colossal Clean Crawled Corpus\", and achieve a 4x speedup over the T5-XXL model.12 Keywords: mixture-of-experts, natural language processing, sparsity, large-scale machine learning, distributed computing 1. JAX code for Switch Transformer and all model checkpoints are available at https://github.com/ 2. Tensorflow code for Switch Transformer is available at https://github.com/tensorflow/mesh/blob/ ©2022 William Fedus, Barret Zoph and Noam Shazeer. License: CC-BY 4.0, see https://creativecommons.org/licenses/by/4.0/. Attribution requirements are provided 2 Switch Transformer 4 2.1 Simplifying Sparse Routing........................... 5 2.2 Efficient Sparse Routing............................. 6 2.3 Putting It All Together: The Switch Transformer............... 8 2.4 Improved Training and Fine-Tuning Techniques................ 8 3 Scaling Properties 11 3.1 Scaling Results on a Step-Basis......................... 12 3.2 Scaling Results on a Time-Basis......................... 13 3.3 Scaling Versus a Larger Dense Model...................... 13 4 Downstream Results 14 4.1 Fine-Tuning.................................... 14 4.2 Distillation.................................... 16 4.3 Multilingual Learning.............................. 17 5 Designing Models with Data, Model, and Expert-Parallelism 18 5.1 Data Parallelism................................. 20 5.2 Model Parallelism................................ 20 5.3 Model and Data Parallelism........................... 21 5.4 Expert and Data Parallelism.......................... 22 5.5 Expert, Model and Data Parallelism...................... 22 5.6 Towards Trillion Parameter Models....................... 22 6 Related Work 24 8 Future Work 26 A Switch for Attention 27 B Preventing Token Dropping with No-Token-Left-Behind 29 C Encouraging Exploration Across Experts 29 D Switch Transformers in Lower Compute Regimes 29 E Relation of Upstream to Downstream Model Performance 32 F Pseudo Code for Switch Transformers 33",
+  "tldr": [
+    "In deep learning, models typically reuse the same parameters for all inputs.",
+    "Our proposed training techniques mitigate the instabilities, and we show large sparse models may be trained, for the first time, with lower precision (bfloat16) formats."
+  ],
+  "problem": [
+    "However, despite several notable successes of MoE, widespread adoption has been hindered by complexity, communication costs, and training instability.",
+    "MoE models have had notable successes in machine translation (Shazeer et al., 2017, 2018; Lepikhin et al., 2020), however, widespread adoption is hindered by complexity, communication costs, and training instabilities."
+  ],
+  "coreIdea": [
+    "We design models based offT5-Base and T5-Large (Raffel et al., 2019) to obtain up to 7x increases in pre-training speed with the same computational resources.",
+    "We show this simplification preserves model quality, reduces routing computation and performs better.",
+    "We design our model with TPUs in mind, which require statically declared sizes.",
+    "Below we describe our distributed Switch Transformer implementation."
+  ],
+  "contributions": [
+    "The Switch Transformer architecture, which simplifies and improves over Mixture of Experts.",
+    "Scaling properties and a benchmark against the strongly tuned T5 model (Raffel et al., 2019) where we measure 7x+ pre-training speedups while still using the same FLOPS per token. We further show the improvements hold even with limited computational resources, using as few as two experts.",
+    "Successful distillation of sparse pre-trained and specialized fine-tuned models into small dense models. We reduce the model size by up to 99% while preserving 30% of the quality gains of the large sparse teacher.",
+    "Improved pre-training and fine-tuning techniques: (1) selective precision training that enables training with lower bfloat16 precision (2) an initialization scheme that allows for scaling to a larger number of experts and (3) increased expert regularization that improves sparse model fine-tuning and multi-task training.",
+    "A measurement of the pre-training benefits on multilingual data where we find a universal improvement across all 101 languages and with 91% of languages benefiting from 4x+ speedups over the mT5 baseline (Xue et al., 2020).",
+    "An increase in the scale of neural language models achieved by efficiently combining data, model, and expert-parallelism to create models with up to a trillion parameters. These models improve the pre-training speed of a strongly tuned T5-XXL baseline by 4x."
+  ],
+  "howItWorks": [
+    {
+      "section": "Switch Transformer",
+      "number": "2",
+      "text": "We diagram two tokens (x1 = \"More\" and x2 = \"Parameters\" below) being routed (solid lines) across four FFN experts, where the router independently routes each token."
+    },
+    {
+      "section": "Simplifying Sparse Routing",
+      "number": "2.1",
+      "text": "Shazeer et al. (2017) proposed a natural language Mixtureof-Experts (MoE) layer which takes as an input a token representation x and then routes this to the best determined top-k experts, selected from a set {Ei(x)}N i=1 of N experts."
+    },
+    {
+      "section": "Efficient Sparse Routing",
+      "number": "2.2",
+      "text": "The expert capacity—the number of tokens each expert computes—is set by evenly dividing the number of tokens in the batch across the number of experts, and then further expanding by a capacity factor,"
+    },
+    {
+      "section": "Putting It All Together: The Switch Transformer",
+      "number": "2.3",
+      "text": "The MoE Transformer, using top-2 routing, has two experts which each apply a separate FFN to each token and thus its FLOPS are larger."
+    },
+    {
+      "section": "Improved Training and Fine-Tuning Techniques",
+      "number": "2.4",
+      "text": "All MoE and Switch Transformer models use 128 experts, with experts at every other feed-forward layer."
+    },
+    {
+      "section": "Scaling Properties",
+      "number": "3",
+      "text": "Increasing the experts keeps the computational cost approximately fixed since the model only selects one expert per token, regardless of the number of experts to choose from."
+    },
+    {
+      "section": "Scaling Versus a Larger Dense Model",
+      "number": "3.3",
+      "text": "We do so now, measuring Switch-Base against the next strong baseline, T5-Large."
+    },
+    {
+      "section": "Designing Models with Data, Model, and Expert-Parallelism",
+      "number": "5",
+      "text": "We assume B tokens in the batch, each of dimension"
+    },
+    {
+      "section": "Data Parallelism",
+      "number": "5.1",
+      "text": "This has the advantage that no communication is needed until the entire forward and backward pass is finished and the gradients need to be then aggregated across all cores."
+    },
+    {
+      "section": "Model Parallelism",
+      "number": "5.2",
+      "text": "For each forward and backward pass, a communication cost is now incurred."
+    },
+    {
+      "section": "Model",
+      "number": "",
+      "text": "We illustrate both how the model weights and the data tensors are split for each strategy."
+    },
+    {
+      "section": "Model",
+      "number": "",
+      "text": "Each core holds the same number of tokens which maintains a fixed memory usage across all strategies."
+    }
+  ],
+  "methodMap": "map.svg",
+  "methodSteps": [
+    {
+      "title": "Switch Transformer",
+      "number": "2",
+      "subsections": [
+        "Simplifying Sparse Routing",
+        "Efficient Sparse Routing",
+        "Putting It All Together: The Switch Transformer",
+        "Improved Training and Fine-Tuning Techniques"
+      ]
+    },
+    {
+      "title": "Scaling Properties",
+      "number": "3",
+      "subsections": [
+        "Scaling Versus a Larger Dense Model"
+      ]
+    },
+    {
+      "title": "Designing Models with Data, Model, and Expert-Parallelism",
+      "number": "5",
+      "subsections": [
+        "Data Parallelism",
+        "Model Parallelism",
+        "Model",
+        "Model",
+        "Model and Data Parallelism",
+        "Expert and Data Parallelism",
+        "Expert, Model and Data Parallelism",
+        "Towards Trillion Parameter Models"
+      ]
+    },
+    {
+      "title": "Switch for Attention",
+      "number": "A",
+      "subsections": []
+    },
+    {
+      "title": "Preventing Token Dropping with No-Token-Left-Behind",
+      "number": "B",
+      "subsections": []
+    },
+    {
+      "title": "Encouraging Exploration Across Experts",
+      "number": "C",
+      "subsections": []
+    },
+    {
+      "title": "Switch Transformers in Lower Compute Regimes",
+      "number": "D",
+      "subsections": []
+    },
+    {
+      "title": "Relation of Upstream to Downstream Model Performance",
+      "number": "E",
+      "subsections": []
+    },
+    {
+      "title": "Pseudo Code for Switch Transformers",
+      "number": "F",
+      "subsections": []
+    }
+  ],
+  "algorithms": [
+    {
+      "name": "Figure 14",
+      "caption": "Pseudo code for the load balance loss for Switch Transformers in Mesh Tensorflow.",
+      "page": 33,
+      "lines": [
+        {
+          "indent": 0,
+          "text": "import mesh tensorflow as mtf"
+        },
+        {
+          "indent": 0,
+          "text": "def load balance loss(router probs, expert mask):"
+        },
+        {
+          "indent": 1,
+          "text": "\"\"\"Calculate load-balancing loss to ensure diverse expert routing.\"\"\""
+        },
+        {
+          "indent": 1,
+          "text": "# router probs is the probability assigned for each expert per token."
+        },
+        {
+          "indent": 1,
+          "text": "# router probs shape: [num cores, tokens per core, num experts]"
+        },
+        {
+          "indent": 1,
+          "text": "# expert index contains the expert with the highest router probability in one-hot format."
+        },
+        {
+          "indent": 1,
+          "text": "# expert mask shape: [num cores, tokens per core, num experts]"
+        },
+        {
+          "indent": 1,
+          "text": "# For each core, get the fraction of tokens routed to each expert."
+        },
+        {
+          "indent": 1,
+          "text": "# density 1 shape: [num cores, num experts]"
+        },
+        {
+          "indent": 1,
+          "text": "density 1 = mtf.reduce mean(expert mask, reduced dim=tokens per core)"
+        },
+        {
+          "indent": 1,
+          "text": "# For each core, get fraction of probability mass assigned to each expert"
+        },
+        {
+          "indent": 1,
+          "text": "# from the router across all tokens."
+        },
+        {
+          "indent": 1,
+          "text": "# density 1 proxy shape: [num cores, num experts]"
+        },
+        {
+          "indent": 1,
+          "text": "density 1 proxy = mtf.reduce mean(router probs, reduced dim=tokens per core)"
+        },
+        {
+          "indent": 1,
+          "text": "# density l for a single core: vector of length num experts that sums to 1."
+        },
+        {
+          "indent": 1,
+          "text": "# density l proxy for a single core: vector of length num experts that sums to 1."
+        },
+        {
+          "indent": 1,
+          "text": "# Want both vectors to have uniform allocation(1/num experts) across all num expert elements."
+        },
+        {
+          "indent": 1,
+          "text": "# The two vectors will be pushed towards uniform allocation when the dot product is minimized."
+        },
+        {
+          "indent": 1,
+          "text": "loss = mtf.reduce mean(density 1 proxy ∗density 1) ∗(num experts ˆ 2)"
+        },
+        {
+          "indent": 1,
+          "text": "return loss"
+        }
+      ],
+      "diagram": "algo-1.svg",
+      "loops": 0,
+      "branches": 0
+    },
+    {
+      "name": "Figure 15",
+      "caption": "Pseudo code for the router for Switch Transformers in Mesh Tensorflow.",
+      "page": 34,
+      "lines": [
+        {
+          "indent": 0,
+          "text": "import mesh tensorflow as mtf"
+        },
+        {
+          "indent": 0,
+          "text": "def router(inputs, capacity factor):"
+        },
+        {
+          "indent": 1,
+          "text": "\"\"\"Produce the combine and dispatch tensors used for sending and"
+        },
+        {
+          "indent": 1,
+          "text": "receiving tokens from their highest probability expert. \"\"\""
+        },
+        {
+          "indent": 1,
+          "text": "# Core layout is split across num cores for all tensors and operations."
+        },
+        {
+          "indent": 1,
+          "text": "# inputs shape: [num cores, tokens per core, d model]"
+        },
+        {
+          "indent": 1,
+          "text": "router weights = mtf.Variable(shape=[d model, num experts])"
+        },
+        {
+          "indent": 1,
+          "text": "# router logits shape: [num cores, tokens per core, num experts]"
+        },
+        {
+          "indent": 1,
+          "text": "router logits = mtf.einsum([inputs, router weights], reduced dim=d model)"
+        },
+        {
+          "indent": 1,
+          "text": "if is training:"
+        },
+        {
+          "indent": 2,
+          "text": "# Add noise for exploration across experts."
+        },
+        {
+          "indent": 2,
+          "text": "router logits += mtf.random uniform(shape=router logits.shape, minval=1-eps, maxval=1+eps)"
+        },
+        {
+          "indent": 1,
+          "text": "# Convert input to softmax operation from bfloat16 to float32 for stability."
+        },
+        {
+          "indent": 1,
+          "text": "router logits = mtf.to float32(router logits)"
+        },
+        {
+          "indent": 1,
+          "text": "# Probabilities for each token of what expert it should be sent to."
+        },
+        {
+          "indent": 1,
+          "text": "router probs = mtf.softmax(router logits, axis=-1)"
+        },
+        {
+          "indent": 1,
+          "text": "# Get the top-1 expert for each token. expert gate is the top-1 probability"
+        },
+        {
+          "indent": 1,
+          "text": "# from the router for each token. expert index is what expert each token"
+        },
+        {
+          "indent": 1,
+          "text": "# is going to be routed to."
+        },
+        {
+          "indent": 1,
+          "text": "# expert gate shape: [num cores, tokens per core]"
+        },
+        {
+          "indent": 1,
+          "text": "# expert index shape: [num cores, tokens per core]"
+        },
+        {
+          "indent": 1,
+          "text": "expert gate, expert index = mtf.top 1(router probs, reduced dim=num experts)"
+        },
+        {
+          "indent": 1,
+          "text": "# expert mask shape: [num cores, tokens per core, num experts]"
+        },
+        {
+          "indent": 1,
+          "text": "expert mask = mtf.one hot(expert index, dimension=num experts)"
+        },
+        {
+          "indent": 1,
+          "text": "# Compute load balancing loss."
+        },
+        {
+          "indent": 1,
+          "text": "aux loss = load balance loss(router probs, expert mask)"
+        },
+        {
+          "indent": 1,
+          "text": "# Experts have a fixed capacity, ensure we do not exceed it. Construct"
+        },
+        {
+          "indent": 1,
+          "text": "# the batch indices, to each expert, with position in expert"
+        },
+        {
+          "indent": 1,
+          "text": "# make sure that not more that expert capacity examples can be routed to"
+        },
+        {
+          "indent": 1,
+          "text": "# each expert."
+        },
+        {
+          "indent": 1,
+          "text": "position in expert = mtf.cumsum(expert mask, dimension=tokens per core) ∗expert mask"
+        },
+        {
+          "indent": 1,
+          "text": "# Keep only tokens that fit within expert capacity."
+        },
+        {
+          "indent": 1,
+          "text": "expert mask ∗= mtf.less(position in expert, expert capacity)"
+        },
+        {
+          "indent": 1,
+          "text": "expert mask flat = mtf.reduce sum(expert mask, reduced dim=experts dim)"
+        },
+        {
+          "indent": 1,
+          "text": "# Mask out the experts that have overflowed the expert capacity."
+        },
+        {
+          "indent": 1,
+          "text": "expert gate ∗= expert mask flat"
+        },
+        {
+          "indent": 1,
+          "text": "# combine tensor used for combining expert outputs and scaling with router probability."
+        },
+        {
+          "indent": 1,
+          "text": "# combine tensor shape: [num cores, tokens per core, num experts, expert capacity]"
+        },
+        {
+          "indent": 1,
+          "text": "combine tensor = ("
+        },
+        {
+          "indent": 2,
+          "text": "expert gate ∗expert mask flat ∗"
+        },
+        {
+          "indent": 2,
+          "text": "mtf.one hot(expert index, dimension=num experts) ∗"
+        },
+        {
+          "indent": 2,
+          "text": "mtf.one hot(position in expert, dimension=expert capacity))"
+        },
+        {
+          "indent": 1,
+          "text": "# Cast back outputs to bfloat16 for the rest of the layer."
+        },
+        {
+          "indent": 1,
+          "text": "combine tensor = mtf.to bfloat16(combine tensor)"
+        },
+        {
+          "indent": 1,
+          "text": "# Create binary dispatch tensor that is 1 if the token gets routed to the corresponding expert."
+        },
+        {
+          "indent": 1,
+          "text": "# dispatch tensor shape: [num cores, tokens per core, num experts, expert capacity]"
+        },
+        {
+          "indent": 1,
+          "text": "dispatch tensor = mtf.cast(combine tensor, tf.bool)"
+        },
+        {
+          "indent": 1,
+          "text": "return dispatch tensor, combine tensor, aux loss"
+        }
+      ],
+      "diagram": "algo-2.svg",
+      "loops": 0,
+      "branches": 1
+    },
+    {
+      "name": "Figure 16",
+      "caption": "Pseudo code of the Switch Transformer layer in Mesh Tensorflow.",
+      "page": 35,
+      "lines": [
+        {
+          "indent": 0,
+          "text": "import mesh tensorflow as mtf"
+        },
+        {
+          "indent": 0,
+          "text": "def switch layer(inputs, n, capacity factor, num experts):"
+        },
+        {
+          "indent": 1,
+          "text": "\"\"\"Distributed switch transformer feed-forward layer.\"\"\""
+        },
+        {
+          "indent": 1,
+          "text": "# num cores(n) = total cores for training the model(scalar)."
+        },
+        {
+          "indent": 1,
+          "text": "# d model = model hidden size(scalar)."
+        },
+        {
+          "indent": 1,
+          "text": "# num experts = total number of experts."
+        },
+        {
+          "indent": 1,
+          "text": "# capacity factor = extra buffer for each expert."
+        },
+        {
+          "indent": 1,
+          "text": "# inputs shape: [batch, seq len, d model]"
+        },
+        {
+          "indent": 1,
+          "text": "batch, seq len, d model = inputs.get shape()"
+        },
+        {
+          "indent": 1,
+          "text": "# Each core will route tokens per core tokens to the correct experts."
+        },
+        {
+          "indent": 1,
+          "text": "tokens per core = batch ∗seq len / num cores"
+        },
+        {
+          "indent": 1,
+          "text": "# Each expert will have shape [num cores, expert capacity, d model]."
+        },
+        {
+          "indent": 1,
+          "text": "# Each core is responsible for sending expert capacity tokens"
+        },
+        {
+          "indent": 1,
+          "text": "# to each expert."
+        },
+        {
+          "indent": 1,
+          "text": "expert capacity = tokens per core ∗capacity factor / num experts"
+        },
+        {
+          "indent": 1,
+          "text": "# Reshape to setup per core expert dispatching."
+        },
+        {
+          "indent": 1,
+          "text": "# shape: [batch, seq len, d model] -> [num cores, tokens per core, d model]"
+        },
+        {
+          "indent": 1,
+          "text": "# Core layout: [n, 1, 1] -> [n, 1, 1]"
+        },
+        {
+          "indent": 1,
+          "text": "inputs = mtf.reshape(inputs, [num cores, tokens per core, d model])"
+        },
+        {
+          "indent": 1,
+          "text": "# Core Layout: [n, 1, 1] -> [n, 1, 1, 1], [n, 1, 1, 1]"
+        },
+        {
+          "indent": 1,
+          "text": "# dispatch tensor(boolean) shape: [num cores, tokens per core, num experts, expert capacity]"
+        },
+        {
+          "indent": 1,
+          "text": "# dispatch tensor is used for routing tokens to the correct expert."
+        },
+        {
+          "indent": 1,
+          "text": "# combine tensor(float) shape: [num cores, tokens per core, num experts, expert capacity]"
+        },
+        {
+          "indent": 1,
+          "text": "# combine tensor used for combining expert outputs and scaling with router"
+        },
+        {
+          "indent": 1,
+          "text": "# probability."
+        },
+        {
+          "indent": 1,
+          "text": "dispatch tensor, combine tensor, aux loss = router(inputs, expert capacity)"
+        },
+        {
+          "indent": 1,
+          "text": "# Matmul with large boolean tensor to assign tokens to the correct expert."
+        },
+        {
+          "indent": 1,
+          "text": "# Core Layout: [n, 1, 1], -> [1, n, 1, 1]"
+        },
+        {
+          "indent": 1,
+          "text": "# expert inputs shape: [num experts, num cores, expert capacity, d model]"
+        },
+        {
+          "indent": 1,
+          "text": "expert inputs = mtf.einsum([inputs, dispatch tensor], reduce dims=[tokens per core])"
+        },
+        {
+          "indent": 1,
+          "text": "# All-to-All communication. Cores split across num cores and now we want to split"
+        },
+        {
+          "indent": 1,
+          "text": "# across num experts. This sends tokens, routed locally, to the correct expert now"
+        },
+        {
+          "indent": 1,
+          "text": "# split across different cores."
+        },
+        {
+          "indent": 1,
+          "text": "# Core layout: [1, n, 1, 1] -> [n, 1, 1, 1]"
+        },
+        {
+          "indent": 1,
+          "text": "expert inputs = mtf.reshape(expert inputs, [num experts, num cores, expert capacity, d model])"
+        },
+        {
+          "indent": 1,
+          "text": "# Standard feed forward computation, where each expert will have its own"
+        },
+        {
+          "indent": 1,
+          "text": "# unique set of parameters."
+        },
+        {
+          "indent": 1,
+          "text": "# Total unique parameters created: num experts ∗ (d model ∗ d ff ∗ 2)."
+        },
+        {
+          "indent": 1,
+          "text": "# expert outputs shape: [num experts, num cores, expert capacity, d model]"
+        },
+        {
+          "indent": 1,
+          "text": "expert outputs = feed forward(expert inputs)"
+        },
+        {
+          "indent": 1,
+          "text": "# All-to-All communication. Cores are currently split across the experts"
+        },
+        {
+          "indent": 1,
+          "text": "# dimension, which needs to be switched back to being split across num cores."
+        },
+        {
+          "indent": 1,
+          "text": "# Core Layout: [n, 1, 1, 1] -> [1, n, 1, 1]"
+        },
+        {
+          "indent": 1,
+          "text": "expert outputs = mtf.reshape(expert outputs, [num experts, num cores, expert capacity, d model])"
+        },
+        {
+          "indent": 1,
+          "text": "# Convert back to input shape and multiply outputs of experts by the routing probability."
+        },
+        {
+          "indent": 1,
+          "text": "# expert outputs shape: [num experts, num cores, tokens per core, d model]"
+        },
+        {
+          "indent": 1,
+          "text": "# expert outputs combined shape: [num cores, tokens per core, d model]"
+        },
+        {
+          "indent": 1,
+          "text": "# Core Layout: [1, n, 1, 1] -> [n, 1, 1]"
+        },
+        {
+          "indent": 1,
+          "text": "expert outputs combined = mtf.einsum([expert outputs, combine tensor], reduce dims=[tokens per core])"
+        },
+        {
+          "indent": 1,
+          "text": "# Remove tokens per core shapes used for local routing dispatching to match input shape."
+        },
+        {
+          "indent": 1,
+          "text": "# Core Layout: [n, 1, 1] -> [n, 1, 1]"
+        },
+        {
+          "indent": 1,
+          "text": "outputs = mtf.reshape(expert outputs combined, [batch, seq len, d model])"
+        },
+        {
+          "indent": 1,
+          "text": "return outputs, aux loss"
+        }
+      ],
+      "diagram": "algo-3.svg",
+      "loops": 0,
+      "branches": 0
+    }
+  ],
+  "benefits": [
+    "Finally, we advance the current scale of language models by pre-training up to trillion parameter models on the \"Colossal Clean Crawled Corpus\", and achieve a 4x speedup over the T5-XXL model.12",
+    "D Switch Transformers in Lower Compute Regimes 29",
+    "For a fixed amount of computation and training time, Switch Transformers significantly outperform the dense Transformer baseline.",
+    "On a time basis, Switch Transformers can be far more efficient than dense-models with sharded parameters (Figure 6).",
+    "Switch Transformers are scalable and effective natural language learners.",
+    "These advances make it possible to train models with hundreds of billion to trillion parameters and which achieve substantial speedups relative to dense T5 baselines."
+  ],
+  "limitations": [
+    "In our final set of downstream experiments, we measure the model quality and speed tradeoffs while pre-training on a mixture of 101 different languages.",
+    "We cannot fully preserve the model quality, but compression rates of 10 to 100x are achievable by distilling our sparse models into dense models while achieving ≈30% of the quality gain of the expert model.",
+    "However, due to training instabilities with the bfloat16 format, we instead leave this as an area for future work."
+  ],
+  "keyTerms": [
+    {
+      "term": "FFN",
+      "meaning": "Feed-Forward Network",
+      "uses": 32
+    },
+    {
+      "term": "MoE",
+      "meaning": "Mixture of Experts",
+      "uses": 30
+    },
+    {
+      "term": "SPMD",
+      "meaning": "single program multiple data",
+      "uses": 1
+    },
+    {
+      "term": "WIC",
+      "meaning": "word sense disambiguation",
+      "uses": 1
+    }
+  ],
+  "figures": [
+    {
+      "kind": "figure",
+      "number": "1",
+      "label": "Figure 1",
+      "caption": "Scaling and sample efficiency of Switch Transformers. Left Plot: Scaling properties for increasingly sparse (more experts) Switch Transformers. Right Plot: Negative log perplexity comparing Switch Transformers to T5 (Raffel et al., 2019) models using the same compute budget.",
+      "type": "results",
+      "page": 3,
+      "image": "fig-f1.png",
+      "width": 1029,
+      "height": 420,
+      "labels": [],
+      "mentions": []
+    },
+    {
+      "kind": "figure",
+      "number": "2",
+      "label": "Figure 2",
+      "caption": "Illustration of a Switch Transformer encoder block. We replace the dense feed forward network (FFN) layer present in the Transformer with a sparse Switch FFN layer (light blue). The layer operates independently on the tokens in the sequence. We diagram two tokens (x1 = \"More\" and x2 = \"Parameters\" below) being routed (solid lines) across four FFN experts, where the router independently routes each token. The switch FFN layer returns the output of the selected FFN multiplied by the router gate value (dotted-line).",
+      "type": "flow",
+      "page": 5,
+      "image": "fig-f2.png",
+      "width": 937,
+      "height": 482,
+      "labels": [
+        "Router",
+        "FFN",
+        "Add",
+        "Normalize",
+        "Self-Attention",
+        "x1",
+        "x2",
+        "y1",
+        "y2",
+        "Positional",
+        "embedding",
+        "Switching",
+        "Layer",
+        "More",
+        "Parameters"
+      ],
+      "mentions": []
+    },
+    {
+      "kind": "figure",
+      "number": "3",
+      "label": "Figure 3",
+      "caption": "Illustration of token routing dynamics. Each expert processes a fixed batch-size of tokens modulated by the capacity factor. Each token is routed to the expert with the highest router probability, but each expert has a fixed batch size of (total tokens / num experts) × capacity factor. If the tokens are unevenly dispatched then certain experts will overflow (denoted by dotted red lines), resulting in these tokens not being processed by this layer. A larger capacity factor alleviates this overflow issue, but also increases computation and communication costs (depicted by padded white/empty slots).",
+      "type": "results",
+      "page": 6,
+      "image": "fig-f3.png",
+      "width": 1039,
+      "height": 400,
+      "labels": [],
+      "mentions": [
+        {
+          "section": "Simplifying Sparse Routing",
+          "text": "Figure 3 shows an example of routing with different expert capacity factors."
+        },
+        {
+          "section": "Efficient Sparse Routing",
+          "text": "This trade-offis explained in Figure 3."
+        }
+      ]
+    },
+    {
+      "kind": "table",
+      "number": "1",
+      "label": "Table 1",
+      "caption": "Benchmarking Switch versus MoE. Head-to-head comparison measuring per step and per time benefits of the Switch Transformer over the MoE Transformer and T5 dense baselines. We measure quality by the negative log perplexity and the time to reach an arbitrary chosen quality threshold of Neg. Log Perp.=-1.50. All MoE and Switch Transformer models use 128 experts, with experts at every other feed-forward layer. For Switch-Base+, we increase the model size until it matches the speed of the MoE model by increasing the model hidden-size from 768 to 896 and the number of heads from 14 to 16. All models are trained with the same amount of computation (32 cores) and on the same hardware (TPUv3). Further note that all our models required pre-training beyond 100k steps to achieve our",
+      "type": "table",
+      "page": 9,
+      "image": "fig-t1.png",
+      "width": 961,
+      "height": 380,
+      "labels": [],
+      "mentions": [
+        {
+          "section": "Efficient Sparse Routing",
+          "text": "We study the impact that these design decisions have on model quality and speed in Table 1."
+        },
+        {
+          "section": "Putting It All Together: The Switch Transformer",
+          "text": "A head-to-head comparison of the Switch Transformer and the MoE Transformer is presented in Table 1."
+        },
+        {
+          "section": "Putting It All Together: The Switch Transformer",
+          "text": "We highlight three key findings from Table 1: (1) Switch Transformers outperform both carefully tuned dense models and MoE Transformers on a speed-quality basis."
+        }
+      ]
+    },
+    {
+      "kind": "table",
+      "number": "2",
+      "label": "Table 2",
+      "caption": "Selective precision. We cast the local routing operations to float32 while preserving bfloat16 precision elsewhere to stabilize our model while achieving nearly equal speed to (unstable) bfloat16-precision training. We measure the quality of a 32 expert model after a fixed step count early in training its speed performance. For both Switch-Base in float32 and with Selective prevision we notice similar learning dynamics.",
+      "type": "table",
+      "page": 10,
+      "image": "fig-t2.png",
+      "width": 927,
+      "height": 198,
+      "labels": [],
+      "mentions": [
+        {
+          "section": "Improved Training and Fine-Tuning Techniques",
+          "text": "Table 2 shows that our approach permits nearly equal speed to bfloat16 training while conferring the training stability of float32."
+        }
+      ]
+    },
+    {
+      "kind": "table",
+      "number": "3",
+      "label": "Table 3",
+      "caption": "Reduced initialization scale improves stability. Reducing the initialization scale results in better model quality and more stable training of Switch Transformer. Here we record the average and standard deviation of model quality, measured by the negative log perplexity, of a 32 expert model after 3.5k steps (3 random seeds each).",
+      "type": "table",
+      "page": 10,
+      "image": "fig-t3.png",
+      "width": 835,
+      "height": 121,
+      "labels": [],
+      "mentions": [
+        {
+          "section": "Improved Training and Fine-Tuning Techniques",
+          "text": "Table 3 measures the improvement of the model quality and reduction of the variance early in training."
+        }
+      ]
+    },
+    {
+      "kind": "table",
+      "number": "4",
+      "label": "Table 4",
+      "caption": "Fine-tuning regularization results. A sweep of dropout rates while fine-tuning Switch Transformer models pre-trained on 34B tokens of the C4 data set (higher numbers are better). We observe that using a lower standard dropout rate at all non-expert layer, with a much larger dropout rate on the expert feed-forward layers, to perform the best.",
+      "type": "table",
+      "page": 11,
+      "image": "fig-t4.png",
+      "width": 963,
+      "height": 285,
+      "labels": [],
+      "mentions": [
+        {
+          "section": "Improved Training and Fine-Tuning Techniques",
+          "text": "Table 4 has the results for our expert dropout protocol."
+        },
+        {
+          "section": "Fine-Tuning",
+          "text": "We then fine-tune across a diverse set of tasks using a dropout rate of 0.1 for all layers except the Switch layers, which use a dropout rate of 0.4 (see Table 4)."
+        }
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "4",
+      "label": "Figure 4",
+      "caption": "Scaling properties of the Switch Transformer. Left Plot: We measure the quality improvement, as measured by perplexity, as the parameters increase by scaling the number of experts. The top-left point corresponds to the T5-Base model with 223M parameters. Moving from top-left to bottom-right, we double the number of experts from 2, 4, 8 and so on until the bottom-right point of a 256 expert model with 14.7B parameters. Despite all models using an equal computational budget, we observe consistent improvements scaling the number of experts. Right Plot: Negative log perplexity per step sweeping over the number of experts. The dense baseline is shown with the purple line and we note improved sample efficiency of our Switch-Base models.",
+      "type": "results",
+      "page": 12,
+      "image": "fig-f4.png",
+      "width": 1029,
+      "height": 420,
+      "labels": [],
+      "mentions": [
+        {
+          "section": "Scaling Results on a Step-Basis",
+          "text": "Figure 4 demonstrates consistent scaling benefits with the number of experts when training all models for a fixed number of steps."
+        },
+        {
+          "section": "Scaling Results on a Time-Basis",
+          "text": "Figure 4 demonstrates that on a step basis, as we increase the number of experts, the performance consistently improves."
+        },
+        {
+          "section": "Designing Models with Data, Model, and Expert-Parallelism",
+          "text": "Arbitrarily increasing the number of experts is subject to diminishing returns (Figure 4)."
+        }
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "5",
+      "label": "Figure 5",
+      "caption": "Speed advantage of Switch Transformer. All models trained on 32 TPUv3 cores with equal FLOPs per example. For a fixed amount of computation and training time, Switch Transformers significantly outperform the dense Transformer baseline. Our 64 expert Switch-Base model achieves the same quality in one-seventh the time of the T5-Base and continues to improve.",
+      "type": "architecture",
+      "page": 13,
+      "image": "fig-f5.png",
+      "width": 683,
+      "height": 551,
+      "labels": [
+        "Training",
+        "Time",
+        "Neg",
+        "Log",
+        "Perplexity",
+        "7x",
+        "Speedup",
+        "Switch-Base",
+        "128e",
+        "64e",
+        "32e",
+        "T5-Base"
+      ],
+      "mentions": [
+        {
+          "section": "Scaling Results on a Time-Basis",
+          "text": "Figure 5 measures the pre-training model quality as a function of time."
+        }
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "6",
+      "label": "Figure 6",
+      "caption": "Scaling Transformer models with Switch layers or with standard dense model scaling. Left Plot: Switch-Base is more sample efficient than both the T5-Base, and T5-Large variant, which applies 3.5x more FLOPS per token. Right Plot: As before, on a wall-clock basis, we find that Switch-Base is still faster, and yields a 2.5x speedup over T5-Large.",
+      "type": "results",
+      "page": 14,
+      "image": "fig-f6.png",
+      "width": 1029,
+      "height": 420,
+      "labels": [],
+      "mentions": [
+        {
+          "section": "Scaling Versus a Larger Dense Model",
+          "text": "Figure 6 considers a different scenario: what if we instead had allocated our resources to a larger dense model?"
+        },
+        {
+          "section": "Discussion",
+          "text": "On a time basis, Switch Transformers can be far more efficient than dense-models with sharded parameters (Figure 6)."
+        }
+      ]
+    },
+    {
+      "kind": "table",
+      "number": "5",
+      "label": "Table 5",
+      "caption": "Fine-tuning results. Fine-tuning results of T5 baselines and Switch models across a diverse set of natural language tests (validation sets; higher numbers are better). We compare FLOP-matched Switch models to the T5-Base and T5-Large baselines. For most tasks considered, we find significant improvements of the Switchvariants. We observe gains across both model sizes and across both reasoning and knowledge-heavy language tasks.",
+      "type": "table",
+      "page": 16,
+      "image": "fig-t5.png",
+      "width": 993,
+      "height": 365,
+      "labels": [],
+      "mentions": []
+    },
+    {
+      "kind": "table",
+      "number": "6",
+      "label": "Table 6",
+      "caption": "Distilling Switch Transformers for Language Modeling. Initializing T5-Base with the non-expert weights from Switch-Base and using a loss from a mixture of teacher and ground-truth labels obtains the best performance. We can distill 30% of the performance improvement of a large sparse model with 100x more parameters back into a small dense model. For a final baseline, we find no improvement of T5-Base initialized with the expert weights, but trained normally without distillation.",
+      "type": "table",
+      "page": 17,
+      "image": "fig-t6.png",
+      "width": 827,
+      "height": 93,
+      "labels": [],
+      "mentions": [
+        {
+          "section": "Distillation",
+          "text": "In Table 6 we study a variety of distillation techniques."
+        },
+        {
+          "section": "Distillation",
+          "text": "Using our best distillation technique described in Table 6, we distill a wide variety of sparse models into dense models."
+        }
+      ]
+    },
+    {
+      "kind": "table",
+      "number": "7",
+      "label": "Table 7",
+      "caption": "Distillation compression rates. We measure the quality when distilling large sparse models into a dense baseline. Our baseline, T5-Base, has a -1.636 Neg. Log Perp. quality. In the right columns, we then distill increasingly large sparse models into this same architecture. Through a combination of weight-initialization and a mixture of hard and soft losses, we can shrink our sparse teachers by 95%+ while preserving 30% of the quality gain. However, for significantly better and larger pre-trained teachers, we expect larger student models would be necessary to achieve these compression rates.",
+      "type": "table",
+      "page": 18,
+      "image": "fig-t7.png",
+      "width": 721,
+      "height": 165,
+      "labels": [],
+      "mentions": []
+    },
+    {
+      "kind": "table",
+      "number": "8",
+      "label": "Table 8",
+      "caption": "Distilling a fine-tuned SuperGLUE model. We distill a Switch-Base model finetuned on the SuperGLUE tasks into a T5-Base model. We observe that on smaller data sets our large sparse model can be an effective teacher for distillation. We find that we again achieve 30% of the teacher's performance on a 97% compressed model.",
+      "type": "table",
+      "page": 18,
+      "image": "fig-t8.png",
+      "width": 777,
+      "height": 252,
+      "labels": [],
+      "mentions": [
+        {
+          "section": "Distillation",
+          "text": "Table 8 shows results of distilling a 7.4B parameter Switch-Base model, fine-tuned on the SuperGLUE task, into the 223M T5-Base."
+        }
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "7",
+      "label": "Figure 7",
+      "caption": "Multilingual pre-training on 101 languages. Improvements of Switch T5 Base model over dense baseline when multi-task training on 101 languages. We observe Switch Transformers to do quite well in the multi-task training setup and yield improvements on all 101 languages.",
+      "type": "architecture",
+      "page": 19,
+      "image": "fig-f7.png",
+      "width": 1039,
+      "height": 331,
+      "labels": [
+        "ja",
+        "ny",
+        "xh",
+        "mr",
+        "su",
+        "zh",
+        "eo",
+        "bg-latn",
+        "ms",
+        "zu",
+        "so",
+        "et",
+        "ta",
+        "la",
+        "hi-latn",
+        "ha",
+        "sn",
+        "ht",
+        "my",
+        "jv",
+        "af",
+        "mi",
+        "fi",
+        "fil",
+        "sw",
+        "no",
+        "eu",
+        "lo",
+        "sv",
+        "yo",
+        "de",
+        "en",
+        "th",
+        "co",
+        "tr",
+        "ml",
+        "fy",
+        "es",
+        "ar",
+        "sl"
+      ],
+      "mentions": [
+        {
+          "section": "Multilingual Learning",
+          "text": "In Figure 7 we plot the quality improvement in negative log perplexity for all languages of a FLOP-matched Switch model, mSwitch-Base to the T5 base variant, mT5-Base."
+        }
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "8",
+      "label": "Figure 8",
+      "caption": "Multilingual pre-training on 101 languages. We histogram for each language, the step speedup of Switch Transformers over the FLOP matched T5 dense baseline to reach the same quality. Over all 101 languages, we achieve a mean step speedup over mT5-Base of 5x and, for 91% of languages, we record a 4x, or greater, speedup to reach the final perplexity of mT5-Base.",
+      "type": "results",
+      "page": 19,
+      "image": "fig-f8.png",
+      "width": 529,
+      "height": 424,
+      "labels": [],
+      "mentions": [
+        {
+          "section": "Multilingual Learning",
+          "text": "In Figure 8, we present a different view and now histogram the per step speed-up of using Switch Transformer over the mT5-Base.9 We find a mean speed-up over mT5-Base of 5x and that 91% of languages achieve at least a 4x speedup."
+        }
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "9",
+      "label": "Figure 9",
+      "caption": "Data and weight partitioning strategies. Each 4×4 dotted-line grid represents 16 cores and the shaded squares are the data contained on that core (either model weights or batch of tokens). We illustrate both how the model weights and the data tensors are split for each strategy. First Row: illustration of how model weights are split across the cores. Shapes of different sizes in this row represent larger weight matrices in the Feed Forward Network (FFN) layers (e.g larger dff sizes). Each color of the shaded squares identifies a unique weight matrix. The number of parameters per core is fixed, but larger weight matrices will apply more computation to each token. Second Row: illustration of how the data batch is split across cores. Each core holds the same number of tokens which",
+      "type": "architecture",
+      "page": 21,
+      "image": "fig-f9.png",
+      "width": 1039,
+      "height": 611,
+      "labels": [
+        "Expert",
+        "and",
+        "Data",
+        "Parallelism",
+        "Model",
+        "How",
+        "the",
+        "model",
+        "weights",
+        "are",
+        "split",
+        "over",
+        "cores",
+        "data",
+        "is"
+      ],
+      "mentions": [
+        {
+          "section": "Designing Models with Data, Model, and Expert-Parallelism",
+          "text": "We describe two aspects of partitioning: how the weights and batches of data divide over cores, depicted in Figure 9."
+        },
+        {
+          "section": "Data Parallelism",
+          "text": "This corresponds to the left-most column of Figure 9."
+        }
+      ]
+    },
+    {
+      "kind": "table",
+      "number": "9",
+      "label": "Table 9",
+      "caption": "Switch model design and pre-training performance. We compare the hyperparameters and pre-training performance of the T5 models to our Switch Transformer variants. The last two columns record the pre-training model quality on the C4 data set after 250k and 500k steps, respectively. We observe that the Switch- C Transformer variant is 4x faster to a fixed perplexity (with the same compute budget) than the T5-XXL model, with the gap increasing as training progresses.",
+      "type": "table",
+      "page": 23,
+      "image": "fig-t9.png",
+      "width": 1029,
+      "height": 424,
+      "labels": [],
+      "mentions": [
+        {
+          "section": "Putting It All Together: The Switch Transformer",
+          "text": "A comparison of all the models studied in this work are in Table 9."
+        },
+        {
+          "section": "Fine-Tuning",
+          "text": "For both versions, we design a FLOP-matched Switch Transformer, with many more parameters, which is summarized in Table 9.7 Our baselines differ slightly from those in Raffel et al. (2019) because we pre-train on an improved C4 corpus which removes intraexample text duplication and thus increases the efficacy as a pre-training task Lee et al."
+        },
+        {
+          "section": "Towards Trillion Parameter Models",
+          "text": "The parameters, FLOPs per sequence and hyper-parameters of the two different models are listed below in Table 9."
+        },
+        {
+          "section": "Towards Trillion Parameter Models",
+          "text": "In the final two columns of Table 9 we record the negative log perplexity on the C4 corpus after 250k and 500k steps, respectively."
+        }
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "10",
+      "label": "Figure 10",
+      "caption": "Switch layers in attention. We diagram how to incorporate the Switch layer into the Self-Attention transformer block. For each token (here we show two tokens, x1 = \"More\" and x2 = \"Parameters\"), one set of weights produces the query and the other set of unique weights produces the shared keys and values. We experimented with each expert being a linear operation, as well as a FFN, as was the case throughout this work. While we found quality improvements using this, we found this to be more unstable when used with low precision number formats, and thus leave it for future work.",
+      "type": "diagram",
+      "page": 28,
+      "image": "fig-f10.png",
+      "width": 887,
+      "height": 510,
+      "labels": [
+        "Router",
+        "FFN",
+        "Add",
+        "Normalize",
+        "x1",
+        "x2",
+        "y1",
+        "y2",
+        "Positional",
+        "embedding",
+        "Switching",
+        "Self-Attention",
+        "Feed",
+        "Forward",
+        "Layer",
+        "More",
+        "Parameters",
+        "Feed-Forward"
+      ],
+      "mentions": [
+        {
+          "section": "Switch for Attention",
+          "text": "To do so, we replace the trainable weight matrices that produce the queries, keys and values with Switch layers as seen in Figure 10."
+        }
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "11",
+      "label": "Figure 11",
+      "caption": "Diagram of the No-Token-Left-Behind Routing. Stage 1 is equivalent to Switch routing where tokens are routed to the expert with the highest probability from the router. In Stage 2 we look at all tokens that have overflowed and route them to the expert with which has the second highest probability. Tokens can still be overflowed if their second highest expert has too many tokens, but this allows most of the tokens to be routed. This process can be iterated to guarantee virtually no tokens are dropped at all.",
+      "type": "flow",
+      "page": 30,
+      "image": "fig-f11.png",
+      "width": 530,
+      "height": 630,
+      "labels": [
+        "Tokens",
+        "Expert",
+        "Router",
+        "Probabilities",
+        "Route",
+        "token",
+        "to",
+        "highest",
+        "probability",
+        "Stage-1",
+        "second",
+        "if",
+        "not",
+        "routed",
+        "Stage-2"
+      ],
+      "mentions": [
+        {
+          "section": "Preventing Token Dropping with No-Token-Left-Behind",
+          "text": "Figure 11 shows a graphical description of this method, which will allow us to guarantee almost no tokens will be dropped during training and inference."
+        }
+      ]
+    },
+    {
+      "kind": "table",
+      "number": "11",
+      "label": "Table 11",
+      "caption": "Router Exploration Strategies. Quality of the Switch Transformer, measured by the negative log perplexity, under different randomness-strategies for selecting the expert (lower is better). There is no material speed performance difference between the variants.",
+      "type": "table",
+      "page": 30,
+      "image": "fig-t11.png",
+      "width": 685,
+      "height": 279,
+      "labels": [],
+      "mentions": [
+        {
+          "section": "Encouraging Exploration Across Experts",
+          "text": "The resulting impact on model quality is reported in Table 11."
+        }
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "12",
+      "label": "Figure 12",
+      "caption": "Switch Transformer with few experts. Switch Transformer improves over the baseline even with very few experts. Here we show scaling properties at very small scales, where we improve over the T5-Base model using 2, 4, and 8 experts.",
+      "type": "results",
+      "page": 31,
+      "image": "fig-f12.png",
+      "width": 683,
+      "height": 551,
+      "labels": [],
+      "mentions": [
+        {
+          "section": "Switch Transformers in Lower Compute Regimes",
+          "text": "at the scale of 10B+ parameter models, but we show in Figure 12 as few as 2 experts produce compelling gains over a FLOP-matched counterpart."
+        }
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "13",
+      "label": "Figure 13",
+      "caption": "Upstream pre-trained quality to downstream model quality. We correlate the upstream performance with downstream quality on both SuperGLUE and TriviaQA (SOTA recorded without SSM), reasoning and knowledge-heavy benchmarks, respectively (validation sets). We find that, as with the baseline, the Switch model scales with improvements in the upstream pre-training task. For SuperGLUE, we find a loosely linear relation between negative log perplexity and the average SuperGLUE score. However, the dense model often performs better for a fixed perplexity, particularly in the large-scale regime. Conversely, on the knowledge-heavy task, TriviaQA, we find that the Switch Transformer may follow an improved scaling relationship – for a given upstream perplexity,",
+      "type": "results",
+      "page": 32,
+      "image": "fig-f13.png",
+      "width": 1029,
+      "height": 419,
+      "labels": [],
+      "mentions": [
+        {
+          "section": "Relation of Upstream to Downstream Model Performance",
+          "text": "Figure 13 presents the correlation of the upstream model quality, for both dense and Switch models, on the C4 pre-training task with two downstream task measures: average SuperGLUE performance and TriviaQA score."
+        }
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "14",
+      "label": "Figure 14",
+      "caption": "Pseudo code for the load balance loss for Switch Transformers in Mesh Tensorflow.",
+      "type": "pseudocode",
+      "page": 33,
+      "image": "fig-f14.png",
+      "width": 1039,
+      "height": 517,
+      "labels": [],
+      "mentions": []
+    }
+  ],
+  "outline": [
+    {
+      "title": "Abstract",
+      "number": "",
+      "level": 1,
+      "role": "abstract"
+    },
+    {
+      "title": "Introduction",
+      "number": "1",
+      "level": 1,
+      "role": "intro"
+    },
+    {
+      "title": "Switch Transformer",
+      "number": "2",
+      "level": 1,
+      "role": "method"
+    },
+    {
+      "title": "Simplifying Sparse Routing",
+      "number": "2.1",
+      "level": 2,
+      "role": "method"
+    },
+    {
+      "title": "Efficient Sparse Routing",
+      "number": "2.2",
+      "level": 2,
+      "role": "method"
+    },
+    {
+      "title": "Putting It All Together: The Switch Transformer",
+      "number": "2.3",
+      "level": 2,
+      "role": "method"
+    },
+    {
+      "title": "Improved Training and Fine-Tuning Techniques",
+      "number": "2.4",
+      "level": 2,
+      "role": "method"
+    },
+    {
+      "title": "Scaling Properties",
+      "number": "3",
+      "level": 1,
+      "role": "method"
+    },
+    {
+      "title": "Scaling Results on a Step-Basis",
+      "number": "3.1",
+      "level": 2,
+      "role": "evaluation"
+    },
+    {
+      "title": "Scaling Results on a Time-Basis",
+      "number": "3.2",
+      "level": 2,
+      "role": "evaluation"
+    },
+    {
+      "title": "Scaling Versus a Larger Dense Model",
+      "number": "3.3",
+      "level": 2,
+      "role": "method"
+    },
+    {
+      "title": "Downstream Results",
+      "number": "4",
+      "level": 1,
+      "role": "evaluation"
+    },
+    {
+      "title": "Fine-Tuning",
+      "number": "4.1",
+      "level": 2,
+      "role": "evaluation"
+    },
+    {
+      "title": "Distillation",
+      "number": "4.2",
+      "level": 2,
+      "role": "evaluation"
+    },
+    {
+      "title": "Multilingual Learning",
+      "number": "4.3",
+      "level": 2,
+      "role": "evaluation"
+    },
+    {
+      "title": "Designing Models with Data, Model, and Expert-Parallelism",
+      "number": "5",
+      "level": 1,
+      "role": "method"
+    },
+    {
+      "title": "Data Parallelism",
+      "number": "5.1",
+      "level": 2,
+      "role": "method"
+    },
+    {
+      "title": "Model Parallelism",
+      "number": "5.2",
+      "level": 2,
+      "role": "method"
+    },
+    {
+      "title": "Model",
+      "number": "",
+      "level": 2,
+      "role": "method"
+    },
+    {
+      "title": "Model",
+      "number": "",
+      "level": 2,
+      "role": "method"
+    },
+    {
+      "title": "Model and Data Parallelism",
+      "number": "5.3",
+      "level": 2,
+      "role": "method"
+    },
+    {
+      "title": "Expert and Data Parallelism",
+      "number": "5.4",
+      "level": 2,
+      "role": "method"
+    },
+    {
+      "title": "Expert, Model and Data Parallelism",
+      "number": "5.5",
+      "level": 2,
+      "role": "method"
+    },
+    {
+      "title": "Towards Trillion Parameter Models",
+      "number": "5.6",
+      "level": 2,
+      "role": "method"
+    },
+    {
+      "title": "Related Work",
+      "number": "6",
+      "level": 1,
+      "role": "related"
+    },
+    {
+      "title": "Discussion",
+      "number": "7",
+      "level": 1,
+      "role": "conclusion"
+    },
+    {
+      "title": "Future Work",
+      "number": "8",
+      "level": 1,
+      "role": "limitations"
+    },
+    {
+      "title": "Conclusion",
+      "number": "9",
+      "level": 1,
+      "role": "conclusion"
+    },
+    {
+      "title": "Acknowledgments",
+      "number": "",
+      "level": 1,
+      "role": "ack"
+    },
+    {
+      "title": "Switch for Attention",
+      "number": "A",
+      "level": 1,
+      "role": "method"
+    },
+    {
+      "title": "Preventing Token Dropping with No-Token-Left-Behind",
+      "number": "B",
+      "level": 1,
+      "role": "method"
+    },
+    {
+      "title": "Encouraging Exploration Across Experts",
+      "number": "C",
+      "level": 1,
+      "role": "method"
+    },
+    {
+      "title": "Switch Transformers in Lower Compute Regimes",
+      "number": "D",
+      "level": 1,
+      "role": "method"
+    },
+    {
+      "title": "Relation of Upstream to Downstream Model Performance",
+      "number": "E",
+      "level": 1,
+      "role": "method"
+    },
+    {
+      "title": "Pseudo Code for Switch Transformers",
+      "number": "F",
+      "level": 1,
+      "role": "method"
+    }
+  ],
+  "tags": [
+    "moe"
+  ],
+  "topic": "ML foundations",
+  "order": 28,
+  "addedAt": "2026-12-02"
+}

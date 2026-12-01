@@ -1,0 +1,146 @@
+{
+  "digestVersion": 2,
+  "slug": "harvest-yield",
+  "title": "Harvest, Yield, and Scalable Tolerant Systems",
+  "authors": [
+    "Armando Fox",
+    "Eric A. Brewer"
+  ],
+  "published": "",
+  "categories": [],
+  "url": "https://github.com/papers-we-love/papers-we-love/blob/main/distributed_systems/harvest-yield-and-scalable-tolerant-systems.pdf",
+  "pdf": "https://raw.githubusercontent.com/papers-we-love/papers-we-love/main/distributed_systems/harvest-yield-and-scalable-tolerant-systems.pdf",
+  "arxiv": "",
+  "pages": 5,
+  "readingMinutes": 12,
+  "abstract": "The cost of reconciling consistency and state management with high availability is highly magnified by the unprecedented scale and robustness requirements of today's Internet applications. We propose two strategies for improving overall availability using simple mechanisms that scale over large applications whose output behavior tolerates graceful degradation. We characterize this degradation in terms of harvest and yield, and map it directly onto engineering mechanisms that enhance availability by improving fault isolation, and in some cases also simplify programming. By collecting examples of related techniques in the literature and illustrating the surprising range of applications that can benefit from these approaches, we hope to motivate a broader research program in this area.",
+  "tldr": [
+    "The cost of reconciling consistency and state management with high availability is highly magnified by the unprecedented scale and robustness requirements of today's Internet applications.",
+    "We propose two strategies for improving overall availability using simple mechanisms that scale over large applications whose output behavior tolerates graceful degradation."
+  ],
+  "problem": [
+    "The approaches were developed in the context of cluster computing, where it is well accepted that one of the major challenges is the nontrivial software engineering required to automate partial-failure handling in order to keep system management tractable."
+  ],
+  "coreIdea": [
+    "In this paper we propose two general directions for future work in building large-scale robust systems.",
+    "Both strategies we propose for improving availability with simple mechanisms rely on the ability to broaden our notion of \"correct behavior\" for the target application, and then exploit the tradeoffs in the CAP principle to improve availability at large scale.",
+    "Traditionally, the boundary between subsystems with differing state management requirements and data semantics has been characterized via narrow interface layers; we propose that in some cases it is possible to do even better, if we can identify orthogonal mechanisms.",
+    "We presented two implemented examples of mapping harvest degradation onto specific mechanisms that provide engineering tractability, availability through redundancy, or some other desired operational feature."
+  ],
+  "contributions": [],
+  "howItWorks": [
+    {
+      "section": "Harvest, Yield, and the CAP Principle",
+      "number": "3",
+      "text": "At first glance, it would appear that this kind of degradation applies only to queries and not to updates."
+    },
+    {
+      "section": "Strategy 2: Application Decomposition and",
+      "number": "5",
+      "text": "The actual benefit is the ability to provision each subsystem's state management separately, providing strong consistency or persistent state only for the subsystems that need it, not for the entire application."
+    },
+    {
+      "section": "Programming With Orthogonal Mechanisms",
+      "number": "5.1",
+      "text": "In fact, a programming requirement for SNS-hosted applications, which are structured as composable subsystems as described above, is that each application module be restartable at essentially arbitrary times."
+    },
+    {
+      "section": "Related Uses of Orthogonal Mechanisms",
+      "number": "5.2",
+      "text": "Orthogonal privacy and data integrity is exemplified by the Secure Socket Layer (SSL) protocol: an initial out-of-band handshake establishes a secure channel, which can then be used as the substrate of any stream connection."
+    }
+  ],
+  "methodMap": "map.svg",
+  "methodSteps": [
+    {
+      "title": "Harvest, Yield, and the CAP Principle",
+      "number": "3",
+      "subsections": []
+    },
+    {
+      "title": "Strategy 2: Application Decomposition and",
+      "number": "5",
+      "subsections": [
+        "Programming With Orthogonal Mechanisms",
+        "Related Uses of Orthogonal Mechanisms"
+      ]
+    }
+  ],
+  "algorithms": [],
+  "benefits": [
+    "These sites use tens to hundreds of PC's to deliver 100M or more read-mostly page views per day, primarily using simple replication or relatively small data sets to increase throughput."
+  ],
+  "limitations": [
+    "Some applications do not tolerate harvest degradation because any deviation from the single well-defined correct behavior renders the result useless.",
+    "In general, it maps faults to degradation in harvest rather than yield, thus providing probabilistically good answers essentially all the time (although the yield cannot be 100%)."
+  ],
+  "keyTerms": [
+    {
+      "term": "SNS",
+      "meaning": "Scalable Network Server",
+      "uses": 14
+    },
+    {
+      "term": "SSL",
+      "meaning": "Secure Socket Layer",
+      "uses": 1
+    }
+  ],
+  "figures": [],
+  "outline": [
+    {
+      "title": "Abstract",
+      "number": "",
+      "level": 1,
+      "role": "abstract"
+    },
+    {
+      "title": "Motivation, Hypothesis, Relevance",
+      "number": "1",
+      "level": 1,
+      "role": "intro"
+    },
+    {
+      "title": "Related Work and the CAP Principle",
+      "number": "2",
+      "level": 1,
+      "role": "related"
+    },
+    {
+      "title": "Harvest, Yield, and the CAP Principle",
+      "number": "3",
+      "level": 1,
+      "role": "method"
+    },
+    {
+      "title": "Strategy 2: Application Decomposition and",
+      "number": "5",
+      "level": 1,
+      "role": "method"
+    },
+    {
+      "title": "Programming With Orthogonal Mechanisms",
+      "number": "5.1",
+      "level": 2,
+      "role": "method"
+    },
+    {
+      "title": "Related Uses of Orthogonal Mechanisms",
+      "number": "5.2",
+      "level": 2,
+      "role": "method"
+    },
+    {
+      "title": "Discussion and Research Agenda",
+      "number": "6",
+      "level": 1,
+      "role": "conclusion"
+    }
+  ],
+  "tags": [
+    "availability"
+  ],
+  "topic": "Distributed systems",
+  "order": 3,
+  "addedAt": "2026-12-02"
+}

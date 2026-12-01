@@ -1,0 +1,397 @@
+{
+  "digestVersion": 2,
+  "slug": "medusa",
+  "title": "Medusa: Simple LLM Inference Acceleration Framework with Multiple Decoding Heads",
+  "authors": [
+    "Tianle Cai",
+    "Yuhong Li",
+    "Zhengyang Geng",
+    "Hongwu Peng",
+    "Jason D. Lee",
+    "Deming Chen",
+    "Tri Dao"
+  ],
+  "published": "2024-01-19",
+  "categories": [
+    "cs.LG",
+    "cs.CL"
+  ],
+  "url": "https://arxiv.org/abs/2401.10774",
+  "pdf": "https://arxiv.org/pdf/2401.10774",
+  "arxiv": "2401.10774",
+  "pages": 27,
+  "readingMinutes": 28,
+  "abstract": "Large Language Models (LLMs) employ autoregressive decoding that requires sequential computation, with each step reliant on the previous one's output. This creates a bottleneck as each step necessitates moving the full model parameters from High-Bandwidth Memory (HBM) to the accelerator's cache. While methods such as speculative decoding have been suggested to address this issue, their implementation is impeded by the challenges associated with acquiring and maintaining a separate draft model. In this paper, we present MEDUSA, an efficient method that augments LLM inference by adding extra decoding heads to predict multiple subsequent tokens in parallel. Using a tree-based attention mechanism, MEDUSA constructs multiple candidate continuations and verifies them simultaneously in each decoding step. By leveraging parallel processing, MEDUSA substantially reduces the number of decoding steps required. We present two levels of fine-tuning procedures for MEDUSA to meet the needs of different use cases: MEDUSA-1: MEDUSA is directly fine-tuned on top of a frozen backbone LLM, enabling lossless inference acceleration. MEDUSA-2: MEDUSA is fine-tuned together with the backbone LLM, enabling better prediction accuracy of MEDUSA heads and higher speedup but needing a special training recipe that preserves the model's capabilities. Moreover, we propose several extensions that improve or expand the utility of MEDUSA, including a self-distillation to handle situations where no training data is available and a typical acceptance scheme to boost the acceptance rate while maintaining generation quality. We evaluate *Equal contribution 1Princeton University 2Together AI 3University of Illinois Urbana-Champaign 4Carnegie Mellon University 5University of Connecticut. Correspondence to: Tianle Cai <tianle.cai@princeton.edu>, Yuhong Li <leeyh@illinois.edu>. Proceedings of the 41 st International Conference on Machine Learning, Vienna, Austria. PMLR 235, 2024. Copyright 2024 by the author(s). MEDUSA on models of various sizes and training procedures. Our experiments demonstrate that MEDUSA-1 can achieve over 2.2× speedup without compromising generation quality, while MEDUSA-2 further improves the speedup to 2.3- 2.8×.",
+  "tldr": [
+    "Large Language Models (LLMs) employ autoregressive decoding that requires sequential computation, with each step reliant on the previous one's output.",
+    "In this paper, we present MEDUSA, an efficient method that augments LLM inference by adding extra decoding heads to predict multiple subsequent tokens in parallel."
+  ],
+  "problem": [
+    "However, this growth has led to an increase in inference latency, which poses a significant challenge in practical applications.",
+    "However, obtaining an appropriate draft model remains challenging, and it's even harder to integrate the draft model into a distributed system (Chen et al., 2023).",
+    "However, it cannot further enhance the acceleration rate."
+  ],
+  "coreIdea": [
+    "We present two levels of fine-tuning procedures for MEDUSA to meet the needs of different use cases: MEDUSA-1: MEDUSA is directly fine-tuned on top of a frozen backbone LLM, enabling lossless inference acceleration.",
+    "Moreover, we propose several extensions that improve or expand the utility of MEDUSA, including a self-distillation to handle situations where no training data is available and a typical acceptance scheme to boost the acceptance rate while maintaining generation quality.",
+    "Specifically, we introduce MEDUSA, a method that enhances LLM inference by integrating additional decoding heads to concurrently predict multiple tokens.",
+    "We further enhance MEDUSA with two key insights."
+  ],
+  "contributions": [],
+  "howItWorks": [
+    {
+      "section": "Methodology",
+      "number": "2",
+      "text": "Then, we present two levels of fine-tuning procedures for MEDUSA to meet the needs of different use cases."
+    },
+    {
+      "section": "Key Components",
+      "number": "2.1",
+      "text": "Following the approach of Stern et al. (2018), we utilize a single layer of feed-forward network with a residual connection for each head."
+    },
+    {
+      "section": "Training Strategies",
+      "number": "2.2",
+      "text": "HOW TO SELECT THE NUMBER OF HEADS"
+    },
+    {
+      "section": "Extensions",
+      "number": "2.3",
+      "text": "Thus, we propose employing a typical acceptance scheme to select plausible candidates rather than using rejection sampling."
+    }
+  ],
+  "methodMap": "map.svg",
+  "methodSteps": [
+    {
+      "title": "Key Components",
+      "number": "2.1",
+      "subsections": []
+    },
+    {
+      "title": "Training Strategies",
+      "number": "2.2",
+      "subsections": []
+    },
+    {
+      "title": "Extensions",
+      "number": "2.3",
+      "subsections": []
+    }
+  ],
+  "algorithms": [],
+  "benefits": [
+    "By leveraging parallel processing, MEDUSA substantially reduces the number of decoding steps required.",
+    "MEDUSA-2: MEDUSA is fine-tuned together with the backbone LLM, enabling better prediction accuracy of MEDUSA heads and higher speedup but needing a special training recipe that preserves the model's capabilities.",
+    "Our experiments demonstrate that MEDUSA-1 can achieve over 2.2× speedup without compromising generation quality, while MEDUSA-2 further improves the speedup to 2.3- 2.8×.",
+    "MEDUSA can achieve a speedup of 2.3 to 2.8 times across different prompt types without compromising on the quality of generation.",
+    "MEDUSA-2, which employs two-stage fine-tuning (Section 2.2.2), maintains generation quality and provides greater speedup (2.83x) compared to MEDUSA-1.",
+    "In conclusion, MEDUSA enhances LLM inference speed by 2.3-2.8 times by equipping models with additional predictive decoding heads, allowing for generating multiple tokens simultaneously and bypassing the sequential decoding limitation."
+  ],
+  "limitations": [
+    "While a more complex tree can improve acceleration, it does so at the cost of speed due to intensive matrix multiplications for linear layers and self-attention.",
+    "Our observations indicate a discernible trade-off: as ε increases, there is an elevation in quality at the expense of a reduced acceleration rate."
+  ],
+  "keyTerms": [
+    {
+      "term": "LLMs",
+      "meaning": "Large Language Models",
+      "uses": 9
+    },
+    {
+      "term": "SFT",
+      "meaning": "Supervised Fine-Tuning",
+      "uses": 3
+    },
+    {
+      "term": "HBM",
+      "meaning": "High-Bandwidth Memory",
+      "uses": 2
+    },
+    {
+      "term": "RS",
+      "meaning": "random sampling",
+      "uses": 1
+    }
+  ],
+  "figures": [
+    {
+      "kind": "figure",
+      "number": "1",
+      "label": "Figure 1",
+      "caption": "MEDUSA introduces multiple heads on top of the last hidden states of the LLM, enabling the prediction of several subsequent tokens in parallel (Section 2.1.1). During inference, each head generates multiple top predictions for its designated position. These predictions are assembled into candidates, which are processed in parallel using a tree-based attention mechanism (Section 2.1.2). The final step is to verify the candidates and accept a continuation. Besides the standard rejection sampling scheme, a typical acceptance scheme (Section 2.3.1) can also be used here to select reasonable continuations, and the longest accepted candi-",
+      "type": "architecture",
+      "page": 2,
+      "image": "fig-f1.png",
+      "width": 572,
+      "height": 520,
+      "labels": [
+        "times",
+        "across",
+        "different",
+        "prompt",
+        "types",
+        "without",
+        "compromising",
+        "on",
+        "the",
+        "quality",
+        "of",
+        "generation",
+        "It",
+        "is",
+        "difficult",
+        "not",
+        "It'",
+        "is'",
+        "Transformer",
+        "Layers",
+        "Embedding",
+        "LM",
+        "Head",
+        "❄️/🔥",
+        "Original",
+        "Model",
+        "Medusa",
+        "🔥Medusa",
+        "Heads",
+        "Last",
+        "Hidden",
+        "As",
+        "What",
+        "will",
+        "happen",
+        "if",
+        "meets",
+        "llama?",
+        "🔝Top-k",
+        "Predictions"
+      ],
+      "mentions": [
+        {
+          "section": "Methodology",
+          "text": "The overall pipeline is illustrated in Figure 1."
+        }
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "2",
+      "label": "Figure 2",
+      "caption": "We demonstrates the use of tree attention to process multiple candidates concurrently. As exemplified, the top-2 predictions from the first MEDUSA head and the top-3 from the second result in a total of 2 × 3 = 6 candidates. Each of these candidates corresponds to a distinct branch within the tree structure. To guarantee that each token only accesses its predecessors, we devise an attention mask that exclusively permits attention flow from the current token back to its antecedent tokens. The positional indices for positional encoding are adjusted in line with this structure.",
+      "type": "results",
+      "page": 4,
+      "image": "fig-f2.png",
+      "width": 536,
+      "height": 361,
+      "labels": [],
+      "mentions": [
+        {
+          "section": "Key Components",
+          "text": "Drawing inspiration from the concept of embedding graph structures into attention as proposed in the graph neural network domain (Ying et al., 2021), we incorporate the tree structure into our attention mask, visualized in Figure 2."
+        },
+        {
+          "section": "Key Components",
+          "text": "For instance, in Figure 2, with s1 = 2 and s2 = 3, each first head prediction can be succeeded by any prediction from the second head."
+        }
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "3",
+      "label": "Figure 3",
+      "caption": "Left: Speed comparison of baseline, MEDUSA-1 and MEDUSA-2 on Vicuna-7B/13B. MEDUSA-1 achieves more than 2× wall-time speedup compared to the baseline implementation while MEDUSA-2 further improves the speedup by a significant margin. Right: Detailed speedup performance of Vicuna-7B with MEDUSA-2 on 8 categories from MT-Bench.",
+      "type": "results",
+      "page": 7,
+      "image": "fig-f3.png",
+      "width": 1059,
+      "height": 366,
+      "labels": [],
+      "mentions": [
+        {
+          "section": "Experiments",
+          "text": "We collect the results and show them in Fig. 3."
+        },
+        {
+          "section": "Experiments",
+          "text": "In Fig. 3a, we can see that for the 7B models, MEDUSA- 1 and MEDUSA-2 configurations lead to a significant increase in speed, measuring in tokens processed per second."
+        }
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "4",
+      "label": "Figure 4",
+      "caption": "Effectiveness of numbers of candidate tokens for decoding introduced by trees (default number of candidate token for decoding is 1 when using KV cache). Left: The acceleration rate for randomly sampled dense tree settings (blue dots) and optimized sparse tree settings (red stars). Right: The speed (tokens/s) for both settings. The trend lines indicate that while the acceleration rate remains relatively stable for sparse trees, there is a notable decrease in speed as the candidate tokens increases.",
+      "type": "results",
+      "page": 8,
+      "image": "fig-f4.png",
+      "width": 1059,
+      "height": 296,
+      "labels": [],
+      "mentions": [
+        {
+          "section": "Ablation Study",
+          "text": "Fig. 4a compares the acceleration rate of randomly sampled dense tree configurations (Section. 2.1.2, depicted by blue dots) against optimized sparse tree settings (Section. 2.3.3,"
+        },
+        {
+          "section": "Ablation Study",
+          "text": "The decline in speed in Fig. 4b is attributed to the increased overhead introduced by the compute-bound."
+        },
+        {
+          "section": "Ablation Study",
+          "text": "The acceleration rate increase follows a logarithmic trend and slows down when the tree size grows as shown in Fig. 4a."
+        }
+      ]
+    },
+    {
+      "kind": "table",
+      "number": "1",
+      "label": "Table 1",
+      "caption": "Comparison of various MEDUSA-2 models. The first section reports the details of MEDUSA-2, including accelerate rate, overhead, and quality that denoted the average scores on the MT- Bench compared to the original models. The second section lists the speedup (S) of SpecDecoding and MEDUSA, respectively.",
+      "type": "table",
+      "page": 8,
+      "image": "fig-t1.png",
+      "width": 541,
+      "height": 172,
+      "labels": [],
+      "mentions": [
+        {
+          "section": "Case Study: Training with Self-Distillation on",
+          "text": "Table 1 complements these findings by comparing various MEDUSA-2 models in terms of their acceleration rate, overhead, and quality on MT-Bench with GPT-4 acting as the evaluator to assign performance scores ranging from 0 to 10."
+        }
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "5",
+      "label": "Figure 5",
+      "caption": "Performance comparison of MEDUSA using proposed typical sampling. The model is fully fine-tuned from Vicuna-7B. The plot illustrates the acceleration rate and average scores on the writing and roleplay (MT-Bench) with a fixed temperature of 0.7 for 3 different settings: greedy sampling and random sampling (RS) plotted as the star and the dot, and typical sampling curves under different thresholds.",
+      "type": "results",
+      "page": 8,
+      "image": "fig-f5.png",
+      "width": 536,
+      "height": 330,
+      "labels": [],
+      "mentions": [
+        {
+          "section": "Extensions",
+          "text": "Empirically, we verify that typical acceptance can achieve a better speedup while maintaining a similar generation quality as shown in Figure 5."
+        },
+        {
+          "section": "Ablation Study",
+          "text": "Fig. 5 presents a comparative analysis of our model's performance across various sampling settings."
+        }
+      ]
+    },
+    {
+      "kind": "table",
+      "number": "2",
+      "label": "Table 2",
+      "caption": "Comparison of Different Settings of Vicuna-7B. Quality is obtained by evaluating models on MT-Bench using GPT-4 as the judge (higher the better).",
+      "type": "table",
+      "page": 9,
+      "image": "fig-t2.png",
+      "width": 537,
+      "height": 104,
+      "labels": [],
+      "mentions": [
+        {
+          "section": "Ablation Study",
+          "text": "Table 2 shows the performance differences between various fine-tuning strategies for the Vicuna-7B model."
+        }
+      ]
+    },
+    {
+      "kind": "table",
+      "number": "3",
+      "label": "Table 3",
+      "caption": "Impact of Techniques on Speedup",
+      "type": "table",
+      "page": 9,
+      "image": "fig-t3.png",
+      "width": 518,
+      "height": 179,
+      "labels": [],
+      "mentions": [
+        {
+          "section": "Discussion",
+          "text": "We summarize the development of each technique and their impact on the speedup in Table 3."
+        }
+      ]
+    }
+  ],
+  "outline": [
+    {
+      "title": "Abstract",
+      "number": "",
+      "level": 1,
+      "role": "abstract"
+    },
+    {
+      "title": "Introduction",
+      "number": "1",
+      "level": 1,
+      "role": "intro"
+    },
+    {
+      "title": "Methodology",
+      "number": "2",
+      "level": 1,
+      "role": "method"
+    },
+    {
+      "title": "Key Components",
+      "number": "2.1",
+      "level": 2,
+      "role": "method"
+    },
+    {
+      "title": "Training Strategies",
+      "number": "2.2",
+      "level": 2,
+      "role": "method"
+    },
+    {
+      "title": "Extensions",
+      "number": "2.3",
+      "level": 2,
+      "role": "method"
+    },
+    {
+      "title": "Experiments",
+      "number": "3",
+      "level": 1,
+      "role": "evaluation"
+    },
+    {
+      "title": "Case Study: Training with Self-Distillation on",
+      "number": "3.2",
+      "level": 2,
+      "role": "evaluation"
+    },
+    {
+      "title": "Ablation Study",
+      "number": "3.3",
+      "level": 2,
+      "role": "evaluation"
+    },
+    {
+      "title": "Discussion",
+      "number": "4",
+      "level": 1,
+      "role": "conclusion"
+    },
+    {
+      "title": "Acknowledgements",
+      "number": "",
+      "level": 1,
+      "role": "ack"
+    }
+  ],
+  "tags": [
+    "decoding"
+  ],
+  "topic": "LLM inference",
+  "order": 36,
+  "addedAt": "2026-12-02"
+}

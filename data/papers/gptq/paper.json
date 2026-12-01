@@ -1,0 +1,453 @@
+{
+  "digestVersion": 2,
+  "slug": "gptq",
+  "title": "GPTQ: Accurate Post-Training Quantization for Generative Pre-trained Transformers",
+  "authors": [
+    "Elias Frantar",
+    "Saleh Ashkboos",
+    "Torsten Hoefler",
+    "Dan Alistarh"
+  ],
+  "published": "2022-10-31",
+  "categories": [
+    "cs.LG"
+  ],
+  "url": "https://arxiv.org/abs/2210.17323",
+  "pdf": "https://arxiv.org/pdf/2210.17323",
+  "arxiv": "2210.17323",
+  "pages": 16,
+  "readingMinutes": 26,
+  "abstract": "Generative Pre-trained Transformer models, known as GPT or OPT, set themselves apart through breakthrough performance across complex language modelling tasks, but also by their extremely high computational and storage costs. Specifically, due to their massive size, even inference for large, highly-accurate GPT models may require multiple performant GPUs, which limits the usability of such models. While there is emerging work on relieving this pressure via model compression, the applicability and performance of existing compression techniques is limited by the scale and complexity of GPT models. In this paper, we address this challenge, and propose GPTQ, a new one-shot weight quantization method based on approximate second-order information, that is both highlyaccurate and highly-efficient. Specifically, GPTQ can quantize GPT models with 175 billion parameters in approximately four GPU hours, reducing the bitwidth down to 3 or 4 bits per weight, with negligible accuracy degradation relative to the uncompressed baseline. Our method more than doubles the compression gains relative to previously-proposed one-shot quantization methods, preserving accuracy, allowing us for the first time to execute an 175 billion-parameter model inside a single GPU for generative inference. Moreover, we also show that our method can still provide reasonable accuracy in the extreme quantization regime, in which weights are quantized to 2-bit or even ternary quantization levels. We show experimentally that these improvements can be leveraged for end-to-end inference speedups over FP16, of around 3.25x when using high-end GPUs (NVIDIA A100) and 4.5x when using more cost-effective ones (NVIDIA A6000). The implementation is available at https://github.com/IST-DASLab/gptq.",
+  "tldr": [
+    "Generative Pre-trained Transformer models, known as GPT or OPT, set themselves apart through breakthrough performance across complex language modelling tasks, but also by their extremely high computational and storage costs.",
+    "In this paper, we address this challenge, and propose GPTQ, a new one-shot weight quantization method based on approximate second-order information, that is both highlyaccurate and highly-efficient."
+  ],
+  "problem": [
+    "While there is emerging work on relieving this pressure via model compression, the applicability and performance of existing compression techniques is limited by the scale and complexity of GPT models.",
+    "Unfortunately, the more accurate variants of such methods (Li et al., 2021; Hubara et al., 2021; Frantar et al., 2022) are complex and challenging to scale to billions of parameters (Yao et al.,",
+    "Moreover, our current results do not include activation quantization, as they are not a significant bottleneck in our target scenarios; however, this can be supported using orthogonal techniques (Yao et al., 2022)."
+  ],
+  "coreIdea": [
+    "We show experimentally that these improvements can be leveraged for end-to-end inference speedups over FP16, of around 3.25x when using high-end GPUs (NVIDIA A100) and 4.5x when using more cost-effective ones (NVIDIA A6000).",
+    "In this paper, we present a new post-training quantization method, called GPTQ,1 which is efficient enough to execute on models with hundreds of billions of parameters in at most a few hours, and precise enough to compress such models to 3 or 4 bits per parameter without significant loss of accuracy.",
+    "Further, we show that our model can also provide robust results in the extreme quantization regime, in which models are quantized to 2 bits per component, or even ternary values.",
+    "In addition, we show that our method is also stable for 2-bit quantization when the granularity is reduced to small blocks of consecutive weights."
+  ],
+  "contributions": [],
+  "howItWorks": [
+    {
+      "section": "The Gptq Algorithm",
+      "number": "4",
+      "text": "Finally, we present the full pseudocode for GPTQ in Algorithm 1, including the optimizations discussed above."
+    },
+    {
+      "section": "Ethics Statement",
+      "number": "7",
+      "text": "Our method is task-agnostic, as it only uses a tiny amount of randomly-chosen data for calibration."
+    },
+    {
+      "section": "Reproducibility Statement",
+      "number": "8",
+      "text": "In the Supplementary Materials, we provide code to reproduce all experiments in this paper."
+    }
+  ],
+  "methodMap": "map.svg",
+  "methodSteps": [
+    {
+      "title": "The Gptq Algorithm",
+      "number": "4",
+      "subsections": []
+    },
+    {
+      "title": "Ethics Statement",
+      "number": "7",
+      "subsections": []
+    },
+    {
+      "title": "Reproducibility Statement",
+      "number": "8",
+      "subsections": []
+    }
+  ],
+  "algorithms": [
+    {
+      "name": "Figure 2",
+      "caption": "GPTQ quantization procedure. Blocks of consecutive columns (bolded) are quantized at a given step, using the inverse Hessian information stored in the Cholesky decomposition, and the remaining weights (blue) are updated at the end of the step. The quantization procedure is applied recursively inside each block: the white middle column is currently being quantized.",
+      "page": 4,
+      "lines": [
+        {
+          "indent": 0,
+          "text": "Inverse Layer Hessian"
+        },
+        {
+          "indent": 1,
+          "text": "(Cholesky Form)"
+        },
+        {
+          "indent": 2,
+          "text": "computed initially"
+        },
+        {
+          "indent": 4,
+          "text": "quantized weights"
+        },
+        {
+          "indent": 0,
+          "text": "Weight Matrix / Block"
+        },
+        {
+          "indent": 0,
+          "text": "block i quantized recursively"
+        },
+        {
+          "indent": 2,
+          "text": "column-by-column"
+        },
+        {
+          "indent": 2,
+          "text": "unquantized weights"
+        },
+        {
+          "indent": 3,
+          "text": "that are updated"
+        }
+      ],
+      "diagram": "algo-1.svg",
+      "loops": 0,
+      "branches": 0
+    }
+  ],
+  "benefits": [
+    "Specifically, GPTQ can quantize GPT models with 175 billion parameters in approximately four GPU hours, reducing the bitwidth down to 3 or 4 bits per weight, with negligible accuracy degradation relative to the uncompressed baseline.",
+    "Our method more than doubles the compression gains relative to previously-proposed one-shot quantization methods, preserving accuracy, allowing us for the first time to execute an 175 billion-parameter model inside a single GPU for generative inference.",
+    "For illustration, GPTQ can quantize the largest publicly-available models, OPT-175B and BLOOM-176B, in approximately four GPU hours, with minimal increase in perplexity, known to be a very stringent accuracy metric.",
+    "In terms of limitations, our method currently does not provide speedups for the actual multiplications, due to the lack of hardware support for mixed-precision operands (e.g. FP16 x INT4) on mainstream architectures.",
+    "We observe that, at 4 bits, GPTQ models reach only ≤ 0.25 lower perplexity than the full-precision versions, with a large gap to RTN results on OPT-175B.",
+    "For example, using our kernels, the 3-bit OPT-175B model obtained via GPTQ running on a single A100 is about 3.25× faster than the FP16 version (running on 5 GPUs) in terms of average time per token."
+  ],
+  "limitations": [
+    "At the same time, we emphasize some significant limitations: On the technical side, our method obtains speedups from reduced memory movement, and does not lead to computational reductions.",
+    "In addition, our study focuses on generative tasks, and does not consider activation quantization.",
+    "These are natural directions for future work, and we believe this can be achieved with carefully-designed GPU kernels and existing techniques (Yao et al., 2022; Wu et al., 2022)."
+  ],
+  "keyTerms": [
+    {
+      "term": "RTN",
+      "meaning": "round-to-nearest",
+      "uses": 18
+    },
+    {
+      "term": "OBQ",
+      "meaning": "Optimal Brain Quantization",
+      "uses": 13
+    },
+    {
+      "term": "PTQ",
+      "meaning": "post-training quantization",
+      "uses": 4
+    },
+    {
+      "term": "ERC",
+      "meaning": "European Research Council",
+      "uses": 1
+    },
+    {
+      "term": "LLMs",
+      "meaning": "large language models",
+      "uses": 1
+    },
+    {
+      "term": "OBS",
+      "meaning": "Optimal Brain Surgeon",
+      "uses": 1
+    }
+  ],
+  "figures": [
+    {
+      "kind": "figure",
+      "number": "1",
+      "label": "Figure 1",
+      "caption": "Quantizing OPT models to 4 and BLOOM models to 3 bit precision, comparing GPTQ with the FP16 baseline and round-to-nearest (RTN) (Yao et al., 2022; Dettmers et al., 2022).",
+      "type": "diagram",
+      "page": 2,
+      "image": "fig-f1.png",
+      "width": 867,
+      "height": 354,
+      "labels": [
+        "#params",
+        "in",
+        "billions",
+        "Perplexity",
+        "on",
+        "WikiText2",
+        "OPT",
+        "Model",
+        "Family",
+        "4bit",
+        "RTN",
+        "GPTQ",
+        "FP16",
+        "BLOOM",
+        "3bit"
+      ],
+      "mentions": [
+        {
+          "section": "Experimental Validation",
+          "text": "We then evaluate those models on several language tasks including WikiText2 (Merity et al., 2016) (see Figure 1 as well as Tables 3 and 4), Penn Treebank (PTB) (Marcus et al., 1994) and C4 (Raffel et al., 2020) (both in Appendix A.3)."
+        },
+        {
+          "section": "Experimental Validation",
+          "text": "One interesting trend (see also Figure 1) is that larger models generally (with the exception of OPT-66B2) appear easier to quantize."
+        }
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "2",
+      "label": "Figure 2",
+      "caption": "GPTQ quantization procedure. Blocks of consecutive columns (bolded) are quantized at a given step, using the inverse Hessian information stored in the Cholesky decomposition, and the remaining weights (blue) are updated at the end of the step. The quantization procedure is applied recursively inside each block: the white middle column is currently being quantized.",
+      "type": "pseudocode",
+      "page": 4,
+      "image": "fig-f2.png",
+      "width": 478,
+      "height": 389,
+      "labels": [],
+      "mentions": [
+        {
+          "section": "The Gptq Algorithm",
+          "text": "is always the same for all rows (see Figure 2 for an illustration)."
+        },
+        {
+          "section": "The Gptq Algorithm",
+          "text": "Concretely, we apply the algorithm to B = 128 columns at a time, keeping updates contained to those columns and the corresponding B × B block of H-1 (see also Figure 2)."
+        }
+      ]
+    },
+    {
+      "kind": "table",
+      "number": "2",
+      "label": "Table 2",
+      "caption": "GPTQ runtime for full quantization of the 4 largest OPT and BLOOM models.",
+      "type": "table",
+      "page": 7,
+      "image": "fig-t2.png",
+      "width": 943,
+      "height": 197,
+      "labels": [],
+      "mentions": [
+        {
+          "section": "Experimental Validation",
+          "text": "Next we measure the full model quantization time (on a single NVIDIA A100 GPU) via GPTQ; the results are shown in Table 2."
+        }
+      ]
+    },
+    {
+      "kind": "table",
+      "number": "3",
+      "label": "Table 3",
+      "caption": "OPT perplexity results on WikiText2.",
+      "type": "table",
+      "page": 7,
+      "image": "fig-t3.png",
+      "width": 697,
+      "height": 223,
+      "labels": [],
+      "mentions": []
+    },
+    {
+      "kind": "table",
+      "number": "4",
+      "label": "Table 4",
+      "caption": "BLOOM perplexity results for WikiText2.",
+      "type": "table",
+      "page": 7,
+      "image": "fig-t4.png",
+      "width": 697,
+      "height": 223,
+      "labels": [],
+      "mentions": []
+    },
+    {
+      "kind": "table",
+      "number": "5",
+      "label": "Table 5",
+      "caption": "Results summary for OPT-175B and BLOOM-176B. \"g1024\" and \"g128\" denote results with groupings of size 1024 and 128, respectively.",
+      "type": "table",
+      "page": 8,
+      "image": "fig-t5.png",
+      "width": 883,
+      "height": 282,
+      "labels": [],
+      "mentions": [
+        {
+          "section": "Experimental Validation",
+          "text": "Table 5 summarizes results across Wikitext-2, PTB, C4."
+        },
+        {
+          "section": "Experimental Validation",
+          "text": "Figure 3 visualizes model performance on LAMBADA (and see also \"Lamb.\" results in Table 5)."
+        },
+        {
+          "section": "Experimental Validation",
+          "text": "As shown in the last rows of Table 5, this can bring noticeable extra accuracy for the largest models at 3-bit."
+        }
+      ]
+    },
+    {
+      "kind": "table",
+      "number": "6",
+      "label": "Table 6",
+      "caption": "Average per-token latency (batch size 1) when generating sequences of length 128.",
+      "type": "table",
+      "page": 8,
+      "image": "fig-t6.png",
+      "width": 597,
+      "height": 113,
+      "labels": [],
+      "mentions": [
+        {
+          "section": "Experimental Validation",
+          "text": "While dequantization consumes extra compute, the kernel has to access a lot less memory, leading to significant speedups, as shown in Table 6."
+        }
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "3",
+      "label": "Figure 3",
+      "caption": "The accuracy of OPT and BLOOM models post-GPTQ, measured on LAMBADA.",
+      "type": "results",
+      "page": 9,
+      "image": "fig-f3.png",
+      "width": 861,
+      "height": 318,
+      "labels": [],
+      "mentions": [
+        {
+          "section": "Experimental Validation",
+          "text": "Figure 3 visualizes model performance on LAMBADA (and see also \"Lamb.\" results in Table 5)."
+        }
+      ]
+    },
+    {
+      "kind": "table",
+      "number": "7",
+      "label": "Table 7",
+      "caption": "2-bit GPTQ quantization results with varying group-sizes; perplexity on WikiText2.",
+      "type": "table",
+      "page": 9,
+      "image": "fig-t7.png",
+      "width": 955,
+      "height": 238,
+      "labels": [],
+      "mentions": [
+        {
+          "section": "Experimental Validation",
+          "text": "Table 7 shows results on WikiText2 when quantizing the biggest models to 2-bit with varying group-sizes."
+        }
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "4",
+      "label": "Figure 4",
+      "caption": "GPTQ at 4-bit with different group-sizes on medium sized OPT models.",
+      "type": "diagram",
+      "page": 9,
+      "image": "fig-f4.png",
+      "width": 441,
+      "height": 250,
+      "labels": [
+        "#params",
+        "in",
+        "billions",
+        "Perplexity",
+        "on",
+        "WikiText2",
+        "OPT",
+        "Models",
+        "1.3B",
+        "to",
+        "30B",
+        "4bit",
+        "4bit/g1024",
+        "4bit/g128",
+        "FP16"
+      ],
+      "mentions": [
+        {
+          "section": "Experimental Validation",
+          "text": "Further, as visualized in Figure 4, it significantly reduces the accuracy losses for medium sized models at 4-bit precision."
+        }
+      ]
+    }
+  ],
+  "outline": [
+    {
+      "title": "Abstract",
+      "number": "",
+      "level": 1,
+      "role": "abstract"
+    },
+    {
+      "title": "Introduction",
+      "number": "1",
+      "level": 1,
+      "role": "intro"
+    },
+    {
+      "title": "Related Work",
+      "number": "2",
+      "level": 1,
+      "role": "related"
+    },
+    {
+      "title": "Background",
+      "number": "3",
+      "level": 1,
+      "role": "background"
+    },
+    {
+      "title": "The Gptq Algorithm",
+      "number": "4",
+      "level": 1,
+      "role": "method"
+    },
+    {
+      "title": "Experimental Validation",
+      "number": "5",
+      "level": 1,
+      "role": "evaluation"
+    },
+    {
+      "title": "Summary and Limitations",
+      "number": "6",
+      "level": 1,
+      "role": "limitations"
+    },
+    {
+      "title": "Acknowledgments",
+      "number": "",
+      "level": 1,
+      "role": "ack"
+    },
+    {
+      "title": "Ethics Statement",
+      "number": "7",
+      "level": 1,
+      "role": "method"
+    },
+    {
+      "title": "Reproducibility Statement",
+      "number": "8",
+      "level": 1,
+      "role": "method"
+    }
+  ],
+  "tags": [
+    "quantization"
+  ],
+  "topic": "LLM inference",
+  "order": 38,
+  "addedAt": "2026-12-02"
+}

@@ -1,0 +1,47 @@
+name: Digest papers (branch preview)
+
+# On any branch except main: digest queued papers and commit the results back to
+# the branch, so a PR shows the new digests before they go live. main is handled
+# by "Fetch and deploy".
+on:
+  push:
+    branches-ignore: [main]
+    paths:
+      - data/papers/queue.txt
+      - scripts/papers/**
+      - .github/workflows/digest-preview.yml
+
+concurrency:
+  group: digest-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: write
+
+jobs:
+  digest:
+    runs-on: ubuntu-latest
+    if: github.actor != 'github-actions[bot]'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: scripts/papers/requirements.txt
+      - name: Digest queued papers
+        continue-on-error: true
+        run: |
+          pip install -r scripts/papers/requirements.txt
+          python scripts/papers/digest.py --queue
+      - name: Commit digests
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/papers
+          if git diff --staged --quiet; then
+            echo "No new digests"
+          else
+            git commit -m "Digest queued papers"
+            git push
+          fi

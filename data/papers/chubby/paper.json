@@ -1,0 +1,422 @@
+{
+  "digestVersion": 2,
+  "slug": "chubby",
+  "title": "The Chubby lock service for loosely-coupled distributed systems",
+  "authors": [],
+  "published": "",
+  "categories": [],
+  "url": "https://github.com/papers-we-love/papers-we-love/blob/main/distributed_systems/the-chubby-lock-service-for-loosely-coupled-distributed-systems.pdf",
+  "pdf": "https://raw.githubusercontent.com/papers-we-love/papers-we-love/main/distributed_systems/the-chubby-lock-service-for-loosely-coupled-distributed-systems.pdf",
+  "arxiv": "",
+  "pages": 16,
+  "readingMinutes": 56,
+  "abstract": "We describe our experiences with the Chubby lock service, which is intended to provide coarse-grained locking as well as reliable (though low-volume) storage for a loosely-coupled distributed system. Chubby provides an interface much like a distributed file system with advisory locks, but the design emphasis is on availability and reliability, as opposed to high performance. Many instances of the service have been used for over a year, with several of them each handling a few tens of thousands of clients concurrently. The paper describes the initial design and expected use, compares it with actual use, and explains how the design had to be modified to accommodate the differences.",
+  "tldr": [
+    "We describe our experiences with the Chubby lock service, which is intended to provide coarse-grained locking as well as reliable (though low-volume) storage for a loosely-coupled distributed system.",
+    "Chubby provides an interface much like a distributed file system with advisory locks, but the design emphasis is on availability and reliability, as opposed to high performance."
+  ],
+  "problem": [
+    "In the latter case, it achieved a significant improvement in availability in systems that no longer required human intervention on failure.",
+    "Paxos maintains safety without timing assumptions, but clocks must be introduced to ensure liveness; this overcomes the impossibility result of Fischer et al. [5, §1].",
+    "The original design for master fail-over (§2.9) requires the master to write new sessions to the database as they are created."
+  ],
+  "coreIdea": [
+    "This paper describes a lock service called Chubby.",
+    "In the sections that follow, we describe Chubby's design and implementation, and how it has changed in the light of experience.",
+    "We describe unexpected ways in which Chubby has been used, and features that proved to be mistakes.",
+    "Here we describe two familiar mechanisms, proxies and partitioning, that we expect will allow Chubby to scale further."
+  ],
+  "contributions": [],
+  "howItWorks": [
+    {
+      "section": "Rationale",
+      "number": "2.1",
+      "text": "While this could be done with a library that provides distributed consensus, a lock server makes it easier to maintain existing program structure and communication patterns."
+    },
+    {
+      "section": "System structure",
+      "number": "2.2",
+      "text": "It then updates the DNS tables, replacing the IP address of the failed replica with that of the new one."
+    },
+    {
+      "section": "Files, directories, and handles",
+      "number": "2.3",
+      "text": "It consists of a strict tree of files and directories in the usual way, with name components separated by slashes."
+    },
+    {
+      "section": "Locks and sequencers",
+      "number": "2.4",
+      "text": "Each Chubby file and directory can act as a reader-writer lock: either one client handle may hold the lock in exclusive (writer) mode, or any number of client handles may hold the lock in shared (reader) mode."
+    },
+    {
+      "section": "Events",
+      "number": "2.5",
+      "text": "After primary election for example, clients typically need to communicate with the new primary, rather than simply know that a primary exists; thus, they wait for a file modification event indicating that the new primary has written its address in a file."
+    },
+    {
+      "section": "API",
+      "number": "2.6",
+      "text": "Ideally, the primary obtains a sequencer with GetSequencer(), which it then passes to servers it communicates with; they should confirm with CheckSequencer() that it is still the primary."
+    },
+    {
+      "section": "Caching",
+      "number": "2.7",
+      "text": "When file data or meta-data is to be changed, the modification is blocked while the master sends invalidations for the data to every client that may have cached it; this mechanism sits on top of KeepAlive RPCs, discussed more fully in the next section."
+    },
+    {
+      "section": "Sessions and KeepAlives",
+      "number": "2.8",
+      "text": "The end of this interval is called the session lease timeout."
+    },
+    {
+      "section": "Fail-overs",
+      "number": "2.9",
+      "text": "It first picks a new client epoch number, which clients are required to present on every call."
+    },
+    {
+      "section": "Database implementation",
+      "number": "2.10",
+      "text": "Berkeley DB provides B-trees that map byte-string keys to arbitrary byte-"
+    },
+    {
+      "section": "Backup",
+      "number": "2.11",
+      "text": "Every few hours, the master of each Chubby cell writes a snapshot of its database to a GFS file server in a different building."
+    },
+    {
+      "section": "Mirroring",
+      "number": "2.12",
+      "text": "A special cell, named global, contains a subtree /ls/global/master that is mirrored to the subtree /ls/cell/slave in every other Chubby cell."
+    }
+  ],
+  "methodMap": "map.svg",
+  "methodSteps": [
+    {
+      "title": "Rationale",
+      "number": "2.1",
+      "subsections": []
+    },
+    {
+      "title": "System structure",
+      "number": "2.2",
+      "subsections": []
+    },
+    {
+      "title": "Files, directories, and handles",
+      "number": "2.3",
+      "subsections": []
+    },
+    {
+      "title": "Locks and sequencers",
+      "number": "2.4",
+      "subsections": []
+    },
+    {
+      "title": "Events",
+      "number": "2.5",
+      "subsections": []
+    },
+    {
+      "title": "API",
+      "number": "2.6",
+      "subsections": []
+    },
+    {
+      "title": "Caching",
+      "number": "2.7",
+      "subsections": []
+    },
+    {
+      "title": "Sessions and KeepAlives",
+      "number": "2.8",
+      "subsections": []
+    },
+    {
+      "title": "Fail-overs",
+      "number": "2.9",
+      "subsections": []
+    }
+  ],
+  "algorithms": [],
+  "benefits": [
+    "Unfortunately, many developers chose to crash their applications on receiving this event, thus decreasing the availability of their systems substantially.",
+    "We use caching, protocol-conversion servers, and simple load adaptation to allow it scale to tens of thousands of client processes per Chubby instance."
+  ],
+  "limitations": [],
+  "keyTerms": [
+    {
+      "term": "ACLs",
+      "meaning": "access control lists",
+      "uses": 5
+    }
+  ],
+  "figures": [
+    {
+      "kind": "figure",
+      "number": "1",
+      "label": "Figure 1",
+      "caption": "System structure scheme are that our client developers become responsible for the provisioning of the servers needed to support their load, yet are relieved of the complexity of implementing consensus themselves.",
+      "type": "architecture",
+      "page": 3,
+      "image": "fig-f1.png",
+      "width": 427,
+      "height": 263,
+      "labels": [
+        "client",
+        "processes",
+        "servers",
+        "of",
+        "Chubby",
+        "cell",
+        "application",
+        "chubby",
+        "library",
+        "RPCs",
+        "master",
+        "PPPPP"
+      ],
+      "mentions": [
+        {
+          "section": "System structure",
+          "text": "Chubby has two main components that communicate via RPC: a server, and a library that client applications link against; see Figure 1."
+        }
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "2",
+      "label": "Figure 2",
+      "caption": "The role of the grace period in master fail-over fore the end of the client's grace period, the client enables its cache once more. Otherwise, the client assumes that the session has expired. This is done so that Chubby API calls do not block indefinitely when a Chubby cell becomes inaccessible; calls return with an error if the grace period ends before communication is re-established. The Chubby library can inform the application when the grace period begins via a jeopardy event. When the session is known to have survived the communications",
+      "type": "results",
+      "page": 8,
+      "image": "fig-f2.png",
+      "width": 863,
+      "height": 270,
+      "labels": [],
+      "mentions": [
+        {
+          "section": "Fail-overs",
+          "text": "Figure 2 shows the sequence of events in a lengthy master fail-over event in which the client must use its grace period to preserve its session."
+        }
+      ]
+    },
+    {
+      "kind": "diagram",
+      "number": "d1",
+      "label": "Diagram 1",
+      "caption": "Uncaptioned diagram in §4.1 Use and behaviour",
+      "type": "diagram",
+      "page": 11,
+      "image": "fig-d1.png",
+      "width": 481,
+      "height": 783,
+      "labels": [
+        "time",
+        "since",
+        "last",
+        "fail-over",
+        "days",
+        "duration",
+        "14s",
+        "active",
+        "clients",
+        "direct",
+        "22k",
+        "additional",
+        "proxied",
+        "32k",
+        "files",
+        "open",
+        "12k",
+        "naming-related",
+        "client-is-caching-file",
+        "entries",
+        "230k",
+        "distinct",
+        "cached",
+        "24k",
+        "names",
+        "negatively",
+        "exclusive",
+        "locks",
+        "1k",
+        "shared",
+        "stored",
+        "directories",
+        "8k",
+        "ephemeral",
+        "0-1k",
+        "bytes",
+        "1k-10k",
+        "10k",
+        "mirrored",
+        "ACLs"
+      ],
+      "mentions": []
+    }
+  ],
+  "outline": [
+    {
+      "title": "Abstract",
+      "number": "",
+      "level": 1,
+      "role": "abstract"
+    },
+    {
+      "title": "Introduction",
+      "number": "1",
+      "level": 1,
+      "role": "intro"
+    },
+    {
+      "title": "Rationale",
+      "number": "2.1",
+      "level": 2,
+      "role": "method"
+    },
+    {
+      "title": "System structure",
+      "number": "2.2",
+      "level": 2,
+      "role": "method"
+    },
+    {
+      "title": "Files, directories, and handles",
+      "number": "2.3",
+      "level": 2,
+      "role": "method"
+    },
+    {
+      "title": "Locks and sequencers",
+      "number": "2.4",
+      "level": 2,
+      "role": "method"
+    },
+    {
+      "title": "Events",
+      "number": "2.5",
+      "level": 2,
+      "role": "method"
+    },
+    {
+      "title": "API",
+      "number": "2.6",
+      "level": 2,
+      "role": "method"
+    },
+    {
+      "title": "Caching",
+      "number": "2.7",
+      "level": 2,
+      "role": "method"
+    },
+    {
+      "title": "Sessions and KeepAlives",
+      "number": "2.8",
+      "level": 2,
+      "role": "method"
+    },
+    {
+      "title": "Fail-overs",
+      "number": "2.9",
+      "level": 2,
+      "role": "method"
+    },
+    {
+      "title": "Database implementation",
+      "number": "2.10",
+      "level": 2,
+      "role": "method"
+    },
+    {
+      "title": "Backup",
+      "number": "2.11",
+      "level": 2,
+      "role": "method"
+    },
+    {
+      "title": "Mirroring",
+      "number": "2.12",
+      "level": 2,
+      "role": "method"
+    },
+    {
+      "title": "Mechanisms for scaling",
+      "number": "3",
+      "level": 1,
+      "role": "method"
+    },
+    {
+      "title": "Proxies",
+      "number": "3.1",
+      "level": 2,
+      "role": "method"
+    },
+    {
+      "title": "Partitioning",
+      "number": "3.2",
+      "level": 2,
+      "role": "method"
+    },
+    {
+      "title": "Use and behaviour",
+      "number": "4.1",
+      "level": 2,
+      "role": "method"
+    },
+    {
+      "title": "Java clients",
+      "number": "4.2",
+      "level": 2,
+      "role": "method"
+    },
+    {
+      "title": "Use as a name service",
+      "number": "4.3",
+      "level": 2,
+      "role": "method"
+    },
+    {
+      "title": "Problems with fail-over",
+      "number": "4.4",
+      "level": 2,
+      "role": "background"
+    },
+    {
+      "title": "Abusive clients",
+      "number": "4.5",
+      "level": 2,
+      "role": "method"
+    },
+    {
+      "title": "Lessons learned",
+      "number": "4.6",
+      "level": 2,
+      "role": "evaluation"
+    },
+    {
+      "title": "Comparison with related work",
+      "number": "5",
+      "level": 1,
+      "role": "related"
+    },
+    {
+      "title": "Summary",
+      "number": "6",
+      "level": 1,
+      "role": "conclusion"
+    },
+    {
+      "title": "Acknowledgments",
+      "number": "7",
+      "level": 1,
+      "role": "ack"
+    }
+  ],
+  "tags": [
+    "coordination"
+  ],
+  "topic": "Distributed systems",
+  "order": 9,
+  "addedAt": "2026-12-02"
+}

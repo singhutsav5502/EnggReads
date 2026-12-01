@@ -1,0 +1,108 @@
+{
+  "digestVersion": 2,
+  "slug": "flp-impossibility",
+  "title": "Impossibility of Distributed Consensus with One Faulty Process",
+  "authors": [
+    "Michael J. Fischer",
+    "Nancy A. Lynch",
+    "Michael S. Paterson"
+  ],
+  "published": "",
+  "categories": [],
+  "url": "https://github.com/papers-we-love/papers-we-love/blob/main/distributed_systems/impossibility-of-consensus-with-one-faulty-process.pdf",
+  "pdf": "https://raw.githubusercontent.com/papers-we-love/papers-we-love/main/distributed_systems/impossibility-of-consensus-with-one-faulty-process.pdf",
+  "arxiv": "",
+  "pages": 9,
+  "readingMinutes": 20,
+  "abstract": "The consensus problem involves an asynchronous system of processes, some of which may be unreliable. The problem is for the reliable processes to agree on a binary value. In this paper, it is shown that every protocol for this problem has the possibility of nontermination, even with only one faulty process. By way of contrast, solutions are known for the synchronous case, the \"Byzantine Generals\" Categories and Subject Descriptors: C.2.2 [Computer-Communication Networks]: Network Protocolsprotocol architecture; C.2.4 [Computer-Communication Networks]: Distributed Systems-distributed applications; distributed databases; network operating systems; C.4 [Performance of Systems]: Reliability, Availability, and Serviceability; F. 1.2 [Computation by Abstract Devices]: Modes of Computationparallelism; H.2.4 [Database Management]: Systems-distributed systems; transaction processing",
+  "tldr": [
+    "The consensus problem involves an asynchronous system of processes, some of which may be unreliable.",
+    "The problem is for the reliable processes to agree on a binary value."
+  ],
+  "problem": [],
+  "coreIdea": [],
+  "contributions": [],
+  "howItWorks": [],
+  "methodMap": "",
+  "methodSteps": [],
+  "algorithms": [],
+  "benefits": [],
+  "limitations": [],
+  "keyTerms": [],
+  "figures": [
+    {
+      "kind": "figure",
+      "number": "1",
+      "label": "Figure 1",
+      "caption": "",
+      "type": "diagram",
+      "page": 4,
+      "image": "fig-f1.png",
+      "width": 1122,
+      "height": 203,
+      "labels": [
+        "Impossibility",
+        "of",
+        "Distributed",
+        "Consensus",
+        "with",
+        "One",
+        "Faulty",
+        "Process"
+      ],
+      "mentions": []
+    },
+    {
+      "kind": "figure",
+      "number": "2",
+      "label": "Figure 2",
+      "caption": "",
+      "type": "diagram",
+      "page": 6,
+      "image": "fig-f2.png",
+      "width": 1129,
+      "height": 209,
+      "labels": [
+        "Impossibility",
+        "of",
+        "Distributed",
+        "Consensus",
+        "with",
+        "One",
+        "Faulty",
+        "Process"
+      ],
+      "mentions": []
+    },
+    {
+      "kind": "figure",
+      "number": "3",
+      "label": "Figure 3",
+      "caption": "",
+      "type": "diagram",
+      "page": 6,
+      "image": "fig-f3.png",
+      "width": 1129,
+      "height": 474,
+      "labels": [
+        "FIGURE"
+      ],
+      "mentions": []
+    }
+  ],
+  "outline": [
+    {
+      "title": "Abstract",
+      "number": "",
+      "level": 1,
+      "role": "abstract"
+    }
+  ],
+  "tags": [
+    "consensus",
+    "theory"
+  ],
+  "topic": "Distributed systems",
+  "order": 1,
+  "addedAt": "2026-12-02"
+}

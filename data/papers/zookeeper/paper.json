@@ -1,0 +1,620 @@
+{
+  "digestVersion": 2,
+  "slug": "zookeeper",
+  "title": "ZooKeeper: Wait-free coordination for Internet-scale systems",
+  "authors": [
+    "Patrick Hunt",
+    "Mahadev Konar",
+    "Flavio P. Junqueira",
+    "Benjamin Reed"
+  ],
+  "published": "",
+  "categories": [],
+  "url": "https://github.com/papers-we-love/papers-we-love/blob/main/distributed_systems/zookeeper-wait-free-coordination-for-internet-scale-systems.pdf",
+  "pdf": "https://raw.githubusercontent.com/papers-we-love/papers-we-love/main/distributed_systems/zookeeper-wait-free-coordination-for-internet-scale-systems.pdf",
+  "arxiv": "",
+  "pages": 14,
+  "readingMinutes": 43,
+  "abstract": "In this paper, we describe ZooKeeper, a service for coordinating processes of distributed applications. Since ZooKeeper is part of critical infrastructure, ZooKeeper aims to provide a simple and high performance kernel for building more complex coordination primitives at the client. It incorporates elements from group messaging, shared registers, and distributed lock services in a replicated, centralized service. The interface exposed by Zoo- Keeper has the wait-free aspects of shared registers with an event-driven mechanism similar to cache invalidations of distributed file systems to provide a simple, yet powerful coordination service. The ZooKeeper interface enables a high-performance service implementation. In addition to the wait-free property, ZooKeeper provides a per client guarantee of FIFO execution of requests and linearizability for all requests that change the ZooKeeper state. These design decisions enable the implementation of a high performance processing pipeline with read requests being satisfied by local servers. We show for the target workloads, 2:1 to 100:1 read to write ratio, that ZooKeeper can handle tens to hundreds of thousands of transactions per second. This performance allows ZooKeeper to be used extensively by client applications.",
+  "tldr": [
+    "In this paper, we describe ZooKeeper, a service for coordinating processes of distributed applications.",
+    "We show for the target workloads, 2:1 to 100:1 read to write ratio, that ZooKeeper can handle tens to hundreds of thousands of transactions per second."
+  ],
+  "problem": [
+    "Leases, however, only bound the impact of slow or faulty clients, whereas ZooKeeper watches avoid the problem altogether."
+  ],
+  "coreIdea": [
+    "To guarantee that update operations satisfy linearizability, we implement a leader-based atomic broadcast protocol, called Zab.",
+    "To validate our approach we show how we implement some coordination primitives with ZooKeeper.",
+    "To summarize, in this paper our main contributions are: Coordination kernel: We propose a wait-free coordination service with relaxed consistency guarantees for use in distributed systems.",
+    "In particular, we describe our design and implementation of a coordination kernel, which we have used in many critical applications to implement various coordination techniques."
+  ],
+  "contributions": [
+    "To summarize, in this paper our main contributions are: Coordination kernel: We propose a wait-free coordination service with relaxed consistency guarantees for use in distributed systems."
+  ],
+  "howItWorks": [
+    {
+      "section": "The ZooKeeper service",
+      "number": "2",
+      "text": "We also use the terms update and write to refer to any operation that modifies the state of the data tree."
+    },
+    {
+      "section": "Service overview",
+      "number": "2.1",
+      "text": "Additionally, when creating a new znode, a client can set a sequential flag."
+    },
+    {
+      "section": "Client API",
+      "number": "2.2",
+      "text": "We present below a relevant subset of the ZooKeeper API, and discuss the semantics of each request."
+    },
+    {
+      "section": "ZooKeeper guarantees",
+      "number": "2.3",
+      "text": "Because only update requests are Alinearizable, ZooKeeper processes read requests locally at each replica."
+    },
+    {
+      "section": "Examples of primitives",
+      "number": "2.4",
+      "text": "For example, if a process watching zc is notified of a change to zc and before it can issue a read for zc there are three more changes to zc, the process does not receive three more notification events."
+    },
+    {
+      "section": "ZooKeeper Applications",
+      "number": "3",
+      "text": "We show the primitives of each example in bold."
+    },
+    {
+      "section": "ZooKeeper Implementation",
+      "number": "4",
+      "text": "Each znode in the tree stores a maximum of 1MB of data by default, but this maximum value is a configuration parameter that can be changed in specific cases."
+    },
+    {
+      "section": "Request Processor",
+      "number": "4.1",
+      "text": "When the leader receives a write request, it calculates what the state of the system will be when the write is applied and transforms it into a transaction that captures this new state."
+    },
+    {
+      "section": "Atomic Broadcast",
+      "number": "4.2",
+      "text": "The server that receives the client request responds to the client when it delivers the corresponding state change."
+    },
+    {
+      "section": "Replicated Database",
+      "number": "4.3",
+      "text": "Replaying all delivered messages to recover state would take prohibitively long after running the server for a while, so ZooKeeper uses periodic snapshots and only requires redelivery of messages since the start of the snapshot."
+    },
+    {
+      "section": "Client-Server Interactions",
+      "number": "4.4",
+      "text": "When a server processes a write request, it also sends out and clears notifications relative to any watch that corre-"
+    }
+  ],
+  "methodMap": "map.svg",
+  "methodSteps": [
+    {
+      "title": "The ZooKeeper service",
+      "number": "2",
+      "subsections": [
+        "Service overview",
+        "Client API",
+        "ZooKeeper guarantees",
+        "Examples of primitives"
+      ]
+    },
+    {
+      "title": "ZooKeeper Applications",
+      "number": "3",
+      "subsections": []
+    },
+    {
+      "title": "ZooKeeper Implementation",
+      "number": "4",
+      "subsections": [
+        "Request Processor",
+        "Atomic Broadcast",
+        "Replicated Database",
+        "Client-Server Interactions"
+      ]
+    }
+  ],
+  "algorithms": [
+    {
+      "name": "Listing 2",
+      "caption": "Code in §2.4 Examples of primitives",
+      "page": 6,
+      "lines": [
+        {
+          "indent": 0,
+          "text": "1 n = create(l + \"/write-\", EPHEMERAL|SEQUENTIAL)"
+        },
+        {
+          "indent": 0,
+          "text": "2 C = getChildren(l, false)"
+        },
+        {
+          "indent": 0,
+          "text": "3 if n is lowest znode in C, exit"
+        },
+        {
+          "indent": 0,
+          "text": "4 p = znode in C ordered just before n"
+        },
+        {
+          "indent": 0,
+          "text": "5 if exists(p, true) wait for event"
+        },
+        {
+          "indent": 0,
+          "text": "6 goto 2"
+        }
+      ],
+      "diagram": "algo-1.svg",
+      "loops": 0,
+      "branches": 0
+    },
+    {
+      "name": "Listing 3",
+      "caption": "Code in §2.4 Examples of primitives",
+      "page": 6,
+      "lines": [
+        {
+          "indent": 0,
+          "text": "1 n = create(l + \"/read-\", EPHEMERAL|SEQUENTIAL)"
+        },
+        {
+          "indent": 0,
+          "text": "2 C = getChildren(l, false)"
+        },
+        {
+          "indent": 0,
+          "text": "3 if no write znodes lower than n in C, exit"
+        },
+        {
+          "indent": 0,
+          "text": "4 p = write znode in C ordered just before n"
+        },
+        {
+          "indent": 0,
+          "text": "5 if exists(p, true) wait for event"
+        },
+        {
+          "indent": 0,
+          "text": "6 goto 3"
+        }
+      ],
+      "diagram": "algo-2.svg",
+      "loops": 0,
+      "branches": 0
+    },
+    {
+      "name": "Listing 1",
+      "caption": "Code in §2.4 Examples of primitives",
+      "page": 6,
+      "lines": [
+        {
+          "indent": 0,
+          "text": "1 n = create(l + \"/lock-\", EPHEMERAL|SEQUENTIAL)"
+        },
+        {
+          "indent": 0,
+          "text": "2 C = getChildren(l, false)"
+        },
+        {
+          "indent": 0,
+          "text": "3 if n is lowest znode in C, exit"
+        },
+        {
+          "indent": 0,
+          "text": "4 p = znode in C ordered just before n"
+        },
+        {
+          "indent": 0,
+          "text": "5 if exists(p, true) wait for watch event"
+        },
+        {
+          "indent": 0,
+          "text": "6 goto 2"
+        }
+      ],
+      "diagram": "algo-3.svg",
+      "loops": 0,
+      "branches": 0
+    }
+  ],
+  "benefits": [
+    "The ZooKeeper interface enables a high-performance service implementation.",
+    "We were able to implement ZooKeeper using a simple pipelined architecture that allows us to have hundreds or thousands of requests outstanding while still achieving low latency.",
+    "Coordination recipes: We show how ZooKeeper can be used to build higher level coordination primitives, even blocking and strongly consistent primitives, that are often used in distributed applications.",
+    "The contention for CPU lowers ZooKeeper throughput to substantially less than the atomic broadcast component in isolation.",
+    "Even with these larger requests, the throughput of ZooKeeper is more than 3 times higher than the published throughput of Chubby.",
+    "ZooKeeper achieves throughput values of hundreds of thousands of operations per second for read-dominant workloads by using fast reads with watches, both of which served by local replicas."
+  ],
+  "limitations": [],
+  "keyTerms": [
+    {
+      "term": "FS",
+      "meaning": "Fetching Service",
+      "uses": 4
+    }
+  ],
+  "figures": [
+    {
+      "kind": "figure",
+      "number": "1",
+      "label": "Figure 1",
+      "caption": "Illustration of ZooKeeper hierarchical name space.",
+      "type": "example",
+      "page": 3,
+      "image": "fig-f1.png",
+      "width": 489,
+      "height": 322,
+      "labels": [
+        "except",
+        "for",
+        "ephemeral",
+        "znodes",
+        "can",
+        "have",
+        "children",
+        "/app1",
+        "/app2",
+        "/app1/p_1",
+        "/app1/p_2",
+        "/app1/p_3"
+      ],
+      "mentions": [
+        {
+          "section": "Service overview",
+          "text": "To illustrate, in Figure 1 we have two subtrees, one for Application 1 (/app1) and another for Application 2 (/app2)."
+        }
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "2",
+      "label": "Figure 2",
+      "caption": "Workload for one ZK server with the Fetching Service. Each point represents a one-second sample. Figure 2 shows the read and write traffic for a Zoo- Keeper server used by FS through a period of three days. To generate this graph, we count the number of operations for every second during the period, and each point corresponds to the number of operations in that second. We observe that the read traffic is much higher compared to the write traffic. During periods in which the rate is higher than 1, 000 operations per second, the read:write",
+      "type": "results",
+      "page": 7,
+      "image": "fig-f2.png",
+      "width": 359,
+      "height": 271,
+      "labels": [],
+      "mentions": [
+        {
+          "section": "ZooKeeper Applications",
+          "text": "Figure 2 shows the read and write traffic for a Zoo- Keeper server used by FS through a period of three days."
+        }
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "3",
+      "label": "Figure 3",
+      "caption": "The layout of Yahoo! Message Broker (YMB) structures in ZooKeeper",
+      "type": "flow",
+      "page": 7,
+      "image": "fig-f3.png",
+      "width": 540,
+      "height": 325,
+      "labels": [
+        "group",
+        "membership",
+        "and",
+        "control",
+        "system",
+        "operation",
+        "broker",
+        "domain",
+        "broker_disabled",
+        "topics",
+        "nodes",
+        "shutdown",
+        "migration_prohibited",
+        "<hostname>",
+        "load",
+        "of",
+        "<topic>",
+        "primary",
+        "backup",
+        "hostname"
+      ],
+      "mentions": [
+        {
+          "section": "ZooKeeper Applications",
+          "text": "Figure 3 shows part of the znode data layout for YMB."
+        }
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "4",
+      "label": "Figure 4",
+      "caption": "The components of the ZooKeeper service.",
+      "type": "architecture",
+      "page": 8,
+      "image": "fig-f4.png",
+      "width": 327,
+      "height": 182,
+      "labels": [
+        "Request",
+        "Processor",
+        "Atomic",
+        "Broadcast",
+        "Replicated",
+        "Database",
+        "ZooKeeper",
+        "Service",
+        "txn"
+      ],
+      "mentions": [
+        {
+          "section": "ZooKeeper Implementation",
+          "text": "Figure 4 shows the highlevel components of the ZooKeeper service."
+        }
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "5",
+      "label": "Figure 5",
+      "caption": "The throughput performance of a saturated system as the ratio of reads to writes vary.",
+      "type": "results",
+      "page": 10,
+      "image": "fig-f5.png",
+      "width": 366,
+      "height": 261,
+      "labels": [],
+      "mentions": [
+        {
+          "section": "Throughput",
+          "text": "In Figure 5, we show throughput as we vary the ratio of read to write requests, and each curve corresponds to a different number of servers providing the ZooKeeper service."
+        },
+        {
+          "section": "Performance of barriers",
+          "text": "As in our implementation we have a ratio of reads to writes of 4:1 (80% of read operations), the throughput our benchmark code uses is much lower compared to the raw throughput ZooKeeper can achieve (over 40,000 according to Figure 5)."
+        }
+      ]
+    },
+    {
+      "kind": "table",
+      "number": "1",
+      "label": "Table 1",
+      "caption": "The throughput performance of the extremes of a saturated system.",
+      "type": "table",
+      "page": 10,
+      "image": "fig-t1.png",
+      "width": 461,
+      "height": 249,
+      "labels": [],
+      "mentions": [
+        {
+          "section": "Throughput",
+          "text": "Table 1 shows the numbers at the extremes of the read loads."
+        }
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "6",
+      "label": "Figure 6",
+      "caption": "Throughput of a saturated system, varying the ratio of reads to writes when all clients connect to the leader.",
+      "type": "results",
+      "page": 11,
+      "image": "fig-f6.png",
+      "width": 551,
+      "height": 436,
+      "labels": [],
+      "mentions": [
+        {
+          "section": "Throughput",
+          "text": "Figure 6 shows what happens if we do not take advantage of this relaxation and forced the clients to only connect to the leader."
+        }
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "7",
+      "label": "Figure 7",
+      "caption": "Average throughput of the atomic broadcast component in isolation. Error bars denote the minimum and maximum values.",
+      "type": "results",
+      "page": 11,
+      "image": "fig-f7.png",
+      "width": 363,
+      "height": 256,
+      "labels": [],
+      "mentions": [
+        {
+          "section": "Throughput",
+          "text": "Figure 7 shows the throughput of the atomic broadcast component."
+        },
+        {
+          "section": "Throughput",
+          "text": "In theory the performance of Figure 7 would match the performance of ZooKeeper with 100% writes."
+        }
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "8",
+      "label": "Figure 8",
+      "caption": "Throughput upon failures.",
+      "type": "results",
+      "page": 11,
+      "image": "fig-f8.png",
+      "width": 368,
+      "height": 262,
+      "labels": [],
+      "mentions": [
+        {
+          "section": "Throughput",
+          "text": "Figure 8 shows the system throughput as it changes over time."
+        }
+      ]
+    },
+    {
+      "kind": "table",
+      "number": "2",
+      "label": "Table 2",
+      "caption": "Create requests processed per second.",
+      "type": "table",
+      "page": 12,
+      "image": "fig-t2.png",
+      "width": 412,
+      "height": 154,
+      "labels": [],
+      "mentions": [
+        {
+          "section": "Latency of requests",
+          "text": "Table 2 show the results of our benchmark."
+        }
+      ]
+    },
+    {
+      "kind": "table",
+      "number": "3",
+      "label": "Table 3",
+      "caption": "Barrier experiment with time in seconds. Each point is the average of the time for each client to finish over five runs.",
+      "type": "table",
+      "page": 12,
+      "image": "fig-t3.png",
+      "width": 381,
+      "height": 181,
+      "labels": [],
+      "mentions": [
+        {
+          "section": "Performance of barriers",
+          "text": "We report the results of our experiments in Table 3."
+        }
+      ]
+    }
+  ],
+  "outline": [
+    {
+      "title": "Abstract",
+      "number": "",
+      "level": 1,
+      "role": "abstract"
+    },
+    {
+      "title": "Introduction",
+      "number": "1",
+      "level": 1,
+      "role": "intro"
+    },
+    {
+      "title": "The ZooKeeper service",
+      "number": "2",
+      "level": 1,
+      "role": "method"
+    },
+    {
+      "title": "Service overview",
+      "number": "2.1",
+      "level": 2,
+      "role": "method"
+    },
+    {
+      "title": "Client API",
+      "number": "2.2",
+      "level": 2,
+      "role": "method"
+    },
+    {
+      "title": "ZooKeeper guarantees",
+      "number": "2.3",
+      "level": 2,
+      "role": "method"
+    },
+    {
+      "title": "Examples of primitives",
+      "number": "2.4",
+      "level": 2,
+      "role": "method"
+    },
+    {
+      "title": "ZooKeeper Applications",
+      "number": "3",
+      "level": 1,
+      "role": "method"
+    },
+    {
+      "title": "ZooKeeper Implementation",
+      "number": "4",
+      "level": 1,
+      "role": "method"
+    },
+    {
+      "title": "Request Processor",
+      "number": "4.1",
+      "level": 2,
+      "role": "method"
+    },
+    {
+      "title": "Atomic Broadcast",
+      "number": "4.2",
+      "level": 2,
+      "role": "method"
+    },
+    {
+      "title": "Replicated Database",
+      "number": "4.3",
+      "level": 2,
+      "role": "method"
+    },
+    {
+      "title": "Client-Server Interactions",
+      "number": "4.4",
+      "level": 2,
+      "role": "method"
+    },
+    {
+      "title": "Evaluation",
+      "number": "5",
+      "level": 1,
+      "role": "evaluation"
+    },
+    {
+      "title": "Throughput",
+      "number": "5.1",
+      "level": 2,
+      "role": "evaluation"
+    },
+    {
+      "title": "Latency of requests",
+      "number": "5.2",
+      "level": 2,
+      "role": "evaluation"
+    },
+    {
+      "title": "Performance of barriers",
+      "number": "5.3",
+      "level": 2,
+      "role": "evaluation"
+    },
+    {
+      "title": "Related work",
+      "number": "6",
+      "level": 1,
+      "role": "related"
+    },
+    {
+      "title": "Conclusions",
+      "number": "7",
+      "level": 1,
+      "role": "conclusion"
+    },
+    {
+      "title": "Acknowledgements",
+      "number": "",
+      "level": 1,
+      "role": "ack"
+    }
+  ],
+  "tags": [
+    "coordination"
+  ],
+  "topic": "Distributed systems",
+  "order": 11,
+  "addedAt": "2026-12-02"
+}

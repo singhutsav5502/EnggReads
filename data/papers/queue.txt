@@ -1,13 +1,55 @@
-# Papers to digest. One per line:
+# Papers to digest. One per line, grouped under [Topic] headings (order = suggested reading order):
 #   <arXiv id | arXiv URL | PDF URL>  [slug=...] [tags=a,b] [added=YYYY-MM-DD] [url=canonical-link]
 # The build runs `python scripts/papers/digest.py --queue`, which digests anything new.
 # Re-digest everything (after changing the rules) with --force.
-#
-# arXiv examples:
-#   1706.03762 tags=ml,transformers
-#   https://arxiv.org/abs/2305.13245 tags=ml,inference
 
-https://raw.githubusercontent.com/papers-we-love/papers-we-love/main/distributed_systems/mapreduce-simplified-data-processing-on-large-clusters.pdf slug=mapreduce tags=distributed-systems,data added=2026-12-02 url=https://github.com/papers-we-love/papers-we-love/blob/main/distributed_systems/mapreduce-simplified-data-processing-on-large-clusters.pdf
-https://raw.githubusercontent.com/papers-we-love/papers-we-love/main/datastores/dynamo-amazons-highly-available-key-value-store.pdf slug=dynamo tags=distributed-systems,databases added=2026-12-02 url=https://github.com/papers-we-love/papers-we-love/blob/main/datastores/dynamo-amazons-highly-available-key-value-store.pdf
-https://raw.githubusercontent.com/papers-we-love/papers-we-love/main/distributed_systems/paxos-made-moderately-complex.pdf slug=paxos-made-moderately-complex tags=distributed-systems,consensus added=2026-12-02 url=https://github.com/papers-we-love/papers-we-love/blob/main/distributed_systems/paxos-made-moderately-complex.pdf
-https://raw.githubusercontent.com/papers-we-love/papers-we-love/main/digital_currency/bitcoin.pdf slug=bitcoin tags=distributed-systems,security added=2026-12-02 url=https://github.com/papers-we-love/papers-we-love/blob/main/digital_currency/bitcoin.pdf
+[Distributed systems]
+https://raw.githubusercontent.com/papers-we-love/papers-we-love/main/distributed_systems/impossibility-of-consensus-with-one-faulty-process.pdf slug=flp-impossibility tags=consensus,theory added=2026-12-02 url=https://github.com/papers-we-love/papers-we-love/blob/main/distributed_systems/impossibility-of-consensus-with-one-faulty-process.pdf
+https://raw.githubusercontent.com/papers-we-love/papers-we-love/main/distributed_systems/consistent-hashing-and-random-trees.pdf slug=consistent-hashing tags=partitioning added=2026-12-02 url=https://github.com/papers-we-love/papers-we-love/blob/main/distributed_systems/consistent-hashing-and-random-trees.pdf
+https://raw.githubusercontent.com/papers-we-love/papers-we-love/main/distributed_systems/harvest-yield-and-scalable-tolerant-systems.pdf slug=harvest-yield tags=availability added=2026-12-02 url=https://github.com/papers-we-love/papers-we-love/blob/main/distributed_systems/harvest-yield-and-scalable-tolerant-systems.pdf
+https://raw.githubusercontent.com/papers-we-love/papers-we-love/main/distributed_systems/paxos-made-moderately-complex.pdf slug=paxos-made-moderately-complex tags=consensus added=2026-12-02 url=https://github.com/papers-we-love/papers-we-love/blob/main/distributed_systems/paxos-made-moderately-complex.pdf
+https://raw.githubusercontent.com/papers-we-love/papers-we-love/main/distributed_systems/chain-replication-for-supporting-high-throughput-and-availability.pdf slug=chain-replication tags=replication added=2026-12-02 url=https://github.com/papers-we-love/papers-we-love/blob/main/distributed_systems/chain-replication-for-supporting-high-throughput-and-availability.pdf
+https://raw.githubusercontent.com/papers-we-love/papers-we-love/main/datastores/the-google-file-system.pdf slug=gfs tags=storage added=2026-12-02 url=https://github.com/papers-we-love/papers-we-love/blob/main/datastores/the-google-file-system.pdf
+https://raw.githubusercontent.com/papers-we-love/papers-we-love/main/distributed_systems/mapreduce-simplified-data-processing-on-large-clusters.pdf slug=mapreduce tags=data added=2026-12-02 url=https://github.com/papers-we-love/papers-we-love/blob/main/distributed_systems/mapreduce-simplified-data-processing-on-large-clusters.pdf
+https://raw.githubusercontent.com/papers-we-love/papers-we-love/main/datastores/bigtable-a-distributed-storage-system-for-structured-data.pdf slug=bigtable tags=storage,databases added=2026-12-02 url=https://github.com/papers-we-love/papers-we-love/blob/main/datastores/bigtable-a-distributed-storage-system-for-structured-data.pdf
+https://raw.githubusercontent.com/papers-we-love/papers-we-love/main/distributed_systems/the-chubby-lock-service-for-loosely-coupled-distributed-systems.pdf slug=chubby tags=coordination added=2026-12-02 url=https://github.com/papers-we-love/papers-we-love/blob/main/distributed_systems/the-chubby-lock-service-for-loosely-coupled-distributed-systems.pdf
+https://raw.githubusercontent.com/papers-we-love/papers-we-love/main/datastores/dynamo-amazons-highly-available-key-value-store.pdf slug=dynamo tags=databases,availability added=2026-12-02 url=https://github.com/papers-we-love/papers-we-love/blob/main/datastores/dynamo-amazons-highly-available-key-value-store.pdf
+https://raw.githubusercontent.com/papers-we-love/papers-we-love/main/distributed_systems/zookeeper-wait-free-coordination-for-internet-scale-systems.pdf slug=zookeeper tags=coordination added=2026-12-02 url=https://github.com/papers-we-love/papers-we-love/blob/main/distributed_systems/zookeeper-wait-free-coordination-for-internet-scale-systems.pdf
+https://raw.githubusercontent.com/papers-we-love/papers-we-love/main/distributed_systems/mesos-a-platform-for-fine-grained-resource-sharing-in-the-data-center.pdf slug=mesos tags=scheduling added=2026-12-02 url=https://github.com/papers-we-love/papers-we-love/blob/main/distributed_systems/mesos-a-platform-for-fine-grained-resource-sharing-in-the-data-center.pdf
+https://raw.githubusercontent.com/papers-we-love/papers-we-love/main/datastores/spanner-google's-globally-distributed-database.pdf slug=spanner tags=databases,consistency added=2026-12-02 url=https://github.com/papers-we-love/papers-we-love/blob/main/datastores/spanner-google's-globally-distributed-database.pdf
+https://raw.githubusercontent.com/papers-we-love/papers-we-love/main/datastores/tao-facebook-distributed-datastore.pdf slug=tao tags=databases,caching added=2026-12-02 url=https://github.com/papers-we-love/papers-we-love/blob/main/datastores/tao-facebook-distributed-datastore.pdf
+https://raw.githubusercontent.com/papers-we-love/papers-we-love/main/digital_currency/bitcoin.pdf slug=bitcoin tags=consensus,security added=2026-12-02 url=https://github.com/papers-we-love/papers-we-love/blob/main/digital_currency/bitcoin.pdf
+1608.03960 slug=json-crdt tags=crdt,replication added=2026-12-02
+1712.05889 slug=ray tags=scheduling,ml-systems added=2026-12-02
+
+[ML foundations]
+1412.6980 slug=adam tags=optimization added=2026-12-02
+1502.03167 slug=batch-norm tags=training added=2026-12-02
+1512.03385 slug=resnet tags=vision added=2026-12-02
+1706.03762 slug=attention-is-all-you-need tags=transformers added=2026-12-02
+1810.04805 slug=bert tags=transformers,nlp added=2026-12-02
+2001.08361 slug=scaling-laws tags=scaling added=2026-12-02
+2203.15556 slug=chinchilla tags=scaling added=2026-12-02
+2006.11239 slug=ddpm tags=diffusion added=2026-12-02
+2106.09685 slug=lora tags=fine-tuning added=2026-12-02
+2203.02155 slug=instructgpt tags=alignment,rlhf added=2026-12-02
+2101.03961 slug=switch-transformer tags=moe added=2026-12-02
+
+[Distributed training]
+1811.06965 slug=gpipe tags=pipeline-parallel added=2026-12-02
+1909.08053 slug=megatron-lm tags=tensor-parallel added=2026-12-02
+1910.02054 slug=zero tags=memory,data-parallel added=2026-12-02
+
+[LLM inference]
+2205.14135 slug=flashattention tags=kernels,attention added=2026-12-02
+2307.08691 slug=flashattention-2 tags=kernels,attention added=2026-12-02
+2309.06180 slug=pagedattention-vllm tags=serving,kv-cache added=2026-12-02
+2211.17192 slug=speculative-decoding tags=decoding added=2026-12-02
+2401.10774 slug=medusa tags=decoding added=2026-12-02
+2208.07339 slug=llm-int8 tags=quantization added=2026-12-02
+2210.17323 slug=gptq tags=quantization added=2026-12-02
+2306.00978 slug=awq tags=quantization added=2026-12-02
+2303.06865 slug=flexgen tags=offloading,serving added=2026-12-02
+2312.07104 slug=sglang tags=serving added=2026-12-02
+2401.09670 slug=distserve tags=serving,disaggregation added=2026-12-02
+2403.02310 slug=sarathi-serve tags=serving,scheduling added=2026-12-02

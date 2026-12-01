@@ -1,0 +1,621 @@
+{
+  "digestVersion": 2,
+  "slug": "chinchilla",
+  "title": "Training Compute-Optimal Large Language Models",
+  "authors": [
+    "Jordan Hoffmann",
+    "Sebastian Borgeaud",
+    "Arthur Mensch",
+    "Elena Buchatskaya",
+    "Trevor Cai",
+    "Eliza Rutherford",
+    "Diego de Las Casas",
+    "Lisa Anne Hendricks",
+    "Johannes Welbl",
+    "Aidan Clark",
+    "Tom Hennigan",
+    "Eric Noland",
+    "Katie Millican",
+    "George van den Driessche",
+    "Bogdan Damoc",
+    "Aurelia Guy",
+    "Simon Osindero",
+    "Karen Simonyan",
+    "Erich Elsen",
+    "Jack W. Rae",
+    "Oriol Vinyals",
+    "Laurent Sifre"
+  ],
+  "published": "2022-03-29",
+  "categories": [
+    "cs.CL",
+    "cs.LG"
+  ],
+  "url": "https://arxiv.org/abs/2203.15556",
+  "pdf": "https://arxiv.org/pdf/2203.15556",
+  "arxiv": "2203.15556",
+  "pages": 36,
+  "readingMinutes": 30,
+  "abstract": "We investigate the optimal model size and number of tokens for training a transformer language model under a given compute budget. We find that current large language models are significantly undertrained, a consequence of the recent focus on scaling language models whilst keeping the amount of training data constant. By training over 400 language models ranging from 70 million to over 16 billion parameters on 5 to 500 billion tokens, we find that for compute-optimal training, the model size and the number of training tokens should be scaled equally: for every doubling of model size the number of training tokens should also be doubled. We test this hypothesis by training a predicted computeoptimal model, Chinchilla, that uses the same compute budget as Gopher but with 70B parameters and 4× more more data. Chinchilla uniformly and significantly outperforms Gopher (280B), GPT-3 (175B), Jurassic-1 (178B), and Megatron-Turing NLG (530B) on a large range of downstream evaluation tasks. This also means that Chinchilla uses substantially less compute for fine-tuning and inference, greatly facilitating downstream usage. As a highlight, Chinchilla reaches a state-of-the-art average accuracy of 67.5% on the MMLU benchmark, greater than a 7% improvement over Gopher.",
+  "tldr": [
+    "We investigate the optimal model size and number of tokens for training a transformer language model under a given compute budget.",
+    "We find that current large language models are significantly undertrained, a consequence of the recent focus on scaling language models whilst keeping the amount of training data constant."
+  ],
+  "problem": [],
+  "coreIdea": [
+    "In Figure A3, we show the results with the predicted optimal tokens plotted against the optimal number of parameters for fixed FLOP budgets.",
+    "We introduce Chinchilla, a substantially smaller model, trained for much longer than 300B tokens.",
+    "We present three different approaches to answer the question driving our research: Given a fixed",
+    "The methods we propose are easy to reproduce in new settings."
+  ],
+  "contributions": [],
+  "howItWorks": [
+    {
+      "section": "Estimating the optimal parameter/training tokens allocation",
+      "number": "3",
+      "text": "We assume a power-law relationship between compute and model size as done in Clark et al. (2022);"
+    },
+    {
+      "section": "Approach 1: Fix model sizes and vary number of training tokens",
+      "number": "3.1",
+      "text": "In our first approach we vary the number of training steps for a fixed family of models (ranging from 70M to over 10B parameters), training each model for 4 different number of training sequences."
+    },
+    {
+      "section": "Approach 2: IsoFLOP profiles",
+      "number": "3.2",
+      "text": "In green, we show the estimated number of parameters and tokens for an optimal model trained with the compute budget of Gopher."
+    },
+    {
+      "section": "Approach 3: Fitting a parametric loss function",
+      "number": "3.3",
+      "text": "For each isoFLOP slice, we include a corresponding dashed line in the left plot."
+    },
+    {
+      "section": "Optimal model scaling",
+      "number": "3.4",
+      "text": "In Table 3 we show the estimated number of FLOPs and tokens that would ensure that a model of a given size lies on the compute-optimal frontier."
+    },
+    {
+      "section": "Chinchilla",
+      "number": "4",
+      "text": "Based on our analysis in Section 3, the optimal model size for the Gopher compute budget is somewhere between 40 and 70 billion parameters."
+    },
+    {
+      "section": "Model and training details",
+      "number": "4.1",
+      "text": "Chinchilla uses the same model architecture and training setup as Gopher with the exception of the differences listed below."
+    }
+  ],
+  "methodMap": "map.svg",
+  "methodSteps": [
+    {
+      "title": "Estimating the optimal parameter/training tokens allocation",
+      "number": "3",
+      "subsections": [
+        "Approach 1: Fix model sizes and vary number of training tokens",
+        "Approach 2: IsoFLOP profiles",
+        "Approach 3: Fitting a parametric loss function",
+        "Optimal model scaling"
+      ]
+    },
+    {
+      "title": "Chinchilla",
+      "number": "4",
+      "subsections": [
+        "Model and training details"
+      ]
+    }
+  ],
+  "algorithms": [],
+  "benefits": [
+    "Chinchilla uniformly and significantly outperforms Gopher (280B), GPT-3 (175B), Jurassic-1 (178B), and Megatron-Turing NLG (530B) on a large range of downstream evaluation tasks.",
+    "As a highlight, Chinchilla reaches a state-of-the-art average accuracy of 67.5% on the MMLU benchmark, greater than a 7% improvement over Gopher.",
+    "On TriviaQA we show results on two different evaluation sets to allow for comparison to GPT-3 and to open book SOTA (FiD + Distillation (Izacard and Grave, 2020)).",
+    "While the desire to train these mega-models has led to substantial engineering innovation, we hypothesize that the race to train larger and larger models is resulting in models that are substantially underperforming compared to what could be achieved with the same compute budget.",
+    "All three approaches predict that Gopher is substantially over-sized and estimate that for the same compute budget a smaller model trained on more data will perform better.",
+    "Whilst our method allows us to make predictions on how to scale large models when given additional compute, there are several limitations."
+  ],
+  "limitations": [
+    "Due to the cost of training large models, we only have two comparable training runs at large scale (Chinchilla and Gopher), and we do not have additional tests at intermediate scales.",
+    "Finally, the training runs for our analysis have all been trained on less than an epoch of data; future work may consider the multiple epoch regime.",
+    "Despite these limitations, the comparison of Chinchilla to Gopher validates our performance predictions, that have thus enabled training a better (and more lightweight) model at the same compute budget."
+  ],
+  "keyTerms": [
+    {
+      "term": "MMLU",
+      "meaning": "Massive Multitask Language Understanding",
+      "uses": 6
+    },
+    {
+      "term": "LLMs",
+      "meaning": "Large Language Models",
+      "uses": 4
+    },
+    {
+      "term": "LM",
+      "meaning": "language model",
+      "uses": 3
+    },
+    {
+      "term": "MoE",
+      "meaning": "mixture-of-expert",
+      "uses": 2
+    }
+  ],
+  "figures": [
+    {
+      "kind": "figure",
+      "number": "1",
+      "label": "Figure 1",
+      "caption": "Overlaid predictions. We overlay the predictions from our three different approaches, along with projections from Kaplan et al. (2020). We find that all three methods predict that current large models should be substantially smaller and therefore trained much longer than is currently done. In Figure A3, we show the results with the predicted optimal tokens plotted against the optimal number of parameters for fixed FLOP budgets. Chinchilla outperforms Gopher and the other large models (see Section 4.2).",
+      "type": "results",
+      "page": 2,
+      "image": "fig-f1.png",
+      "width": 913,
+      "height": 491,
+      "labels": [],
+      "mentions": [
+        {
+          "section": "Introduction",
+          "text": "We highlight our results in Figure 1 and how our approaches differ in Section 2."
+        },
+        {
+          "section": "Optimal model scaling",
+          "text": "The first and second approaches yield very similar predictions for optimal model sizes, as shown in Figure 1 and Figure A3."
+        },
+        {
+          "section": "Optimal model scaling",
+          "text": "large language models are considerably over-sized, given their respective compute budgets, as shown in Figure 1."
+        }
+      ]
+    },
+    {
+      "kind": "table",
+      "number": "1",
+      "label": "Table 1",
+      "caption": "Current LLMs. We show five of the current largest dense transformer models, their size, and the number of training tokens. Other than LaMDA (Thoppilan et al., 2022), most models are trained for approximately 300 billion tokens. We introduce Chinchilla, a substantially smaller model, trained for much longer than 300B tokens.",
+      "type": "table",
+      "page": 3,
+      "image": "fig-t1.png",
+      "width": 899,
+      "height": 68,
+      "labels": [],
+      "mentions": [
+        {
+          "section": "Introduction",
+          "text": "Following Kaplan et al. (2020) and the training setup of GPT-3 (Brown et al., 2020), many of the recently trained large models have been trained for approximately 300 billion tokens (Table 1), in line with the approach of predominantly increasing model size when increasing compute."
+        }
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "2",
+      "label": "Figure 2",
+      "caption": "Training curve envelope. On the left we show all of our different runs. We launched a range of model sizes going from 70M to 10B, each for four different cosine cycle lengths. From these curves, we extracted the envelope of minimal loss per FLOP, and we used these points to estimate the optimal model size (center) for a given compute budget and the optimal number of training tokens (right). In green, we show projections of optimal model size and training token count based on the number of FLOPs used to train Gopher (5.76 × 1023).",
+      "type": "results",
+      "page": 5,
+      "image": "fig-f2.png",
+      "width": 1075,
+      "height": 295,
+      "labels": [],
+      "mentions": [
+        {
+          "section": "Approach 1: Fix model sizes and vary number of training tokens",
+          "text": "Finally, we fit power laws to estimate the optimal model size and number of training tokens for any given amount of compute (see the center and right panels of Figure 2), obtaining a relationship Nopt ∝ Ca and Dopt ∝ Cb."
+        }
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "3",
+      "label": "Figure 3",
+      "caption": "IsoFLOP curves. For various model sizes, we choose the number of training tokens such that the final FLOPs is a constant. The cosine cycle length is set to match the target FLOP count. We find a clear valley in loss, meaning that for a given FLOP budget there is an optimal model to train (left). Using the location of these valleys, we project optimal model size and number of tokens for larger models (center and right). In green, we show the estimated number of parameters and tokens for an optimal model trained with the compute budget of Gopher.",
+      "type": "results",
+      "page": 6,
+      "image": "fig-f3.png",
+      "width": 1075,
+      "height": 324,
+      "labels": [],
+      "mentions": [
+        {
+          "section": "Approach 2: IsoFLOP profiles",
+          "text": "For each FLOP budget, we plot the final loss (after smoothing) against the parameter count in Figure 3 (left)."
+        },
+        {
+          "section": "Approach 2: IsoFLOP profiles",
+          "text": "We fit a parabola to each IsoFLOPs curve to directly estimate at what model size the minimum loss is achieved (Figure 3 (left))."
+        },
+        {
+          "section": "Approach 2: IsoFLOP profiles",
+          "text": "As with the previous approach, we then fit a power law between FLOPs and loss-optimal model size and number of training tokens, shown in Figure 3 (center, right)."
+        }
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "4",
+      "label": "Figure 4",
+      "caption": "Parametric fit. We fit a parametric modelling of the loss ˆL(N, D) and display contour (left) and isoFLOP slices (right). For each isoFLOP slice, we include a corresponding dashed line in the left plot. In the left plot, we show the efficient frontier in blue, which is a line in log-log space. Specifically, the curve goes through each iso-loss contour at the point with the fewest FLOPs. We project the optimal model size given the Gopher FLOP budget to be 40B parameters.",
+      "type": "results",
+      "page": 7,
+      "image": "fig-f4.png",
+      "width": 1131,
+      "height": 501,
+      "labels": [],
+      "mentions": [
+        {
+          "section": "Approach 3: Fitting a parametric loss function",
+          "text": "We show contours of the fitted function ˆL in Figure 4 (left), and the closed-form efficient computational frontier in blue."
+        }
+      ]
+    },
+    {
+      "kind": "table",
+      "number": "3",
+      "label": "Table 3",
+      "caption": "Estimated optimal training FLOPs and training tokens for various model sizes. For various model sizes, we show the projections from Approach 1 of how many FLOPs and training tokens would be needed to train compute-optimal models. The estimates for Approach 2 & 3 are similar (shown in Section D.3)",
+      "type": "table",
+      "page": 8,
+      "image": "fig-t3.png",
+      "width": 800,
+      "height": 369,
+      "labels": [],
+      "mentions": [
+        {
+          "section": "Optimal model scaling",
+          "text": "In Table 3 we show the estimated number of FLOPs and tokens that would ensure that a model of a given size lies on the compute-optimal frontier."
+        }
+      ]
+    },
+    {
+      "kind": "table",
+      "number": "4",
+      "label": "Table 4",
+      "caption": "Chinchilla architecture details. We list the number of layers, the key/value size, the bottleneck activation size dmodel, the maximum learning rate, and the training batch size (# tokens). The feed-forward size is always set to 4 × dmodel. Note that we double the batch size midway through training for both Chinchilla and Gopher.",
+      "type": "table",
+      "page": 9,
+      "image": "fig-t4.png",
+      "width": 1131,
+      "height": 77,
+      "labels": [],
+      "mentions": [
+        {
+          "section": "Model and training details",
+          "text": "The full set of hyperparameters used to train Chinchilla are given in Table 4."
+        }
+      ]
+    },
+    {
+      "kind": "table",
+      "number": "5",
+      "label": "Table 5",
+      "caption": "All evaluation tasks. We evaluate Chinchilla on a collection of language modelling along with downstream tasks. We evaluate on largely the same tasks as in Rae et al. (2021), to allow for direct comparison.",
+      "type": "table",
+      "page": 10,
+      "image": "fig-t5.png",
+      "width": 1139,
+      "height": 274,
+      "labels": [],
+      "mentions": [
+        {
+          "section": "Results",
+          "text": "We evaluate on a large subset of the tasks presented in Rae et al. (2021), shown in Table 5."
+        }
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "5",
+      "label": "Figure 5",
+      "caption": "Pile Evaluation. For the different evaluation sets in The Pile (Gao et al., 2020), we show the bits-per-byte (bpb) improvement (decrease) of Chinchilla compared to Gopher. On all subsets, Chinchilla outperforms Gopher.",
+      "type": "diagram",
+      "page": 10,
+      "image": "fig-f5.png",
+      "width": 909,
+      "height": 486,
+      "labels": [
+        "pubmed_abstracts",
+        "nih_exporter",
+        "uspto_backgrounds",
+        "pubmed_central",
+        "pile_cc",
+        "bookcorpus2",
+        "stackexchange",
+        "opensubtitles",
+        "openwebtext2",
+        "hackernews",
+        "dm_mathematics",
+        "arxiv",
+        "freelaw",
+        "books3",
+        "philpapers",
+        "github",
+        "ubuntu_irc",
+        "europarl",
+        "gutenberg_pg_19",
+        "Decrease",
+        "in",
+        "bpb",
+        "compared",
+        "to",
+        "Gopher"
+      ],
+      "mentions": [
+        {
+          "section": "Language modelling",
+          "text": "Chinchilla significantly outperforms Gopher on all evaluation subsets of The Pile (Gao et al., 2020), as shown in Figure 5."
+        }
+      ]
+    },
+    {
+      "kind": "table",
+      "number": "6",
+      "label": "Table 6",
+      "caption": "Massive Multitask Language Understanding (MMLU). We report the average 5-shot accuracy over 57 tasks with model and human accuracy comparisons taken from Hendrycks et al. (2020). We also include the average prediction for state of the art accuracy in June 2022/2023 made by 73 competitive human forecasters in Steinhardt (2021).",
+      "type": "table",
+      "page": 11,
+      "image": "fig-t6.png",
+      "width": 553,
+      "height": 306,
+      "labels": [],
+      "mentions": [
+        {
+          "section": "MMLU",
+          "text": "In Table 6, we report Chinchilla's average 5-shot performance on MMLU (the full breakdown of results is shown in Table A6)."
+        },
+        {
+          "section": "MMLU",
+          "text": "Remarkably, Chinchilla even outperforms the expert forecast for June 2023 of 63.4% accuracy (see Table 6) (Steinhardt, 2021)."
+        },
+        {
+          "section": "BIG-bench",
+          "text": "on average (see Table 6) in addition to performing better on 51/57 individual tasks, the same on 2/57, and worse on only 4/57 tasks."
+        }
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "6",
+      "label": "Figure 6",
+      "caption": "MMLU results compared to Gopher We find that Chinchilla outperforms Gopher by 7.6% on average (see Table 6) in addition to performing better on 51/57 individual tasks, the same on 2/57, and worse on only 4/57 tasks.",
+      "type": "results",
+      "page": 12,
+      "image": "fig-f6.png",
+      "width": 1020,
+      "height": 538,
+      "labels": [],
+      "mentions": [
+        {
+          "section": "MMLU",
+          "text": "In Figure 6, we show a comparison to Gopher broken down by task."
+        }
+      ]
+    },
+    {
+      "kind": "table",
+      "number": "7",
+      "label": "Table 7",
+      "caption": "Reading comprehension. On RACE-h and RACE-m (Lai et al., 2017), Chinchilla considerably improves performance over Gopher. Note that GPT-3 and MT-NLG 530B use a different prompt format than we do on RACE-h/m, so results are not comparable to Gopher and Chinchilla. On LAMBADA (Paperno et al., 2016), Chinchilla outperforms both Gopher and MT-NLG 530B.",
+      "type": "table",
+      "page": 12,
+      "image": "fig-t7.png",
+      "width": 971,
+      "height": 235,
+      "labels": [],
+      "mentions": [
+        {
+          "section": "Reading comprehension",
+          "text": "On the final word prediction dataset LAMBADA (Paperno et al., 2016), Chinchilla achieves 77.4% accuracy, compared to 74.5% accuracy from Gopher and 76.6% from MT-NLG 530B (see Table 7)."
+        },
+        {
+          "section": "Reading comprehension",
+          "text": "On RACE-h and RACE-m (Lai et al., 2017), Chinchilla greatly outperforms Gopher, improving accuracy by more than 10% in both cases—see Table 7."
+        }
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "7",
+      "label": "Figure 7",
+      "caption": "BIG-bench results compared to Gopher Chinchilla out performs Gopher on all but four BIG-bench tasks considered. Full results are in Table A7.",
+      "type": "results",
+      "page": 13,
+      "image": "fig-f7.png",
+      "width": 1020,
+      "height": 549,
+      "labels": [],
+      "mentions": [
+        {
+          "section": "BIG-bench",
+          "text": "Similar to what we observed in MMLU, Chinchilla outperforms Gopher on the vast majority of tasks (see Figure 7)."
+        }
+      ]
+    },
+    {
+      "kind": "table",
+      "number": "8",
+      "label": "Table 8",
+      "caption": "Zero-shot comparison on Common Sense benchmarks. We show a comparison between Chinchilla, Gopher, and MT-NLG 530B on various Common Sense benchmarks. We see that Chinchilla matches or outperforms Gopher and GPT-3 on all tasks. On all but one Chinchilla outperforms the much larger MT-NLG 530B model.",
+      "type": "table",
+      "page": 13,
+      "image": "fig-t8.png",
+      "width": 938,
+      "height": 242,
+      "labels": [],
+      "mentions": [
+        {
+          "section": "Common sense",
+          "text": "outperforms MT-NLG 530B on all but one task—see Table 8."
+        }
+      ]
+    },
+    {
+      "kind": "table",
+      "number": "9",
+      "label": "Table 9",
+      "caption": "Closed-book question answering. For Natural Questions (Kwiatkowski et al., 2019) and TriviaQA (Joshi et al., 2017), Chinchilla outperforms Gopher in all cases. On Natural Questions, Chinchilla outperforms GPT-3. On TriviaQA we show results on two different evaluation sets to allow for comparison to GPT-3 and to open book SOTA (FiD + Distillation (Izacard and Grave, 2020)).",
+      "type": "table",
+      "page": 14,
+      "image": "fig-t9.png",
+      "width": 1040,
+      "height": 396,
+      "labels": [],
+      "mentions": [
+        {
+          "section": "Closed-book question answering",
+          "text": "Results on closed-book question answering benchmarks are reported in Table 9."
+        },
+        {
+          "section": "Closed-book question answering",
+          "text": "On the unfiltered set, Chinchilla outperforms GPT-3—see Table 9."
+        }
+      ]
+    },
+    {
+      "kind": "table",
+      "number": "10",
+      "label": "Table 10",
+      "caption": "Winogender results. Left: Chinchilla consistently resolves pronouns better than Gopher. Right: Chinchilla performs better on examples which contradict gender stereotypes (gotcha examples). However, difference in performance across groups suggests Chinchilla exhibits bias.",
+      "type": "table",
+      "page": 15,
+      "image": "fig-t10.png",
+      "width": 1021,
+      "height": 210,
+      "labels": [],
+      "mentions": [
+        {
+          "section": "Gender bias and toxicity",
+          "text": "As shown in Table 10, Chinchilla correctly resolves pronouns more frequently than Gopher across all groups."
+        }
+      ]
+    }
+  ],
+  "outline": [
+    {
+      "title": "Abstract",
+      "number": "",
+      "level": 1,
+      "role": "abstract"
+    },
+    {
+      "title": "Introduction",
+      "number": "1",
+      "level": 1,
+      "role": "intro"
+    },
+    {
+      "title": "Related Work",
+      "number": "2",
+      "level": 1,
+      "role": "related"
+    },
+    {
+      "title": "Estimating the optimal parameter/training tokens allocation",
+      "number": "3",
+      "level": 1,
+      "role": "method"
+    },
+    {
+      "title": "Approach 1: Fix model sizes and vary number of training tokens",
+      "number": "3.1",
+      "level": 2,
+      "role": "method"
+    },
+    {
+      "title": "Approach 2: IsoFLOP profiles",
+      "number": "3.2",
+      "level": 2,
+      "role": "method"
+    },
+    {
+      "title": "Approach 3: Fitting a parametric loss function",
+      "number": "3.3",
+      "level": 2,
+      "role": "method"
+    },
+    {
+      "title": "Optimal model scaling",
+      "number": "3.4",
+      "level": 2,
+      "role": "method"
+    },
+    {
+      "title": "Chinchilla",
+      "number": "4",
+      "level": 1,
+      "role": "method"
+    },
+    {
+      "title": "Model and training details",
+      "number": "4.1",
+      "level": 2,
+      "role": "method"
+    },
+    {
+      "title": "Results",
+      "number": "4.2",
+      "level": 2,
+      "role": "evaluation"
+    },
+    {
+      "title": "Language modelling",
+      "number": "4.2.1",
+      "level": 3,
+      "role": "evaluation"
+    },
+    {
+      "title": "MMLU",
+      "number": "4.2.2",
+      "level": 3,
+      "role": "evaluation"
+    },
+    {
+      "title": "Reading comprehension",
+      "number": "4.2.3",
+      "level": 3,
+      "role": "evaluation"
+    },
+    {
+      "title": "BIG-bench",
+      "number": "4.2.4",
+      "level": 3,
+      "role": "evaluation"
+    },
+    {
+      "title": "Common sense",
+      "number": "4.2.5",
+      "level": 3,
+      "role": "evaluation"
+    },
+    {
+      "title": "Closed-book question answering",
+      "number": "4.2.6",
+      "level": 3,
+      "role": "evaluation"
+    },
+    {
+      "title": "Gender bias and toxicity",
+      "number": "4.2.7",
+      "level": 3,
+      "role": "evaluation"
+    },
+    {
+      "title": "Discussion & Conclusion",
+      "number": "5",
+      "level": 1,
+      "role": "conclusion"
+    },
+    {
+      "title": "Acknowledgements",
+      "number": "6",
+      "level": 1,
+      "role": "ack"
+    }
+  ],
+  "tags": [
+    "scaling"
+  ],
+  "topic": "ML foundations",
+  "order": 24,
+  "addedAt": "2026-12-02"
+}

@@ -1,5 +1,5 @@
 {
-  "digestVersion": 1,
+  "digestVersion": 2,
   "slug": "dynamo",
   "title": "Dynamo: Amazon's Highly Available Key-value Store",
   "authors": [
@@ -19,7 +19,7 @@
   "pdf": "https://raw.githubusercontent.com/papers-we-love/papers-we-love/main/datastores/dynamo-amazons-highly-available-key-value-store.pdf",
   "arxiv": "",
   "pages": 16,
-  "readingMinutes": 60,
+  "readingMinutes": 59,
   "abstract": "Reliability at massive scale is one of the biggest challenges we face at Amazon.com, one of the largest e-commerce operations in the world; even the slightest outage has significant financial consequences and impacts customer trust. The Amazon.com platform, which provides services for many web sites worldwide, is implemented on top of an infrastructure of tens of thousands of servers and network components located in many datacenters around the world. At this scale, small and large components fail continuously and the way persistent state is managed in the face of these failures drives the reliability and scalability of the software systems. This paper presents the design and implementation of Dynamo, a highly available key-value storage system that some of Amazon's core services use to provide an \"always-on\" experience. To achieve this level of availability, Dynamo sacrifices consistency under certain failure scenarios. It makes extensive use of object versioning and application-assisted conflict resolution in a manner that provides a novel interface for developers to use.",
   "tldr": [
     "Reliability at massive scale is one of the biggest challenges we face at Amazon.com, one of the largest e-commerce operations in the world; even the slightest outage has significant financial consequences and impacts customer trust.",
@@ -52,12 +52,12 @@
     {
       "section": "Partitioning Algorithm",
       "number": "4.2",
-      "text": "Each data item identified by a key is assigned to a node by hashing the data item's key to yield its position on the ring, and then walking the ring clockwise to find the first node with a position larger than the item's position."
+      "text": "To address these issues, Dynamo uses a variant of consistent hashing (similar to the one used in): instead of mapping a node to a single point in the circle, each node gets assigned to multiple points in the ring."
     },
     {
       "section": "Replication",
       "number": "4.3",
-      "text": "The list of nodes that is responsible for storing a particular key is called the preference list ."
+      "text": "The list of nodes that is responsible for storing a particular key is called the preference list."
     },
     {
       "section": "Data Versioning",
@@ -239,7 +239,7 @@
       "mentions": [
         {
           "section": "Balancing Performance and Durability",
-          "text": "Figure 4 shows the average and 99.9 th percentile latencies of Dynamo's read and write operations during a period of 30 days."
+          "text": "Figure 4 shows the average and 99.9th percentile latencies of Dynamo's read and write operations during a period of 30 days."
         }
       ]
     },
@@ -257,7 +257,7 @@
       "mentions": [
         {
           "section": "Balancing Performance and Durability",
-          "text": "This optimization has resulted in lowering the 99.9 th percentile latency by a factor of 5 during peak traffic even for a very small buffer of a thousand objects (see Figure 5)."
+          "text": "This optimization has resulted in lowering the 99.9th percentile latency by a factor of 5 during peak traffic even for a very small buffer of a thousand objects (see Figure 5)."
         }
       ]
     },
@@ -284,7 +284,7 @@
       "number": "7",
       "label": "Figure 7",
       "caption": "Partitioning and placement of keys in the three strategies. A, B, and C depict the three unique nodes that form the preference list for the key k1 on the consistent hashing ring (N=3). The shaded area indicates the key range for which nodes A, B, and C form the preference list. Dark arrows indicate the token locations for various nodes.",
-      "type": "results",
+      "type": "diagram",
       "page": 12,
       "image": "fig-f7.png",
       "width": 1019,
@@ -302,28 +302,12 @@
       "number": "8",
       "label": "Figure 8",
       "caption": "Comparison of the load distribution efficiency of different strategies for system with 30 nodes and N=3 with equal amount of metadata maintained at each node. The values of the system size and number of replicas are based on the typical configuration deployed for majority of our services.",
-      "type": "architecture",
+      "type": "results",
       "page": 13,
       "image": "fig-f8.png",
       "width": 571,
       "height": 370,
-      "labels": [
-        "Size",
-        "of",
-        "metadata",
-        "maintained",
-        "at",
-        "each",
-        "node",
-        "in",
-        "abstract",
-        "units",
-        "Efficieny",
-        "mean",
-        "load/max",
-        "load",
-        "Strategy"
-      ],
+      "labels": [],
       "mentions": [
         {
           "section": "Ensuring Uniform Load distribution",
@@ -345,7 +329,7 @@
       "mentions": [
         {
           "section": "Client-driven or Server-driven",
-          "text": "Table 2 shows the latency improvements at the 99.9 th percentile and averages that were observed for a period of 24 hours using client-driven coordination compared to the server-driven approach."
+          "text": "Table 2 shows the latency improvements at the 99.9th percentile and averages that were observed for a period of 24 hours using client-driven coordination compared to the server-driven approach."
         }
       ]
     }
@@ -545,8 +529,10 @@
     }
   ],
   "tags": [
-    "distributed-systems",
-    "databases"
+    "databases",
+    "availability"
   ],
+  "topic": "Distributed systems",
+  "order": 10,
   "addedAt": "2026-12-02"
 }
