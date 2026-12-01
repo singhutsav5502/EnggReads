@@ -40,7 +40,7 @@ from xml.etree import ElementTree as ET
 
 import pymupdf
 
-DIGEST_VERSION = 1
+DIGEST_VERSION = 2
 ROOT = Path(__file__).resolve().parents[2]
 PAPERS_DIR = ROOT / "data" / "papers"
 QUEUE = PAPERS_DIR / "queue.txt"
@@ -94,6 +94,18 @@ def sentences(text: str) -> list[str]:
     return [p.replace("\u2024", ".").strip() for p in parts if p.strip()]
 
 
+CITATION = re.compile(r"\s*\[\s*\d+[a-z]?(?:\s*[,–\-]\s*\d+[a-z]?)*\s*\]")
+
+
+def tidy(text: str) -> str:
+    """Drop numeric citation markers and PDF spacing artefacts; the words stay the paper's."""
+    text = CITATION.sub("", text)
+    text = re.sub(r"\s+([,.;:!?)\]])", r"\1", text)
+    text = re.sub(r"([(\[])\s+", r"\1", text)
+    text = re.sub(r"§\s+(\d)", r"§\1", text)
+    return re.sub(r"\s{2,}", " ", text).strip()
+
+
 def words(text: str) -> int:
     return len(text.split())
 
@@ -123,7 +135,8 @@ class Line:
     bold: bool
     mono: bool
     block: int
-    role: str = "body"  # body | heading | caption | code | furniture | title
+    role: str = "body"
+    top: float = 0.0  # largest span size; small-caps headings hide behind a smaller dominant size  # body | heading | caption | code | furniture | title
 
     @property
     def rect(self) -> pymupdf.Rect:
@@ -152,7 +165,17 @@ def read_lines(doc: pymupdf.Document) -> list[Line]:
                 merged.append({"x0": x0, "y0": y0, "x1": x1, "y1": y1, "spans": spans})
             for m in merged:
                 spans = m["spans"]
-                text = clean(" ".join(s["text"].strip() for s in spans))
+                text = ""
+                prev = None
+                for sp in spans:
+                    t = sp["text"]
+                    if prev is not None and t and not t[0].isspace() and not text.endswith(" "):
+                        gap = sp["bbox"][0] - prev["bbox"][2]
+                        if gap > 0.18 * min(sp["size"], prev["size"]):
+                            text += " "
+                    text += t
+                    prev = sp
+                text = clean(text)
                 if not text:
                     continue
                 chars = Counter()
@@ -168,7 +191,7 @@ def read_lines(doc: pymupdf.Document) -> list[Line]:
                 out.append(Line(
                     page=pno, x0=m["x0"], y0=m["y0"], x1=m["x1"], y1=m["y1"], text=text,
                     size=chars.most_common(1)[0][0], bold=bold_chars / total > 0.6,
-                    mono=mono_chars / total > 0.6, block=bno,
+                    mono=mono_chars / total > 0.6, block=bno, top=max(chars),
                 ))
     return out
 
@@ -220,7 +243,12 @@ def classify(doc: pymupdf.Document, lines: list[Line]) -> Layout:
     if first:
         top = max(l.size for l in first)
         if top > body * 1.2:
-            parts = [l for l in first if abs(l.size - top) < 0.6]
+            parts = []
+            for l in first:
+                if abs(l.size - top) < 0.6:
+                    parts.append(l)
+                elif parts:
+                    break  # the title is one consecutive run ("Abstract" set at title size is not title)
             title = clean(" ".join(l.text for l in parts))
             for l in parts:
                 l.role = "title"
@@ -236,6 +264,8 @@ def classify(doc: pymupdf.Document, lines: list[Line]) -> Layout:
                     continue
                 if re.match(r"^(abstract|1\.?\s+introduction|introduction)\b", l.text, re.I) or words(l.text) >= 16:
                     break
+                if words(l.text) >= 7 and abs(l.size - body) < 0.6 and not re.search(r"@|universit|institut", l.text, re.I):
+                    break  # prose has started (narrow columns never reach 16 words a line)
                 l.role = "byline"
 
     for ln in lines:
@@ -254,11 +284,14 @@ def classify(doc: pymupdf.Document, lines: list[Line]) -> Layout:
             continue
         t = ln.text
         short = len(t) <= 90 and not t.endswith((",", ";"))
-        bigger = ln.size >= body + 0.9
+        letters = re.sub(r"[^A-Za-z]", "", t)
+        caps = len(letters) >= 3 and letters.isupper()
+        hsize = max(ln.size, ln.top) if caps or ln.top - ln.size > 1.5 else ln.size
+        bigger = hsize >= body + 0.9
         numbered = NUMBERED.match(t)
         known = KNOWN_SECTIONS.match(re.sub(r"^[\dIVX.]+\s*", "", t).strip(" .:"))
         if short and (
-            (bigger and (ln.bold or numbered or known or ln.size >= body + 1.5))
+            (bigger and (ln.bold or numbered or known or hsize >= body + 1.5))
             or (ln.bold and known)
             or (ln.bold and numbered and ln.size >= body - 0.2 and not t.endswith(":")
                 and len(numbered.group(1)) <= 7 and words(numbered.group(2)) <= 12)
@@ -298,8 +331,9 @@ ROLE_RULES = [
     ("related", r"related work|prior work|previous work|literature"),
     ("limitations", r"limitation|threats to validity|future work"),
     ("conclusion", r"conclusion|concluding|summary|discussion"),
-    ("evaluation", r"evaluation|experiment|result|benchmark|performance|measurement|"
-                   r"empirical|analysis|lessons|experience|ablation|case stud"),
+    ("evaluation", r"evaluation|experiment|results\b|benchmark|measurement|empirical validation|"
+                   r"empirical (results|study)|^performance\b|performance (evaluation|results|analysis|comparison)|"
+                   r"^(experimental )?analysis$|lessons|experience|ablation|case stud"),
     ("intro", r"introduction|motivation"),
     ("background", r"background|preliminar|problem|setting|requirements|assumptions|"
                    r"notation|definitions"),
@@ -348,7 +382,7 @@ def build_sections(layout: Layout) -> list[Section]:
     def flush():
         nonlocal buf
         if buf:
-            text = join_lines(buf)
+            text = tidy(join_lines(buf))
             if words(text) >= 4:
                 current.paragraphs.append(text)
         buf = []
@@ -364,12 +398,14 @@ def build_sections(layout: Layout) -> list[Section]:
             m = NUMBERED.match(ln.text)
             number, title = (m.group(1), m.group(2)) if m else ("", ln.text)
             title = display_title(title.strip(" .:"))
-            level = number.count(".") + 1 if number else (1 if ln.size >= layout.body_size + 0.9 else 2)
+            level = number.count(".") + 1 if number else (1 if max(ln.size, ln.top) >= layout.body_size + 0.9 else 2)
             current = Section(title, number, level, section_role(title), ln.page)
             # Children inherit the parent's role unless their own title is decisive.
             if level > 1:
                 parent = next((s for s in reversed(sections) if s.level < level), None)
-                if parent and current.role == "method" and parent.role not in ("front",):
+                same_major = parent is not None and (not number or not parent.number
+                                                     or number.split(".")[0] == parent.number.split(".")[0])
+                if parent and same_major and current.role == "method" and parent.role not in ("front",):
                     current.role = parent.role
             sections.append(current)
             last = None
@@ -397,6 +433,14 @@ def build_sections(layout: Layout) -> list[Section]:
                 abs_sec = Section("Abstract", "", 1, "abstract", 0, [m.group(1)] + front.paragraphs[i + 1:i + 2])
                 sections.insert(1, abs_sec)
                 del front.paragraphs[i:i + 2]
+                break
+
+    if not any(s.role == "abstract" for s in sections):
+        front = sections[0]
+        for i, p in enumerate(front.paragraphs):
+            if words(p) >= 40:
+                sections.insert(1, Section("Abstract", "", 1, "abstract", 0, [p]))
+                del front.paragraphs[i]
                 break
 
     # Cut everything from References on.
@@ -462,7 +506,7 @@ ROLE_BONUS = {
     "limitation": {"limitations": 3, "conclusion": 2, "evaluation": 1, "method": 0.5},
 }
 
-BAD_SENT = re.compile(r"(\[\d|\bwww\.|https?://|@|\bpp\.\s*\d|proceedings|copyright|permission to make)", re.I)
+BAD_SENT = re.compile(r"(\bwww\.|https?://|@|\bpp\.\s*\d|proceedings|copyright|permission to make)", re.I)
 
 
 @dataclass
@@ -957,10 +1001,12 @@ def uncaptioned_diagrams(doc, layout: Layout, figures: list[Figure], graphics) -
 
 
 FIG_KIND = [
-    ("pseudocode", r"pseudo[- ]?code|algorithm|listing|procedure|protocol code"),
-    ("architecture", r"architecture|overview|design|system|components?|pipeline|structure|layout|stack|topology|model\b"),
-    ("flow", r"flow|sequence|protocol|message|interaction|timeline|lifecycle|steps|execution"),
-    ("results", r"latency|throughput|performance|accuracy|loss|speed|time|scal|cdf|distribution|comparison|vs\.?|versus|percent|%|rate|cost|memory|error"),
+    ("pseudocode", r"pseudo[- ]?code|listing|procedure|code for|^algorithm \d"),
+    ("results", r"latency|throughput|performance|accuracy|loss\b|speed-?up|running time|runtime|perplexity|cdf|"
+                r"distribution|comparison|\bvs\.?\b|versus|percent|%|\brate\b|cost|error|scaling|benchmark|"
+                r"breakdown|over time|as a function of|curves?\b|results?\b"),
+    ("flow", r"flow|sequence|protocol|message|interaction|timeline|lifecycle|steps|execution|workflow"),
+    ("architecture", r"architecture|overview|design|system|components?|pipeline|structure|stack|topology|layout|model\b"),
     ("example", r"example|illustrat|sample|instance"),
 ]
 
@@ -1420,11 +1466,22 @@ def authors_from_front(layout: Layout, title: str) -> list[str]:
                      r"august|september|october|november|december", l.text, re.I):
             continue
         kept.append(l.text)
-    t = re.sub(r"[\d*†‡§¶]+(?=\s|,|$)", "", join_lines(kept))
-    if True:
-        for n in re.split(r",|\band\b|;|\s{3,}", t):
+    # A wrapped author list continues on the next line after a trailing comma or "and".
+    merged: list[str] = []
+    for t in kept:
+        dangling = merged and "," in merged[-1] and len(merged[-1].rsplit(",", 1)[1].split()) == 1
+        if merged and (re.search(r"(,|\band)\s*$", merged[-1]) or dangling):
+            merged[-1] += " " + t
+        else:
+            merged.append(t)
+    for line in merged:
+        if re.search(r"\d{4,}", line):
+            continue  # postcodes, phone numbers
+        line = re.sub(r"[\d*†‡§¶]+(?=\s|,|$)", "", line)
+        for n in re.split(r",|\band\b|;|\s{3,}", line):
             n = n.strip(" .")
-            if re.fullmatch(r"[A-Z][\w.'\-]*(?: (?:van|von|de|der|da|di|le)?\s?[A-Z][\w.'\-]*){0,3}", n) and len(n) > 3:
+            if re.fullmatch(r"[A-Z][\w.'\-]*(?: (?:van|von|de|der|da|di|le)?\s?[A-Z][\w.'\-]*){1,3}", n) and len(n) > 3 \
+                    and not re.search(r"\b(Inc|Corp|Ltd|ASA|LLC|Labs?|Group|Search|Transfer|Science|Computer|Department|Research)\b", n):
                 names.append(n)
     return names[:20]
 
@@ -1512,7 +1569,14 @@ def run_one(source: str, slug: str | None, url: str | None, tags: list[str], add
     m = ARXIV_ID.search(source.strip())
     is_arxiv = bool(m) and not Path(source).exists()
     guess = slug or (slugify(m.group(1)) if is_arxiv else None)
-    if guess and not force and (PAPERS_DIR / guess / "paper.json").exists():
+    existing = PAPERS_DIR / guess / "paper.json" if guess else None
+    current = False
+    if existing and existing.exists():
+        try:
+            current = json.loads(existing.read_text(encoding="utf-8")).get("digestVersion") == DIGEST_VERSION
+        except ValueError:
+            current = False
+    if current and not force:
         retag(guess, tags, topic, order)
         print(f"skip {source} (already digested as {guess})")
         return True

@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta
       name="description"
-      content="EnggReads — internal engineering blogs and research papers, digested. How teams actually build, operate, and scale systems."
+      content="Internal engineering blogs and research papers on distributed systems, ML, and LLM inference, digested into their core logic, algorithms, and diagrams."
     />
     <meta name="theme-color" content="#0a7c8c" />
     <meta name="color-scheme" content="light" />
@@ -16,7 +16,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=IBM+Plex+Mono&family=IBM+Plex+Sans:wght@400;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=IBM+Plex+Mono&family=IBM+Plex+Sans:wght@400;600&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="./styles.css" />
@@ -43,66 +43,63 @@
       </nav>
     </header>
 
-    <main id="main" tabindex="-1">
-      <section class="intro rise" id="intro">
-        <p class="eyebrow">EnggReads</p>
+    <main id="main" class="grid" tabindex="-1">
+      <section class="intro" id="intro">
         <h1>Reads</h1>
         <p class="lede">
-          How teams actually build, operate, and scale systems — internal engineering blogs, plus research papers
-          taken apart into their core logic, algorithms, and diagrams.
+          How teams actually build, run, and scale systems. Engineering blogs from the companies doing it, and the
+          research papers behind it, taken apart into their core logic, algorithms, and diagrams.
         </p>
-        <p class="status" id="status">Loading…</p>
+        <p class="fine" id="status">Loading…</p>
       </section>
 
-      <div class="tabs rise rise-delay-1" role="tablist" aria-label="Sections" id="tabs">
+      <div class="tabs" role="tablist" aria-label="What to read" id="tabs">
         <a role="tab" href="#blogs" id="tab-blogs" aria-selected="true">Blogs</a>
         <a role="tab" href="#papers" id="tab-papers" aria-selected="false">Papers</a>
       </div>
 
       <!-- Blogs -->
-      <section id="view-blogs" class="view" aria-labelledby="tab-blogs">
-        <div class="controls">
+      <section id="view-blogs" class="view grid" aria-labelledby="tab-blogs">
+        <div class="toolbar">
           <label class="search">
             <span class="sr-only">Search posts</span>
             <input id="q" type="search" placeholder="Search posts" autocomplete="off" enterkeyhint="search" />
           </label>
-          <button class="btn btn-ghost small" id="sources-btn" type="button">Sources</button>
+          <button class="btn btn-ghost" id="sources-btn" type="button">Companies</button>
         </div>
-        <nav class="filters" id="filters" aria-label="Genres"></nav>
-        <p class="count meta" id="count">Loading…</p>
-        <div class="split">
-          <aside class="rail" aria-label="Companies">
-            <p class="meta rail-label">Sources</p>
-            <ul id="company-list"></ul>
-          </aside>
-          <div id="feed" class="feed"></div>
-        </div>
+        <nav class="pills" id="filters" aria-label="Topics"></nav>
+        <p class="fine count" id="count" aria-live="polite">Loading…</p>
+        <div id="feed" class="list"></div>
+        <aside class="gutter-right" aria-label="Companies">
+          <p class="gutter-title">Companies</p>
+          <ul id="company-list" class="companies"></ul>
+        </aside>
       </section>
 
       <!-- Papers -->
-      <section id="view-papers" class="view" hidden aria-labelledby="tab-papers">
-        <p class="note">
-          Every digest is <strong>extracted, not generated</strong>: sentences are quoted from the paper and chosen by
-          fixed rules, figures are cropped from the PDF, and the diagrams are built from the paper's own structure. The
-          same paper always gives the same digest.
-        </p>
-        <div class="controls">
+      <section id="view-papers" class="view grid" hidden aria-labelledby="tab-papers">
+        <div class="toolbar">
           <label class="search">
             <span class="sr-only">Search papers</span>
-            <input id="pq" type="search" placeholder="Search papers" autocomplete="off" enterkeyhint="search" />
+            <input id="pq" type="search" placeholder="Search papers or authors" autocomplete="off" enterkeyhint="search" />
           </label>
         </div>
-        <p class="count meta" id="pcount"></p>
-        <div id="paper-list" class="feed papers"></div>
+        <nav class="pills" id="topics" aria-label="Paper topics"></nav>
+        <p class="fine count" id="pcount" aria-live="polite"></p>
+        <div id="paper-list"></div>
+        <p class="fine provenance">
+          Digests are extracted, not generated. Every sentence is quoted from the paper and picked by fixed rules,
+          figures are cropped from the PDF, and the diagrams are built from the paper's own structure.
+        </p>
       </section>
 
       <!-- One paper -->
-      <article id="view-paper" class="view paper" hidden></article>
+      <article id="view-paper" class="view grid paper" hidden></article>
     </main>
 
     <footer class="site">
       <div class="inner">
-        <p>Original posts stay on each company's site. Papers link to their source.</p>
+        <p>Posts stay on each company's site. Papers link to their source.</p>
         <div class="links">
           <a href="https://github.com/singhutsav5502/EnggReads" target="_blank" rel="noopener noreferrer">Source</a>
           <a href="https://utsv.work/blog/">Writing</a>
@@ -111,12 +108,12 @@
       </div>
     </footer>
 
-    <dialog class="sheet" id="sources-sheet">
+    <dialog class="sheet" id="sources-sheet" aria-labelledby="sheet-title">
       <form method="dialog" class="sheet-head">
-        <p>Sources</p>
-        <button class="btn btn-ghost small" value="close" aria-label="Close">Close</button>
+        <p id="sheet-title">Companies</p>
+        <button class="btn btn-ghost" value="close">Close</button>
       </form>
-      <ul id="sheet-list"></ul>
+      <ul id="sheet-list" class="companies"></ul>
     </dialog>
 
     <script src="./app.js" defer></script>
