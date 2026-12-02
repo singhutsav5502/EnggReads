@@ -1588,6 +1588,10 @@ def run_one(source: str, slug: str | None, url: str | None, tags: list[str], add
         _last_arxiv = time.monotonic()
     print(f"digest {source}")
     pdf, meta = resolve(source)
+    # Keep the PDF (uncommitted) so explain.py doesn't download it again in the same run.
+    cache = ROOT / ".cache" / "papers"
+    cache.mkdir(parents=True, exist_ok=True)
+    (cache / f"{slug or meta.get('slug') or guess or 'paper'}.pdf").write_bytes(pdf)
     if slug:
         meta["slug"] = slug
     if url:

@@ -8,3 +8,4 @@ node_modules/
 # paper digester scratch
 data/papers/.work/
 __pycache__/
+.cache/

@@ -931,6 +931,75 @@ main {
   margin-top: var(--s-2);
 }
 
+/* Explanations: plain prose; the sources fold away beneath each one. */
+.explained + .explained {
+  margin-top: var(--s-4);
+}
+
+.explained > p {
+  color: var(--ink);
+}
+
+details.disclose.sources {
+  margin-top: var(--s-1);
+}
+
+details.disclose.sources > summary {
+  min-height: 1.9rem;
+  font-size: 0.85rem;
+  font-weight: 400;
+  color: var(--quiet);
+}
+
+details.disclose.sources > summary::before {
+  width: 0.35rem;
+  height: 0.35rem;
+  border-width: 1.5px;
+}
+
+details.disclose.sources > summary:hover {
+  color: var(--accent-strong);
+}
+
+.section > .explained,
+.section > h3 + .explained {
+  max-width: none;
+}
+
+.explained-steps .explained,
+.explained-steps li > div > p {
+  color: var(--ink);
+}
+
+details.own-words {
+  margin-top: var(--s-5);
+  padding-top: var(--s-2);
+  border-top: 1px solid var(--line-soft);
+}
+
+details.own-words .steps {
+  margin-top: var(--s-4);
+}
+
+.intuition {
+  margin-bottom: var(--s-4);
+  padding: var(--s-3) var(--s-4);
+  border-left: 3px solid var(--accent);
+  background: rgba(10, 124, 140, 0.05);
+  border-radius: 0 6px 6px 0;
+}
+
+.intuition-label {
+  margin-bottom: var(--s-1);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--accent-strong);
+}
+
+.takeaway {
+  margin-top: var(--s-3);
+}
+
 .algo + .algo {
   margin-top: var(--s-7);
 }
