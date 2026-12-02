@@ -1,9 +1,51 @@
 {
-  "generatedAt": "2026-12-02T08:32:38.666767+00:00",
+  "generatedAt": "2026-12-02T16:37:09.475736+00:00",
   "feedCount": 37,
-  "fetchedOk": 36,
-  "postCount": 367,
+  "fetchedOk": 37,
+  "postCount": 379,
   "posts": [
+    {
+      "id": "cloudflare:https://blog.cloudflare.com/varlock-joins-cloudflare/",
+      "sourceId": "cloudflare",
+      "title": "Varlock is joining Cloudflare",
+      "url": "https://blog.cloudflare.com/varlock-joins-cloudflare/",
+      "publishedAt": "2026-12-02T14:00:00+00:00",
+      "excerpt": "Varlock is joining Cloudflare to bring structured schema validation and security guardrails to environment variables. Together, we are building open standards to protect secrets across local development, production, and AI workflows.",
+      "tags": [
+        "recommended",
+        "infrastructure",
+        "security",
+        "engineering",
+        "internal"
+      ]
+    },
+    {
+      "id": "planetscale:https://planetscale.com/blog/what-would-postgres-do",
+      "sourceId": "planetscale",
+      "title": "What would Postgres do?",
+      "url": "https://planetscale.com/blog/what-would-postgres-do",
+      "publishedAt": "2026-12-02T00:00:00+00:00",
+      "excerpt": "Our users connect their applications to Neki , sharded Postgres, as if they were connecting to regular Postgres. They have expectations about how Postgres will handle their data and respond to their queries. Getting this correct is one of o",
+      "tags": [
+        "databases",
+        "engineering",
+        "internal",
+        "infrastructure"
+      ]
+    },
+    {
+      "id": "zalando:https://engineering.zalando.com/posts/2026/12/fabric-event-streams.html",
+      "sourceId": "zalando",
+      "title": "Declarative Event Streaming on Kubernetes at a Billion Events a Day",
+      "url": "https://engineering.zalando.com/posts/2026/12/fabric-event-streams.html",
+      "publishedAt": "2026-12-01T23:00:00+00:00",
+      "excerpt": "Eight years of Fabric Event Streams at Zalando: how a Kubernetes-native declarative streaming platform externalised state to the source, why every connector pod is disposable, and the operational realities of scaling to over a billion event",
+      "tags": [
+        "engineering",
+        "internal",
+        "infrastructure"
+      ]
+    },
     {
       "id": "pinterest:https://medium.com/pinterest-engineering/shared-pools-individual-limits-how-pinterest-budgets-ai-tools-d2d35f4390ae?source=rss----4c5a5f6279b6---4",
       "sourceId": "pinterest",
@@ -919,6 +961,20 @@
       ]
     },
     {
+      "id": "mercari:https://engineering.mercari.com/en/blog/entry/20261113-query-suggest-vector-search-reranking/",
+      "sourceId": "mercari",
+      "title": "Item-to-Query Recommendation at Mercari: Embedding-Based Retrieval and CTR-Based Reranking",
+      "url": "https://engineering.mercari.com/en/blog/entry/20261113-query-suggest-vector-search-reranking/",
+      "publishedAt": "2026-11-16T11:21:02+00:00",
+      "excerpt": "Introduction Hi! I'm arr0w, a machine learning engineer at Mercari. In this post, I'll walk through how we improved Query Suggest on Mercari's item pages: the \"People also search for\" (\u4ed6\u306e\u4eba\u306f\u3053\u3061\u3089\u3082\u691c\u7d22) section at the bottom of each item page. Fo",
+      "tags": [
+        "engineering",
+        "internal",
+        "infrastructure",
+        "ai"
+      ]
+    },
+    {
       "id": "sentry:https://blog.sentry.io/sentry-conventions/",
       "sourceId": "sentry",
       "title": "Naming is hard, semantics are hard(er): Inside Sentry Conventions",
@@ -1124,21 +1180,6 @@
       ]
     },
     {
-      "id": "cloudflare:https://blog.cloudflare.com/choosing-quepaxa/",
-      "sourceId": "cloudflare",
-      "title": "Choosing QuePaxa, an unusual consensus algorithm",
-      "url": "https://blog.cloudflare.com/choosing-quepaxa/",
-      "publishedAt": "2026-11-11T14:24:46+00:00",
-      "excerpt": "Cloudflare is building an experimental consensus service using a never-before-deployed consensus algorithm, QuePaxa. In this post we explain how QuePaxa works and why we chose it.",
-      "tags": [
-        "recommended",
-        "infrastructure",
-        "security",
-        "engineering",
-        "internal"
-      ]
-    },
-    {
       "id": "planetscale:https://planetscale.com/blog/migrate-from-heroku-to-planetscale",
       "sourceId": "planetscale",
       "title": "How we migrate TBs from Heroku without logical replication",
@@ -1198,6 +1239,19 @@
         "engineering",
         "internal",
         "ai",
+        "infrastructure"
+      ]
+    },
+    {
+      "id": "mercari:https://engineering.mercari.com/en/blog/entry/20261110-ai-native-catalog-integration-at-mercari-with-llms-and-a-prompt-generation-agent/",
+      "sourceId": "mercari",
+      "title": "AI-Native Catalog Integration at Mercari with LLMs and a Prompt Generation Agent",
+      "url": "https://engineering.mercari.com/en/blog/entry/20261110-ai-native-catalog-integration-at-mercari-with-llms-and-a-prompt-generation-agent/",
+      "publishedAt": "2026-11-10T12:43:20+00:00",
+      "excerpt": "Introduction Hello! We are arr0w (ML) and utdoi (Backend), Product Engineers at Mercari. Our team, the Product Data Team, works on integrating product data held by external businesses to improve the coverage and quality of our product catal",
+      "tags": [
+        "engineering",
+        "internal",
         "infrastructure"
       ]
     },
@@ -1920,20 +1974,6 @@
       ]
     },
     {
-      "id": "planetscale:https://planetscale.com/blog/neki-volatile-expressions",
-      "sourceId": "planetscale",
-      "title": "Sequences and other volatiles in Neki",
-      "url": "https://planetscale.com/blog/neki-volatile-expressions",
-      "publishedAt": "2026-10-14T00:00:00+00:00",
-      "excerpt": "Hi there! My name is Mats, and I have been working on database systems for a bit over ten years. My focus has shifted, but a topic that has stuck with me is the query language; its syntax, semantics, and implementation. I have contributed t",
-      "tags": [
-        "databases",
-        "engineering",
-        "internal",
-        "infrastructure"
-      ]
-    },
-    {
       "id": "airbnb:https://medium.com/airbnb-engineering/castle-training-natural-language-search-before-the-first-real-query-3818ef8b4828?source=rss----53c7c27702d5---4",
       "sourceId": "airbnb",
       "title": "CASTLE: training natural language search before the first real query",
@@ -2342,6 +2382,19 @@
         "engineering",
         "internal",
         "data"
+      ]
+    },
+    {
+      "id": "mercari:https://engineering.mercari.com/en/blog/entry/20260927-a-kubernetes-resource-that-doesnt-exist-caching-ci-images-on-ephemeral-runners/",
+      "sourceId": "mercari",
+      "title": "A Kubernetes Resource That Doesn't Exist: Caching CI Images on Ephemeral Runners",
+      "url": "https://engineering.mercari.com/en/blog/entry/20260927-a-kubernetes-resource-that-doesnt-exist-caching-ci-images-on-ephemeral-runners/",
+      "publishedAt": "2026-09-28T14:00:46+00:00",
+      "excerpt": "Hi, I'm Anirudh, a Platform Infrastructure Engineer at Mercari. At Mercari, we depend heavily on GitHub for all of our CI pipelines. We manage our own self-hosted runners using GitHub\u2019s Actions Runner Controller (ARC) which are deployed on ",
+      "tags": [
+        "engineering",
+        "internal",
+        "infrastructure"
       ]
     },
     {
@@ -2879,6 +2932,20 @@
       ]
     },
     {
+      "id": "mercari:https://engineering.mercari.com/en/blog/entry/20260730-bridging-the-gap-between-passwords-and-passkeys-with-risk-based-authentication/",
+      "sourceId": "mercari",
+      "title": "Bridging the Gap Between Passwords and Passkeys with Risk-Based Authentication",
+      "url": "https://engineering.mercari.com/en/blog/entry/20260730-bridging-the-gap-between-passwords-and-passkeys-with-risk-based-authentication/",
+      "publishedAt": "2026-07-30T18:15:04+00:00",
+      "excerpt": "This is the third post in our series on passkeys and phishing-resistant accounts at Mercari. The earlier posts are: Mercari's Passkey Adoption (2023) and Mercari Phishing-Resistant Accounts with Passkey (2025). Background: A Recap of Our Jo",
+      "tags": [
+        "engineering",
+        "internal",
+        "infrastructure",
+        "security"
+      ]
+    },
+    {
       "id": "snap:https://eng.snap.com/casper",
       "sourceId": "snap",
       "title": "Casper: Snap\u2019s fleet of friendly AI teammates",
@@ -3129,6 +3196,19 @@
       ]
     },
     {
+      "id": "mercari:https://engineering.mercari.com/en/blog/entry/20260626-rethinking-payment-apis-at-merpay-the-exchange-abstraction/",
+      "sourceId": "mercari",
+      "title": "Rethinking Payment APIs at Merpay: The Exchange Abstraction",
+      "url": "https://engineering.mercari.com/en/blog/entry/20260626-rethinking-payment-apis-at-merpay-the-exchange-abstraction/",
+      "publishedAt": "2026-06-29T11:00:26+00:00",
+      "excerpt": "This article is the 19th entry in Merpay & Mercoin Tech Openness Month 2026. Background We are the Payment Platform team at Merpay. Our systems sit beneath almost every movement of money in the Merpay ecosystem \u2014 customers paying partners, ",
+      "tags": [
+        "engineering",
+        "internal",
+        "infrastructure"
+      ]
+    },
+    {
       "id": "uber:https://medium.com/uber-under-the-hood/the-1-barrier-to-ev-adoption-has-shifted-heres-what-that-means-for-drivers-6fe032e78a55?source=rss----d3cda1fa1866---4",
       "sourceId": "uber",
       "title": "The #1 Barrier to EV Adoption Has Shifted. Here\u2019s What That Means for Drivers",
@@ -3184,6 +3264,19 @@
       ]
     },
     {
+      "id": "mercari:https://engineering.mercari.com/en/blog/entry/20260619-scaling-myself-how-i-run-22-claude-code-sessions-for-ds4-migration/",
+      "sourceId": "mercari",
+      "title": "Scaling Myself: How I Run 22 Claude Code Sessions for DS4 Migration",
+      "url": "https://engineering.mercari.com/en/blog/entry/20260619-scaling-myself-how-i-run-22-claude-code-sessions-for-ds4-migration/",
+      "publishedAt": "2026-06-22T10:00:24+00:00",
+      "excerpt": "This article is the 15th entry in Merpay & Mercoin Tech Openness Month 2026. In this age of AI, most of us have built our own work setups around it. This article is not a proclamation that mine is the best; other setups might work better fo",
+      "tags": [
+        "engineering",
+        "internal",
+        "infrastructure"
+      ]
+    },
+    {
       "id": "snap:https://eng.snap.com/spatial_intelligence",
       "sourceId": "snap",
       "title": "Measuring Spatial Intelligence in LLMs",
@@ -3208,6 +3301,21 @@
         "engineering",
         "internal",
         "backend"
+      ]
+    },
+    {
+      "id": "mercari:https://engineering.mercari.com/en/blog/entry/20260615-build-first-discuss-later/",
+      "sourceId": "mercari",
+      "title": "Build First, Discuss Later: How Prototypes Speed Up Product Decisions",
+      "url": "https://engineering.mercari.com/en/blog/entry/20260615-build-first-discuss-later/",
+      "publishedAt": "2026-06-15T10:00:16+00:00",
+      "excerpt": "I\u2019m Kubomi, an iOS engineer at Merpay, Inc. This article is the 10th entry in Merpay & Mercoin Tech Openness Month 2026. Generative AI has made it easier for engineers to build prototypes quickly. Recently, I tried building a working protot",
+      "tags": [
+        "engineering",
+        "internal",
+        "infrastructure",
+        "ai",
+        "mobile"
       ]
     },
     {
@@ -3255,6 +3363,20 @@
       ]
     },
     {
+      "id": "mercari:https://engineering.mercari.com/en/blog/entry/20260610-how-egp-code-works/",
+      "sourceId": "mercari",
+      "title": "Four Mechanisms Behind EGP Code, an AI-Powered Landing Page Editor",
+      "url": "https://engineering.mercari.com/en/blog/entry/20260610-how-egp-code-works/",
+      "publishedAt": "2026-06-10T11:00:58+00:00",
+      "excerpt": "Hi, I'm @mattsuu a frontend engineer at Merpay. This is Day 7 of Merpay & Mercoin Tech Openness Month 2026. EGP Code is an internal editor for building landing pages (LPs) with AI. We covered the background in Why we built EGP Code, an HTML",
+      "tags": [
+        "engineering",
+        "internal",
+        "infrastructure",
+        "frontend"
+      ]
+    },
+    {
       "id": "lyft:https://eng.lyft.com/from-chaos-to-clarity-2ab50856d0c8?source=rss----25cd379abb8---4",
       "sourceId": "lyft",
       "title": "From Chaos to Clarity: How We Built a Unified, Self-Routing Support Ops Ticketing System at Lyft",
@@ -3268,6 +3390,19 @@
         "infrastructure",
         "reliability",
         "databases"
+      ]
+    },
+    {
+      "id": "mercari:https://engineering.mercari.com/en/blog/entry/20260608-partner-credit-service/",
+      "sourceId": "mercari",
+      "title": "Designing a Credit-Management Microservice for Partner Invoice Payment",
+      "url": "https://engineering.mercari.com/en/blog/entry/20260608-partner-credit-service/",
+      "publishedAt": "2026-06-09T10:00:59+00:00",
+      "excerpt": "Hello. I\u2019m imamu, a Backend Engineer on Merpay\u2019s Payment & Customer Platform (PCP) team. This article is Day 6 of Merpay & Mercoin Tech Openness Month 2026. Introduction \"Partner invoicing\" is a deferred payment method for partners (such as",
+      "tags": [
+        "engineering",
+        "internal",
+        "infrastructure"
       ]
     },
     {
@@ -3318,6 +3453,20 @@
         "frontend",
         "mobile",
         "devops"
+      ]
+    },
+    {
+      "id": "mercari:https://engineering.mercari.com/en/blog/entry/20260603-why-we-built-egp-code/",
+      "sourceId": "mercari",
+      "title": "Why we built EGP Code, an HTML-based AI editor for landing pages",
+      "url": "https://engineering.mercari.com/en/blog/entry/20260603-why-we-built-egp-code/",
+      "publishedAt": "2026-06-03T10:00:35+00:00",
+      "excerpt": "Hi, I'm @mattsuu, a frontend engineer at Merpay. This is Day 2 of Merpay & Mercoin Tech Openness Month 2026. Our team is responsible for developing Engagement Platform (EGP), a suite of internal tools for marketers and Project Managers (PMs",
+      "tags": [
+        "engineering",
+        "internal",
+        "infrastructure",
+        "frontend"
       ]
     },
     {
@@ -3575,6 +3724,19 @@
       ]
     },
     {
+      "id": "mercari:https://engineering.mercari.com/en/blog/entry/20260427-mercari-pm-agent-design-automating-the-pm-workflow-with-claude-code-skills-and-mcp/",
+      "sourceId": "mercari",
+      "title": "mercari-pm-agent Design \u2014 Automating the PM Workflow with Claude Code Skills and MCP",
+      "url": "https://engineering.mercari.com/en/blog/entry/20260427-mercari-pm-agent-design-automating-the-pm-workflow-with-claude-code-skills-and-mcp/",
+      "publishedAt": "2026-04-28T10:00:04+00:00",
+      "excerpt": "Introduction Hello. I\u2019m Shogo Kikuchi, a PM intern on Mercari. During my internship, I developed a Claude Code Skill called mercari-pm-agent. It is an agent that can handle, within a single session, the end-to-end workflow PMs go through: \u201c",
+      "tags": [
+        "engineering",
+        "internal",
+        "infrastructure"
+      ]
+    },
+    {
       "id": "lyft:https://eng.lyft.com/how-we-built-a-smarter-pickup-experience-for-gated-communities-47416e9df029?source=rss----25cd379abb8---4",
       "sourceId": "lyft",
       "title": "How We Built a Smarter Pickup Experience for Gated Communities",
@@ -3658,6 +3820,20 @@
         "engineering",
         "internal",
         "infrastructure"
+      ]
+    },
+    {
+      "id": "mercari:https://engineering.mercari.com/en/blog/entry/20260403-secure-devin-management/",
+      "sourceId": "mercari",
+      "title": "Enabling AI usage at Mercari with Secure Devin Management",
+      "url": "https://engineering.mercari.com/en/blog/entry/20260403-secure-devin-management/",
+      "publishedAt": "2026-04-03T10:25:21+00:00",
+      "excerpt": "Introduction Hello. I am @hi120ki, an AI Security engineer at Mercari. At Mercari, we have rolled out Devin, an AI Agent service, to multiple teams across the company. Devin is a service that can autonomously investigate code, write code, a",
+      "tags": [
+        "engineering",
+        "internal",
+        "infrastructure",
+        "security"
       ]
     },
     {
@@ -3843,20 +4019,6 @@
         "devops",
         "ai",
         "frontend"
-      ]
-    },
-    {
-      "id": "zalando:https://engineering.zalando.com/posts/2026/03/why-we-ditched-flink-table-api-joins-cutting-state.html",
-      "sourceId": "zalando",
-      "title": "Why We Ditched Flink Table API Joins: Cutting State by 75% with DataStream Unions",
-      "url": "https://engineering.zalando.com/posts/2026/03/why-we-ditched-flink-table-api-joins-cutting-state.html",
-      "publishedAt": "2026-03-03T23:00:00+00:00",
-      "excerpt": "The beauty of a high-level abstraction is that it lets you focus on the \"what\" rather than the \"how.\" In the world of Apache Flink, the Table API is a powerful tool that abstracts away the complexities of stream processing, allowing develop",
-      "tags": [
-        "engineering",
-        "internal",
-        "infrastructure",
-        "data"
       ]
     },
     {
