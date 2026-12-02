@@ -46,6 +46,8 @@ const els = {
   tabs: $("tabs"),
   tabBlogs: $("tab-blogs"),
   tabPapers: $("tab-papers"),
+  nBlogs: $("n-blogs"),
+  nPapers: $("n-papers"),
   viewBlogs: $("view-blogs"),
   viewPapers: $("view-papers"),
   viewPaper: $("view-paper"),
@@ -505,7 +507,7 @@ async function route() {
     return;
   }
   observer?.disconnect();
-  document.title = "Reads · Utsav Singh";
+  document.title = hash === "papers" ? "Papers · Utsav Singh" : "Reads · Utsav Singh";
   if (hash === "papers") {
     show("papers");
     renderTopics();
@@ -536,7 +538,9 @@ async function load() {
       state.generatedAt = bundle.generatedAt;
     }
     const updated = state.generatedAt ? `, updated ${relativeTime(state.generatedAt)}` : "";
-    els.status.textContent = `${plural(state.sources.length, "engineering blog")} and ${plural(state.papers.length, "paper")}${updated}.`;
+    els.status.textContent = `Posts from ${plural(state.sources.length, "engineering blog")}${updated}.`;
+    els.nBlogs.textContent = state.posts.length || "";
+    els.nPapers.textContent = state.papers.length || "";
     if (!state.posts.length) {
       els.feed.innerHTML = '<p class="empty">Posts haven\'t been fetched yet. They refresh every six hours.</p>';
       els.count.textContent = "";
