@@ -373,15 +373,38 @@ def needs_explaining(paper: dict, path: Path, force: bool) -> bool:
     return old.get("explainVersion") != EXPLAIN_VERSION or old.get("digestVersion") != paper.get("digestVersion")
 
 
-def explain_one(key: str, pool: dict, slug: str, force: bool) -> str:
+def upgradable(out_path: Path, pool: dict) -> list[str]:
+    """Models ranked above the one that wrote the current explanation (empty if it's the best)."""
+    try:
+        old = json.loads(out_path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return []
+    order = pool["order"]
+    rank = order.index(old.get("model")) if old.get("model") in order else len(order)
+    tried = set(old.get("upgradeTried", []))  # better models that already lost to this explanation
+    return [m for m in order[:rank] if m not in tried]
+
+
+def explain_one(key: str, pool: dict, slug: str, force: bool, upgrade: bool = False) -> str:
     paper_path = D.PAPERS_DIR / slug / "paper.json"
     out_path = D.PAPERS_DIR / slug / "explain.json"
     paper = json.loads(paper_path.read_text(encoding="utf-8"))
+    use = pool
+    old_kept = None
     if not needs_explaining(paper, out_path, force):
-        return "current"
+        better = upgradable(out_path, pool) if upgrade else []
+        if not [m for m in better if m not in pool["out"]]:
+            return "current"
+        use = {"order": better, "out": pool["out"]}  # shares the run's list of spent models
+        old_kept = json.loads(out_path.read_text(encoding="utf-8")).get("checks", {}).get("kept", 0)
     snippets, source = build_source(paper, load_pdf(paper))
-    raw, model = call_gemini(key, pool, paper, source)
+    raw, model = call_gemini(key, use, paper, source)
     checked, stats = check(raw, snippets, paper)
+    if old_kept is not None and stats["kept"] < 0.6 * old_kept:
+        old = json.loads(out_path.read_text(encoding="utf-8"))
+        old["upgradeTried"] = sorted(set(old.get("upgradeTried", [])) | {model})
+        out_path.write_text(json.dumps(old, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        return f"kept the existing explanation ({model} passed only {stats['kept']} checks vs {old_kept})"
     result = {
         "explainVersion": EXPLAIN_VERSION,
         "digestVersion": paper.get("digestVersion"),
@@ -404,6 +427,8 @@ def main() -> int:
     ap.add_argument("--force", action="store_true", help="redo even current explanations")
     ap.add_argument("--limit", type=int, default=0, help="explain at most N papers this run")
     ap.add_argument("--max-minutes", type=float, default=40, help="stop starting new papers after this long")
+    ap.add_argument("--upgrade", action="store_true",
+                    help="also redo explanations written by a weaker model, using only better models")
     args = ap.parse_args()
 
     key = os.environ.get("GEMINI_API_KEY", "").strip()
@@ -419,6 +444,7 @@ def main() -> int:
         slugs = [s for s in slugs if s in wanted]
     started = time.monotonic()
     done = failed = 0
+    upgrading = args.upgrade
     for slug in slugs:
         if args.limit and done >= args.limit:
             break
@@ -426,8 +452,13 @@ def main() -> int:
             log(f"stopping after {args.max_minutes} minutes; the rest are picked up next run")
             break
         try:
-            note = explain_one(key, pool, slug, args.force)
+            note = explain_one(key, pool, slug, args.force, upgrade=upgrading)
         except OutOfModels as err:
+            if not needs_explaining(json.loads((D.PAPERS_DIR / slug / "paper.json").read_text(encoding="utf-8")),
+                                    D.PAPERS_DIR / slug / "explain.json", args.force):
+                log(f"  no better model is free right now; keeping existing explanations from here on")
+                upgrading = False
+                continue
             log(f"stopping: {err}. The rest are picked up on a later run, after quotas reset.")
             break
         except Exception as err:  # one bad paper shouldn't stop the rest

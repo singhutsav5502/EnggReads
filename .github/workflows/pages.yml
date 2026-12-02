@@ -52,7 +52,7 @@ jobs:
         continue-on-error: true
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-        run: python scripts/papers/explain.py --max-minutes 30
+        run: python scripts/papers/explain.py --upgrade --max-minutes 30
       - name: Commit data if it changed
         id: commit
         run: |
