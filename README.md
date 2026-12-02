@@ -19,6 +19,24 @@ For each paper it extracts:
 - **Key terms** — abbreviations the paper defines ("Service Level Agreement (SLA)").
 - **Figures and tables** — cropped from the PDF (`fig-*.png`) using the caption, drawn frames, and column layout, then paired with every sentence that refers to them and the labels drawn inside them. Large uncaptioned diagrams are picked up too.
 
+### Plain-English explanations (Gemini)
+
+`scripts/papers/explain.py` adds an explanation layer on top of each digest: a plain-English summary, why it matters, the method step by step, the idea behind each algorithm, and what each figure shows. It's free on the Gemini API's free tier.
+
+It stays honest by grounding and checking:
+
+- Gemini sees the paper's sentences tagged with IDs (`S12`, `ALG1`, `FIG-Figure3`) and must cite the IDs behind every sentence it writes.
+- A checker drops any explanation that cites nothing or a nonexistent ID, uses a number not found in its cited sentences, or names a term that never appears in the paper.
+- Only checked explanations and the quotes they cite are committed, to `data/papers/<slug>/explain.json`. The paper's full text is used in memory only. Readers can open "From the paper" under any explanation to see its sources.
+- Temperature 0, and results are cached until the digest or explainer version changes.
+
+Setup: create a free key at [Google AI Studio](https://aistudio.google.com/apikey) and add it to this repo as the `GEMINI_API_KEY` Actions secret. With no key, the step is skipped and the site shows the extractive digest alone. The newest stable `gemini-X.Y-flash` model is picked automatically; set `GEMINI_MODEL` to pin one.
+
+```bash
+GEMINI_API_KEY=... python scripts/papers/explain.py                # papers that need it
+GEMINI_API_KEY=... python scripts/papers/explain.py --only lora,zero
+```
+
 ### Add a paper
 
 Add a line to `data/papers/queue.txt` and push — the workflow digests anything new:

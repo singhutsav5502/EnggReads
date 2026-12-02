@@ -34,6 +34,11 @@ jobs:
         run: |
           pip install -r scripts/papers/requirements.txt
           python scripts/papers/digest.py --queue
+      - name: Explain papers with Gemini
+        continue-on-error: true
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python scripts/papers/explain.py
       - name: Commit digests
         run: |
           git config user.name "github-actions[bot]"
@@ -42,6 +47,6 @@ jobs:
           if git diff --staged --quiet; then
             echo "No new digests"
           else
-            git commit -m "Digest queued papers"
+            git commit -m "Digest and explain queued papers"
             git push
           fi

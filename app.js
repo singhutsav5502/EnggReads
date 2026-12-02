@@ -286,9 +286,20 @@ function section(id, title, hint, body) {
   </section>`;
 }
 
+function sources(quotes) {
+  if (!quotes?.length) return "";
+  return `<details class="disclose sources"><summary>From the paper (${quotes.length})</summary><ul class="mentions">${quotes
+    .map((q) => `<li>${esc(q.text)}<span class="where">${esc(q.section)}</span></li>`)
+    .join("")}</ul></details>`;
+}
+
+function explained(item) {
+  return `<div class="explained"><p>${esc(item.text)}</p>${sources(item.quotes)}</div>`;
+}
+
 const codeText = (lines) => lines.map((l) => `${"  ".repeat(l.indent)}${l.text}`).join("\n");
 
-function renderPaper(p) {
+function renderPaper(p, x) {
   const base = paperBase(p.slug);
   const parts = [];
   const toc = [];
@@ -296,6 +307,19 @@ function renderPaper(p) {
     parts.push(html);
     toc.push({ id, label });
   };
+  x = x || {};
+  const algoNotes = new Map((x.algorithms || []).map((a) => [a.name, a]));
+  const figNotes = new Map((x.figures || []).map((f) => [f.label, f]));
+
+  if (x.summary?.length || x.whyItMatters?.length) {
+    let body = (x.summary || []).map(explained).join("");
+    if (x.whyItMatters?.length) body += `<h3>Why it matters</h3>${x.whyItMatters.map(explained).join("")}`;
+    add(
+      "plain",
+      "In plain English",
+      section("plain", "In plain English", "Written by Gemini from the paper's text, then checked against it. Open a source to see the sentences it rests on.", body),
+    );
+  }
 
   if (p.problem?.length) add("problem", "The problem", section("problem", "The problem", "What the paper says is broken or hard.", quoteList(p.problem)));
 
@@ -312,22 +336,36 @@ function renderPaper(p) {
           (p.methodSteps || []).map((s) => s.title).join(", "),
         )}" loading="lazy" /></figure>`
       : "";
-    const list = steps.length
-      ? `<ol class="steps${steps.length > 6 ? " collapsed" : ""}" id="steps">${steps
+    const plain = x.steps?.length
+      ? `<ol class="steps explained-steps">${x.steps
+          .map((s) => `<li><h3>${esc(s.title)}</h3><div><p>${esc(s.text)}</p>${sources(s.quotes)}</div></li>`)
+          .join("")}</ol>`
+      : "";
+    let list = steps.length
+      ? `<ol class="steps${steps.length > 6 && !plain ? " collapsed" : ""}" id="steps">${steps
           .map(
             (h) =>
               `<li><h3>${h.number ? `<span class="num">§${esc(h.number)}</span>` : ""}${esc(h.section)}</h3><p>${esc(h.text)}</p></li>`,
           )
           .join("")}</ol>${
           steps.length > 6
+            && !plain
             ? `<p class="more"><button class="btn btn-quiet" type="button" data-expand="steps">Show all ${steps.length} sections</button></p>`
             : ""
         }`
       : "";
+    if (plain && list) list = `<details class="disclose own-words"><summary>The paper's own words, section by section</summary>${list}</details>`;
     add(
       "how",
       "How it works",
-      section("how", "How it works", "The method mapped from the paper's own sections, then the key sentence from each one.", map + list),
+      section(
+        "how",
+        "How it works",
+        plain
+          ? "The method mapped from the paper's own sections, then explained step by step."
+          : "The method mapped from the paper's own sections, then the key sentence from each one.",
+        map + plain + list,
+      ),
     );
   }
 
@@ -344,6 +382,7 @@ function renderPaper(p) {
           <h3>${esc(a.name)}</h3>
           <p class="facts">${facts}</p>
           ${a.caption ? `<p class="caption">${esc(a.caption)}</p>` : ""}
+          ${algoNotes.has(a.name) ? `<div class="intuition"><p class="intuition-label">The idea</p>${explained(algoNotes.get(a.name))}</div>` : ""}
           <figure class="diagram"><img src="${base}${a.diagram}" alt="Structure of ${esc(a.name)}, with loops and branches drawn as nested blocks" loading="lazy" /></figure>
           <details class="disclose"><summary>Show the extracted pseudocode</summary><pre><code>${esc(codeText(a.lines))}</code></pre></details>
         </div>`;
@@ -373,6 +412,7 @@ function renderPaper(p) {
           <figcaption>
             <p class="cap"><strong>${esc(f.label)}</strong>${esc(f.caption)}</p>
             <p class="facts"><span>Page ${f.page}</span><span>${esc(f.type[0].toUpperCase() + f.type.slice(1))}</span></p>
+            ${figNotes.has(f.label) ? `<div class="takeaway">${explained(figNotes.get(f.label))}</div>` : ""}
             ${labels.length ? `<p class="labels">Labelled: ${labels.map(esc).join(", ")}</p>` : ""}
             ${
               mentions.length
@@ -434,10 +474,18 @@ function renderPaper(p) {
       ${links ? `<div class="actions">${links}</div>` : ""}
     </header>
     ${p.tldr?.length ? `<p class="standfirst">${esc(p.tldr.join(" "))}</p>` : ""}
-    <p class="fine standfirst-note">Every sentence in this digest is quoted from the paper.</p>
+    <p class="fine standfirst-note">${
+      x.summary?.length || x.steps?.length
+        ? "Explanations are written by Gemini and checked against the paper. Everything else is quoted from it."
+        : "Every sentence in this digest is quoted from the paper."
+    }</p>
     ${toc.length > 2 ? `<details class="toc-inline"><summary>On this page</summary><ol>${tocLinks}</ol></details>` : ""}
     ${parts.join("")}
-    <p class="paper-end fine">Digested from the PDF by fixed rules. <a href="${base}paper.json" target="_blank" rel="noopener">Raw digest (JSON)</a></p>
+    <p class="paper-end fine">Digested from the PDF by fixed rules.${
+      x.model
+        ? ` Explanations by ${esc(x.model)}; the checker kept ${x.checks?.kept ?? 0} and removed ${x.checks?.dropped ?? 0} that it couldn't trace to the paper.`
+        : ""
+    } <a href="${base}paper.json" target="_blank" rel="noopener">Raw digest (JSON)</a></p>
   `;
   document.title = `${p.title} · Reads`;
 
@@ -466,11 +514,21 @@ function watchSections() {
 
 async function loadPaper(slug) {
   if (state.paperCache.has(slug)) return state.paperCache.get(slug);
-  const res = await fetch(`${paperBase(slug)}paper.json`);
+  const [res, xres] = await Promise.all([
+    fetch(`${paperBase(slug)}paper.json`),
+    fetch(`${paperBase(slug)}explain.json`).catch(() => null),
+  ]);
   if (!res.ok) throw new Error("This paper isn't in the reading list. It may have been renamed.");
   const p = await res.json();
-  state.paperCache.set(slug, p);
-  return p;
+  let x = null;
+  try {
+    if (xres?.ok) x = await xres.json();
+  } catch {
+    x = null;
+  }
+  const both = { p, x };
+  state.paperCache.set(slug, both);
+  return both;
 }
 
 /* ----------------------------------------------------------------- router */
@@ -494,7 +552,8 @@ async function route() {
     if (current !== slug) {
       els.viewPaper.innerHTML = '<p class="empty">Loading the digest…</p>';
       try {
-        renderPaper(await loadPaper(slug));
+        const { p, x } = await loadPaper(slug);
+        renderPaper(p, x);
         els.viewPaper.dataset.slug = slug;
       } catch (err) {
         els.viewPaper.innerHTML = `<a class="back" href="#papers">← All papers</a><p class="empty">${esc(err.message)}</p>`;
