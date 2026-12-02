@@ -1,0 +1,72 @@
+{
+  "explainVersion": 1,
+  "digestVersion": 2,
+  "model": "gemini-3.5-flash-lite",
+  "checks": {
+    "kept": 5,
+    "dropped": 0,
+    "reasons": {}
+  },
+  "summary": [
+    {
+      "text": "The paper introduces a set of caching protocols for distributed networks designed to reduce or prevent hot spots.",
+      "quotes": [
+        {
+          "id": "S1",
+          "section": "Abstract",
+          "text": "We describe a family of caching protocols for distrib-uted networks that can be used to decrease or eliminate the occurrence of hot spots in the network."
+        }
+      ]
+    },
+    {
+      "text": "These caching protocols use a technique known as consistent hashing.",
+      "quotes": [
+        {
+          "id": "S5",
+          "section": "Abstract",
+          "text": "Our caching protocols are based on a special kind of hashing that we call consistent hashing."
+        }
+      ]
+    },
+    {
+      "text": "A consistent hash function is defined roughly as one that changes minimally when its range changes.",
+      "quotes": [
+        {
+          "id": "S6",
+          "section": "Abstract",
+          "text": "Roughly speaking, a consistent hash function is one which changes minimally as the range of the function changes."
+        }
+      ]
+    }
+  ],
+  "whyItMatters": [
+    {
+      "text": "The protocols target very large networks like the Internet, where hot spot delays can be severe and servers cannot realistically maintain a complete global view of the network state.",
+      "quotes": [
+        {
+          "id": "S2",
+          "section": "Abstract",
+          "text": "Our protocols are particularly designed for use with very large networks such as the Internet, where delays caused by hot spots can be severe, and where it is not feasible for every server to have complete information about the current state of the entire network."
+        }
+      ]
+    },
+    {
+      "text": "They operate using local control, consume few resources, scale gracefully with network growth, and avoid requiring users to maintain current or consistent views of the network.",
+      "quotes": [
+        {
+          "id": "S4",
+          "section": "Abstract",
+          "text": "The protocols work with local control, make efficient use of existing resources, and scale gracefully as the network grows."
+        },
+        {
+          "id": "S7",
+          "section": "Abstract",
+          "text": "Through the development of good consistent hash functions, we are able to develop caching protocols which do not require users to have a current or even consistent view of the network."
+        }
+      ]
+    }
+  ],
+  "steps": [],
+  "algorithms": [],
+  "figures": []
+}

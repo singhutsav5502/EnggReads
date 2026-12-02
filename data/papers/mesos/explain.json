@@ -1,0 +1,274 @@
+{
+  "explainVersion": 1,
+  "digestVersion": 2,
+  "model": "gemini-3.5-flash-lite",
+  "checks": {
+    "kept": 14,
+    "dropped": 0,
+    "reasons": {}
+  },
+  "summary": [
+    {
+      "text": "Mesos is a thin resource-sharing layer that enables fine-grained sharing across diverse cluster computing frameworks, such as Hadoop and MPI, by giving them a common interface to access cluster resources.",
+      "quotes": [
+        {
+          "id": "S1",
+          "section": "Abstract",
+          "text": "We present Mesos, a platform for sharing commodity clusters between multiple diverse cluster computing frameworks, such as Hadoop and MPI."
+        },
+        {
+          "id": "S21",
+          "section": "§1 Introduction",
+          "text": "In this paper, we propose Mesos, a thin resource sharing layer that enables fine-grained sharing across diverse cluster computing frameworks, by giving frameworks a common interface for accessing cluster resources."
+        }
+      ]
+    },
+    {
+      "text": "Instead of using a centralized global scheduler, Mesos introduces a distributed two-level scheduling mechanism called resource offers, where Mesos decides how many resources to offer each framework and frameworks decide which resources to accept.",
+      "quotes": [
+        {
+          "id": "S4",
+          "section": "Abstract",
+          "text": "To support the sophisticated schedulers of today's frameworks, Mesos introduces a distributed two-level scheduling mechanism called resource offers."
+        },
+        {
+          "id": "S5",
+          "section": "Abstract",
+          "text": "Mesos decides how many resources to offer each framework, while frameworks decide which resources to accept and which computations to run on them."
+        },
+        {
+          "id": "S34",
+          "section": "§1 Introduction",
+          "text": "Instead, Mesos takes a different approach: delegating control over scheduling to the frameworks."
+        },
+        {
+          "id": "S35",
+          "section": "§1 Introduction",
+          "text": "This is accomplished through a new abstraction, called a resource offer, which encapsulates a bundle of resources that a framework can allocate on a cluster node to run tasks."
+        },
+        {
+          "id": "S36",
+          "section": "§1 Introduction",
+          "text": "Mesos decides how many resources to offer each framework, based on an organizational policy such as fair sharing, while frameworks decide which resources to accept and which tasks to run on them."
+        }
+      ]
+    }
+  ],
+  "whyItMatters": [
+    {
+      "text": "Static partitioning and VM allocations achieve neither high cluster utilization nor efficient data sharing across frameworks.",
+      "quotes": [
+        {
+          "id": "S14",
+          "section": "§1 Introduction",
+          "text": "Two common solutions for sharing a cluster today are either to statically partition the cluster and run one framework per partition, or to allocate a set of VMs to each framework."
+        },
+        {
+          "id": "S15",
+          "section": "§1 Introduction",
+          "text": "Unfortunately, these solutions achieve neither high utilization nor efficient data sharing."
+        }
+      ]
+    },
+    {
+      "text": "By sharing a single cluster, organizations can improve utilization, avoid costly data replication across multiple separate clusters, and isolate production versus experimental workloads.",
+      "quotes": [
+        {
+          "id": "S2",
+          "section": "Abstract",
+          "text": "Sharing improves cluster utilization and avoids per-framework data replication."
+        },
+        {
+          "id": "S12",
+          "section": "§1 Introduction",
+          "text": "Multiplexing a cluster between frameworks improves utilization and allows applications to share access to large datasets that may be too costly to replicate across clusters."
+        },
+        {
+          "id": "S41",
+          "section": "§1 Introduction",
+          "text": "Our contacts at Yahoo! and Facebook indicate that this would be a compelling way to isolate production and experimental Hadoop workloads and to roll out new versions of Hadoop."
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "title": "Resource Reporting",
+      "text": "A slave daemon reports its available resources, such as CPUs and memory, to the Mesos master.",
+      "quotes": [
+        {
+          "id": "S80",
+          "section": "§3.2 Overview",
+          "text": "Mesos consists of a master process that manages slave daemons running on each cluster node, and frameworks that run tasks on these slaves."
+        },
+        {
+          "id": "S91",
+          "section": "§3.2 Overview",
+          "text": "In step (1), slave 1 reports to the master that it has 4 CPUs and 4 GB of memory free."
+        }
+      ]
+    },
+    {
+      "title": "Allocation Evaluation",
+      "text": "The master invokes a pluggable allocation module to determine which framework should be offered the available resources according to organizational policy like fair sharing.",
+      "quotes": [
+        {
+          "id": "S83",
+          "section": "§3.2 Overview",
+          "text": "The master decides how many resources to offer to each framework according to an organizational policy, such as fair sharing"
+        },
+        {
+          "id": "S86",
+          "section": "§3.2 Overview",
+          "text": "To support a diverse set of inter-framework allocation policies, Mesos lets organizations define their own policies via a pluggable allocation module."
+        },
+        {
+          "id": "S92",
+          "section": "§3.2 Overview",
+          "text": "The master then invokes the allocation module, which tells it that framework 1 should be offered all available resources."
+        }
+      ]
+    },
+    {
+      "title": "Resource Offer",
+      "text": "The master sends a resource offer describing the free resources on multiple slaves to the selected framework.",
+      "quotes": [
+        {
+          "id": "S82",
+          "section": "§3.2 Overview",
+          "text": "Each resource offer is a list of free resources on multiple slaves."
+        },
+        {
+          "id": "S93",
+          "section": "§3.2 Overview",
+          "text": "In step (2), the master sends a resource offer describing these resources to framework 1."
+        }
+      ]
+    },
+    {
+      "title": "Task Selection and Reply",
+      "text": "The framework's scheduler selects offered resources and replies to the master with a description of the tasks it wants to launch.",
+      "quotes": [
+        {
+          "id": "S87",
+          "section": "§3.2 Overview",
+          "text": "Each framework running on Mesos consists of two components: a scheduler that registers with the master to be offered resources, and an executor process that is launched on slave nodes to run the framework's tasks."
+        },
+        {
+          "id": "S88",
+          "section": "§3.2 Overview",
+          "text": "While the master determines how many resources to offer to each framework, the frameworks' schedulers select which of the offered resources to use."
+        },
+        {
+          "id": "S94",
+          "section": "§3.2 Overview",
+          "text": "In step (3), the framework's scheduler replies to the master with information about two tasks to run on the slave, using ⟨2 CPUs, 1 GB RAM⟩ for the first task, and ⟨1 CPUs, 2 GB RAM⟩ for the second task."
+        }
+      ]
+    },
+    {
+      "title": "Task Launch",
+      "text": "The master sends the tasks to the slave, which allocates resources to the framework's executor to run the tasks.",
+      "quotes": [
+        {
+          "id": "S95",
+          "section": "§3.2 Overview",
+          "text": "Finally, in step (4), the master sends the tasks to the slave, which allocates appropriate resources to the framework's executor, which in turn launches the two tasks (depicted with dotted borders)."
+        }
+      ]
+    }
+  ],
+  "algorithms": [],
+  "figures": [
+    {
+      "label": "Figure 1",
+      "text": "Shows the cumulative distribution function of job and task durations in Facebook's Hadoop data warehouse, illustrating that most jobs and map/reduce tasks are short.",
+      "quotes": [
+        {
+          "id": "S62",
+          "section": "§2 Target Environment",
+          "text": "Most jobs are short (the median job being 84s long), and the jobs are composed of fine-grained map and reduce tasks (the median task being 23s), as shown in Figure 1."
+        },
+        {
+          "id": "FIG-Figure1",
+          "section": "Figure 1",
+          "text": "Figure 1: CDF of job and task durations in Facebook's Hadoop data warehouse (data from [38])."
+        }
+      ]
+    },
+    {
+      "label": "Figure 2",
+      "text": "Displays the main architecture components of Mesos, including the master process, slave daemons, and framework components like schedulers and executors.",
+      "quotes": [
+        {
+          "id": "S80",
+          "section": "§3.2 Overview",
+          "text": "Mesos consists of a master process that manages slave daemons running on each cluster node, and frameworks that run tasks on these slaves."
+        },
+        {
+          "id": "S87",
+          "section": "§3.2 Overview",
+          "text": "Each framework running on Mesos consists of two components: a scheduler that registers with the master to be offered resources, and an executor process that is launched on slave nodes to run the framework's tasks."
+        },
+        {
+          "id": "FIG-Figure2",
+          "section": "Figure 2",
+          "text": "Figure 2: Mesos architecture diagram, showing two running frameworks (Hadoop and MPI).\nLabels drawn in it: Mesos, slave, MPI, executor, task, Hadoop, master, scheduler, Standby, ZooKeeper, quorum"
+        }
+      ]
+    },
+    {
+      "label": "Figure 3",
+      "text": "Illustrates the step-by-step example of how a framework gets scheduled to run tasks using resource offers.",
+      "quotes": [
+        {
+          "id": "S90",
+          "section": "§3.2 Overview",
+          "text": "Figure 3 shows an example of how a framework gets scheduled to run tasks."
+        },
+        {
+          "id": "FIG-Figure3",
+          "section": "Figure 3",
+          "text": "Figure 3: Resource offer example.\nLabels drawn in it: FW, Scheduler, Job, Framework, Allocation, module, Mesos, master, <s1, 4cpu, 4gb, <fw1, task1, 2cpu, 1gb, task2, 1cpu, 2gb, Slave, Task, Executor, <task1, s1, <task2"
+        }
+      ]
+    },
+    {
+      "label": "Table 1",
+      "text": "Summarizes the Mesos API functions for schedulers and executors, categorized into callbacks and actions.",
+      "quotes": [
+        {
+          "id": "S157",
+          "section": "§3.7 API Summary",
+          "text": "Table 1 summarizes the Mesos API."
+        },
+        {
+          "id": "S158",
+          "section": "§3.7 API Summary",
+          "text": "The \"callback\" columns list functions that frameworks must implement, while \"actions\" are operations that they can invoke."
+        },
+        {
+          "id": "FIG-Table1",
+          "section": "Table 1",
+          "text": "Table 1: Mesos API functions for schedulers and executors."
+        }
+      ]
+    },
+    {
+      "label": "Table 2",
+      "text": "Summarizes the ramp-up time, job completion time, and utilization for both elastic and rigid frameworks across constant and exponential task duration distributions.",
+      "quotes": [
+        {
+          "id": "S191",
+          "section": "§4.2 Homogeneous Tasks",
+          "text": "Table 2 summarizes the job completion times and system utilization for the two types of frameworks and the two types of task length distributions."
+        },
+        {
+          "id": "FIG-Table2",
+          "section": "Table 2",
+          "text": "Table 2: Ramp-up time, job completion time and utilization for both elastic and rigid frameworks, and for both constant and exponential task duration distributions. The framework starts with no slots. k is the number of slots the framework is entitled under the scheduling policy, and βT represents the time it takes a job to complete assuming the framework gets all k slots at once."
+        }
+      ]
+    }
+  ]
+}

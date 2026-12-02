@@ -1,0 +1,243 @@
+{
+  "explainVersion": 1,
+  "digestVersion": 2,
+  "model": "gemini-3.5-flash-lite",
+  "checks": {
+    "kept": 10,
+    "dropped": 3,
+    "reasons": {
+      "number not in cited sources": 3
+    }
+  },
+  "summary": [
+    {
+      "text": "Large language models require significant GPU memory for inference, making smaller numerical representations like Int8 desirable. However, standard 8-bit quantization methods degrade model performance as model size scales up. This paper introduces LLM.int8(), an 8-bit quantization procedure that cuts the required memory in half without any performance degradation for models up to 175B parameters.",
+      "quotes": [
+        {
+          "id": "S1",
+          "section": "Abstract",
+          "text": "Large language models have been widely adopted but require significant GPU memory for inference."
+        },
+        {
+          "id": "S2",
+          "section": "Abstract",
+          "text": "We develop a procedure for Int8 matrix multiplication for feed-forward and attention projection layers in transformers, which cut the memory needed for inference by half while retaining full precision performance."
+        },
+        {
+          "id": "S3",
+          "section": "Abstract",
+          "text": "With our method, a 175B parameter 16/32-bit checkpoint can be loaded, converted to Int8, and used immediately without performance degradation."
+        },
+        {
+          "id": "S8",
+          "section": "Abstract",
+          "text": "Using LLM.int8(), we show empirically it is possible to perform inference in LLMs with up to 175B parameters without any performance degradation."
+        }
+      ]
+    },
+    {
+      "text": "The core reason standard 8-bit quantization fails is the emergence of extreme magnitude outlier features in transformer models at scales of 6.7B parameters and above. LLM.int8() solves this by combining vector-wise quantization for most features with a mixed-precision decomposition that isolates these extreme outliers into a 16-bit matrix multiplication.",
+      "quotes": [
+        {
+          "id": "S5",
+          "section": "Abstract",
+          "text": "To cope with these features, we develop a two-part quantization procedure, LLM.int8()."
+        },
+        {
+          "id": "S6",
+          "section": "Abstract",
+          "text": "We first use vector-wise quantization with separate normalization constants for each inner product in the matrix multiplication, to quantize most of the features."
+        },
+        {
+          "id": "S7",
+          "section": "Abstract",
+          "text": "However, for the emergent outliers, we also include a new mixed-precision decomposition scheme, which isolates the outlier feature dimensions into a 16-bit matrix multiplication while still more than 99.9% of values are multiplied in 8-bit."
+        },
+        {
+          "id": "S26",
+          "section": "§1 Introduction",
+          "text": "We can see once systematic outliers occur at a scale of 6.7B parameters, regular quantization methods fail, while LLM.int8() maintains 16-bit accuracy."
+        }
+      ]
+    }
+  ],
+  "whyItMatters": [
+    {
+      "text": "By cutting inference memory requirements in half while preserving performance, the method makes massive models like OPT-175B and BLOOM much more accessible, allowing them to run on a single server with consumer GPUs.",
+      "quotes": [
+        {
+          "id": "S2",
+          "section": "Abstract",
+          "text": "We develop a procedure for Int8 matrix multiplication for feed-forward and attention projection layers in transformers, which cut the memory needed for inference by half while retaining full precision performance."
+        },
+        {
+          "id": "S9",
+          "section": "Abstract",
+          "text": "This result makes such models much more accessible, for example making it possible to use OPT-175B/BLOOM on a single server with consumer GPUs."
+        },
+        {
+          "id": "S41",
+          "section": "§1 Introduction",
+          "text": "Our method not only provides new insights into the effects of these outliers on model performance but also makes it possible for the first time to use very large models, for example, OPT-175B/BLOOM, on a single server with consumer GPUs."
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "title": "Vector-Wise Quantization",
+      "text": "The method views matrix multiplication as a sequence of independent inner products, assigning separate normalization constants to each row vector of the hidden states and column vector of the weights to improve precision.",
+      "quotes": [
+        {
+          "id": "S28",
+          "section": "§1 Introduction",
+          "text": "For vector-wise quantization, matrix multiplication can be seen as a sequence of independent inner products of row and column vectors."
+        },
+        {
+          "id": "S29",
+          "section": "§1 Introduction",
+          "text": "As such, we can use a separate quantization normalization constant for each inner product to improve quantization precision."
+        },
+        {
+          "id": "S93",
+          "section": "§3.1 Vector-wise Quantization",
+          "text": "Given the hidden states Xf16 ∈ Rb×h and weight matrix Wf16 ∈ Rh×o, we can assign a different scaling constant cxf16 to each row of Xf16 and cw to each column of Wf16."
+        }
+      ]
+    },
+    {
+      "title": "Mixed-Precision Decomposition",
+      "text": "To prevent these extreme outliers from destroying quantization precision, the sparse outlier dimensions are separated and processed using a 16-bit matrix multiplication.",
+      "quotes": [
+        {
+          "id": "S7",
+          "section": "Abstract",
+          "text": "However, for the emergent outliers, we also include a new mixed-precision decomposition scheme, which isolates the outlier feature dimensions into a 16-bit matrix multiplication while still more than 99.9% of values are multiplied in 8-bit."
+        },
+        {
+          "id": "S37",
+          "section": "§1 Introduction",
+          "text": "To support effective quantization with such extreme outliers, we develop mixed-precision decomposition, the second part of our method."
+        },
+        {
+          "id": "S38",
+          "section": "§1 Introduction",
+          "text": "We perform 16-bit matrix multiplication for the outlier feature dimensions and 8-bit matrix multiplication for the other 99.9% of the dimensions."
+        },
+        {
+          "id": "S106",
+          "section": "§3.1 Vector-wise Quantization",
+          "text": "Using Einstein notation where all indices are superscripts, given the weight matrix Wf16 ∈ Rh×o, mixed-precision decomposition for matrix multiplication is defined as follows:"
+        }
+      ]
+    },
+    {
+      "title": "Low-Precision Multiplication",
+      "text": "While the rare outliers are handled in 16-bit, the remaining 99.9% of regular values and weights are multiplied using 8-bit vector-wise precision.",
+      "quotes": [
+        {
+          "id": "S7",
+          "section": "Abstract",
+          "text": "However, for the emergent outliers, we also include a new mixed-precision decomposition scheme, which isolates the outlier feature dimensions into a 16-bit matrix multiplication while still more than 99.9% of values are multiplied in 8-bit."
+        },
+        {
+          "id": "S38",
+          "section": "§1 Introduction",
+          "text": "We perform 16-bit matrix multiplication for the outlier feature dimensions and 8-bit matrix multiplication for the other 99.9% of the dimensions."
+        },
+        {
+          "id": "S49",
+          "section": "§1 Introduction",
+          "text": "All other values are multiplied in 8-bit."
+        },
+        {
+          "id": "S50",
+          "section": "§1 Introduction",
+          "text": "We perform 8-bit vector-wise multiplication by scaling by row and column-wise absolute maximum of Cx and Cw and then quantizing the outputs to Int8."
+        }
+      ]
+    }
+  ],
+  "algorithms": [],
+  "figures": [
+    {
+      "label": "Figure 1",
+      "text": "Shows that regular 8-bit quantization methods fail once systematic outliers occur at the 6.7B parameter scale, whereas LLM.int8() maintains full 16-bit zeroshot accuracy across datasets like WinoGrande, HellaSwag, PIQA, and LAMBADA.",
+      "quotes": [
+        {
+          "id": "S24",
+          "section": "§1 Introduction",
+          "text": "WinoGrande, HellaSwag, PIQA, and LAMBADA datasets."
+        },
+        {
+          "id": "S25",
+          "section": "§1 Introduction",
+          "text": "Shown is the 16-bit baseline, the most precise previous 8-bit quantization method as a baseline, and our new 8-bit quantization method, LLM.int8()."
+        },
+        {
+          "id": "S26",
+          "section": "§1 Introduction",
+          "text": "We can see once systematic outliers occur at a scale of 6.7B parameters, regular quantization methods fail, while LLM.int8() maintains 16-bit accuracy."
+        },
+        {
+          "id": "FIG-Figure1",
+          "section": "Figure 1",
+          "text": "Figure 1: OPT model mean zeroshot accuracy for WinoGrande, HellaSwag, PIQA, and LAMBADA datasets. Shown is the 16-bit baseline, the most precise previous 8-bit quantization method as a baseline, and our new 8-bit quantization method, LLM.int8(). We can see once systematic outliers occur at a scale of 6.7B parameters, regular quantization methods fail, while LLM.int8() maintains 16-bit accuracy."
+        }
+      ]
+    },
+    {
+      "label": "Figure 2",
+      "text": "Illustrates the schematic of LLM.int8(), showing how inputs and weights are decomposed into large magnitude outlier sub-matrices computed in 16-bit, while all other values are scaled, quantized, and multiplied in 8-bit before being accumulated together.",
+      "quotes": [
+        {
+          "id": "FIG-Figure2",
+          "section": "Figure 2",
+          "text": "Figure 2: Schematic of LLM.int8(). Given 16-bit floating-point inputs Xf16 and weights Wf16, the features and weights are decomposed into sub-matrices of large magnitude features and other values. The outlier feature matrices are multiplied in 16-bit. All other values are multiplied in 8-bit. We perform 8-bit vector-wise multiplication by scaling by row and column-wise absolute maximum of Cx and Cw and then quantizing the outputs to Int8. The Int32 matrix multiplication outputs Outi32 are dequantization by the outer product of the normalization constants Cx ⊗Cw. Finally, both outlier and regul"
+        }
+      ]
+    },
+    {
+      "label": "Figure 3",
+      "text": "Demonstrates the percentage of layers and sequence dimensions affected by large magnitude outlier features, showing a sudden phase shift between 6B and 6.7B parameters when measured by model size, or a smooth exponential shift when measured by perplexity.",
+      "quotes": [
+        {
+          "id": "FIG-Figure3",
+          "section": "Figure 3",
+          "text": "Figure 3: Percentage of layers and all sequence dimensions affected by large magnitude outlier features across the transformer by (a) model size or (b) C4 perplexity. Lines are B-spline interpolations of 4 and 9 linear segments for (a) and (b). Once the phase shift occurs, outliers are present in all layers and in about 75% of all sequence dimensions. While (a) suggest a sudden phase shift in parameter size, (b) suggests a gradual exponential phase shift as perplexity decreases. The stark shift in (a) co-occurs with the sudden degradation of performance in quantization methods."
+        },
+        {
+          "id": "FIG-Figure3-M1",
+          "section": "Measuring the Effect of Outlier Features",
+          "text": "(1) When measured by the number of parameters, the emergence of large magnitude features across all layers of a transformer occurs suddenly between 6B and 6.7B parameters as shown in Figure 3a as the percentage of layers affected increases from 65% to 100%."
+        },
+        {
+          "id": "FIG-Figure3-M2",
+          "section": "Measuring the Effect of Outlier Features",
+          "text": "(2) Alternatively, when measured by perplexity, the emergence of large magnitude features across all layers of the transformer can be seen as emerging smoothly according to an exponential function of decreasing perplexity, as seen in Figure 3b."
+        }
+      ]
+    },
+    {
+      "label": "Figure 4",
+      "text": "Shows that the median magnitude of the largest outlier feature rapidly increases after the phase shift occurs, which explains why standard quantization bins fail, and illustrates that the outlier count increases monotonically with decreasing perplexity.",
+      "quotes": [
+        {
+          "id": "FIG-Figure4",
+          "section": "Figure 4",
+          "text": "Figure 4: The median magnitude of the largest outlier feature in (a) indicates a sudden shift in outlier size. This appears to be the prime reason why quantization methods fail after emergence. While the number of outlier feature dimensions is only roughly proportional to model size, (b) shows that the number of outliers is strictly monotonic with respect to perplexity across all models analyzed. Lines are B-spline interpolations of 9 linear segments."
+        },
+        {
+          "id": "FIG-Figure4-M1",
+          "section": "Measuring the Effect of Outlier Features",
+          "text": "(3) Median outlier feature magnitude rapidly increases once outlier features occur in all layers of the transformer, as shown in Figure 4a."
+        },
+        {
+          "id": "FIG-Figure4-M2",
+          "section": "Measuring the Effect of Outlier Features",
+          "text": "(4) The number of outliers features increases strictly monotonically with respect to decreasing C4 perplexity as shown in Figure 4b, while a relationship with model size is non-monotonic."
+        }
+      ]
+    }
+  ]
+}

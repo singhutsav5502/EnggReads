@@ -1,0 +1,361 @@
+{
+  "explainVersion": 1,
+  "digestVersion": 2,
+  "model": "gemini-3.5-flash-lite",
+  "checks": {
+    "kept": 19,
+    "dropped": 0,
+    "reasons": {}
+  },
+  "summary": [
+    {
+      "text": "Bigtable is a distributed storage system designed to scale across thousands of machines and handle petabytes of structured data.",
+      "quotes": [
+        {
+          "id": "S1",
+          "section": "Abstract",
+          "text": "Bigtable is a distributed storage system for managing structured data that is designed to scale to a very large size: petabytes of data across thousands of commodity servers."
+        }
+      ]
+    },
+    {
+      "text": "It provides a sparse, distributed, persistent multidimensional sorted map indexed by row keys, column keys, and timestamps, where each value is an uninterpreted array of bytes.",
+      "quotes": [
+        {
+          "id": "S26",
+          "section": "§2 Data Model",
+          "text": "A Bigtable is a sparse, distributed, persistent multidimensional sorted map."
+        },
+        {
+          "id": "S27",
+          "section": "§2 Data Model",
+          "text": "The map is indexed by a row key, column key, and a timestamp; each value in the map is an uninterpreted array of bytes."
+        }
+      ]
+    }
+  ],
+  "whyItMatters": [
+    {
+      "text": "It successfully provides a flexible, high-performance solution that handles varied workloads ranging from throughput-oriented batch jobs to latency-sensitive data serving.",
+      "quotes": [
+        {
+          "id": "S4",
+          "section": "Abstract",
+          "text": "Despite these varied demands, Bigtable has successfully provided a flexible, high-performance solution for all of these Google products."
+        },
+        {
+          "id": "S10",
+          "section": "§1 Introduction",
+          "text": "These products use Bigtable for a variety of demanding workloads, which range from throughput-oriented batch-processing jobs to latency-sensitive serving of data to end users."
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "title": "Tablet Location Lookup",
+      "text": "Clients locate tablets using a three-level hierarchy similar to a B+-tree, starting from a Chubby file pointing to the root tablet, which leads to the METADATA table, which finally points to user tablets.",
+      "quotes": [
+        {
+          "id": "S126",
+          "section": "§5.1 Tablet Location",
+          "text": "We use a three-level hierarchy analogous to that of a B+- tree to store tablet location information (Figure 4)."
+        },
+        {
+          "id": "S127",
+          "section": "§5.1 Tablet Location",
+          "text": "The first level is a file stored in Chubby that contains the location of the root tablet."
+        },
+        {
+          "id": "S128",
+          "section": "§5.1 Tablet Location",
+          "text": "The root tablet contains the location of all tablets in a special METADATA table."
+        },
+        {
+          "id": "S129",
+          "section": "§5.1 Tablet Location",
+          "text": "Each METADATA tablet contains the location of a set of user tablets."
+        }
+      ]
+    },
+    {
+      "title": "Tablet Assignment",
+      "text": "The master tracks live tablet servers and unassigned tablets using Chubby locks and assigns tablets by sending load requests to tablet servers.",
+      "quotes": [
+        {
+          "id": "S141",
+          "section": "§5.2 Tablet Assignment",
+          "text": "Each tablet is assigned to one tablet server at a time."
+        },
+        {
+          "id": "S142",
+          "section": "§5.2 Tablet Assignment",
+          "text": "The master keeps track of the set of live tablet servers, and the current assignment of tablets to tablet servers, including which tablets are unassigned."
+        },
+        {
+          "id": "S143",
+          "section": "§5.2 Tablet Assignment",
+          "text": "When a tablet is unassigned, and a tablet server with sufficient room for the tablet is available, the master assigns the tablet by sending a tablet load request to the tablet server."
+        },
+        {
+          "id": "S144",
+          "section": "§5.2 Tablet Assignment",
+          "text": "Bigtable uses Chubby to keep track of tablet servers."
+        }
+      ]
+    },
+    {
+      "title": "Write Processing",
+      "text": "Valid write operations are written to a commit log for redo records and then inserted into an in-memory sorted buffer called a memtable.",
+      "quotes": [
+        {
+          "id": "S178",
+          "section": "§5.3 Tablet Serving",
+          "text": "Updates are committed to a commit log that stores redo records."
+        },
+        {
+          "id": "S179",
+          "section": "§5.3 Tablet Serving",
+          "text": "Of these updates, the recently committed ones are stored in memory in a sorted buffer called a memtable; the older updates are stored in a sequence of SSTables."
+        },
+        {
+          "id": "S184",
+          "section": "§5.3 Tablet Serving",
+          "text": "When a write operation arrives at a tablet server, the server checks that it is well-formed, and that the sender is authorized to perform the mutation."
+        },
+        {
+          "id": "S186",
+          "section": "§5.3 Tablet Serving",
+          "text": "A valid mutation is written to the commit log."
+        },
+        {
+          "id": "S188",
+          "section": "§5.3 Tablet Serving",
+          "text": "After the write has been committed, its contents are inserted into the memtable."
+        }
+      ]
+    },
+    {
+      "title": "Read Processing",
+      "text": "Read operations are executed on a merged view of the sequence of SSTables and the memtable.",
+      "quotes": [
+        {
+          "id": "S190",
+          "section": "§5.3 Tablet Serving",
+          "text": "A valid read operation is executed on a merged view of the sequence of SSTables and the memtable."
+        },
+        {
+          "id": "S191",
+          "section": "§5.3 Tablet Serving",
+          "text": "Since the SSTables and the memtable are lexicographically sorted data structures, the merged view can be formed efficiently."
+        }
+      ]
+    },
+    {
+      "title": "Minor Compactions",
+      "text": "When the memtable reaches a threshold size, it is frozen, converted into an SSTable, and written to GFS to reduce memory usage and recovery log size.",
+      "quotes": [
+        {
+          "id": "S193",
+          "section": "§5.4 Compactions",
+          "text": "As write operations execute, the size of the memtable increases."
+        },
+        {
+          "id": "S194",
+          "section": "§5.4 Compactions",
+          "text": "When the memtable size reaches a threshold, the memtable is frozen, a new memtable is created, and the frozen memtable is converted to an SSTable and written to GFS."
+        },
+        {
+          "id": "S195",
+          "section": "§5.4 Compactions",
+          "text": "This minor compaction process has two goals: it shrinks the memory usage of the tablet server, and it reduces the amount of data that has to be read from the commit log during recovery if this server dies."
+        }
+      ]
+    }
+  ],
+  "algorithms": [
+    {
+      "name": "Listing 2",
+      "text": "The scanner abstraction is used to iterate over all anchors in a particular row, allowing clients to fetch specific column families and retrieve values alongside their row names, column names, and micro-timestamps.",
+      "quotes": [
+        {
+          "id": "ALG1",
+          "section": "Listing 2",
+          "text": "Listing 2: Code in §3 API\nScanner scanner(T);\nScanStream *stream;\nstream = scanner.FetchColumnFamily(\"anchor\");\nstream->SetReturnAllVersions();\nscanner.Lookup(\"com.cnn.www\");\nfor(; !stream->Done(); stream->Next()) {\n  printf(\"%s %s %lld %s\\n\",\n        scanner.RowName(),\n        stream->ColumnName(),\n        stream->MicroTimestamp(),\n        stream->Value());\n}"
+        },
+        {
+          "id": "S73",
+          "section": "§3 API",
+          "text": "Figure 3 shows C++ code that uses a Scanner abstraction to iterate over all anchors in a particular row."
+        }
+      ]
+    },
+    {
+      "name": "Listing 1",
+      "text": "The RowMutation abstraction is used to perform a series of updates, such as adding a new anchor and deleting an old anchor atomically.",
+      "quotes": [
+        {
+          "id": "ALG2",
+          "section": "Listing 1",
+          "text": "Listing 1: Code in §2 Data Model\n// Open the table\nTable *T = OpenOrDie(\"/bigtable/web/webtable\");\n// Write a new anchor and delete an old anchor\nRowMutation r1(T, \"com.cnn.www\");\nr1.Set(\"anchor:www.c-span.org\", \"CNN\");\nr1.Delete(\"anchor:www.abc.com\");\nOperation op;\nApply(&op, &r1);"
+        },
+        {
+          "id": "S70",
+          "section": "§3 API",
+          "text": "Figure 2 shows C++ code that uses a RowMutation abstraction to perform a series of updates."
+        },
+        {
+          "id": "S72",
+          "section": "§3 API",
+          "text": "The call to Apply performs an atomic mutation to the Webtable: it adds one anchor to www.cnn.com and deletes a different anchor."
+        }
+      ]
+    }
+  ],
+  "figures": [
+    {
+      "label": "Figure 1",
+      "text": "An example table slice (Webtable) showing reversed URLs as row keys, contents columns with multiple versions at specific timestamps, and anchor column families referencing pages.",
+      "quotes": [
+        {
+          "id": "FIG-Figure1",
+          "section": "Figure 1",
+          "text": "Figure 1: A slice of an example table that stores Web pages. The row name is a reversed URL. The contents column family contains the page contents, and the anchor column family contains the text of any anchors that reference the page. CNN's home page is referenced by both the Sports Illustrated and the MY-look home pages, so the row contains columns named anchor:cnnsi.com and anchor:my.look.ca. Each anchor cell has one version; the contents column has three versions, at timestamps t3, t5, and t6.\nLabels drawn in it: \"CNN.com\", \"CNN\", \"<html>...\", t9, t6, t3, t5, 8t"
+        },
+        {
+          "id": "S34",
+          "section": "§2 Data Model",
+          "text": "In Webtable, we would use URLs as row keys, various aspects of web pages as column names, and store the contents of the web pages in the contents: column under the timestamps when they were fetched, as illustrated in Figure 1."
+        }
+      ]
+    },
+    {
+      "label": "Figure 2",
+      "text": "C++ code demonstrating how to use the RowMutation abstraction to perform updates on a table.",
+      "quotes": [
+        {
+          "id": "FIG-Figure2",
+          "section": "Figure 2",
+          "text": "Figure 2: Writing to Bigtable.\nLabels drawn in it: //, Open, the, table, Table, *T, OpenOrDie(\"/bigtable/web/webtable\", Write, new, anchor, and, delete, an, old, RowMutation, r1(T, \"com.cnn.www\", r1.Set(\"anchor:www.c-span.org\", \"CNN\", r1.Delete(\"anchor:www.abc.com\", Operation, op, Apply(&op, &r1"
+        },
+        {
+          "id": "FIG-Figure2-M1",
+          "section": "API",
+          "text": "Figure 2 shows C++ code that uses a RowMutation abstraction to perform a series of updates."
+        }
+      ]
+    },
+    {
+      "label": "Figure 3",
+      "text": "C++ code showing how to use a Scanner abstraction to iterate over all anchors in a particular row.",
+      "quotes": [
+        {
+          "id": "FIG-Figure3",
+          "section": "Figure 3",
+          "text": "Figure 3: Reading from Bigtable.\nLabels drawn in it: Scanner, scanner(T, ScanStream, *stream, stream, scanner.FetchColumnFamily(\"anchor\", stream->SetReturnAllVersions, scanner.Lookup(\"com.cnn.www\", for, !stream->Done, stream->Next, printf(\"%s, %s, %lld, %s\\n\", scanner.RowName, stream->ColumnName, stream->MicroTimestamp, stream->Value"
+        },
+        {
+          "id": "FIG-Figure3-M1",
+          "section": "API",
+          "text": "Figure 3 shows C++ code that uses a Scanner abstraction to iterate over all anchors in a particular row."
+        }
+      ]
+    },
+    {
+      "label": "Figure 4",
+      "text": "The three-level hierarchy used to store tablet location information.",
+      "quotes": [
+        {
+          "id": "FIG-Figure4",
+          "section": "Figure 4",
+          "text": "Figure 4: Tablet location hierarchy.\nLabels drawn in it: tablets, METADATA, Other, Chubby, file, UserTable1, UserTableN, Root, tablet, 1st"
+        },
+        {
+          "id": "FIG-Figure4-M1",
+          "section": "Tablet Location",
+          "text": "We use a three-level hierarchy analogous to that of a B+- tree to store tablet location information (Figure 4)."
+        }
+      ]
+    },
+    {
+      "label": "Figure 5",
+      "text": "The persistent state architecture of a tablet stored in GFS, involving write operations, commit logs, memtables, and SSTable files.",
+      "quotes": [
+        {
+          "id": "FIG-Figure5",
+          "section": "Figure 5",
+          "text": "Figure 5: Tablet Representation\nLabels drawn in it: tablet, log, GFS, Memory, Write, Op, SSTable, Files, memtable, Read"
+        },
+        {
+          "id": "FIG-Figure5-M1",
+          "section": "Tablet Serving",
+          "text": "The persistent state of a tablet is stored in GFS, as illustrated in Figure 5."
+        }
+      ]
+    },
+    {
+      "label": "Figure 6",
+      "text": "Two performance views showing the rate of 1000-byte values read and written per second across tablet servers and aggregate throughput.",
+      "quotes": [
+        {
+          "id": "FIG-Figure6",
+          "section": "Figure 6",
+          "text": "Figure 6: Number of 1000-byte values read/written per second. The table shows the rate per tablet server; the graph shows the aggregate rate."
+        },
+        {
+          "id": "FIG-Figure6-M1",
+          "section": "Performance Evaluation",
+          "text": "Figure 6 shows two views on the performance of our benchmarks when reading and writing 1000-byte values to Bigtable."
+        }
+      ]
+    },
+    {
+      "label": "Table 1",
+      "text": "The rough distribution of tablet servers across Bigtable clusters.",
+      "quotes": [
+        {
+          "id": "FIG-Table1",
+          "section": "Table 1",
+          "text": "Table 1: Distribution of number of tablet servers in Bigtable clusters."
+        },
+        {
+          "id": "FIG-Table1-M1",
+          "section": "Real Applications",
+          "text": "Table 1 shows a rough distribution of tablet servers per cluster."
+        }
+      ]
+    },
+    {
+      "label": "Table 2",
+      "text": "Characteristics of a few production tables including table size, compression ratio, number of cells, and schema complexity.",
+      "quotes": [
+        {
+          "id": "FIG-Table2",
+          "section": "Table 2",
+          "text": "Table 2: Characteristics of a few tables in production use. Table size (measured before compression) and # Cells indicate approximate sizes. Compression ratio is not given for tables that have compression disabled."
+        },
+        {
+          "id": "FIG-Table2-M1",
+          "section": "Real Applications",
+          "text": "Table 2 provides some data about a few of the tables currently in use."
+        }
+      ]
+    },
+    {
+      "label": "Diagram 1",
+      "text": "An uncaptioned diagram presenting performance metrics and test variables related to tablet servers.",
+      "quotes": [
+        {
+          "id": "FIG-Diagram1",
+          "section": "Diagram 1",
+          "text": "Diagram 1: Uncaptioned diagram in §7 Performance Evaluation\nLabels drawn in it: of, Tablet, Servers, Experiment, random, reads, mem, writes, sequential, scans"
+        },
+        {
+          "id": "S295",
+          "section": "§7 Performance Evaluation",
+          "text": "These ranges were assigned to the N clients by a central scheduler that as- # of Tablet Servers Experiment 1 50 250 500 random reads 1212 593 479 241 random reads (mem) 10811 8511 8000 6250 random writes 8850 3745 3425 2000 sequential reads 4425 2463 2625 2469 sequential writes 8547 3623 2451 1905 scans 15385 10526 9524 7843 100 200 300 400 500"
+        }
+      ]
+    }
+  ]
+}

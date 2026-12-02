@@ -1,0 +1,346 @@
+{
+  "explainVersion": 1,
+  "digestVersion": 2,
+  "model": "gemini-3.5-flash-lite",
+  "checks": {
+    "kept": 15,
+    "dropped": 0,
+    "reasons": {}
+  },
+  "summary": [
+    {
+      "text": "Training deep neural networks is slowed down because the distribution of each layer's inputs changes as previous layers update, a phenomenon called internal covariate shift.",
+      "quotes": [
+        {
+          "id": "S1",
+          "section": "Abstract",
+          "text": "Training Deep Neural Networks is complicated by the fact that the distribution of each layer's inputs changes during training, as the parameters of the previous layers change."
+        },
+        {
+          "id": "S2",
+          "section": "Abstract",
+          "text": "This slows down the training by requiring lower learning rates and careful parameter initialization, and makes it notoriously hard to train models with saturating nonlinearities."
+        },
+        {
+          "id": "S3",
+          "section": "Abstract",
+          "text": "We refer to this phenomenon as internal covariate shift, and address the problem by normalizing layer inputs."
+        }
+      ]
+    },
+    {
+      "text": "The paper introduces Batch Normalization, a method that normalizes layer inputs by embedding the normalization directly into the model architecture for each training mini-batch.",
+      "quotes": [
+        {
+          "id": "S3",
+          "section": "Abstract",
+          "text": "We refer to this phenomenon as internal covariate shift, and address the problem by normalizing layer inputs."
+        },
+        {
+          "id": "S4",
+          "section": "Abstract",
+          "text": "Our method draws its strength from making normalization a part of the model architecture and performing the normalization for each training mini-batch."
+        },
+        {
+          "id": "S45",
+          "section": "§1 Introduction",
+          "text": "We propose a new mechanism, which we call Batch Normalization, that takes a step towards reducing internal covariate shift, and in doing so dramatically accelerates the training of deep neural nets."
+        }
+      ]
+    }
+  ],
+  "whyItMatters": [
+    {
+      "text": "Batch Normalization dramatically accelerates deep network training, allows much higher learning rates, and reduces reliance on careful parameter initialization or Dropout.",
+      "quotes": [
+        {
+          "id": "S5",
+          "section": "Abstract",
+          "text": "Batch Normalization allows us to use much higher learning rates and be less careful about initialization."
+        },
+        {
+          "id": "S6",
+          "section": "Abstract",
+          "text": "It also acts as a regularizer, in some cases eliminating the need for Dropout."
+        },
+        {
+          "id": "S45",
+          "section": "§1 Introduction",
+          "text": "We propose a new mechanism, which we call Batch Normalization, that takes a step towards reducing internal covariate shift, and in doing so dramatically accelerates the training of deep neural nets."
+        },
+        {
+          "id": "S49",
+          "section": "§1 Introduction",
+          "text": "Furthermore, batch normalization regularizes the model and reduces the need for Dropout (Srivastava et al., 2014)."
+        }
+      ]
+    },
+    {
+      "text": "It enables models to match baseline accuracy with far fewer training steps and achieve higher final accuracy.",
+      "quotes": [
+        {
+          "id": "S7",
+          "section": "Abstract",
+          "text": "Applied to a state-of-the-art image classification model, Batch Normalization achieves the same accuracy with 14 times fewer training steps, and beats the original model by a significant margin."
+        },
+        {
+          "id": "S51",
+          "section": "§1 Introduction",
+          "text": "In Sec. 4.2, we apply Batch Normalization to the bestperforming ImageNet classification network, and show that we can match its performance using only 7% of the training steps, and can further exceed its accuracy by a substantial margin."
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "title": "Compute mini-batch mean",
+      "text": "For a given mini-batch, compute the mean of the activation values across the batch.",
+      "quotes": [
+        {
+          "id": "S109",
+          "section": "§3 Normalization via Mini-Batch",
+          "text": "μB ← 1 m"
+        },
+        {
+          "id": "S110",
+          "section": "§3 Normalization via Mini-Batch",
+          "text": "xi // mini-batch mean"
+        }
+      ]
+    },
+    {
+      "title": "Compute mini-batch variance",
+      "text": "Compute the variance of the activation values across the mini-batch.",
+      "quotes": [
+        {
+          "id": "S111",
+          "section": "§3 Normalization via Mini-Batch",
+          "text": "σ2 B ← 1 m"
+        },
+        {
+          "id": "S112",
+          "section": "§3 Normalization via Mini-Batch",
+          "text": "(xi - μB)2 // mini-batch variance"
+        }
+      ]
+    },
+    {
+      "title": "Normalize activations",
+      "text": "Normalize each activation value by subtracting the mini-batch mean and dividing by the square root of the mini-batch variance plus a small epsilon for numerical stability.",
+      "quotes": [
+        {
+          "id": "S113",
+          "section": "§3 Normalization via Mini-Batch",
+          "text": "�xi ← xi - μB � σ2 B + ǫ"
+        }
+      ]
+    },
+    {
+      "title": "Scale and shift",
+      "text": "Apply learned scale and shift parameters to the normalized activation to restore the representation power of the network.",
+      "quotes": [
+        {
+          "id": "S91",
+          "section": "§3 Normalization via Mini-Batch",
+          "text": "we introduce, for each activation x(k), a pair of parameters γ(k), β(k), which scale and shift the normalized value:"
+        },
+        {
+          "id": "S92",
+          "section": "§3 Normalization via Mini-Batch",
+          "text": "These parameters are learned along with the original model parameters, and restore the representation power of the network."
+        },
+        {
+          "id": "S114",
+          "section": "§3 Normalization via Mini-Batch",
+          "text": "yi ← γ�xi + β ≡ BNγ,β(xi) // scale and shift"
+        }
+      ]
+    },
+    {
+      "title": "Inference normalization",
+      "text": "During inference, use population statistics rather than mini-batch statistics to ensure deterministic outputs for a given input.",
+      "quotes": [
+        {
+          "id": "S137",
+          "section": "§3 Normalization via Mini-Batch",
+          "text": "The normalization of activations that depends on the mini-batch allows efficient training, but is neither necessary nor desirable during inference; we want the output to depend only on the input, deterministically."
+        },
+        {
+          "id": "S138",
+          "section": "§3 Normalization via Mini-Batch",
+          "text": "For this, once the network has been trained, we use the normalization"
+        },
+        {
+          "id": "S140",
+          "section": "§3 Normalization via Mini-Batch",
+          "text": "using the population, rather than mini-batch, statistics."
+        }
+      ]
+    }
+  ],
+  "algorithms": [
+    {
+      "name": "Algorithm 1",
+      "text": "Computes the Batch Normalizing Transform for a mini-batch by finding the mean and variance, normalizing the inputs, and applying learned scale and shift parameters.",
+      "quotes": [
+        {
+          "id": "ALG1",
+          "section": "Algorithm 1",
+          "text": "Algorithm 1: Batch Normalizing Transform, applied to\n  activation x over a mini-batch.\n    The BN transform can be added to a network to manip-\n  ulate any activation. In the notation y = BNγ,β(x), we\n3"
+        },
+        {
+          "id": "S108",
+          "section": "§3 Normalization via Mini-Batch",
+          "text": "Input: Values of x over a mini-batch: B = {x1...m}; Parameters to be learned: γ, β Output: {yi = BNγ,β(xi)}"
+        },
+        {
+          "id": "S109",
+          "section": "§3 Normalization via Mini-Batch",
+          "text": "μB ← 1 m"
+        },
+        {
+          "id": "S110",
+          "section": "§3 Normalization via Mini-Batch",
+          "text": "xi // mini-batch mean"
+        },
+        {
+          "id": "S111",
+          "section": "§3 Normalization via Mini-Batch",
+          "text": "σ2 B ← 1 m"
+        },
+        {
+          "id": "S112",
+          "section": "§3 Normalization via Mini-Batch",
+          "text": "(xi - μB)2 // mini-batch variance"
+        },
+        {
+          "id": "S113",
+          "section": "§3 Normalization via Mini-Batch",
+          "text": "�xi ← xi - μB � σ2 B + ǫ"
+        },
+        {
+          "id": "S114",
+          "section": "§3 Normalization via Mini-Batch",
+          "text": "yi ← γ�xi + β ≡ BNγ,β(xi) // scale and shift"
+        }
+      ]
+    },
+    {
+      "name": "Algorithm 2",
+      "text": "Outlines the full procedure for training a batch-normalized network and freezing parameters to use population statistics during inference.",
+      "quotes": [
+        {
+          "id": "ALG2",
+          "section": "Algorithm 2",
+          "text": "Algorithm 2: Training a Batch-Normalized Network\n  3.2 Batch-Normalized Convolutional Net-\n        works\n  Batch Normalization can be applied to any set of acti-\n  vations in the network. Here, we focus on transforms\n4"
+        },
+        {
+          "id": "S147",
+          "section": "§3 Normalization via Mini-Batch",
+          "text": "Algorithm 2 summarizes the procedure for training batch-normalized networks."
+        },
+        {
+          "id": "S148",
+          "section": "§3 Normalization via Mini-Batch",
+          "text": "Input: Network N with trainable parameters Θ; subset of activations {x(k)}K Output: Batch-normalized network for inference, Ninf // Training BN network 2: for k = 1..."
+        },
+        {
+          "id": "S149",
+          "section": "§3 Normalization via Mini-Batch",
+          "text": "K do Add transformation y(k) = BNγ(k),β(k) (x(k)) to BN (Alg. 1) 4: Modify each layer in Ntr BN with input x(k) to take y(k) instead 5: end for 6: Train Ntr BN to optimize the parameters Θ ∪"
+        },
+        {
+          "id": "S150",
+          "section": "§3 Normalization via Mini-Batch",
+          "text": "BN // Inference BN network with frozen // parameters"
+        },
+        {
+          "id": "S151",
+          "section": "§3 Normalization via Mini-Batch",
+          "text": "8: for k = 1..."
+        },
+        {
+          "id": "S152",
+          "section": "§3 Normalization via Mini-Batch",
+          "text": "K do // For clarity, x ≡ x(k), γ ≡ γ(k), μB ≡ μ(k) B, etc. Process multiple training mini-batches B, each of size m, and average over them: E[x] ← EB[μB] Var[x] ←"
+        },
+        {
+          "id": "S153",
+          "section": "§3 Normalization via Mini-Batch",
+          "text": "BN, replace the transform y = BNγ,β(x) with y = √"
+        }
+      ]
+    }
+  ],
+  "figures": [
+    {
+      "label": "Figure 1",
+      "text": "Shows that Batch Normalization increases test accuracy and stabilizes activation distributions over training steps compared to a network without it.",
+      "quotes": [
+        {
+          "id": "FIG-Figure1",
+          "section": "Figure 1",
+          "text": "Figure 1: (a) The test accuracy of the MNIST network trained with and without Batch Normalization, vs. the number of training steps. Batch Normalization helps the network train faster and achieve higher accuracy. (b, c) The evolution of input distributions to a typical sigmoid, over the course of training, shown as {15, 50, 85}th"
+        },
+        {
+          "id": "FIG-Figure1-M1",
+          "section": "Activations over time",
+          "text": "Figure 1(a) shows the fraction of correct predictions by the two networks on held-out test data, as training progresses."
+        },
+        {
+          "id": "FIG-Figure1-M2",
+          "section": "Activations over time",
+          "text": "In Fig. 1(b,c) we show, for one typical activation from the last hidden layer of each network, how its distribution evolves."
+        }
+      ]
+    },
+    {
+      "label": "Figure 2",
+      "text": "Compares the single-crop validation accuracy of Inception and its batch-normalized variants across training steps.",
+      "quotes": [
+        {
+          "id": "FIG-Figure2",
+          "section": "Figure 2",
+          "text": "Figure 2: Single crop validation accuracy of Inception and its batch-normalized variants, vs. the number of training steps."
+        },
+        {
+          "id": "FIG-Figure2-M1",
+          "section": "Single-Network Classification",
+          "text": "In Figure 2, we show the validation accuracy of the networks, as a function of the number of training steps."
+        }
+      ]
+    },
+    {
+      "label": "Figure 3",
+      "text": "Displays the number of training steps required to reach target accuracy and the maximum validation accuracy achieved by each network variant.",
+      "quotes": [
+        {
+          "id": "FIG-Figure3",
+          "section": "Figure 3",
+          "text": "Figure 3: For Inception and the batch-normalized variants, the number of training steps required to reach the maximum accuracy of Inception (72.2%), and the maximum accuracy achieved by the network."
+        },
+        {
+          "id": "FIG-Figure3-M1",
+          "section": "Single-Network Classification",
+          "text": "The Figure 3 shows, for each network, the number of training steps required to reach the same 72.2% accuracy, as well as the maximum validation accuracy reached by the network and the number of steps to reach it."
+        }
+      ]
+    },
+    {
+      "label": "Figure 4",
+      "text": "Demonstrates that Batch-Normalized Inception sets a new state-of-the-art on ImageNet classification benchmarks.",
+      "quotes": [
+        {
+          "id": "FIG-Figure4",
+          "section": "Figure 4",
+          "text": "Figure 4: Batch-Normalized Inception comparison with previous state of the art on the provided validation set comprising 50000 images. *BN-Inception ensemble has reached 4.82% top-5 error on the 100000 images of the test set of the ImageNet as reported by the test server."
+        },
+        {
+          "id": "FIG-Figure4-M1",
+          "section": "Ensemble Classification",
+          "text": "We demonstrate in Fig. 4 that batch normalization allows us to set new state-of-the-art by a healthy margin on the ImageNet classification challenge benchmarks."
+        }
+      ]
+    }
+  ]
+}

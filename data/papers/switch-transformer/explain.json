@@ -1,0 +1,354 @@
+{
+  "explainVersion": 1,
+  "digestVersion": 2,
+  "model": "gemini-3.5-flash-lite",
+  "checks": {
+    "kept": 21,
+    "dropped": 3,
+    "reasons": {
+      "unknown algorithm": 3
+    }
+  },
+  "summary": [
+    {
+      "text": "The Switch Transformer is a sparsely-activated mixture-of-experts model that scales up parameter counts while keeping floating-point operations per token constant.",
+      "quotes": [
+        {
+          "id": "S2",
+          "section": "Abstract",
+          "text": "Mixture of Experts (MoE) models defy this and instead select different parameters for each incoming example."
+        },
+        {
+          "id": "S3",
+          "section": "Abstract",
+          "text": "The result is a sparsely-activated model—with an outrageous number of parameters—but a constant computational cost."
+        },
+        {
+          "id": "S33",
+          "section": "§1 Introduction",
+          "text": "Inspired by the success of model scale, but seeking greater computational efficiency, we instead propose a sparsely-activated expert model: the Switch Transformer."
+        },
+        {
+          "id": "S58",
+          "section": "§2 Switch Transformer",
+          "text": "Heeding these results, we investigate a fourth axis: increase the parameter count while keeping the floating point operations (FLOPs) per example constant."
+        }
+      ]
+    },
+    {
+      "text": "By simplifying the traditional routing mechanism to select only a single expert per token, the architecture reduces communication costs and computational complexity.",
+      "quotes": [
+        {
+          "id": "S6",
+          "section": "Abstract",
+          "text": "We simplify the MoE routing algorithm and design intuitive improved models with reduced communication and computational costs."
+        },
+        {
+          "id": "S82",
+          "section": "§2.1 Simplifying Sparse Routing",
+          "text": "Contrary to these ideas, we instead use a simplified strategy where we route to only a single expert."
+        },
+        {
+          "id": "S84",
+          "section": "§2.1 Simplifying Sparse Routing",
+          "text": "This k = 1 routing strategy is later referred to as a Switch layer."
+        },
+        {
+          "id": "S88",
+          "section": "§2.1 Simplifying Sparse Routing",
+          "text": "(3) The routing implementation is simplified and communication costs are reduced."
+        }
+      ]
+    }
+  ],
+  "whyItMatters": [
+    {
+      "text": "It achieves substantial pre-training speedups—up to 7x over baseline dense models with the same computational resources—while improving downstream performance across a diverse set of tasks.",
+      "quotes": [
+        {
+          "id": "S8",
+          "section": "Abstract",
+          "text": "We design models based offT5-Base and T5-Large (Raffel et al., 2019) to obtain up to 7x increases in pre-training speed with the same computational resources."
+        },
+        {
+          "id": "S41",
+          "section": "§1 Introduction",
+          "text": "We measure superior scaling on a diverse set of natural language tasks and across three regimes in NLP: pre-training, finetuning and multi-task training."
+        },
+        {
+          "id": "S47",
+          "section": "§1 Introduction",
+          "text": "• Scaling properties and a benchmark against the strongly tuned T5 model (Raffel et al., 2019) where we measure 7x+ pre-training speedups while still using the same FLOPS per token."
+        },
+        {
+          "id": "S507",
+          "section": "§9 Conclusion",
+          "text": "These advances make it possible to train models with hundreds of billion to trillion parameters and which achieve substantial speedups relative to dense T5 baselines."
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "title": "Token Input and Routing",
+      "text": "Incoming token representations are fed into a router to compute probability distributions and select a single top expert.",
+      "quotes": [
+        {
+          "id": "S68",
+          "section": "§2 Switch Transformer",
+          "text": "We diagram two tokens (x1 = \"More\" and x2 = \"Parameters\" below) being routed (solid lines) across four FFN experts, where the router independently routes each token."
+        },
+        {
+          "id": "S71",
+          "section": "§2.1 Simplifying Sparse Routing",
+          "text": "Shazeer et al. (2017) proposed a natural language Mixtureof-Experts (MoE) layer which takes as an input a token representation x and then routes this to the best determined top-k experts, selected from a set {Ei(x)}N i=1 of N experts."
+        },
+        {
+          "id": "S84",
+          "section": "§2.1 Simplifying Sparse Routing",
+          "text": "This k = 1 routing strategy is later referred to as a Switch layer."
+        },
+        {
+          "id": "S179",
+          "section": "§2.4 Improved Training and Fine-Tuning Techniques",
+          "text": "The router function takes the tokens as input and produces the dispatch and combine tensors used for the selection and recombination of expert computation (refer to Code Block 15 in the Appendix for details)."
+        }
+      ]
+    },
+    {
+      "title": "Selective Precision Casting",
+      "text": "The router inputs are locally cast to float32 precision for mathematical stability during the routing computation before being recast to bfloat16.",
+      "quotes": [
+        {
+          "id": "S175",
+          "section": "§2.4 Improved Training and Fine-Tuning Techniques",
+          "text": "However, we show that by instead selectively casting to float32 precision within a localized part of the model, stability may be achieved, without incurring expensive communication cost of float32 tensors."
+        },
+        {
+          "id": "S178",
+          "section": "§2.4 Improved Training and Fine-Tuning Techniques",
+          "text": "To achieve this, we cast the router input to float32 precision."
+        },
+        {
+          "id": "S181",
+          "section": "§2.4 Improved Training and Fine-Tuning Techniques",
+          "text": "Because the resulting dispatch and combine tensors are recast to bfloat16 precision at the end of the function, no expensive float32 tensors"
+        }
+      ]
+    },
+    {
+      "title": "Auxiliary Load Balancing",
+      "text": "An auxiliary loss is added to the total model loss during training to encourage an even distribution of tokens across all available experts.",
+      "quotes": [
+        {
+          "id": "S120",
+          "section": "§2.2 Efficient Sparse Routing",
+          "text": "To encourage a balanced load across experts we add an auxiliary loss (Shazeer et al., 2017, 2018; Lepikhin et al., 2020)."
+        },
+        {
+          "id": "S122",
+          "section": "§2.2 Efficient Sparse Routing",
+          "text": "For each Switch layer, this auxiliary loss is added to the total model loss during training."
+        },
+        {
+          "id": "S131",
+          "section": "§2.2 Efficient Sparse Routing",
+          "text": "Since we seek uniform routing of the batch of tokens across the N experts, we desire both vectors to have values of 1/N."
+        }
+      ]
+    },
+    {
+      "title": "Expert Dispatch and Processing",
+      "text": "Tokens are dispatched to their assigned experts based on a fixed expert capacity, where each expert applies its unique feed-forward network parameters.",
+      "quotes": [
+        {
+          "id": "S96",
+          "section": "§2.1 Simplifying Sparse Routing",
+          "text": "Each token is routed to the expert with the highest router probability, but each expert has a fixed batch size of (total tokens / num experts) × capacity factor."
+        },
+        {
+          "id": "S108",
+          "section": "§2.2 Efficient Sparse Routing",
+          "text": "The expert capacity—the number of tokens each expert computes—is set by evenly dividing the number of tokens in the batch across the number of experts, and then further expanding by a capacity factor,"
+        },
+        {
+          "id": "S403",
+          "section": "§5.4 Expert and Data Parallelism",
+          "text": "This binary matrix is then used to do a gather via matrix multiplication with the input tensor of [n, B/n, dmodel]."
+        },
+        {
+          "id": "S408",
+          "section": "§5.4 Expert and Data Parallelism",
+          "text": "See Appendix F for a detailed analysis of the expert partitioning code."
+        }
+      ]
+    },
+    {
+      "title": "Recombination",
+      "text": "The outputs from the experts are scaled by the router gate values and combined back into the standard sequence representation.",
+      "quotes": [
+        {
+          "id": "S69",
+          "section": "§2 Switch Transformer",
+          "text": "The switch FFN layer returns the output of the selected FFN multiplied by the router gate value (dotted-line)."
+        },
+        {
+          "id": "S179",
+          "section": "§2.4 Improved Training and Fine-Tuning Techniques",
+          "text": "The router function takes the tokens as input and produces the dispatch and combine tensors used for the selection and recombination of expert computation (refer to Code Block 15 in the Appendix for details)."
+        },
+        {
+          "id": "S412",
+          "section": "§5.5 Expert, Model and Data Parallelism",
+          "text": "This presents a trade-off: as we increase dff we will run out of memory per core, which then necessitates increasing m."
+        }
+      ]
+    }
+  ],
+  "algorithms": [],
+  "figures": [
+    {
+      "label": "Figure 1",
+      "text": "Demonstrates the scaling properties and improved sample efficiency of Switch Transformers compared to dense models under equal compute budgets.",
+      "quotes": [
+        {
+          "id": "FIG-Figure1",
+          "section": "Figure 1",
+          "text": "Figure 1: Scaling and sample efficiency of Switch Transformers. Left Plot: Scaling properties for increasingly sparse (more experts) Switch Transformers. Right Plot: Negative log perplexity comparing Switch Transformers to T5 (Raffel et al., 2019) models using the same compute budget."
+        }
+      ]
+    },
+    {
+      "label": "Figure 2",
+      "text": "Illustrates an encoder block where a standard feed-forward layer is replaced with a sparse Switch FFN layer that independently routes tokens to different experts.",
+      "quotes": [
+        {
+          "id": "FIG-Figure2",
+          "section": "Figure 2",
+          "text": "Figure 2: Illustration of a Switch Transformer encoder block. We replace the dense feed forward network (FFN) layer present in the Transformer with a sparse Switch FFN layer (light blue). The layer operates independently on the tokens in the sequence. We diagram two tokens (x1 = \"More\" and x2 = \"Parameters\" below) being routed (solid lines) across four FFN experts, where the router independently routes each token. The switch FFN layer returns the output of the selected FFN multiplied by the router gate value (dotted-line).\nLabels drawn in it: Router, FFN, Add, Normalize, Self-Attention, x1, x2"
+        }
+      ]
+    },
+    {
+      "label": "Figure 3",
+      "text": "Visualizes token routing dynamics and expert capacity factors, showing how uneven dispatching can lead to token overflow.",
+      "quotes": [
+        {
+          "id": "FIG-Figure3",
+          "section": "Figure 3",
+          "text": "Figure 3: Illustration of token routing dynamics. Each expert processes a fixed batch-size of tokens modulated by the capacity factor. Each token is routed to the expert with the highest router probability, but each expert has a fixed batch size of (total tokens / num experts) × capacity factor. If the tokens are unevenly dispatched then certain experts will overflow (denoted by dotted red lines), resulting in these tokens not being processed by this layer. A larger capacity factor alleviates this overflow issue, but also increases computation and communication costs (depicted by padded white/"
+        }
+      ]
+    },
+    {
+      "label": "Figure 4",
+      "text": "Shows consistent scaling benefits and sample efficiency gains as the number of experts increases for a fixed computational budget.",
+      "quotes": [
+        {
+          "id": "FIG-Figure4",
+          "section": "Figure 4",
+          "text": "Figure 4: Scaling properties of the Switch Transformer. Left Plot: We measure the quality improvement, as measured by perplexity, as the parameters increase by scaling the number of experts. The top-left point corresponds to the T5-Base model with 223M parameters. Moving from top-left to bottom-right, we double the number of experts from 2, 4, 8 and so on until the bottom-right point of a 256 expert model with 14.7B parameters. Despite all models using an equal computational budget, we observe consistent improvements scaling the number of experts. Right Plot: Negative log perplexity per step s"
+        }
+      ]
+    },
+    {
+      "label": "Figure 5",
+      "text": "Compares training time and model quality, showing that a 64-expert Switch model reaches target perplexity significantly faster than a dense T5 baseline.",
+      "quotes": [
+        {
+          "id": "FIG-Figure5",
+          "section": "Figure 5",
+          "text": "Figure 5: Speed advantage of Switch Transformer. All models trained on 32 TPUv3 cores with equal FLOPs per example. For a fixed amount of computation and training time, Switch Transformers significantly outperform the dense Transformer baseline. Our 64 expert Switch-Base model achieves the same quality in one-seventh the time of the T5-Base and continues to improve.\nLabels drawn in it: Training, Time, Neg, Log, Perplexity, 7x, Speedup, Switch-Base, 128e, 64e, 32e, T5-Base"
+        }
+      ]
+    },
+    {
+      "label": "Figure 6",
+      "text": "Compares Switch-Base against larger dense models, demonstrating higher sample efficiency and faster wall-clock speed even when compared to T5-Large.",
+      "quotes": [
+        {
+          "id": "FIG-Figure6",
+          "section": "Figure 6",
+          "text": "Figure 6: Scaling Transformer models with Switch layers or with standard dense model scaling. Left Plot: Switch-Base is more sample efficient than both the T5-Base, and T5-Large variant, which applies 3.5x more FLOPS per token. Right Plot: As before, on a wall-clock basis, we find that Switch-Base is still faster, and yields a 2.5x speedup over T5-Large."
+        }
+      ]
+    },
+    {
+      "label": "Figure 7",
+      "text": "Plots negative log perplexity improvements across 101 languages when pre-training a multilingual Switch model compared to an mT5 baseline.",
+      "quotes": [
+        {
+          "id": "FIG-Figure7",
+          "section": "Figure 7",
+          "text": "Figure 7: Multilingual pre-training on 101 languages. Improvements of Switch T5 Base model over dense baseline when multi-task training on 101 languages. We observe Switch Transformers to do quite well in the multi-task training setup and yield improvements on all 101 languages.\nLabels drawn in it: ja, ny, xh, mr, su, zh, eo, bg-latn, ms, zu, so, et, ta, la, hi-latn, ha, sn, ht, my, jv, af, mi, fi, fil, sw, no, eu, lo, sv, yo"
+        }
+      ]
+    },
+    {
+      "label": "Figure 8",
+      "text": "Histograms the per-step speedup of the multilingual Switch Transformer over the dense baseline across 101 languages.",
+      "quotes": [
+        {
+          "id": "FIG-Figure8",
+          "section": "Figure 8",
+          "text": "Figure 8: Multilingual pre-training on 101 languages. We histogram for each language, the step speedup of Switch Transformers over the FLOP matched T5 dense baseline to reach the same quality. Over all 101 languages, we achieve a mean step speedup over mT5-Base of 5x and, for 91% of languages, we record a 4x, or greater, speedup to reach the final perplexity of mT5-Base."
+        }
+      ]
+    },
+    {
+      "label": "Figure 9",
+      "text": "Illustrates data and weight partitioning strategies across hardware cores for data, model, and expert parallelism.",
+      "quotes": [
+        {
+          "id": "FIG-Figure9",
+          "section": "Figure 9",
+          "text": "Figure 9: Data and weight partitioning strategies. Each 4×4 dotted-line grid represents 16 cores and the shaded squares are the data contained on that core (either model weights or batch of tokens). We illustrate both how the model weights and the data tensors are split for each strategy. First Row: illustration of how model weights are split across the cores. Shapes of different sizes in this row represent larger weight matrices in the Feed Forward Network (FFN) layers (e.g larger dff sizes). Each color of the shaded squares identifies a unique weight matrix. The number of parameters per core"
+        }
+      ]
+    },
+    {
+      "label": "Figure 10",
+      "text": "Diagrams incorporating Switch layers into self-attention transformer blocks by replacing query, key, and value weight matrices.",
+      "quotes": [
+        {
+          "id": "FIG-Figure10",
+          "section": "Figure 10",
+          "text": "Figure 10: Switch layers in attention. We diagram how to incorporate the Switch layer into the Self-Attention transformer block. For each token (here we show two tokens, x1 = \"More\" and x2 = \"Parameters\"), one set of weights produces the query and the other set of unique weights produces the shared keys and values. We experimented with each expert being a linear operation, as well as a FFN, as was the case throughout this work. While we found quality improvements using this, we found this to be more unstable when used with low precision number formats, and thus leave it for future work.\nLabels"
+        }
+      ]
+    },
+    {
+      "label": "Figure 11",
+      "text": "Depicts the No-Token-Left-Behind routing mechanism where overflowing tokens are iteratively rerouted to their second-choice experts.",
+      "quotes": [
+        {
+          "id": "FIG-Figure11",
+          "section": "Figure 11",
+          "text": "Figure 11: Diagram of the No-Token-Left-Behind Routing. Stage 1 is equivalent to Switch routing where tokens are routed to the expert with the highest probability from the router. In Stage 2 we look at all tokens that have overflowed and route them to the expert with which has the second highest probability. Tokens can still be overflowed if their second highest expert has too many tokens, but this allows most of the tokens to be routed. This process can be iterated to guarantee virtually no tokens are dropped at all.\nLabels drawn in it: Tokens, Expert, Router, Probabilities, Route, token, to,"
+        }
+      ]
+    },
+    {
+      "label": "Figure 12",
+      "text": "Demonstrates that even small configurations with very few experts improve over dense baselines at small scales.",
+      "quotes": [
+        {
+          "id": "FIG-Figure12",
+          "section": "Figure 12",
+          "text": "Figure 12: Switch Transformer with few experts. Switch Transformer improves over the baseline even with very few experts. Here we show scaling properties at very small scales, where we improve over the T5-Base model using 2, 4, and 8 experts."
+        }
+      ]
+    },
+    {
+      "label": "Figure 13",
+      "text": "Correlates upstream pre-training perplexity with downstream performance on SuperGLUE and TriviaQA reasoning and knowledge benchmarks.",
+      "quotes": [
+        {
+          "id": "FIG-Figure13",
+          "section": "Figure 13",
+          "text": "Figure 13: Upstream pre-trained quality to downstream model quality. We correlate the upstream performance with downstream quality on both SuperGLUE and TriviaQA (SOTA recorded without SSM), reasoning and knowledge-heavy benchmarks, respectively (validation sets). We find that, as with the baseline, the Switch model scales with improvements in the upstream pre-training task. For SuperGLUE, we find a loosely linear relation between negative log perplexity and the average SuperGLUE score. However, the dense model often performs better for a fixed perplexity, particularly in the large-scale regim"
+        }
+      ]
+    }
+  ]
+}

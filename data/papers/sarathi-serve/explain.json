@@ -1,0 +1,314 @@
+{
+  "explainVersion": 1,
+  "digestVersion": 2,
+  "model": "gemini-3.5-flash-lite",
+  "checks": {
+    "kept": 18,
+    "dropped": 11,
+    "reasons": {
+      "number not in cited sources": 11
+    }
+  },
+  "summary": [
+    {
+      "text": "LLM inference consists of two phases: a compute-bound prefill phase that processes input prompts and a memory-bound decode phase that generates output tokens one at a time.",
+      "quotes": [
+        {
+          "id": "S1",
+          "section": "Abstract",
+          "text": "Each LLM serving request goes through two phases."
+        },
+        {
+          "id": "S2",
+          "section": "Abstract",
+          "text": "The first is prefill which processes the entire input prompt and produces the first output token and the second is decode which generates the rest of output tokens, one-at-a-time."
+        },
+        {
+          "id": "S28",
+          "section": "§1 Introduction",
+          "text": "The prefill phase is compute-bound because it processes all tokens of an input prompt in parallel whereas the decode phase is memory-bound because it processes only one token per-request at a time."
+        }
+      ]
+    },
+    {
+      "text": "Traditional serving systems face a trade-off where prefill-prioritizing batching increases throughput but causes high tail latency and generation stalls for ongoing decodes.",
+      "quotes": [
+        {
+          "id": "S6",
+          "section": "Abstract",
+          "text": "However, batching multiple requests leads to an interleaving of prefill and decode iterations which makes it challenging to achieve both high throughput and low latency."
+        },
+        {
+          "id": "S22",
+          "section": "§1 Introduction",
+          "text": "In this paper, we show that current LLM serving systems have to face a tradeoff between throughput and latency."
+        },
+        {
+          "id": "S41",
+          "section": "§1 Introduction",
+          "text": "However, prioritizing prefills leads to high latency because it interferes with ongoing decodes."
+        },
+        {
+          "id": "S42",
+          "section": "§1 Introduction",
+          "text": "Since prefills can take arbitrarily long time depending on the lengths of the given prompts, prefill-prioritizing schedulers lead to an undesirable phenomenon that we refer to as generation stalls in this paper."
+        }
+      ]
+    },
+    {
+      "text": "Sarathi-Serve uses chunked-prefills and stall-free batching to achieve high throughput and low time-between-tokens latency simultaneously.",
+      "quotes": [
+        {
+          "id": "S7",
+          "section": "Abstract",
+          "text": "We introduce an efficient LLM inference scheduler, Sarathi- Serve, to address this throughput-latency tradeoff."
+        },
+        {
+          "id": "S8",
+          "section": "Abstract",
+          "text": "Sarathi- Serve introduces chunked-prefills which splits a prefill request into near equal sized chunks and creates stall-free schedules that adds new requests in a batch without pausing ongoing decodes."
+        },
+        {
+          "id": "S48",
+          "section": "§1 Introduction",
+          "text": "Sarathi-Serve serves high throughput with low TBT latency via stall-free batching."
+        }
+      ]
+    }
+  ],
+  "whyItMatters": [
+    {
+      "text": "Existing serving systems are forced to compromise either throughput or latency, leading to severe generation stalls that can last over several seconds under heavy load.",
+      "quotes": [
+        {
+          "id": "S24",
+          "section": "§1 Introduction",
+          "text": "However, the way existing systems batch multiple requests leads to a compromise on either throughput or latency."
+        },
+        {
+          "id": "S42",
+          "section": "§1 Introduction",
+          "text": "Since prefills can take arbitrarily long time depending on the lengths of the given prompts, prefill-prioritizing schedulers lead to an undesirable phenomenon that we refer to as generation stalls in this paper."
+        },
+        {
+          "id": "S43",
+          "section": "§1 Introduction",
+          "text": "For example, Figure 1a shows that a generation stall in vLLM can last over several seconds."
+        }
+      ]
+    },
+    {
+      "text": "Sarathi-Serve significantly improves serving capacity—achieving up to 2.6× higher capacity for Mistral-7B on a single A100 GPU and up to 5.6× higher capacity for Falcon-180B using pipeline parallelism.",
+      "quotes": [
+        {
+          "id": "S12",
+          "section": "Abstract",
+          "text": "For Mistral-7B on single A100 GPUs, we achieve 2.6× higher serving capacity and up to 3.7× higher serving capacity for the Yi-34B model on two A100 GPUs as compared to vLLM."
+        },
+        {
+          "id": "S13",
+          "section": "Abstract",
+          "text": "When used with pipeline parallelism on Falcon- 180B, Sarathi-Serve provides up to 5.6× gain in the end-toend serving capacity."
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "title": "Compute Token Budget",
+      "text": "The scheduler calculates the maximum token budget for a batch based on application time-between-tokens service level objectives.",
+      "quotes": [
+        {
+          "id": "S279",
+          "section": "§4.2 Stall-free batching",
+          "text": "Sarathi-Serve first calculates the budget of maximum number of tokens that can be executed in a batch based on user specified SLO."
+        }
+      ]
+    },
+    {
+      "title": "Pack Ongoing Decodes",
+      "text": "In every iteration, the scheduler first packs all running decode requests into the batch.",
+      "quotes": [
+        {
+          "id": "S281",
+          "section": "§4.2 Stall-free batching",
+          "text": "In every scheduling iteration, we first pack all the running decodes in the next batch (lines 6-8 in Algorithm 3)."
+        }
+      ]
+    },
+    {
+      "title": "Schedule Prefill Chunks",
+      "text": "Any partially completed prefills or new request prefill chunks are added up to the remaining token budget.",
+      "quotes": [
+        {
+          "id": "S282",
+          "section": "§4.2 Stall-free batching",
+          "text": "After that, we include any partially completed prefill (lines 9-12)."
+        },
+        {
+          "id": "S283",
+          "section": "§4.2 Stall-free batching",
+          "text": "Only after all the running requests have been accommodated, we admit new requests (lines 13- 20)."
+        },
+        {
+          "id": "S284",
+          "section": "§4.2 Stall-free batching",
+          "text": "When adding prefill requests to the batch, we compute the maximum chunk size that can be accommodated within the leftover token budget for that batch (lines 11, 15)."
+        }
+      ]
+    },
+    {
+      "title": "Execute Hybrid Batch",
+      "text": "The scheduler executes the hybrid batch containing both decodes and prefill chunks, maintaining near-uniform compute requirements that minimize pipeline bubbles.",
+      "quotes": [
+        {
+          "id": "S67",
+          "section": "§1 Introduction",
+          "text": "In addition, hybrid batches (consisting of prefill and decode tokens) constructed by Sarathi-Serve have a near-uniform compute requirement."
+        },
+        {
+          "id": "S68",
+          "section": "§1 Introduction",
+          "text": "With pipeline-parallelism, this allows us to create balanced micro-batching based schedules that significantly reduce pipeline bubbles and improve GPU utilization, thus allowing efficient and scalable deployments."
+        },
+        {
+          "id": "S299",
+          "section": "§4.2 Stall-free batching",
+          "text": "22: process_hybrid_batch(B) 23: B ← filter_finished_requests(B) nt ← 0"
+        }
+      ]
+    }
+  ],
+  "algorithms": [],
+  "figures": [
+    {
+      "label": "Figure 1",
+      "text": "Figure 1 highlights generation stalls lasting over several seconds in vLLM and shows how increasing load significantly increases tail latency.",
+      "quotes": [
+        {
+          "id": "S17",
+          "section": "Abstract",
+          "text": "requests from arxiv-summarisation trace. 1a highlights one of the many generation stalls lasting over several seconds in vLLM. 1b shows the impact of increasing load on tail latency."
+        }
+      ]
+    },
+    {
+      "label": "Figure 5",
+      "text": "Figure 5 shows the arithmetic intensity trend for linear layers, illustrating how Sarathi-Serve combines decodes and prefill chunks to maximize compute and bandwidth utilization.",
+      "quotes": [
+        {
+          "id": "S183",
+          "section": "§3.1 Cost Analysis of Prefill and Decode",
+          "text": "Figure 5 shows arithmetic intensity as a function of the number of tokens in the batch for linear layers in LLaMA2-70B running on four A100 GPUs."
+        },
+        {
+          "id": "S190",
+          "section": "§3.1 Cost Analysis of Prefill and Decode",
+          "text": "Sarathi-Serve forms balanced batches by combining decodes and prefill chunks to maximize both compute and bandwidth utilization."
+        }
+      ]
+    },
+    {
+      "label": "Table 1",
+      "text": "Table 1 outlines the models and GPU configurations evaluated in the paper.",
+      "quotes": [
+        {
+          "id": "S334",
+          "section": "§5 Evaluation",
+          "text": "We evaluate Sarathi-Serve on a variety of popular models and GPU configurations (see Table 1) and two datasets (see Table 2)."
+        }
+      ]
+    },
+    {
+      "label": "Table 2",
+      "text": "Table 2 details the datasets used for evaluation, including prompt length statistics.",
+      "quotes": [
+        {
+          "id": "S266",
+          "section": "§4.1 Chunked-prefills",
+          "text": "on average e.g., Table 2 shows that the median prompt size in openchat_sharegpt4 and arxiv_summarization datasets is 1730 and 7059 respectively."
+        },
+        {
+          "id": "S334",
+          "section": "§5 Evaluation",
+          "text": "We evaluate Sarathi-Serve on a variety of popular models and GPU configurations (see Table 1) and two datasets (see Table 2)."
+        }
+      ]
+    },
+    {
+      "label": "Table 3",
+      "text": "Table 3 summarizes the absolute service level objective thresholds for different model configurations.",
+      "quotes": [
+        {
+          "id": "S361",
+          "section": "§5.1 Capacity Evaluation",
+          "text": "Table 3 shows a summary of the absolute SLO thresholds."
+        }
+      ]
+    },
+    {
+      "label": "Figure 12",
+      "text": "Figure 12 demonstrates the latency-throughput trade-off for vLLM and Sarathi-Serve across different batch sizes and token budgets.",
+      "quotes": [
+        {
+          "id": "S389",
+          "section": "§5.2 Throughput-Latency Tradeoff",
+          "text": "Figure 12 shows the results for Mistral-7B and Yi- 34B models with five different SLO values for the openchat_sharegpt4 dataset."
+        },
+        {
+          "id": "S392",
+          "section": "§5.2 Throughput-Latency Tradeoff",
+          "text": "Sarathi-Serve for Mistral-7B and Yi-34B models on openchat_sharegpt4 dataset."
+        }
+      ]
+    },
+    {
+      "label": "Figure 13",
+      "text": "Figure 13 compares tensor parallel and hybrid parallel configurations, showing that Sarathi-Serve significantly increases Falcon-180B serving capacity under strict service level objectives.",
+      "quotes": [
+        {
+          "id": "S404",
+          "section": "§5.2 Throughput-Latency Tradeoff",
+          "text": "(b) Capacity under strict (SLO-S) and relaxed (SLO-R) latency SLOs: Sarathi-Serve increases Falcon- 180B's serving capacity by 4.3× and 3.6× over vLLM's TPonly and hybrid-parallel configurations under strict SLOs."
+        },
+        {
+          "id": "S409",
+          "section": "§5.3 Making Pipeline Parallel Viable",
+          "text": "Figure 13a shows the latency for decode-only batches for Falcon-180B with purely tensor parallel TP-8 deployment compared to a TP-4 PP-2 hybrid parallel configuration."
+        },
+        {
+          "id": "S410",
+          "section": "§5.3 Making Pipeline Parallel Viable",
+          "text": "We observe that the median latency for tensor parallelism is ∼ 2× higher than pipeline parallelism."
+        }
+      ]
+    },
+    {
+      "label": "Figure 14",
+      "text": "Figure 14 illustrates the runtime overhead added by chunked prefills for Yi-34B across various prompt lengths.",
+      "quotes": [
+        {
+          "id": "S425",
+          "section": "§5.4.1 Overhead of chunked-prefills",
+          "text": "Figure 14 shows how much overhead chunking adds in Yi- 34B – on overall prefill runtime."
+        }
+      ]
+    },
+    {
+      "label": "Table 4",
+      "text": "Table 4 evaluates time-to-first-token and time-between-tokens latency when hybrid batching and chunked prefills are used in isolation versus in tandem.",
+      "quotes": [
+        {
+          "id": "S429",
+          "section": "§5.4.2 Impact of individual techniques",
+          "text": "Finally, Table 4 shows the TTFT and TBT latency with each component of Sarathi-Serve evaluated in isolation i.e., chunked-prefills-only, hybrid-batching-only (mixed batches with both prefill and decode requests) and when they are used in tandem."
+        },
+        {
+          "id": "S431",
+          "section": "§5.4.2 Impact of individual techniques",
+          "text": "When used together, Sarathi-Serve improves performance along both dimensions."
+        }
+      ]
+    }
+  ]
+}

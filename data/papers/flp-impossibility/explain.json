@@ -1,0 +1,96 @@
+{
+  "explainVersion": 1,
+  "digestVersion": 2,
+  "model": "gemini-3.5-flash-lite",
+  "checks": {
+    "kept": 7,
+    "dropped": 0,
+    "reasons": {}
+  },
+  "summary": [
+    {
+      "text": "The paper investigates the consensus problem in an asynchronous system containing some unreliable processes.",
+      "quotes": [
+        {
+          "id": "S1",
+          "section": "Abstract",
+          "text": "The consensus problem involves an asynchronous system of processes, some of which may be unreliable."
+        }
+      ]
+    },
+    {
+      "text": "The goal is for all reliable processes to reach agreement on a binary value.",
+      "quotes": [
+        {
+          "id": "S2",
+          "section": "Abstract",
+          "text": "The problem is for the reliable processes to agree on a binary value."
+        }
+      ]
+    },
+    {
+      "text": "The key finding is that every protocol for this problem can potentially fail to terminate, even if there is only one faulty process.",
+      "quotes": [
+        {
+          "id": "S3",
+          "section": "Abstract",
+          "text": "In this paper, it is shown that every protocol for this problem has the possibility of nontermination, even with only one faulty process."
+        }
+      ]
+    }
+  ],
+  "whyItMatters": [
+    {
+      "text": "It proves an impossibility result for asynchronous systems, contrasting with solutions that are known to work in the synchronous case.",
+      "quotes": [
+        {
+          "id": "S3",
+          "section": "Abstract",
+          "text": "In this paper, it is shown that every protocol for this problem has the possibility of nontermination, even with only one faulty process."
+        },
+        {
+          "id": "S4",
+          "section": "Abstract",
+          "text": "By way of contrast, solutions are known for the synchronous case, the \"Byzantine Generals\""
+        }
+      ]
+    }
+  ],
+  "steps": [],
+  "algorithms": [],
+  "figures": [
+    {
+      "label": "Figure 1",
+      "text": "Figure 1 includes the text labels Impossibility, of, Distributed, Consensus, with, One, Faulty, Process.",
+      "quotes": [
+        {
+          "id": "FIG-Figure1",
+          "section": "Figure 1",
+          "text": "Figure 1: \nLabels drawn in it: Impossibility, of, Distributed, Consensus, with, One, Faulty, Process"
+        }
+      ]
+    },
+    {
+      "label": "Figure 2",
+      "text": "Figure 2 displays the labels Impossibility, of, Distributed, Consensus, with, One, Faulty, Process.",
+      "quotes": [
+        {
+          "id": "FIG-Figure2",
+          "section": "Figure 2",
+          "text": "Figure 2: \nLabels drawn in it: Impossibility, of, Distributed, Consensus, with, One, Faulty, Process"
+        }
+      ]
+    },
+    {
+      "label": "Figure 3",
+      "text": "Figure 3 displays the label FIGURE.",
+      "quotes": [
+        {
+          "id": "FIG-Figure3",
+          "section": "Figure 3",
+          "text": "Figure 3: \nLabels drawn in it: FIGURE"
+        }
+      ]
+    }
+  ]
+}

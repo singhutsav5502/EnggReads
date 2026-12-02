@@ -20,7 +20,8 @@
         "coordination"
       ],
       "topic": "Distributed systems",
-      "order": 11
+      "order": 11,
+      "explained": true
     },
     {
       "slug": "zero",
@@ -43,7 +44,8 @@
         "data-parallel"
       ],
       "topic": "Distributed training",
-      "order": 31
+      "order": 31,
+      "explained": true
     },
     {
       "slug": "tao",
@@ -68,7 +70,8 @@
         "caching"
       ],
       "topic": "Distributed systems",
-      "order": 14
+      "order": 14,
+      "explained": true
     },
     {
       "slug": "switch-transformer",
@@ -89,7 +92,8 @@
         "moe"
       ],
       "topic": "ML foundations",
-      "order": 28
+      "order": 28,
+      "explained": true
     },
     {
       "slug": "speculative-decoding",
@@ -110,7 +114,8 @@
         "decoding"
       ],
       "topic": "LLM inference",
-      "order": 35
+      "order": 35,
+      "explained": true
     },
     {
       "slug": "spanner",
@@ -135,7 +140,8 @@
         "consistency"
       ],
       "topic": "Distributed systems",
-      "order": 13
+      "order": 13,
+      "explained": true
     },
     {
       "slug": "sglang",
@@ -159,7 +165,8 @@
         "serving"
       ],
       "topic": "LLM inference",
-      "order": 41
+      "order": 41,
+      "explained": true
     },
     {
       "slug": "scaling-laws",
@@ -183,7 +190,8 @@
         "scaling"
       ],
       "topic": "ML foundations",
-      "order": 23
+      "order": 23,
+      "explained": true
     },
     {
       "slug": "sarathi-serve",
@@ -208,7 +216,8 @@
         "scheduling"
       ],
       "topic": "LLM inference",
-      "order": 43
+      "order": 43,
+      "explained": true
     },
     {
       "slug": "resnet",
@@ -230,7 +239,8 @@
         "vision"
       ],
       "topic": "ML foundations",
-      "order": 20
+      "order": 20,
+      "explained": true
     },
     {
       "slug": "ray",
@@ -255,7 +265,8 @@
         "ml-systems"
       ],
       "topic": "Distributed systems",
-      "order": 17
+      "order": 17,
+      "explained": true
     },
     {
       "slug": "paxos-made-moderately-complex",
@@ -274,7 +285,8 @@
         "consensus"
       ],
       "topic": "Distributed systems",
-      "order": 4
+      "order": 4,
+      "explained": true
     },
     {
       "slug": "pagedattention-vllm",
@@ -299,7 +311,8 @@
         "kv-cache"
       ],
       "topic": "LLM inference",
-      "order": 34
+      "order": 34,
+      "explained": true
     },
     {
       "slug": "mesos",
@@ -323,7 +336,8 @@
         "scheduling"
       ],
       "topic": "Distributed systems",
-      "order": 12
+      "order": 12,
+      "explained": true
     },
     {
       "slug": "megatron-lm",
@@ -347,7 +361,8 @@
         "tensor-parallel"
       ],
       "topic": "Distributed training",
-      "order": 30
+      "order": 30,
+      "explained": true
     },
     {
       "slug": "medusa",
@@ -371,7 +386,8 @@
         "decoding"
       ],
       "topic": "LLM inference",
-      "order": 36
+      "order": 36,
+      "explained": true
     },
     {
       "slug": "mapreduce",
@@ -391,7 +407,8 @@
         "data"
       ],
       "topic": "Distributed systems",
-      "order": 7
+      "order": 7,
+      "explained": true
     },
     {
       "slug": "lora",
@@ -415,7 +432,8 @@
         "fine-tuning"
       ],
       "topic": "ML foundations",
-      "order": 26
+      "order": 26,
+      "explained": true
     },
     {
       "slug": "llm-int8",
@@ -437,7 +455,8 @@
         "quantization"
       ],
       "topic": "LLM inference",
-      "order": 37
+      "order": 37,
+      "explained": true
     },
     {
       "slug": "json-crdt",
@@ -458,7 +477,8 @@
         "replication"
       ],
       "topic": "Distributed systems",
-      "order": 16
+      "order": 16,
+      "explained": true
     },
     {
       "slug": "instructgpt",
@@ -483,7 +503,8 @@
         "rlhf"
       ],
       "topic": "ML foundations",
-      "order": 27
+      "order": 27,
+      "explained": true
     },
     {
       "slug": "harvest-yield",
@@ -503,7 +524,8 @@
         "availability"
       ],
       "topic": "Distributed systems",
-      "order": 3
+      "order": 3,
+      "explained": true
     },
     {
       "slug": "gptq",
@@ -525,7 +547,8 @@
         "quantization"
       ],
       "topic": "LLM inference",
-      "order": 38
+      "order": 38,
+      "explained": true
     },
     {
       "slug": "gpipe",
@@ -549,7 +572,8 @@
         "pipeline-parallel"
       ],
       "topic": "Distributed training",
-      "order": 29
+      "order": 29,
+      "explained": true
     },
     {
       "slug": "gfs",
@@ -570,7 +594,8 @@
         "storage"
       ],
       "topic": "Distributed systems",
-      "order": 6
+      "order": 6,
+      "explained": true
     },
     {
       "slug": "flp-impossibility",
@@ -592,7 +617,8 @@
         "theory"
       ],
       "topic": "Distributed systems",
-      "order": 1
+      "order": 1,
+      "explained": true
     },
     {
       "slug": "flexgen",
@@ -617,7 +643,8 @@
         "serving"
       ],
       "topic": "LLM inference",
-      "order": 40
+      "order": 40,
+      "explained": true
     },
     {
       "slug": "flashattention-2",
@@ -637,7 +664,8 @@
         "attention"
       ],
       "topic": "LLM inference",
-      "order": 33
+      "order": 33,
+      "explained": true
     },
     {
       "slug": "flashattention",
@@ -661,7 +689,8 @@
         "attention"
       ],
       "topic": "LLM inference",
-      "order": 32
+      "order": 32,
+      "explained": true
     },
     {
       "slug": "dynamo",
@@ -686,7 +715,8 @@
         "availability"
       ],
       "topic": "Distributed systems",
-      "order": 10
+      "order": 10,
+      "explained": true
     },
     {
       "slug": "distserve",
@@ -711,7 +741,8 @@
         "disaggregation"
       ],
       "topic": "LLM inference",
-      "order": 42
+      "order": 42,
+      "explained": true
     },
     {
       "slug": "ddpm",
@@ -732,7 +763,8 @@
         "diffusion"
       ],
       "topic": "ML foundations",
-      "order": 25
+      "order": 25,
+      "explained": true
     },
     {
       "slug": "consistent-hashing",
@@ -756,7 +788,8 @@
         "partitioning"
       ],
       "topic": "Distributed systems",
-      "order": 2
+      "order": 2,
+      "explained": true
     },
     {
       "slug": "chubby",
@@ -773,7 +806,8 @@
         "coordination"
       ],
       "topic": "Distributed systems",
-      "order": 9
+      "order": 9,
+      "explained": true
     },
     {
       "slug": "chinchilla",
@@ -797,7 +831,8 @@
         "scaling"
       ],
       "topic": "ML foundations",
-      "order": 24
+      "order": 24,
+      "explained": true
     },
     {
       "slug": "chain-replication",
@@ -817,7 +852,8 @@
         "replication"
       ],
       "topic": "Distributed systems",
-      "order": 5
+      "order": 5,
+      "explained": true
     },
     {
       "slug": "bitcoin",
@@ -837,7 +873,8 @@
         "security"
       ],
       "topic": "Distributed systems",
-      "order": 15
+      "order": 15,
+      "explained": true
     },
     {
       "slug": "bigtable",
@@ -862,7 +899,8 @@
         "databases"
       ],
       "topic": "Distributed systems",
-      "order": 8
+      "order": 8,
+      "explained": true
     },
     {
       "slug": "bert",
@@ -885,7 +923,8 @@
         "nlp"
       ],
       "topic": "ML foundations",
-      "order": 22
+      "order": 22,
+      "explained": true
     },
     {
       "slug": "batch-norm",
@@ -905,7 +944,8 @@
         "training"
       ],
       "topic": "ML foundations",
-      "order": 19
+      "order": 19,
+      "explained": true
     },
     {
       "slug": "awq",
@@ -929,7 +969,8 @@
         "quantization"
       ],
       "topic": "LLM inference",
-      "order": 39
+      "order": 39,
+      "explained": true
     },
     {
       "slug": "attention-is-all-you-need",
@@ -953,7 +994,8 @@
         "transformers"
       ],
       "topic": "ML foundations",
-      "order": 21
+      "order": 21,
+      "explained": true
     },
     {
       "slug": "adam",
@@ -973,7 +1015,8 @@
         "optimization"
       ],
       "topic": "ML foundations",
-      "order": 18
+      "order": 18,
+      "explained": true
     }
   ]
 }

@@ -1,0 +1,187 @@
+{
+  "explainVersion": 1,
+  "digestVersion": 2,
+  "model": "gemini-3.5-flash-lite",
+  "checks": {
+    "kept": 10,
+    "dropped": 1,
+    "reasons": {
+      "number not in cited sources": 1
+    }
+  },
+  "summary": [
+    {
+      "text": "Ray is a general-purpose cluster-computing framework designed to support simulation, training, and serving workloads for reinforcement learning applications.",
+      "quotes": [
+        {
+          "id": "S39",
+          "section": "§1 Introduction",
+          "text": "In this paper, we propose Ray, a general-purpose cluster-computing framework that enables simulation, training, and serving for RL applications."
+        }
+      ]
+    },
+    {
+      "text": "Ray implements a unified interface combining task-parallel and actor-based computations on top of a single dynamic execution engine.",
+      "quotes": [
+        {
+          "id": "S41",
+          "section": "§1 Introduction",
+          "text": "To satisfy these requirements, Ray implements a unified interface that can express both task-parallel and actorbased computations."
+        },
+        {
+          "id": "S44",
+          "section": "§1 Introduction",
+          "text": "Ray implements the actor and the task abstractions on top of a single dynamic execution engine that is highly scalable and fault tolerant."
+        }
+      ]
+    }
+  ],
+  "whyItMatters": [
+    {
+      "text": "Existing distributed frameworks fall short of satisfying the requirements of reinforcement learning applications, forcing practitioners to build burdensome one-off systems.",
+      "quotes": [
+        {
+          "id": "S30",
+          "section": "§1 Introduction",
+          "text": "Existing frameworks that have been developed for Big Data workloads or for supervised learning workloads fall short of satisfying these new requirements for RL."
+        },
+        {
+          "id": "S37",
+          "section": "§1 Introduction",
+          "text": "As a result, researchers and practitioners today build one-off systems for specialized RL applications."
+        },
+        {
+          "id": "S38",
+          "section": "§1 Introduction",
+          "text": "This approach imposes a massive systems engineering burden on the development of distributed applications by essentially pushing standard systems challenges like scheduling, fault tolerance, and data movement onto each application."
+        }
+      ]
+    },
+    {
+      "text": "Ray provides high performance, scaling beyond 1.8 million tasks per second with millisecond-level latencies.",
+      "quotes": [
+        {
+          "id": "S6",
+          "section": "Abstract",
+          "text": "In our experiments, we demonstrate scaling beyond 1.8 million tasks per second and better performance than existing specialized systems for several challenging reinforcement learning applications."
+        },
+        {
+          "id": "S48",
+          "section": "§1 Introduction",
+          "text": "This allows Ray to schedule millions of tasks per second with millisecond-level latencies."
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "title": "Application Invocation",
+      "text": "A driver or worker process invokes a remote function or actor method, returning a future immediately.",
+      "quotes": [
+        {
+          "id": "S104",
+          "section": "§2 Motivation and Requirements",
+          "text": "Call a method futures = actor.method.remote(args) on the remote actor and return one or more futures."
+        },
+        {
+          "id": "S109",
+          "section": "§3.1 Programming Model",
+          "text": "When a remote function is invoked, a future representing the result of the task is returned immediately."
+        },
+        {
+          "id": "S165",
+          "section": "§4.1 Application Layer",
+          "text": "• Worker: A stateless process that executes tasks (remote functions) invoked by a driver or another"
+        }
+      ]
+    },
+    {
+      "title": "Local Scheduling",
+      "text": "Tasks are submitted first to the node's local scheduler, which decides whether to schedule locally or forward to the global scheduler.",
+      "quotes": [
+        {
+          "id": "S197",
+          "section": "§4.2.2 Bottom-Up Distributed Scheduler",
+          "text": "To avoid overloading the global scheduler, the tasks created at a node are submitted first to the node's local scheduler."
+        },
+        {
+          "id": "S198",
+          "section": "§4.2.2 Bottom-Up Distributed Scheduler",
+          "text": "A local scheduler schedules tasks locally unless the node is overloaded (i.e., its local task queue exceeds a predefined threshold), or it cannot satisfy a task's requirements (e.g., lacks a GPU)."
+        },
+        {
+          "id": "S199",
+          "section": "§4.2.2 Bottom-Up Distributed Scheduler",
+          "text": "If a local scheduler decides not to schedule a task locally, it forwards it to the global scheduler."
+        }
+      ]
+    },
+    {
+      "title": "Global Scheduling",
+      "text": "The global scheduler uses metadata from the global control store and node load information to select the node with sufficient resources and the lowest estimated waiting time.",
+      "quotes": [
+        {
+          "id": "S203",
+          "section": "§4.2.2 Bottom-Up Distributed Scheduler",
+          "text": "The global scheduler considers each node's load and task's constraints to make scheduling decisions."
+        },
+        {
+          "id": "S204",
+          "section": "§4.2.2 Bottom-Up Distributed Scheduler",
+          "text": "More precisely, the global scheduler identifies the set of nodes that have enough resources of the type requested by the task, and of these nodes selects the node which provides the lowest estimated waiting time."
+        },
+        {
+          "id": "S206",
+          "section": "§4.2.2 Bottom-Up Distributed Scheduler",
+          "text": "The global scheduler gets the queue size at each node and the node resource availability via heartbeats, and the location of the task's inputs and their sizes from GCS."
+        }
+      ]
+    },
+    {
+      "title": "Data Replication",
+      "text": "If necessary, input data is replicated to the local object store before task execution.",
+      "quotes": [
+        {
+          "id": "S214",
+          "section": "§4.2.3 In-Memory Distributed Object Store",
+          "text": "If a task's inputs are not local, the inputs are replicated to the local object store before execution."
+        }
+      ]
+    },
+    {
+      "title": "Execution and Fault Tolerance",
+      "text": "Workers execute tasks and store outputs in shared memory, while lineage stored in the global control store enables transparent fault tolerance.",
+      "quotes": [
+        {
+          "id": "S49",
+          "section": "§1 Introduction",
+          "text": "Furthermore, Ray provides lineage-based fault tolerance for tasks and actors, and replication-based fault tolerance for the metadata store."
+        },
+        {
+          "id": "S212",
+          "section": "§4.2.3 In-Memory Distributed Object Store",
+          "text": "This allows zero-copy data sharing between tasks running on the same node."
+        },
+        {
+          "id": "S222",
+          "section": "§4.2.3 In-Memory Distributed Object Store",
+          "text": "In the case of node failure, Ray recovers any needed objects through lineage re-execution."
+        }
+      ]
+    }
+  ],
+  "algorithms": [],
+  "figures": [
+    {
+      "label": "Figure 1",
+      "text": "Illustrates how an agent repeatedly interacts with an environment in reinforcement learning.",
+      "quotes": [
+        {
+          "id": "FIG-Figure1-M1",
+          "section": "Motivation and Requirements",
+          "text": "As shown in Figure 1, in an RL setting, an agent interacts repeatedly with the environment."
+        }
+      ]
+    }
+  ]
+}

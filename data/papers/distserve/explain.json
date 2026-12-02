@@ -1,0 +1,431 @@
+{
+  "explainVersion": 1,
+  "digestVersion": 2,
+  "model": "gemini-3.5-flash-lite",
+  "checks": {
+    "kept": 24,
+    "dropped": 2,
+    "reasons": {
+      "unknown algorithm": 2
+    }
+  },
+  "summary": [
+    {
+      "text": "DistServe improves large language model serving performance by separating the prefill and decoding computations onto different GPUs.",
+      "quotes": [
+        {
+          "id": "S1",
+          "section": "Abstract",
+          "text": "DistServe improves the performance of large language models (LLMs) serving by disaggregating the prefill and decoding computation."
+        },
+        {
+          "id": "S6",
+          "section": "Abstract",
+          "text": "DistServe assigns prefill and decoding computation to different GPUs, hence eliminating prefill-decoding interferences."
+        }
+      ]
+    },
+    {
+      "text": "Traditional serving systems colocate both phases and batch them together across all users, which creates strong performance interference and couples resource and parallelism plans.",
+      "quotes": [
+        {
+          "id": "S2",
+          "section": "Abstract",
+          "text": "Existing LLM serving systems colocate the two phases and batch the computation of prefill and decoding across all users and requests."
+        },
+        {
+          "id": "S3",
+          "section": "Abstract",
+          "text": "We find that this strategy not only leads to strong prefill-decoding interferences but also couples the resource allocation and parallelism plans for both phases."
+        }
+      ]
+    }
+  ],
+  "whyItMatters": [
+    {
+      "text": "Colocating prefill and decoding causes interference that harms time to first token and time per output token, forcing providers to over-provision compute resources.",
+      "quotes": [
+        {
+          "id": "S5",
+          "section": "Abstract",
+          "text": "In the presence of stringent latency requirements, existing systems have to prioritize one latency over the other, or over-provision compute resources to meet both."
+        },
+        {
+          "id": "S37",
+          "section": "§1 Introduction",
+          "text": "When batched together, decoding steps in the batch are delayed by the prefill steps, significantly elongating their TPOT; similarly, the inclusion of decoding steps contributes to a non-trivial increase in TTFT, as evidenced in Figure 2."
+        }
+      ]
+    },
+    {
+      "text": "By disaggregating the phases, DistServe eliminates this interference and optimizes resource allocation for each phase, allowing it to serve significantly more requests within latency constraints.",
+      "quotes": [
+        {
+          "id": "S6",
+          "section": "Abstract",
+          "text": "DistServe assigns prefill and decoding computation to different GPUs, hence eliminating prefill-decoding interferences."
+        },
+        {
+          "id": "S9",
+          "section": "Abstract",
+          "text": "As a result, DistServe significantly improves LLM serving performance in terms of the maximum rate that can be served within both TTFT and TPOT constraints on each GPU."
+        },
+        {
+          "id": "S47",
+          "section": "§1 Introduction",
+          "text": "First, operating each phase independently on different GPUs eliminates prefill-decoding interference."
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "title": "Analyze and Simulate Workloads",
+      "text": "DistServe characterizes the LLM, workload patterns, and latency requirements to simulate and co-optimize GPU allocation and parallelism strategies for prefill and decoding independently.",
+      "quotes": [
+        {
+          "id": "S51",
+          "section": "§1 Introduction",
+          "text": "Given TTFT and TPOT requirements, DistServe first scales each phase independently by co-optimizing the GPU allocation and parallelism strategies of the prefill and decoding phase assuming serving a single model replica."
+        },
+        {
+          "id": "S223",
+          "section": "§4 Method",
+          "text": "Given the model, workload characteristic, latency requirements, and SLO attainment target, DistServe will determine (a) the parallelism strategies for prefill and decoding instances, (b) the number of each instance type to deploy, as well as (c) how to place them onto the physical cluster."
+        }
+      ]
+    },
+    {
+      "title": "Cluster Placement",
+      "text": "An automated algorithm places the prefill and decoding instances on the serving cluster based on bandwidth constraints to minimize intermediate state communication overhead.",
+      "quotes": [
+        {
+          "id": "S8",
+          "section": "Abstract",
+          "text": "DistServe also places the two phases according to the serving cluster's bandwidth to minimize the communication caused by disaggregation."
+        },
+        {
+          "id": "S54",
+          "section": "§1 Introduction",
+          "text": "DistServe also features an algorithm to place the prefill and decoding computation according to their allocation schemes and the cluster's bandwidth to minimize the overhead of communicating intermediate states between phases."
+        },
+        {
+          "id": "S226",
+          "section": "§4 Method",
+          "text": "As explained in §3.3, a key design consideration is to manage communications between disaggregated prefill and decoding phases, given varying cluster setups."
+        }
+      ]
+    },
+    {
+      "title": "Request Dispatching",
+      "text": "A central controller receives incoming requests and routes them to the prefill instance with the shortest queue.",
+      "quotes": [
+        {
+          "id": "S271",
+          "section": "§4.3 Online scheduling",
+          "text": "All incoming requests arrive at a centralized controller, then dispatched to the prefill instance with the shortest queue for prefill processing, followed by dispatch to the least loaded decoding instance for decoding steps."
+        }
+      ]
+    },
+    {
+      "title": "Prefill Processing and Pull Transfer",
+      "text": "The prefill instance processes the prompt to generate the first token and retains the KV cache in its memory, which the decoding instance then pulls as needed.",
+      "quotes": [
+        {
+          "id": "S21",
+          "section": "§1 Introduction",
+          "text": "The prefill phase processes a user's prompt, composed of a sequence of tokens, to generate the first token of the response in one step."
+        },
+        {
+          "id": "S135",
+          "section": "§2.3 Problems and Opportunities",
+          "text": "It then sends the intermediate results (mainly KV caches) to a decoding instance, which is responsible for subsequent decoding steps."
+        },
+        {
+          "id": "S279",
+          "section": "§4.3 Online scheduling",
+          "text": "To circumvent this, DistServe employs a \"pull\" method for KV cache transmission rather than a \"push\" approach – decoding instances fetch KV cache from prefill instances as needed, using the GPU memory of prefill instances as a queuing buffer."
+        }
+      ]
+    },
+    {
+      "title": "Decoding Step Generation",
+      "text": "The decoding instance takes over the request to sequentially generate subsequent tokens one at a time until reaching a termination token.",
+      "quotes": [
+        {
+          "id": "S22",
+          "section": "§1 Introduction",
+          "text": "Following it, the decoding phase sequentially generates subsequent tokens in multiple steps; each decoding step generates a new token based on tokens generated in previous steps, until reaching a termination token."
+        },
+        {
+          "id": "S135",
+          "section": "§2.3 Problems and Opportunities",
+          "text": "It then sends the intermediate results (mainly KV caches) to a decoding instance, which is responsible for subsequent decoding steps."
+        }
+      ]
+    }
+  ],
+  "algorithms": [],
+  "figures": [
+    {
+      "label": "Figure 1",
+      "text": "Shows how P90 time to first token and time per output token shift with increasing request rates in existing systems compared to single-phase serving.",
+      "quotes": [
+        {
+          "id": "FIG-Figure1",
+          "section": "Figure 1",
+          "text": "Figure 1: Performance when serving an LLM with 13B parameters under a synthetic workload with input length = 512 and output length = 64 on one NVIDIA 80GB A100. Upper: The P90 time-to-first-token (TTFT) latency comparing existing systems vs. a system serving only the prefill phase. Down: The P90 time-per-output-token (TPOT) latency comparing existing systems vs. a system serving only the decoding phase."
+        },
+        {
+          "id": "FIG-Figure1-M1",
+          "section": "Introduction",
+          "text": "To see this, Figure 1 illustrates how the P90 TTFT and TPOT shift with increasing request rates when serving a 13B LLM using existing systems, with workload pattern and two latency constraints set to emulate using LLM to generate a short summary for an article."
+        }
+      ]
+    },
+    {
+      "label": "Figure 2",
+      "text": "Illustrates how adding a prefill job to a batch of decoding requests significantly slows down execution and increases latency for both processes.",
+      "quotes": [
+        {
+          "id": "FIG-Figure2",
+          "section": "Figure 2",
+          "text": "Figure 2: Batch execution time when serving a 13B LLM as batch size increases. Compared between a decoding-only batch and the batch adding one more prefill job. into chunks and batch a prefill chunk with a few decoding jobs (a.k.a. piggybacking). This technique alleviates the slowdown of the decoding job caused by the long prefill job, but it does not eliminate it. Additionally, it results in an extra overhead for the prefill job which cannot be easily mitigated by adjusting the chunk size. First, if the chunk size is set much lower than the inflection point that can saturate the GPU, then the"
+        },
+        {
+          "id": "FIG-Figure2-M2",
+          "section": "Problems and Opportunities",
+          "text": "As Figure 2 shows, adding a single prefill job to a batch of decoding requests significantly slows down both processes, leading to a marked increase in TTFT and TPOT."
+        }
+      ]
+    },
+    {
+      "label": "Figure 3",
+      "text": "Demonstrates throughput changes across different batch sizes and input lengths for both the prefill and decoding phases.",
+      "quotes": [
+        {
+          "id": "FIG-Figure3",
+          "section": "Figure 3",
+          "text": "Figure 3: Throughput for two phases with different batch sizes and input lengths when serving an LLM with 13B parameters."
+        },
+        {
+          "id": "FIG-Figure3-M1",
+          "section": "Analysis for Prefill Instance",
+          "text": "Figure 3(a) shows how the throughput of the prefill phase changes with the input length and the batch size."
+        },
+        {
+          "id": "FIG-Figure3-M2",
+          "section": "Analysis for Decoding Instance",
+          "text": "Since a single decoding job is heavily bandwidth-bound, batching is key to avoiding low GPU utilization (hence high per-gpu goodput), as shown in Figure 3(b)."
+        }
+      ]
+    },
+    {
+      "label": "Figure 4",
+      "text": "Compares average time to first token using different parallelism strategies at various arrival rates.",
+      "quotes": [
+        {
+          "id": "FIG-Figure4",
+          "section": "Figure 4",
+          "text": "Figure 4: Average TTFT when serving an LLM with 66B parameters using different parallelism on two A100 GPUs.\nLabels drawn in it: Rate, req/s, Avg, TTFT, Inter-Op, Intra-Op"
+        },
+        {
+          "id": "FIG-Figure4-M1",
+          "section": "Analysis for Prefill Instance",
+          "text": "We compare the resulting average TTFT at various arrival rates in Figure 4(a): intra-op parallelism is more efficient at lower arrival rates, while inter-op parallelism gains superiority as the rate increases."
+        }
+      ]
+    },
+    {
+      "label": "Figure 5",
+      "text": "Shows decoding phase latency and throughput under large batch conditions across different parallel degrees.",
+      "quotes": [
+        {
+          "id": "FIG-Figure5",
+          "section": "Figure 5",
+          "text": "Figure 5: Decoding phase latency and throughput when serving a 13B LLM with batch size = 128 and input length = 256 under different parallel degrees."
+        },
+        {
+          "id": "FIG-Figure5-M1",
+          "section": "Analysis for Decoding Instance",
+          "text": "With this observation, we investigate how the latency and throughput change under different parallelism degrees under large batch conditions in Figure 5: intra-op parallelism reduces latency with diminishing returns, caused by communication and reduced utilization after partitioning."
+        }
+      ]
+    },
+    {
+      "label": "Figure 6",
+      "text": "Outlines the runtime system architecture of DistServe.",
+      "quotes": [
+        {
+          "id": "FIG-Figure6",
+          "section": "Figure 6",
+          "text": "Figure 6: DistServe Runtime System Architecture"
+        },
+        {
+          "id": "FIG-Figure6-M1",
+          "section": "Online scheduling",
+          "text": "The runtime architecture of DistServe is shown in Figure 6."
+        }
+      ]
+    },
+    {
+      "label": "Table 1",
+      "text": "Lists the evaluated workloads, application models, dataset choices, and their corresponding latency requirements.",
+      "quotes": [
+        {
+          "id": "FIG-Table1",
+          "section": "Table 1",
+          "text": "Table 1: Workloads in evaluation and latency requirements."
+        },
+        {
+          "id": "FIG-Table1-M1",
+          "section": "Experiments Setup",
+          "text": "For workloads, as shown in Table 1, We choose three typical LLM applications and set the SLOs empirically based on their service target because there exists no available SLO settings for these applications as far as we know."
+        },
+        {
+          "id": "S300",
+          "section": "§5 Implementation",
+          "text": "Chatbot OPT-13B 26GB 0.25s 0.1s ShareGPT Chatbot OPT-66B 132GB 2.5s 0.15s ShareGPT Chatbot OPT-175B 350GB 4.0s 0.2s ShareGPT Code Completion OPT-66B 132GB 0.125s 0.2s HumanEval Summarization OPT-66B 132GB 15s 0.15s LongBench"
+        }
+      ]
+    },
+    {
+      "label": "Figure 7",
+      "text": "Displays the input and output length distributions for the ShareGPT, HumanEval, and LongBench datasets.",
+      "quotes": [
+        {
+          "id": "FIG-Figure7",
+          "section": "Figure 7",
+          "text": "Figure 7: The input and output length distributions of (a) ShareGPT, (b) HumanEval, and (c) LongBench datasets."
+        },
+        {
+          "id": "FIG-Figure7-M1",
+          "section": "Experiments Setup",
+          "text": "As shown in Figure 7, LongBench has much longer input lengths than the other two datasets."
+        }
+      ]
+    },
+    {
+      "label": "Figure 8",
+      "text": "Compares chatbot application performance across OPT models regarding request rates and changing latency requirement scales.",
+      "quotes": [
+        {
+          "id": "FIG-Figure8",
+          "section": "Figure 8",
+          "text": "Figure 8: Chatbot application with OPT models on the ShareGPT dataset.\nLabels drawn in it: SLO, Scale, Attainment"
+        },
+        {
+          "id": "FIG-Figure8-M1",
+          "section": "End-to-end Experiments",
+          "text": "The first row of Figure 8 illustrates that when we gradually increase the rate, more requests will violate the latency requirements and the SLO attainment decreases."
+        },
+        {
+          "id": "FIG-Figure8-M2",
+          "section": "End-to-end Experiments",
+          "text": "The second row of Figure 8 indicates the robustness to the changing latency requirements of the two systems."
+        }
+      ]
+    },
+    {
+      "label": "Figure 9",
+      "text": "Shows performance results for code completion and summarization tasks using OPT-66B.",
+      "quotes": [
+        {
+          "id": "FIG-Figure9",
+          "section": "Figure 9",
+          "text": "Figure 9: Code completion and summarization tasks with OPT-66B on HumanEval and LongBench datasets, respectively.\nLabels drawn in it: Per-GPU, Rate, req/s, SLO, Attainment, Scale, DistServe, DeepSpeed-MII, vLLM"
+        },
+        {
+          "id": "FIG-Figure9-M1",
+          "section": "End-to-end Experiments",
+          "text": "Figure 9(a) shows the performance of DistServe on the code completion task when serving OPT- 66B."
+        },
+        {
+          "id": "FIG-Figure9-M2",
+          "section": "End-to-end Experiments",
+          "text": "Figure 9(b) shows the performance of Dist- Serve on the summarization task when serving OPT-66B."
+        }
+      ]
+    },
+    {
+      "label": "Figure 10",
+      "text": "Provides a latency breakdown for serving OPT-175B and a cumulative distribution function of KV cache transmission times.",
+      "quotes": [
+        {
+          "id": "FIG-Figure10",
+          "section": "Figure 10",
+          "text": "Figure 10: Left: Latency breakdown when serving OPT-175B on ShareGPT dataset with DistServe. Right: The CDF function of KV Cache transmission time for three OPT models."
+        },
+        {
+          "id": "FIG-Figure10-M1",
+          "section": "Latency Breakdown",
+          "text": "Figure 10(a) shows the latency breakdown for the OPT- 175B models on the ShareGPT dataset."
+        },
+        {
+          "id": "FIG-Figure10-M2",
+          "section": "Latency Breakdown",
+          "text": "Even by examining the CDF of the absolute transmission time shown in Figure 10(b), we observe that over 95% of requests experience a delay of less than 30ms, despite our testbed having only limited cross-node bandwidth."
+        }
+      ]
+    },
+    {
+      "label": "Table 2",
+      "text": "Validates simulator accuracy by comparing simulator-reported SLO attainment against real system runs under different rates.",
+      "quotes": [
+        {
+          "id": "FIG-Table2",
+          "section": "Table 2",
+          "text": "Table 2: Comparison of the SLO attainment reported by the simulator and the real system under different rates."
+        },
+        {
+          "id": "FIG-Table2-M1",
+          "section": "Ablation Studies",
+          "text": "We study the accuracy of the simulator in Tab. 2."
+        }
+      ]
+    },
+    {
+      "label": "Figure 11",
+      "text": "Presents ablation experiment results evaluating disaggregation and placement algorithms.",
+      "quotes": [
+        {
+          "id": "FIG-Figure11",
+          "section": "Figure 11",
+          "text": "Figure 11: Ablation experiments.\nLabels drawn in it: Per-GPU, Rate, req/s, SLO, Attainment, Scale, DistServe-High, DistServe-Low, vLLM++, vLLM"
+        },
+        {
+          "id": "FIG-Figure11-M1",
+          "section": "Ablation Studies",
+          "text": "Figure 11 shows the performance of the four systems when serving OPT-66B on the ShareGPT dataset."
+        }
+      ]
+    },
+    {
+      "label": "Figure 12",
+      "text": "Shows the execution running time of Algorithm 1 and Algorithm 2 as the number of GPUs increases.",
+      "quotes": [
+        {
+          "id": "FIG-Figure12",
+          "section": "Figure 12",
+          "text": "Figure 12: Algorithm Running Time"
+        },
+        {
+          "id": "FIG-Figure12-M1",
+          "section": "Algorithm Running Time",
+          "text": "Figure 12 shows the running time for Alg. 1 (DistServe-Low) and Alg. 2 (DistServe-High) on an AWS m5d.metal instance with 96 cores as the number of GPUs (N ×M) provided to a single instance increases."
+        }
+      ]
+    },
+    {
+      "label": "Diagram 1",
+      "text": "Uncaptioned diagram comparing real system and simulator metrics under different request rates.",
+      "quotes": [
+        {
+          "id": "FIG-Diagram1",
+          "section": "Diagram 1",
+          "text": "Diagram 1: Uncaptioned diagram in §6.3 Latency Breakdown\nLabels drawn in it: Rate, req/s, vLLM, DistServe-Low, Real, System, Simulator"
+        }
+      ]
+    }
+  ]
+}

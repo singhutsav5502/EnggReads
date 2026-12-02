@@ -1,0 +1,338 @@
+{
+  "explainVersion": 1,
+  "digestVersion": 2,
+  "model": "gemini-3.5-flash-lite",
+  "checks": {
+    "kept": 17,
+    "dropped": 0,
+    "reasons": {}
+  },
+  "summary": [
+    {
+      "text": "The Google File System is a scalable distributed file system designed for large data-intensive applications running on inexpensive commodity hardware.",
+      "quotes": [
+        {
+          "id": "S1",
+          "section": "Abstract",
+          "text": "We have designed and implemented the Google File System, a scalable distributed file system for large distributed data-intensive applications."
+        },
+        {
+          "id": "S2",
+          "section": "Abstract",
+          "text": "It provides fault tolerance while running on inexpensive commodity hardware, and it delivers high aggregate performance to a large number of clients."
+        },
+        {
+          "id": "S14",
+          "section": "§1 Introduction",
+          "text": "The file system consists of hundreds or even thousands of storage machines built from inexpensive commodity parts and is accessed by a comparable number of client machines."
+        }
+      ]
+    },
+    {
+      "text": "Files are divided into fixed-size chunks of 64 MB and identified by globally unique 64-bit chunk handles assigned by a single master.",
+      "quotes": [
+        {
+          "id": "S71",
+          "section": "§2.3 Architecture",
+          "text": "A GFS cluster consists of a single master and multiple chunkservers and is accessed by multiple clients, as shown in Figure 1."
+        },
+        {
+          "id": "S74",
+          "section": "§2.3 Architecture",
+          "text": "Files are divided into fixed-size chunks."
+        },
+        {
+          "id": "S75",
+          "section": "§2.3 Architecture",
+          "text": "Each chunk is identified by an immutable and globally unique 64 bit chunk handle assigned by the master at the time of chunk creation."
+        }
+      ]
+    }
+  ],
+  "whyItMatters": [
+    {
+      "text": "It delivers high aggregate performance and fault tolerance for hundreds of clients concurrently accessing multi-GB files made from unreliable commodity components.",
+      "quotes": [
+        {
+          "id": "S2",
+          "section": "Abstract",
+          "text": "It provides fault tolerance while running on inexpensive commodity hardware, and it delivers high aggregate performance to a large number of clients."
+        },
+        {
+          "id": "S7",
+          "section": "Abstract",
+          "text": "The largest cluster to date provides hundreds of terabytes of storage across thousands of disks on over a thousand machines, and it is concurrently accessed by hundreds of clients."
+        },
+        {
+          "id": "S13",
+          "section": "§1 Introduction",
+          "text": "First, component failures are the norm rather than the exception."
+        },
+        {
+          "id": "S18",
+          "section": "§1 Introduction",
+          "text": "Second, files are huge by traditional standards."
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "title": "Master Location Lookup",
+      "text": "The client translates the file name and byte offset into a chunk index and sends a request to the master, which replies with the chunk handle and replica locations.",
+      "quotes": [
+        {
+          "id": "S102",
+          "section": "§2.4 Single Master",
+          "text": "First, using the fixed chunk size, the client translates the file name and byte offset specified by the application into a chunk index within the file."
+        },
+        {
+          "id": "S104",
+          "section": "§2.4 Single Master",
+          "text": "The master replies with the corresponding chunk handle and locations of the replicas."
+        }
+      ]
+    },
+    {
+      "title": "Data Push",
+      "text": "The client pushes the data linearly along a pipelined chain of chunkservers, where each chunkserver stores it in an LRU buffer cache.",
+      "quotes": [
+        {
+          "id": "S254",
+          "section": "§3.1 Leases and Mutation Order",
+          "text": "The client pushes the data to all the replicas."
+        },
+        {
+          "id": "S256",
+          "section": "§3.1 Leases and Mutation Order",
+          "text": "Each chunkserver will store the data in an internal LRU buffer cache until the data is used or aged out."
+        },
+        {
+          "id": "S278",
+          "section": "§3.2 Data Flow",
+          "text": "While control flows from the client to the primary and then to all secondaries, data is pushed linearly along a carefully picked chain of chunkservers in a pipelined fashion."
+        },
+        {
+          "id": "S289",
+          "section": "§3.2 Data Flow",
+          "text": "Once a chunkserver receives some data, it starts forwarding immediately."
+        }
+      ]
+    },
+    {
+      "title": "Primary Mutation Serialization",
+      "text": "Once all replicas acknowledge the data, the client sends a write request to the primary, which assigns consecutive serial numbers to the mutations and applies them locally.",
+      "quotes": [
+        {
+          "id": "S259",
+          "section": "§3.1 Leases and Mutation Order",
+          "text": "Once all the replicas have acknowledged receiving the data, the client sends a write request to the primary."
+        },
+        {
+          "id": "S261",
+          "section": "§3.1 Leases and Mutation Order",
+          "text": "The primary assigns consecutive serial numbers to all the mutations it receives, possibly from multiple clients, which provides the necessary serialization."
+        }
+      ]
+    },
+    {
+      "title": "Secondary Replication",
+      "text": "The primary forwards the write request to all secondary replicas, which apply the mutations in the exact serial number order assigned by the primary.",
+      "quotes": [
+        {
+          "id": "S263",
+          "section": "§3.1 Leases and Mutation Order",
+          "text": "The primary forwards the write request to all secondary replicas."
+        },
+        {
+          "id": "S264",
+          "section": "§3.1 Leases and Mutation Order",
+          "text": "Each secondary replica applies mutations in the same serial number order assigned by the primary. 6."
+        }
+      ]
+    },
+    {
+      "title": "Completion Reply",
+      "text": "The secondaries reply to the primary indicating completion, and the primary replies to the client, reporting any errors encountered at any replica.",
+      "quotes": [
+        {
+          "id": "S265",
+          "section": "§3.1 Leases and Mutation Order",
+          "text": "The secondaries all reply to the primary indicating that they have completed the operation. 7."
+        },
+        {
+          "id": "S266",
+          "section": "§3.1 Leases and Mutation Order",
+          "text": "The primary replies to the client."
+        },
+        {
+          "id": "S267",
+          "section": "§3.1 Leases and Mutation Order",
+          "text": "Any errors encountered at any of the replicas are reported to the client."
+        }
+      ]
+    }
+  ],
+  "algorithms": [],
+  "figures": [
+    {
+      "label": "Figure 1",
+      "text": "Figure 1 illustrates the overall GFS architecture consisting of a single master, multiple chunkservers, and clients.",
+      "quotes": [
+        {
+          "id": "S71",
+          "section": "§2.3 Architecture",
+          "text": "A GFS cluster consists of a single master and multiple chunkservers and is accessed by multiple clients, as shown in Figure 1."
+        },
+        {
+          "id": "FIG-Figure1",
+          "section": "Figure 1",
+          "text": "Figure 1: GFS Architecture\nLabels drawn in it: Leg, GFS, master, File, namespace, /foo/bar, Instructions, to, chunkserver, Chunkserver, state, chunk, 2ef0, Linux, file, system"
+        }
+      ]
+    },
+    {
+      "label": "Table 1",
+      "text": "Table 1 summarizes the resulting state of a file region after various types of data mutations succeed, fail, or encounter concurrency.",
+      "quotes": [
+        {
+          "id": "S184",
+          "section": "§2.7.1 Guarantees by GFS",
+          "text": "Table 1 summarizes the result."
+        },
+        {
+          "id": "FIG-Table1",
+          "section": "Table 1",
+          "text": "Table 1: File Region State After Mutation"
+        }
+      ]
+    },
+    {
+      "label": "Figure 2",
+      "text": "Figure 2 shows the control flow and data flow steps involved in performing a write operation.",
+      "quotes": [
+        {
+          "id": "S246",
+          "section": "§3.1 Leases and Mutation Order",
+          "text": "In Figure 2, we illustrate this process by following the control flow of a write through these numbered steps."
+        },
+        {
+          "id": "FIG-Figure2",
+          "section": "Figure 2",
+          "text": "Figure 2: Write Control and Data Flow\nLabels drawn in it: Primary, Replica, Secondary, Master, Legend, Control, Data, Client, step"
+        }
+      ]
+    },
+    {
+      "label": "Table 2",
+      "text": "Table 2 outlines the physical characteristics and storage metrics of two real-world GFS clusters.",
+      "quotes": [
+        {
+          "id": "S550",
+          "section": "§6.2 Real World Clusters",
+          "text": "Cluster A B Chunkservers 342 227 Available disk space 72 TB 180 TB Used disk space 55 TB 155 TB Number of Files 735 k 737 k Number of Dead files 22 k 232 k Number of Chunks 992 k 1550 k Metadata at chunkservers 13 GB 21 GB Metadata at master 48 MB 60 MB"
+        },
+        {
+          "id": "FIG-Table2",
+          "section": "Table 2",
+          "text": "Table 2: Characteristics of two GFS clusters"
+        }
+      ]
+    },
+    {
+      "label": "Figure 3",
+      "text": "Figure 3 compares measured aggregate read, write, and record append throughputs against their theoretical network limits across multiple clients.",
+      "quotes": [
+        {
+          "id": "FIG-Figure3",
+          "section": "Figure 3",
+          "text": "Figure 3: Aggregate Throughputs. Top curves show theoretical limits imposed by our network topology. Bottom curves show measured throughputs. They have error bars that show 95% confidence intervals, which are illegible in some cases because of low variance in measurements."
+        },
+        {
+          "id": "FIG-Figure3-M1",
+          "section": "Reads",
+          "text": "Figure 3(a) shows the aggregate read rate for N clients and its theoretical limit."
+        },
+        {
+          "id": "FIG-Figure3-M2",
+          "section": "Writes",
+          "text": "The aggregate write rate and its theoretical limit are shown in Figure 3(b)."
+        },
+        {
+          "id": "FIG-Figure3-M3",
+          "section": "Record Appends",
+          "text": "Figure 3(c) shows record append performance."
+        }
+      ]
+    },
+    {
+      "label": "Table 3",
+      "text": "Table 3 lists performance metrics including read rates, write rates, and master operation rates for two Google clusters.",
+      "quotes": [
+        {
+          "id": "FIG-Table3",
+          "section": "Table 3",
+          "text": "Table 3: Performance Metrics for Two GFS Clusters"
+        },
+        {
+          "id": "FIG-Table3-M1",
+          "section": "Read and Write Rates",
+          "text": "Table 3 shows read and write rates for various time periods."
+        },
+        {
+          "id": "FIG-Table3-M2",
+          "section": "Master Load",
+          "text": "Table 3 also shows that the rate of operations sent to the master was around 200 to 500 operations per second."
+        }
+      ]
+    },
+    {
+      "label": "Table 4",
+      "text": "Table 4 details the percentage breakdown of read, write, and record append operations categorized by operation size.",
+      "quotes": [
+        {
+          "id": "FIG-Table4",
+          "section": "Table 4",
+          "text": "Table 4: Operations Breakdown by Size (%). For reads, the size is the amount of data actually read and transferred, rather than the amount requested."
+        },
+        {
+          "id": "FIG-Table4-M1",
+          "section": "Chunkserver Workload",
+          "text": "Table 4 shows the distribution of operations by size."
+        }
+      ]
+    },
+    {
+      "label": "Table 5",
+      "text": "Table 5 shows the total breakdown of bytes transferred across operations of various sizes.",
+      "quotes": [
+        {
+          "id": "FIG-Table5",
+          "section": "Table 5",
+          "text": "Table 5: Bytes Transferred Breakdown by Operation Size (%). For reads, the size is the amount of data actually read and transferred, rather than the amount requested. The two may differ if the read attempts to read beyond end of file, which by design is not uncommon in our workloads."
+        },
+        {
+          "id": "FIG-Table5-M1",
+          "section": "Chunkserver Workload",
+          "text": "Table 5 shows the total amount of data transferred in operations of various sizes."
+        }
+      ]
+    },
+    {
+      "label": "Table 6",
+      "text": "Table 6 breaks down master requests by their specific RPC type.",
+      "quotes": [
+        {
+          "id": "FIG-Table6",
+          "section": "Table 6",
+          "text": "Table 6: Master Requests Breakdown by Type (%)"
+        },
+        {
+          "id": "FIG-Table6-M1",
+          "section": "Master Workload",
+          "text": "Table 6 shows the breakdown by type of requests to the master."
+        }
+      ]
+    }
+  ]
+}

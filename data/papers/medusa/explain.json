@@ -1,0 +1,335 @@
+{
+  "explainVersion": 1,
+  "digestVersion": 2,
+  "model": "gemini-3.5-flash-lite",
+  "checks": {
+    "kept": 15,
+    "dropped": 0,
+    "reasons": {}
+  },
+  "summary": [
+    {
+      "text": "Medusa accelerates large language model inference by adding extra decoding heads on top of the backbone model to predict multiple subsequent tokens in parallel.",
+      "quotes": [
+        {
+          "id": "S4",
+          "section": "Abstract",
+          "text": "In this paper, we present MEDUSA, an efficient method that augments LLM inference by adding extra decoding heads to predict multiple subsequent tokens in parallel."
+        },
+        {
+          "id": "S27",
+          "section": "§1 Introduction",
+          "text": "Specifically, we introduce MEDUSA, a method that enhances LLM inference by integrating additional decoding heads to concurrently predict multiple tokens."
+        },
+        {
+          "id": "FIG-Figure1",
+          "section": "Figure 1",
+          "text": "Figure 1: MEDUSA introduces multiple heads on top of the last hidden states of the LLM, enabling the prediction of several subsequent tokens in parallel (Section 2.1.1). During inference, each head generates multiple top predictions for its designated position. These predictions are assembled into candidates, which are processed in parallel using a tree-based attention mechanism (Section 2.1.2). The final step is to verify the candidates and accept a continuation. Besides the standard rejection sampling scheme, a typical acceptance scheme (Section 2.3.1) can also be used here to select reasona"
+        }
+      ]
+    },
+    {
+      "text": "It uses a tree-based attention mechanism to construct and simultaneously verify multiple candidate continuations in a single decoding step.",
+      "quotes": [
+        {
+          "id": "S5",
+          "section": "Abstract",
+          "text": "Using a tree-based attention mechanism, MEDUSA constructs multiple candidate continuations and verifies them simultaneously in each decoding step."
+        },
+        {
+          "id": "S32",
+          "section": "§1 Introduction",
+          "text": "To address this, we propose generating multiple candidate continuations using the MEDUSA heads and verifying them concurrently through a simple adjustment to the attention mask."
+        },
+        {
+          "id": "S54",
+          "section": "§1 Introduction",
+          "text": "These predictions are assembled into candidates, which are processed in parallel using a tree-based attention mechanism (Section 2.1.2)."
+        }
+      ]
+    }
+  ],
+  "whyItMatters": [
+    {
+      "text": "Standard autoregressive decoding is memory-bandwidth-bound and requires moving full model parameters from HBM to cache for every single token, which Medusa mitigates by reducing the total number of decoding steps.",
+      "quotes": [
+        {
+          "id": "S1",
+          "section": "Abstract",
+          "text": "Large Language Models (LLMs) employ autoregressive decoding that requires sequential computation, with each step reliant on the previous one's output."
+        },
+        {
+          "id": "S2",
+          "section": "Abstract",
+          "text": "This creates a bottleneck as each step necessitates moving the full model parameters from High-Bandwidth Memory (HBM) to the accelerator's cache."
+        },
+        {
+          "id": "S6",
+          "section": "Abstract",
+          "text": "By leveraging parallel processing, MEDUSA substantially reduces the number of decoding steps required."
+        },
+        {
+          "id": "S18",
+          "section": "§1 Introduction",
+          "text": "From a system perspective, LLM inference is predominantly memory-bandwidth-bound (Shazeer, 2019; Kim et al., 2023), with the main latency bottleneck stemming from accelerators' memory bandwidth rather than arithmetic computations."
+        },
+        {
+          "id": "S19",
+          "section": "§1 Introduction",
+          "text": "This bottleneck is inherent to the sequential nature of auto-regressive decoding, where each forward pass requires transferring the complete model parameters from High-Bandwidth Memory (HBM) to the accelerator's cache."
+        }
+      ]
+    },
+    {
+      "text": "Unlike speculative decoding, Medusa eliminates the need to acquire, maintain, or pre-train a separate draft model.",
+      "quotes": [
+        {
+          "id": "S3",
+          "section": "Abstract",
+          "text": "While methods such as speculative decoding have been suggested to address this issue, their implementation is impeded by the challenges associated with acquiring and maintaining a separate draft model."
+        },
+        {
+          "id": "S24",
+          "section": "§1 Introduction",
+          "text": "However, obtaining an appropriate draft model remains challenging, and it's even harder to integrate the draft model into a distributed system (Chen et al., 2023)."
+        },
+        {
+          "id": "S29",
+          "section": "§1 Introduction",
+          "text": "With no requirement for a draft model, MEDUSA offers easy integration into current LLM systems, including those in distributed environments, ensuring a user-friendly experience."
+        },
+        {
+          "id": "S300",
+          "section": "§4 Discussion",
+          "text": "MEDUSA avoids the need for specialized draft"
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "title": "Parallel Token Prediction",
+      "text": "Additional decoding heads appended to the last hidden states predict multiple tokens for subsequent positions simultaneously.",
+      "quotes": [
+        {
+          "id": "S52",
+          "section": "§1 Introduction",
+          "text": "hidden states of the LLM, enabling the prediction of several subsequent tokens in parallel (Section 2.1.1)."
+        },
+        {
+          "id": "S53",
+          "section": "§1 Introduction",
+          "text": "During inference, each head generates multiple top predictions for its designated position."
+        },
+        {
+          "id": "S74",
+          "section": "§2.1 Key Components",
+          "text": "MEDUSA heads are additional decoding heads appended to the last hidden states of the original model."
+        },
+        {
+          "id": "S76",
+          "section": "§2.1 Key Components",
+          "text": "The k-th head is used to predict the token in the (t + k + 1)-th position of the next tokens (the original language model head is used to predict the (t + 1)-th position)."
+        }
+      ]
+    },
+    {
+      "title": "Candidate Generation and Tree Attention",
+      "text": "Top predictions from each head form candidate continuations arranged in a tree structure, which are processed concurrently using a specialized attention mask.",
+      "quotes": [
+        {
+          "id": "S54",
+          "section": "§1 Introduction",
+          "text": "These predictions are assembled into candidates, which are processed in parallel using a tree-based attention mechanism (Section 2.1.2)."
+        },
+        {
+          "id": "S97",
+          "section": "§2.1 Key Components",
+          "text": "To strike a balance, we employ a tree-structured attention mechanism to process multiple candidates concurrently."
+        },
+        {
+          "id": "S100",
+          "section": "§2.1 Key Components",
+          "text": "Drawing inspiration from the concept of embedding graph structures into attention as proposed in the graph neural network domain (Ying et al., 2021), we incorporate the tree structure into our attention mask, visualized in Figure 2."
+        },
+        {
+          "id": "S109",
+          "section": "§2.1 Key Components",
+          "text": "These candidates are established by determining the Cartesian product of the top-sk predictions from each head."
+        }
+      ]
+    },
+    {
+      "title": "Verification and Acceptance",
+      "text": "Candidates are verified using either standard rejection sampling or a typical acceptance scheme to select the longest accepted prefix for the next phase.",
+      "quotes": [
+        {
+          "id": "S55",
+          "section": "§1 Introduction",
+          "text": "The final step is to verify the candidates and accept a continuation."
+        },
+        {
+          "id": "S56",
+          "section": "§1 Introduction",
+          "text": "Besides the standard rejection sampling scheme, a typical acceptance scheme (Section 2.3.1) can also be used here to select reasonable continuations, and the longest accepted candidate prefix will be used for the next decoding phase."
+        },
+        {
+          "id": "S61",
+          "section": "§2 Methodology",
+          "text": "The final step (3) can be realized by either rejection sampling (Leviathan et al., 2022; Chen et al., 2023) or typical acceptance (Section 2.3.1)."
+        },
+        {
+          "id": "S176",
+          "section": "§2.3 Extensions",
+          "text": "The final prediction for the current step is determined by the longest accepted prefix among all candidates."
+        }
+      ]
+    }
+  ],
+  "algorithms": [],
+  "figures": [
+    {
+      "label": "Figure 1",
+      "text": "Illustrates the overall pipeline where multiple heads are added on top of the LLM hidden states to predict tokens in parallel.",
+      "quotes": [
+        {
+          "id": "S62",
+          "section": "§2 Methodology",
+          "text": "The overall pipeline is illustrated in Figure 1."
+        },
+        {
+          "id": "FIG-Figure1",
+          "section": "Figure 1",
+          "text": "Figure 1: MEDUSA introduces multiple heads on top of the last hidden states of the LLM, enabling the prediction of several subsequent tokens in parallel (Section 2.1.1). During inference, each head generates multiple top predictions for its designated position. These predictions are assembled into candidates, which are processed in parallel using a tree-based attention mechanism (Section 2.1.2). The final step is to verify the candidates and accept a continuation. Besides the standard rejection sampling scheme, a typical acceptance scheme (Section 2.3.1) can also be used here to select reasona"
+        }
+      ]
+    },
+    {
+      "label": "Figure 2",
+      "text": "Visualizes how head predictions are combined into multiple branches in a tree structure using a customized attention mask.",
+      "quotes": [
+        {
+          "id": "S100",
+          "section": "§2.1 Key Components",
+          "text": "Drawing inspiration from the concept of embedding graph structures into attention as proposed in the graph neural network domain (Ying et al., 2021), we incorporate the tree structure into our attention mask, visualized in Figure 2."
+        },
+        {
+          "id": "FIG-Figure2",
+          "section": "Figure 2",
+          "text": "Figure 2: We demonstrates the use of tree attention to process multiple candidates concurrently. As exemplified, the top-2 predictions from the first MEDUSA head and the top-3 from the second result in a total of 2 × 3 = 6 candidates. Each of these candidates corresponds to a distinct branch within the tree structure. To guarantee that each token only accesses its predecessors, we devise an attention mask that exclusively permits attention flow from the current token back to its antecedent tokens. The positional indices for positional encoding are adjusted in line with this structure."
+        }
+      ]
+    },
+    {
+      "label": "Figure 3",
+      "text": "Compares speed improvements of baseline, MEDUSA-1, and MEDUSA-2 across model sizes and MT-Bench categories.",
+      "quotes": [
+        {
+          "id": "S235",
+          "section": "§3 Experiments",
+          "text": "We collect the results and show them in Fig. 3."
+        },
+        {
+          "id": "S237",
+          "section": "§3 Experiments",
+          "text": "In Fig. 3a, we can see that for the 7B models, MEDUSA- 1 and MEDUSA-2 configurations lead to a significant increase in speed, measuring in tokens processed per second."
+        },
+        {
+          "id": "FIG-Figure3",
+          "section": "Figure 3",
+          "text": "Figure 3: Left: Speed comparison of baseline, MEDUSA-1 and MEDUSA-2 on Vicuna-7B/13B. MEDUSA-1 achieves more than 2× wall-time speedup compared to the baseline implementation while MEDUSA-2 further improves the speedup by a significant margin. Right: Detailed speedup performance of Vicuna-7B with MEDUSA-2 on 8 categories from MT-Bench."
+        }
+      ]
+    },
+    {
+      "label": "Figure 4",
+      "text": "Compares the acceleration rate and speed between randomly sampled dense tree configurations and optimized sparse tree settings.",
+      "quotes": [
+        {
+          "id": "S273",
+          "section": "§3.3 Ablation Study",
+          "text": "Fig. 4a compares the acceleration rate of randomly sampled dense tree configurations (Section. 2.1.2, depicted by blue dots) against optimized sparse tree settings (Section. 2.3.3,"
+        },
+        {
+          "id": "S276",
+          "section": "§3.3 Ablation Study",
+          "text": "The decline in speed in Fig. 4b is attributed to the increased overhead introduced by the compute-bound."
+        },
+        {
+          "id": "FIG-Figure4",
+          "section": "Figure 4",
+          "text": "Figure 4: Effectiveness of numbers of candidate tokens for decoding introduced by trees (default number of candidate token for decoding is 1 when using KV cache). Left: The acceleration rate for randomly sampled dense tree settings (blue dots) and optimized sparse tree settings (red stars). Right: The speed (tokens/s) for both settings. The trend lines indicate that while the acceleration rate remains relatively stable for sparse trees, there is a notable decrease in speed as the candidate tokens increases."
+        }
+      ]
+    },
+    {
+      "label": "Table 1",
+      "text": "Compares various MEDUSA-2 models in terms of acceleration rate, overhead, and MT-Bench quality scores.",
+      "quotes": [
+        {
+          "id": "S253",
+          "section": "§3.2 Case Study: Training with Self-Distillation on",
+          "text": "Table 1 complements these findings by comparing various MEDUSA-2 models in terms of their acceleration rate, overhead, and quality on MT-Bench with GPT-4 acting as the evaluator to assign performance scores ranging from 0 to 10."
+        },
+        {
+          "id": "FIG-Table1",
+          "section": "Table 1",
+          "text": "Table 1: Comparison of various MEDUSA-2 models. The first section reports the details of MEDUSA-2, including accelerate rate, overhead, and quality that denoted the average scores on the MT- Bench compared to the original models. The second section lists the speedup (S) of SpecDecoding and MEDUSA, respectively."
+        }
+      ]
+    },
+    {
+      "label": "Figure 5",
+      "text": "Compares model performance across different sampling settings including greedy, random, and typical sampling curves.",
+      "quotes": [
+        {
+          "id": "S285",
+          "section": "§3.3 Ablation Study",
+          "text": "The thresholds of typical acceptance are studied on the writing and roleplay categories from the MT-Bench dataset (Zheng et al., 2023) using MEDUSA-2 Vicuna 7B."
+        },
+        {
+          "id": "S288",
+          "section": "§3.3 Ablation Study",
+          "text": "These settings range from a threshold ε starting at 0.01 and incrementally increasing to 0.25 in steps of 0.01."
+        },
+        {
+          "id": "FIG-Figure5",
+          "section": "Figure 5",
+          "text": "Figure 5: Performance comparison of MEDUSA using proposed typical sampling. The model is fully fine-tuned from Vicuna-7B. The plot illustrates the acceleration rate and average scores on the writing and roleplay (MT-Bench) with a fixed temperature of 0.7 for 3 different settings: greedy sampling and random sampling (RS) plotted as the star and the dot, and typical sampling curves under different thresholds."
+        }
+      ]
+    },
+    {
+      "label": "Table 2",
+      "text": "Shows performance differences and quality scores between various fine-tuning strategies for the Vicuna-7B model.",
+      "quotes": [
+        {
+          "id": "S292",
+          "section": "§3.3 Ablation Study",
+          "text": "Table 2 shows the performance differences between various fine-tuning strategies for the Vicuna-7B model."
+        },
+        {
+          "id": "FIG-Table2",
+          "section": "Table 2",
+          "text": "Table 2: Comparison of Different Settings of Vicuna-7B. Quality is obtained by evaluating models on MT-Bench using GPT-4 as the judge (higher the better)."
+        }
+      ]
+    },
+    {
+      "label": "Table 3",
+      "text": "Summarizes the development of each technique and their impact on speedup.",
+      "quotes": [
+        {
+          "id": "S303",
+          "section": "§4 Discussion",
+          "text": "We summarize the development of each technique and their impact on the speedup in Table 3."
+        },
+        {
+          "id": "FIG-Table3",
+          "section": "Table 3",
+          "text": "Table 3: Impact of Techniques on Speedup"
+        }
+      ]
+    }
+  ]
+}
