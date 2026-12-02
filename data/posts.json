@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-01T21:42:36.289565+00:00",
+  "generatedAt": "2026-12-02T02:43:25.961629+00:00",
   "feedCount": 37,
   "fetchedOk": 36,
   "postCount": 367,
@@ -46,6 +46,20 @@
         "internal",
         "reliability",
         "frontend"
+      ]
+    },
+    {
+      "id": "snap:https://eng.snap.com/valdi",
+      "sourceId": "snap",
+      "title": "Valdi 1.0 : Nine Years of Native UI at Snap Scale",
+      "url": "https://eng.snap.com/valdi",
+      "publishedAt": "2026-12-01T08:00:00+00:00",
+      "excerpt": "Valdi 1.0 is here: Snap's cross-platform UI framework, nearly nine years in the making, now with stable APIs, robust developer tools and a streamlined contribution process.",
+      "tags": [
+        "engineering",
+        "internal",
+        "infrastructure",
+        "mobile"
       ]
     },
     {
@@ -387,6 +401,23 @@
       ]
     },
     {
+      "id": "planetscale:https://planetscale.com/blog/why-you-shouldnt-do-app-level-sharding",
+      "sourceId": "planetscale",
+      "title": "Why you shouldn't do application-level sharding",
+      "url": "https://planetscale.com/blog/why-you-shouldnt-do-app-level-sharding",
+      "publishedAt": "2026-11-23T00:00:00+00:00",
+      "excerpt": "This is application-level sharding. When an OLTP database like Postgres or MySQL grows so large that it no longer \"fits\" on one server, the common approach to scaling is sharding. One way to do it is app-level sharding, where all the logic ",
+      "tags": [
+        "databases",
+        "engineering",
+        "internal",
+        "infrastructure",
+        "reliability",
+        "data",
+        "devops"
+      ]
+    },
+    {
       "id": "grab:https://engineering.grab.com/part-1-ads-simulation-blogpost",
       "sourceId": "grab",
       "title": "Part 1: Simulation-first AI experimentation for ads at Grab",
@@ -446,23 +477,6 @@
         "internal",
         "data",
         "ai",
-        "devops"
-      ]
-    },
-    {
-      "id": "planetscale:https://planetscale.com/blog/why-you-shouldnt-do-app-level-sharding",
-      "sourceId": "planetscale",
-      "title": "Why you shouldn't do application-level sharding",
-      "url": "https://planetscale.com/blog/why-you-shouldnt-do-app-level-sharding",
-      "publishedAt": "2026-11-23T00:00:00+00:00",
-      "excerpt": "This is application-level sharding. When an OLTP database like Postgres or MySQL grows so large that it no longer \"fits\" on one server, the common approach to scaling is sharding. One way to do it is app-level sharding, where all the logic ",
-      "tags": [
-        "databases",
-        "engineering",
-        "internal",
-        "infrastructure",
-        "reliability",
-        "data",
         "devops"
       ]
     },
@@ -720,6 +734,21 @@
       ]
     },
     {
+      "id": "planetscale:https://planetscale.com/blog/planetscale-ranks-24-in-deloittes-technology-fast-500",
+      "sourceId": "planetscale",
+      "title": "PlanetScale ranks #24 in Deloitte's Technology Fast 500",
+      "url": "https://planetscale.com/blog/planetscale-ranks-24-in-deloittes-technology-fast-500",
+      "publishedAt": "2026-11-18T00:00:00+00:00",
+      "excerpt": "PlanetScale is #24 on the 2026 Deloitte Technology Fast 500 , a ranking of the fastest-growing technology companies in North America. Now in its 32nd year, the list ranks companies by revenue growth over a three-year period. To qualify, com",
+      "tags": [
+        "databases",
+        "engineering",
+        "internal",
+        "infrastructure",
+        "security"
+      ]
+    },
+    {
       "id": "grab:https://engineering.grab.com/shared-merchant-data-service",
       "sourceId": "grab",
       "title": "How a shared merchant data service can degrade gracefully",
@@ -734,21 +763,6 @@
         "reliability",
         "security",
         "databases"
-      ]
-    },
-    {
-      "id": "planetscale:https://planetscale.com/blog/planetscale-ranks-24-in-deloittes-technology-fast-500",
-      "sourceId": "planetscale",
-      "title": "PlanetScale ranks #24 in Deloitte's Technology Fast 500",
-      "url": "https://planetscale.com/blog/planetscale-ranks-24-in-deloittes-technology-fast-500",
-      "publishedAt": "2026-11-18T00:00:00+00:00",
-      "excerpt": "PlanetScale is #24 on the 2026 Deloitte Technology Fast 500 , a ranking of the fastest-growing technology companies in North America. Now in its 32nd year, the list ranks companies by revenue growth over a three-year period. To qualify, com",
-      "tags": [
-        "databases",
-        "engineering",
-        "internal",
-        "infrastructure",
-        "security"
       ]
     },
     {
@@ -3304,20 +3318,6 @@
         "frontend",
         "mobile",
         "devops"
-      ]
-    },
-    {
-      "id": "snap:https://eng.snap.com/codepal",
-      "sourceId": "snap",
-      "title": "CodePal: How Snap Built an AI Code Reviewer for the Age of AI-Written Code",
-      "url": "https://eng.snap.com/codepal",
-      "publishedAt": "2026-06-05T07:00:00+00:00",
-      "excerpt": "",
-      "tags": [
-        "engineering",
-        "internal",
-        "infrastructure",
-        "mobile"
       ]
     },
     {
