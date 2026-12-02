@@ -50,16 +50,16 @@
           How teams actually build, run, and scale systems. Engineering blogs from the companies doing it, and the
           research papers behind it, taken apart into their core logic, algorithms, and diagrams.
         </p>
-        <p class="fine" id="status">Loading…</p>
       </section>
 
       <div class="tabs" role="tablist" aria-label="What to read" id="tabs">
-        <a role="tab" href="#blogs" id="tab-blogs" aria-selected="true">Blogs</a>
-        <a role="tab" href="#papers" id="tab-papers" aria-selected="false">Papers</a>
+        <a role="tab" href="#blogs" id="tab-blogs" aria-selected="true">Blogs <span class="n" id="n-blogs"></span></a>
+        <a role="tab" href="#papers" id="tab-papers" aria-selected="false">Papers <span class="n" id="n-papers"></span></a>
       </div>
 
       <!-- Blogs -->
-      <section id="view-blogs" class="view grid" aria-labelledby="tab-blogs">
+      <section id="view-blogs" class="view grid" aria-label="Engineering blogs">
+        <p class="tab-intro" id="status">Loading…</p>
         <div class="toolbar">
           <label class="search">
             <span class="sr-only">Search posts</span>
@@ -77,7 +77,11 @@
       </section>
 
       <!-- Papers -->
-      <section id="view-papers" class="view grid" hidden aria-labelledby="tab-papers">
+      <section id="view-papers" class="view grid" hidden aria-label="Research papers">
+        <p class="tab-intro" id="pstatus">
+          Research papers on distributed systems, ML, and LLM inference, taken apart into their core logic,
+          algorithms, benefits, and diagrams.
+        </p>
         <div class="toolbar">
           <label class="search">
             <span class="sr-only">Search papers</span>
