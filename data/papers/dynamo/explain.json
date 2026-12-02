@@ -1,0 +1,360 @@
+{
+  "explainVersion": 1,
+  "digestVersion": 2,
+  "model": "gemini-3.5-flash-lite",
+  "checks": {
+    "kept": 20,
+    "dropped": 0,
+    "reasons": {}
+  },
+  "summary": [
+    {
+      "text": "Dynamo is a highly available and scalable distributed key-value storage system used to manage state for Amazon's core services with an always-on experience.",
+      "quotes": [
+        {
+          "id": "S4",
+          "section": "Abstract",
+          "text": "This paper presents the design and implementation of Dynamo, a highly available key-value storage system that some of Amazon's core services use to provide an \"always-on\" experience."
+        },
+        {
+          "id": "S19",
+          "section": "§1 Introduction",
+          "text": "This paper presents the design and implementation of Dynamo, another highly available and scalable distributed data store built for Amazon's platform."
+        }
+      ]
+    },
+    {
+      "text": "To achieve high availability under failure scenarios, Dynamo sacrifices strict consistency, utilizing object versioning and application-assisted conflict resolution.",
+      "quotes": [
+        {
+          "id": "S5",
+          "section": "Abstract",
+          "text": "To achieve this level of availability, Dynamo sacrifices consistency under certain failure scenarios."
+        },
+        {
+          "id": "S6",
+          "section": "Abstract",
+          "text": "It makes extensive use of object versioning and application-assisted conflict resolution in a manner that provides a novel interface for developers to use."
+        }
+      ]
+    }
+  ],
+  "whyItMatters": [
+    {
+      "text": "It removes the poor availability and scalability limitations of traditional relational databases for primary-key access applications by providing an always-writable data store.",
+      "quotes": [
+        {
+          "id": "S24",
+          "section": "§1 Introduction",
+          "text": "For many services, such as those that provide best seller lists, shopping carts, customer preferences, session management, sales rank, and product catalog, the common pattern of using a relational database would lead to inefficiencies and limit scale and availability."
+        },
+        {
+          "id": "S118",
+          "section": "§2.3 Design Considerations",
+          "text": "On the other hand, Dynamo targets the design space of an \"always writeable\" data store (i.e., a data store that is highly available for writes)."
+        },
+        {
+          "id": "S139",
+          "section": "§3.3 Discussion",
+          "text": "First, Dynamo is targeted mainly at applications that need an \"always writeable\" data store where no updates are rejected due to failures or concurrent writes."
+        }
+      ]
+    },
+    {
+      "text": "It handles server failures, network partitions, and data center destruction seamlessly without impacting availability or performance.",
+      "quotes": [
+        {
+          "id": "S14",
+          "section": "§1 Introduction",
+          "text": "For example, customers should be able to view and add items to their shopping cart even if disks are failing, network routes are flapping, or data centers are being destroyed by tornados."
+        },
+        {
+          "id": "S17",
+          "section": "§1 Introduction",
+          "text": "As such Amazon's software systems need to be constructed in a manner that treats failure handling as the normal case without impacting availability or performance."
+        },
+        {
+          "id": "S605",
+          "section": "§7 Conclusions",
+          "text": "Dynamo has provided the desired levels of availability and performance and has been successful in handling server failures, data center failures and network partitions."
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "title": "Consistent Hashing Partitioning",
+      "text": "Data is partitioned and distributed across storage nodes using consistent hashing, where nodes and keys are mapped to a circular ring space.",
+      "quotes": [
+        {
+          "id": "S30",
+          "section": "§1 Introduction",
+          "text": "Dynamo uses a synthesis of well known techniques to achieve scalability and availability: Data is partitioned and replicated using consistent hashing, and consistency is facilitated by object versioning."
+        },
+        {
+          "id": "S160",
+          "section": "§4.2 Partitioning Algorithm",
+          "text": "Dynamo's partitioning scheme relies on consistent hashing to distribute the load across multiple storage hosts."
+        },
+        {
+          "id": "S161",
+          "section": "§4.2 Partitioning Algorithm",
+          "text": "In consistent hashing, the output range of a hash function is treated as a fixed circular space or \"ring\" (i.e. the largest hash value wraps around to the smallest hash value)."
+        },
+        {
+          "id": "S163",
+          "section": "§4.2 Partitioning Algorithm",
+          "text": "Each data item identified by a key is assigned to a node by hashing the data item's key to yield its position on the ring, and then walking the ring clockwise to find the first node with a position larger than the item's position."
+        }
+      ]
+    },
+    {
+      "title": "Replication",
+      "text": "Each data item is replicated across N distinct physical nodes starting from the coordinator node to subsequent clockwise nodes in the preference list.",
+      "quotes": [
+        {
+          "id": "S191",
+          "section": "§4.3 Replication",
+          "text": "To achieve high availability and durability, Dynamo replicates its data on multiple hosts."
+        },
+        {
+          "id": "S195",
+          "section": "§4.3 Replication",
+          "text": "In addition to locally storing each key within its range, the coordinator replicates these keys at the N-1 clockwise successor nodes in the ring."
+        },
+        {
+          "id": "S203",
+          "section": "§4.3 Replication",
+          "text": "To address this, the preference list for a key is constructed by skipping positions in the ring to ensure that the list contains only distinct physical nodes."
+        }
+      ]
+    },
+    {
+      "title": "Vector Clocks Versioning",
+      "text": "Dynamo uses vector clocks to capture causality between multiple object versions, allowing concurrent updates and preventing lost writes during partitions.",
+      "quotes": [
+        {
+          "id": "S216",
+          "section": "§4.4 Data Versioning",
+          "text": "It allows for multiple versions of an object to be present in the system at the same time."
+        },
+        {
+          "id": "S224",
+          "section": "§4.4 Data Versioning",
+          "text": "Updates in the presence of network partitions and node failures can potentially result in an object having distinct version sub-histories, which the system will need to reconcile in the future."
+        },
+        {
+          "id": "S226",
+          "section": "§4.4 Data Versioning",
+          "text": "Dynamo uses vector clocks in order to capture causality between different versions of the same object."
+        }
+      ]
+    },
+    {
+      "title": "Quorum Reads and Writes",
+      "text": "Clients interact via configurable read (R) and write (W) quorums where operations complete once R or W replicas respond.",
+      "quotes": [
+        {
+          "id": "S278",
+          "section": "§4.5 Execution of get () and put () operations",
+          "text": "This protocol has two key configurable values: R and W."
+        },
+        {
+          "id": "S279",
+          "section": "§4.5 Execution of get () and put () operations",
+          "text": "R is the minimum number of nodes that must participate in a successful read operation."
+        },
+        {
+          "id": "S280",
+          "section": "§4.5 Execution of get () and put () operations",
+          "text": "W is the minimum number of nodes that must participate in a successful write operation."
+        },
+        {
+          "id": "S286",
+          "section": "§4.5 Execution of get () and put () operations",
+          "text": "If at least W-1 nodes respond then the write is considered successful."
+        },
+        {
+          "id": "S287",
+          "section": "§4.5 Execution of get () and put () operations",
+          "text": "Similarly, for a get() request, the coordinator requests all existing versions of data for that key from the N highest-ranked reachable nodes in the preference list for that key, and then waits for R responses before returning the result to the client."
+        }
+      ]
+    },
+    {
+      "title": "Hinted Handoff",
+      "text": "When a preferred node is down, temporary replicas are sent to alternative nodes with a hint so they can be handed back when the original node recovers.",
+      "quotes": [
+        {
+          "id": "S291",
+          "section": "§4.6 Handling Failures: Hinted Handoff",
+          "text": "To remedy this it does not enforce strict quorum membership and instead it uses a \"sloppy quorum\"; all read and write operations are performed on the first N healthy nodes from the preference list, which may not always be the first N nodes encountered while walking the consistent hashing ring."
+        },
+        {
+          "id": "S293",
+          "section": "§4.6 Handling Failures: Hinted Handoff",
+          "text": "In this example, if node A is temporarily down or unreachable during a write operation then a replica that would normally have lived on A will now be sent to node D."
+        },
+        {
+          "id": "S295",
+          "section": "§4.6 Handling Failures: Hinted Handoff",
+          "text": "The replica sent to D will have a hint in its metadata that suggests which node was the intended recipient of the replica (in this case A)."
+        },
+        {
+          "id": "S297",
+          "section": "§4.6 Handling Failures: Hinted Handoff",
+          "text": "Upon detecting that A has recovered, D will attempt to deliver the replica to A."
+        }
+      ]
+    },
+    {
+      "title": "Anti-Entropy Replica Synchronization",
+      "text": "Nodes maintain Merkle trees for their key ranges to independently check and synchronize divergent replicas in the background without transferring entire datasets.",
+      "quotes": [
+        {
+          "id": "S312",
+          "section": "§4.7 Handling permanent failures: Replica",
+          "text": "the original replica node."
+        },
+        {
+          "id": "S313",
+          "section": "§4.7 Handling permanent failures: Replica",
+          "text": "To handle this and other threats to durability, Dynamo implements an anti-entropy (replica synchronization) protocol to keep the replicas synchronized."
+        },
+        {
+          "id": "S315",
+          "section": "§4.7 Handling permanent failures: Replica",
+          "text": "A Merkle tree is a hash tree where leaves are hashes of the values of individual keys."
+        },
+        {
+          "id": "S323",
+          "section": "§4.7 Handling permanent failures: Replica",
+          "text": "Dynamo uses Merkle trees for anti-entropy as follows: Each node maintains a separate Merkle tree for each key range (the set of keys covered by a virtual node) it hosts."
+        }
+      ]
+    }
+  ],
+  "algorithms": [],
+  "figures": [
+    {
+      "label": "Figure 1",
+      "text": "Illustrates the service-oriented architecture of Amazon's platform where dynamic web content is generated by page rendering components querying many services.",
+      "quotes": [
+        {
+          "id": "FIG-Figure1-M1",
+          "section": "Service Level Agreements (SLA)",
+          "text": "Figure 1 shows an abstract view of the architecture of Amazon's platform, where dynamic web content is generated by page rendering components which in turn query many other services."
+        }
+      ]
+    },
+    {
+      "label": "Table 1",
+      "text": "Summarizes the various techniques used in Dynamo and their respective advantages.",
+      "quotes": [
+        {
+          "id": "FIG-Table1-M1",
+          "section": "System Architecture",
+          "text": "Table 1 presents a summary of the list of techniques Dynamo uses and their respective advantages."
+        }
+      ]
+    },
+    {
+      "label": "Figure 2",
+      "text": "Demonstrates the partitioning and replication of keys across nodes in a Dynamo ring.",
+      "quotes": [
+        {
+          "id": "FIG-Figure2-M1",
+          "section": "Replication",
+          "text": "In Figure 2, node B replicates the key k at nodes C and D in addition to storing it locally."
+        },
+        {
+          "id": "FIG-Figure2-M2",
+          "section": "Handling Failures: Hinted Handoff",
+          "text": "Consider the example of Dynamo configuration given in Figure 2 with N=3."
+        },
+        {
+          "id": "FIG-Figure2-M3",
+          "section": "Adding/Removing Storage Nodes",
+          "text": "us consider a simple bootstrapping scenario where node X is added to the ring shown in Figure 2 between A and B."
+        }
+      ]
+    },
+    {
+      "label": "Figure 3",
+      "text": "Shows an example of version evolution and vector clock manipulation for an object over time.",
+      "quotes": [
+        {
+          "id": "FIG-Figure3-M1",
+          "section": "Data Versioning",
+          "text": "To illustrate the use of vector clocks, let us consider the example shown in Figure 3."
+        }
+      ]
+    },
+    {
+      "label": "Figure 4",
+      "text": "Displays the average and 99.9th percentile latencies for read and write requests during peak season, showing a diurnal pattern.",
+      "quotes": [
+        {
+          "id": "FIG-Figure4-M1",
+          "section": "Balancing Performance and Durability",
+          "text": "Figure 4 shows the average and 99.9th percentile latencies of Dynamo's read and write operations during a period of 30 days."
+        }
+      ]
+    },
+    {
+      "label": "Figure 5",
+      "text": "Compares 99.9th percentile latencies for buffered versus non-buffered writes, illustrating latency reduction from memory buffering.",
+      "quotes": [
+        {
+          "id": "FIG-Figure5-M1",
+          "section": "Balancing Performance and Durability",
+          "text": "This optimization has resulted in lowering the 99.9th percentile latency by a factor of 5 during peak traffic even for a very small buffer of a thousand objects (see Figure 5)."
+        }
+      ]
+    },
+    {
+      "label": "Figure 6",
+      "text": "Presents the fraction of out-of-balance nodes relative to system request load.",
+      "quotes": [
+        {
+          "id": "FIG-Figure6-M1",
+          "section": "Ensuring Uniform Load distribution",
+          "text": "Figure 6 presents the fraction of nodes that are \"out-of-balance\" (henceforth, \"imbalance ratio\") during this time period."
+        }
+      ]
+    },
+    {
+      "label": "Figure 7",
+      "text": "Illustrates key partitioning and placement strategies on the consistent hashing ring for N=3.",
+      "quotes": [
+        {
+          "id": "FIG-Figure7-M1",
+          "section": "Ensuring Uniform Load distribution",
+          "text": "Figure 7 illustrates this strategy for N=3."
+        }
+      ]
+    },
+    {
+      "label": "Figure 8",
+      "text": "Compares the load distribution efficiency of different partitioning strategies given equal metadata size.",
+      "quotes": [
+        {
+          "id": "FIG-Figure8-M1",
+          "section": "Ensuring Uniform Load distribution",
+          "text": "The results are given in Figure 8."
+        }
+      ]
+    },
+    {
+      "label": "Table 2",
+      "text": "Compares the latency performance of client-driven and server-driven coordination approaches.",
+      "quotes": [
+        {
+          "id": "FIG-Table2-M1",
+          "section": "Client-driven or Server-driven",
+          "text": "Table 2 shows the latency improvements at the 99.9th percentile and averages that were observed for a period of 24 hours using client-driven coordination compared to the server-driven approach."
+        }
+      ]
+    }
+  ]
+}

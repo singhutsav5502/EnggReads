@@ -1,0 +1,454 @@
+{
+  "explainVersion": 1,
+  "digestVersion": 2,
+  "model": "gemini-3.5-flash-lite",
+  "checks": {
+    "kept": 28,
+    "dropped": 1,
+    "reasons": {
+      "unknown evidence id": 1
+    }
+  },
+  "summary": [
+    {
+      "text": "Running large language models is expensive and memory-bound because the key-value cache grows dynamically during sequential generation.",
+      "quotes": [
+        {
+          "id": "S2",
+          "section": "Abstract",
+          "text": "However, existing systems struggle because the key-value cache (KV cache) memory for each request is huge and grows and shrinks dynamically."
+        },
+        {
+          "id": "S10",
+          "section": "§1 Introduction",
+          "text": "However, running these applications is very expensive, requiring a large number of hardware accelerators such as GPUs."
+        },
+        {
+          "id": "S26",
+          "section": "§1 Introduction",
+          "text": "This sequential generation process makes the workload memory-bound, underutilizing the computation power of GPUs and limiting the serving throughput."
+        }
+      ]
+    },
+    {
+      "text": "Existing systems waste significant memory due to pre-allocation, fragmentation, and lack of sharing, which limits serving batch size and throughput.",
+      "quotes": [
+        {
+          "id": "S3",
+          "section": "Abstract",
+          "text": "When managed inefficiently, this memory can be significantly wasted by fragmentation and redundant duplication, limiting the batch size."
+        },
+        {
+          "id": "S36",
+          "section": "§1 Introduction",
+          "text": "When managed inefficiently, the KV cache memory can significantly limit the batch size and consequently the throughput of the LLM, as illustrated in Fig. 1 (right)."
+        },
+        {
+          "id": "S40",
+          "section": "§1 Introduction",
+          "text": "These characteristics make the existing systems' approach significantly inefficient in two ways: First, the existing systems suffer from internal and external memory fragmentation."
+        },
+        {
+          "id": "S46",
+          "section": "§1 Introduction",
+          "text": "Second, the existing systems cannot exploit the opportunities for memory sharing."
+        }
+      ]
+    },
+    {
+      "text": "The paper introduces PagedAttention and vLLM, which manage memory in non-contiguous blocks akin to virtual memory paging in operating systems.",
+      "quotes": [
+        {
+          "id": "S4",
+          "section": "Abstract",
+          "text": "To address this problem, we propose PagedAttention, an attention algorithm inspired by the classical virtual memory and paging techniques in operating systems."
+        },
+        {
+          "id": "S5",
+          "section": "Abstract",
+          "text": "On top of it, we build vLLM, an LLM serving system that achieves (1) near-zero waste in KV cache memory and (2) flexible sharing of KV cache within and across requests to further reduce memory usage."
+        },
+        {
+          "id": "S51",
+          "section": "§1 Introduction",
+          "text": "To address the above limitations, we propose PagedAttention, an attention algorithm inspired by the operating system's (OS) solution to memory fragmentation and sharing: virtual memory with paging."
+        }
+      ]
+    }
+  ],
+  "whyItMatters": [
+    {
+      "text": "vLLM eliminates internal and external memory fragmentation, achieving near-zero waste in KV cache memory.",
+      "quotes": [
+        {
+          "id": "S3",
+          "section": "Abstract",
+          "text": "When managed inefficiently, this memory can be significantly wasted by fragmentation and redundant duplication, limiting the batch size."
+        },
+        {
+          "id": "S5",
+          "section": "Abstract",
+          "text": "On top of it, we build vLLM, an LLM serving system that achieves (1) near-zero waste in KV cache memory and (2) flexible sharing of KV cache within and across requests to further reduce memory usage."
+        },
+        {
+          "id": "S55",
+          "section": "§1 Introduction",
+          "text": "This design alleviates internal fragmentation by using relatively small blocks and allocating them on demand."
+        },
+        {
+          "id": "S56",
+          "section": "§1 Introduction",
+          "text": "Moreover, it eliminates external fragmentation as all blocks have the same size."
+        }
+      ]
+    },
+    {
+      "text": "It improves serving throughput by 2-4x compared to state-of-the-art systems without affecting model accuracy.",
+      "quotes": [
+        {
+          "id": "S6",
+          "section": "Abstract",
+          "text": "Our evaluations show that vLLM improves the throughput of popular LLMs by 2-4× with the same level of latency compared to the state-of-the-art systems, such as FasterTransformer and Orca."
+        },
+        {
+          "id": "S59",
+          "section": "§1 Introduction",
+          "text": "Our evaluations on various models and workloads show that vLLM improves the LLM serving throughput by 2-4× compared to the state-of-the-art systems, without affecting the model accuracy at all."
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "title": "Prompt Phase",
+      "text": "The system processes the user prompt, computes the initial key and value vectors, and maps logical blocks to physical KV blocks.",
+      "quotes": [
+        {
+          "id": "S81",
+          "section": "§2.2 LLM Service & Autoregressive Generation",
+          "text": "The prompt phase takes the whole user prompt (x1,...,xn) as input and computes the probability of the first new token P(xn+1 | x1,...,xn)."
+        },
+        {
+          "id": "S82",
+          "section": "§2.2 LLM Service & Autoregressive Generation",
+          "text": "During this process, also generates the key vectors k1,...,kn and value vectors v1,..., vn."
+        },
+        {
+          "id": "S180",
+          "section": "§4.3 Decoding with PagedAttention and vLLM",
+          "text": "In this case, The prompt has 7 tokens, so vLLM maps the first 2 logical KV blocks (0 and 1) to 2 physical KV blocks (7 and 1, respectively)."
+        }
+      ]
+    },
+    {
+      "title": "Block Allocation",
+      "text": "New physical blocks are allocated on demand as the autoregressive generation phase produces new tokens.",
+      "quotes": [
+        {
+          "id": "S183",
+          "section": "§4.3 Decoding with PagedAttention and vLLM",
+          "text": "Since one slot remains available in the last logical block, the newly generated KV cache is stored there, and the block table's #filled record is updated. 3○ At the second decoding step, as the last logical block is full, vLLM stores the newly generated KV cache in a new logical block; vLLM allocates a new physical block (physical block 3) for it and stores this mapping in the block table."
+        },
+        {
+          "id": "S191",
+          "section": "§4.3 Decoding with PagedAttention and vLLM",
+          "text": "Again, vLLM dynamically assigns new physical blocks to logical blocks as more tokens and their KV cache are generated."
+        }
+      ]
+    },
+    {
+      "title": "Attention Execution",
+      "text": "The PagedAttention kernel fetches non-contiguous KV blocks separately using block tables to compute attention scores and outputs.",
+      "quotes": [
+        {
+          "id": "S153",
+          "section": "§4.1 PagedAttention",
+          "text": "Each block contains the key and value vectors for a fixed number of tokens,1 which we denote as KV"
+        },
+        {
+          "id": "S161",
+          "section": "§4.1 PagedAttention",
+          "text": "During the attention computation, the PagedAttention kernel identifies and fetches different KV blocks separately."
+        },
+        {
+          "id": "S175",
+          "section": "§4.2 KV Cache Manager",
+          "text": "The KV block manager also maintains block tables—the mapping between logical and physical KV blocks of each request."
+        }
+      ]
+    },
+    {
+      "title": "Memory Sharing and Copy-on-Write",
+      "text": "For complex decoding scenarios like parallel sampling or beam search, prompt blocks are shared across sequences, using copy-on-write when writing to shared blocks.",
+      "quotes": [
+        {
+          "id": "S205",
+          "section": "§4.4 Application to Other Decoding Scenarios",
+          "text": "In parallel sampling, one request includes multiple samples sharing the same input prompt, allowing the KV cache of the prompt to be shared as well."
+        },
+        {
+          "id": "S211",
+          "section": "§4.4 Application to Other Decoding Scenarios",
+          "text": "At the generation phase, the two outputs sample different output tokens and need separate storage for KV cache. vLLM implements a copy-onwrite mechanism at the block granularity for the physical blocks that need modification by multiple sequences, similar to the copy-on-write technique in OS virtual memory (e.g., when forking a process)."
+        },
+        {
+          "id": "S222",
+          "section": "§4.4 Application to Other Decoding Scenarios",
+          "text": "Unlike parallel decoding, beam search facilities sharing not only the initial prompt blocks but also other blocks across different candidates, and the sharing patterns dynamically change as the decoding process advances, similar to the process tree in the OS created by compound forks."
+        }
+      ]
+    },
+    {
+      "title": "Preemption and Recovery",
+      "text": "When physical blocks are exhausted, vLLM evicts or preempts request groups, recovering memory via swapping to CPU RAM or recomputation.",
+      "quotes": [
+        {
+          "id": "S265",
+          "section": "§4.5 Scheduling and Preemption",
+          "text": "Since in our case we know that all blocks of a sequence are accessed together, we implement an all-or-nothing eviction policy, i.e., either evict all or none of the blocks of a sequence."
+        },
+        {
+          "id": "S270",
+          "section": "§4.5 Scheduling and Preemption",
+          "text": "In our case, we copy evicted blocks to the CPU memory."
+        },
+        {
+          "id": "S276",
+          "section": "§4.5 Scheduling and Preemption",
+          "text": "In this case, we simply recompute the KV cache when the preempted sequences are rescheduled."
+        }
+      ]
+    }
+  ],
+  "algorithms": [],
+  "figures": [
+    {
+      "label": "Figure 1",
+      "text": "Illustrates the memory distribution for a model on a GPU and shows how vLLM smooths out rapid memory growth to boost throughput.",
+      "quotes": [
+        {
+          "id": "FIG-Figure1",
+          "section": "Figure 1",
+          "text": "Figure 1: Left: Memory layout when serving an LLM with 13B parameters on NVIDIA A100. The parameters (gray) persist in GPU memory throughout serving. The memory for the KV cache (red) is (de)allocated per serving request. A small amount of memory (yellow) is used ephemerally for activation. Right: vLLM smooths out the rapid growth curve of KV cache memory seen in existing systems [31, 60], leading to a notable boost in serving throughput."
+        }
+      ]
+    },
+    {
+      "label": "Figure 2",
+      "text": "Profiles show that existing systems use only a small percentage of KV cache memory for actual token states due to waste.",
+      "quotes": [
+        {
+          "id": "S45",
+          "section": "§1 Introduction",
+          "text": "Indeed, our profiling results in Fig. 2 show that only 20.4% - 38.2% of the KV cache memory is used to store the actual token states in the existing systems."
+        }
+      ]
+    },
+    {
+      "label": "Figure 3",
+      "text": "Demonstrates the three sources of memory waste in existing contiguous allocation schemes: reserved slots, internal fragmentation, and external fragmentation.",
+      "quotes": [
+        {
+          "id": "S134",
+          "section": "§3.1 Memory Management in Existing Systems",
+          "text": "The chunk pre-allocation scheme in existing systems has three primary sources of memory wastes: reserved slots for future tokens, internal fragmentation due to over-provisioning for potential maximum sequence lengths, and external fragmentation from the memory allocator like the buddy allocator."
+        }
+      ]
+    },
+    {
+      "label": "Figure 5",
+      "text": "Shows how PagedAttention stores attention keys and values as non-contiguous blocks in memory.",
+      "quotes": [
+        {
+          "id": "FIG-Figure5",
+          "section": "Figure 5",
+          "text": "Figure 5: Illustration of the PagedAttention algorithm, where the attention key and values vectors are stored as non-contiguous blocks in the memory. block size (B). Denote the key block Kj = (k(j-1)B+1, . . . ,kjB) and value block Vj = (v(j-1)B+1, . . . , vjB). The attention computation in Eq. 4 can be transformed into the following blockwise computation:\nLabels drawn in it: years, ago, our, fathers, brought, forth, Four, score, and, seven"
+        }
+      ]
+    },
+    {
+      "label": "Figure 6",
+      "text": "Walks through block table translation between logical and physical blocks during decoding.",
+      "quotes": [
+        {
+          "id": "S175",
+          "section": "§4.2 KV Cache Manager",
+          "text": "The KV block manager also maintains block tables—the mapping between logical and physical KV blocks of each request."
+        },
+        {
+          "id": "FIG-Figure6",
+          "section": "Figure 6",
+          "text": "Figure 6: Block table translation in vLLM.\nLabels drawn in it: Request, Four, score, and, seven, years, ago, our, fathers, brought, Prompt, \"Four, our\", Outputs, \"fathers\", \"brought\", Block, Physical, KV, blocks, on, GPU, DRAM, Logical, block, number, filled, Table"
+        }
+      ]
+    },
+    {
+      "label": "Figure 7",
+      "text": "Depicts managing memory for two sequences simultaneously with non-contiguous physical mapping.",
+      "quotes": [
+        {
+          "id": "S195",
+          "section": "§4.3 Decoding with PagedAttention and vLLM",
+          "text": "In Fig. 7, we show an example of vLLM managing the memory for two sequences."
+        }
+      ]
+    },
+    {
+      "label": "Figure 8",
+      "text": "Illustrates parallel sampling and the copy-on-write mechanism for shared prompt blocks.",
+      "quotes": [
+        {
+          "id": "S208",
+          "section": "§4.4 Application to Other Decoding Scenarios",
+          "text": "Since both outputs share the same prompt, we only reserve space for one copy of the prompt's state at the prompt phase; the logical blocks for the prompts of both sequences are mapped to the same physical blocks: the logical block 0 and 1 of both sequences are mapped to physical blocks 7 and 1, respectively."
+        },
+        {
+          "id": "S211",
+          "section": "§4.4 Application to Other Decoding Scenarios",
+          "text": "At the generation phase, the two outputs sample different output tokens and need separate storage for KV cache. vLLM implements a copy-onwrite mechanism at the block granularity for the physical blocks that need modification by multiple sequences, similar to the copy-on-write technique in OS virtual memory (e.g., when forking a process)."
+        }
+      ]
+    },
+    {
+      "label": "Figure 9",
+      "text": "Shows how vLLM manages KV blocks for beam search with shared blocks and reference counting.",
+      "quotes": [
+        {
+          "id": "S223",
+          "section": "§4.4 Application to Other Decoding Scenarios",
+          "text": "Fig. 9 shows how vLLM manages the KV blocks for a beam search example with k = 4."
+        }
+      ]
+    },
+    {
+      "label": "Figure 10",
+      "text": "Gives an example of a shared prompt in machine translation where input prompts share a common prefix.",
+      "quotes": [
+        {
+          "id": "S245",
+          "section": "§4.4 Application to Other Decoding Scenarios",
+          "text": "Fig. 10 shows an example."
+        }
+      ]
+    },
+    {
+      "label": "Figure 11",
+      "text": "Compares input and output length distributions across datasets.",
+      "quotes": [
+        {
+          "id": "S340",
+          "section": "§6.1 Experimental Setup",
+          "text": "As shown in Fig. 11, the ShareGPT dataset has 8.4× longer input prompts and 5.8× longer outputs on average than the Alpaca dataset, with higher variance."
+        }
+      ]
+    },
+    {
+      "label": "Figure 12",
+      "text": "Evaluates single sequence generation normalized latency against request rates across models and datasets.",
+      "quotes": [
+        {
+          "id": "S369",
+          "section": "§6.2 Basic Sampling",
+          "text": "The first row of Fig. 12 shows the results on the ShareGPT dataset."
+        },
+        {
+          "id": "S372",
+          "section": "§6.2 Basic Sampling",
+          "text": "On the ShareGPT dataset, vLLM can sustain 1.7×–2.7× higher request rates compared to Orca (Oracle) and 2.7×–8× compared to Orca (Max), while maintaining similar latencies."
+        }
+      ]
+    },
+    {
+      "label": "Figure 13",
+      "text": "Compares the average number of batched requests processed by vLLM versus Orca baselines.",
+      "quotes": [
+        {
+          "id": "S374",
+          "section": "§6.2 Basic Sampling",
+          "text": "For example, as shown in Fig. 13a, for OPT-13B vLLM processes 2.2× more requests at the same time than Orca (Oracle) and 4.3× more requests than Orca (Max)."
+        }
+      ]
+    },
+    {
+      "label": "Figure 14",
+      "text": "Shows performance results for parallel generation and beam search.",
+      "quotes": [
+        {
+          "id": "S384",
+          "section": "§6.3 Parallel Sampling and Beam Search",
+          "text": "As shown in the first row of Fig. 14, with a larger number of sequences to sample, vLLM brings more improvement over the Orca baselines."
+        },
+        {
+          "id": "S385",
+          "section": "§6.3 Parallel Sampling and Beam Search",
+          "text": "Similarly, the second row of Fig. 14 shows the results for beam search with different beam widths."
+        }
+      ]
+    },
+    {
+      "label": "Figure 15",
+      "text": "Plots the percentage of memory savings achieved by sharing KV blocks in parallel sampling and beam search.",
+      "quotes": [
+        {
+          "id": "S389",
+          "section": "§6.3 Parallel Sampling and Beam Search",
+          "text": "We show 6.1% - 9.8% memory saving on parallel sampling and 37.6% - 55.2% on beam search."
+        }
+      ]
+    },
+    {
+      "label": "Figure 16",
+      "text": "Demonstrates throughput improvements when input prompts share common translation prefixes.",
+      "quotes": [
+        {
+          "id": "S396",
+          "section": "§6.4 Shared prefix",
+          "text": "The first prefix includes a single example (i.e., one-shot) while the other prefix includes 5 examples (i.e., few-shot)."
+        },
+        {
+          "id": "S398",
+          "section": "§6.4 Shared prefix",
+          "text": "Furthermore, when more examples are shared (Fig. 16 (b)), vLLM achieves 3.58× higher throughput than Orca (Oracle)."
+        }
+      ]
+    },
+    {
+      "label": "Figure 17",
+      "text": "Compares performance on a chatbot workload.",
+      "quotes": [
+        {
+          "id": "S403",
+          "section": "§6.5 Chatbot",
+          "text": "Fig. 17 shows that vLLM can sustain 2× higher request rates compared to the three Orca baselines."
+        }
+      ]
+    },
+    {
+      "label": "Figure 18",
+      "text": "Ablation results showing attention kernel latency and end-to-end performance across different block sizes.",
+      "quotes": [
+        {
+          "id": "S415",
+          "section": "§7.1 Kernel Microbenchmark",
+          "text": "As shown in Fig. 18a, this leads to 20–26% higher attention kernel latency, compared to the highly-optimized FasterTransformer implementation."
+        },
+        {
+          "id": "S422",
+          "section": "§7.2 Impact of Block Size",
+          "text": "In the ShareGPT trace, block sizes from 16 to 128 lead to the best performance."
+        }
+      ]
+    },
+    {
+      "label": "Figure 19",
+      "text": "Benchmarks the overhead and performance tradeoffs between recomputation and swapping recovery mechanisms.",
+      "quotes": [
+        {
+          "id": "S430",
+          "section": "§7.3 Comparing Recomputation and Swapping",
+          "text": "To understand the tradeoffs between the two methods, we evaluate their end-to-end performance and microbenchmark their overheads, as presented in Fig. 19."
+        }
+      ]
+    }
+  ]
+}

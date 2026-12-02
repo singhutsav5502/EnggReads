@@ -1,0 +1,314 @@
+{
+  "explainVersion": 1,
+  "digestVersion": 2,
+  "model": "gemini-3.5-flash-lite",
+  "checks": {
+    "kept": 17,
+    "dropped": 1,
+    "reasons": {
+      "number not in cited sources": 1
+    }
+  },
+  "summary": [
+    {
+      "text": "The paper introduces Zero Redundancy Optimizer (ZeRO), a memory optimization system designed to train massive deep learning models with billions to trillions of parameters.",
+      "quotes": [
+        {
+          "id": "S1",
+          "section": "Abstract",
+          "text": "Large deep learning models offer significant accuracy gains, but training billions to trillions of parameters is challenging."
+        },
+        {
+          "id": "S3",
+          "section": "Abstract",
+          "text": "We develop a novel solution, Zero Redundancy Optimizer (ZeRO), to optimize memory, vastly improving training speed while increasing the model size that can be efficiently trained."
+        },
+        {
+          "id": "S24",
+          "section": "§1 Extended Introduction",
+          "text": "We develop ZeRO— Zero Redundancy Optimizer — to optimize memory efficiency on both while obtaining high compute and communication efficiency."
+        }
+      ]
+    },
+    {
+      "text": "ZeRO eliminates memory redundancies in data-parallel and model-parallel training across model states and residual states while retaining high throughput and communication efficiency.",
+      "quotes": [
+        {
+          "id": "S3",
+          "section": "Abstract",
+          "text": "We develop a novel solution, Zero Redundancy Optimizer (ZeRO), to optimize memory, vastly improving training speed while increasing the model size that can be efficiently trained."
+        },
+        {
+          "id": "S4",
+          "section": "Abstract",
+          "text": "ZeRO eliminates memory redundancies in data- and model-parallel training while retaining low communication volume and high computational granularity, allowing us to scale the model size proportional to the number of devices with sustained high efficiency."
+        },
+        {
+          "id": "S116",
+          "section": "§4 ZeRO: Insights and Overview",
+          "text": "ZeRO has two sets of optimizations: i) ZeRO-DP aimed at reducing the memory footprint of the model states, and ii) ZeRO-R targeted towards reducing the residual memory consumption."
+        }
+      ]
+    }
+  ],
+  "whyItMatters": [
+    {
+      "text": "Standard data parallelism replicates model states and runs out of memory on models larger than 1.4 billion parameters, while existing model parallelism struggles to scale beyond single nodes.",
+      "quotes": [
+        {
+          "id": "S13",
+          "section": "§1 Extended Introduction",
+          "text": "Basic data parallelism (DP) does not reduce memory per device, and runs out of memory for models with more than 1.4B parameters on current generation of GPUs with 32 GB memory."
+        },
+        {
+          "id": "S18",
+          "section": "§1 Extended Introduction",
+          "text": "However, MP cannot scale much further beyond these models sizes."
+        },
+        {
+          "id": "S20",
+          "section": "§1 Extended Introduction",
+          "text": "As a result, they work well within a single node where the inter-GPU communication bandwidth is high, but the efficiency degrades quickly beyond a single node."
+        }
+      ]
+    },
+    {
+      "text": "ZeRO enables an 8x increase in model size and a 10x improvement in training speed over state-of-the-art approaches, allowing a 17B parameter model to be trained efficiently.",
+      "quotes": [
+        {
+          "id": "S7",
+          "section": "Abstract",
+          "text": "This represents an 8x increase in model size and 10x increase in achievable performance over state-of-the-art."
+        },
+        {
+          "id": "S71",
+          "section": "§1 Extended Introduction",
+          "text": "This is more than 10x improvement in training speed compared to SOTA for the same model size."
+        },
+        {
+          "id": "S78",
+          "section": "§1 Extended Introduction",
+          "text": "New SOTA Model ZeRO powers the largest language model with 17B parameters and record-breaking accuracy, Turing-NLG."
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "title": "Optimizer State Partitioning",
+      "text": "Instead of replicating the entire optimizer states across data-parallel processes, ZeRO partitions them so that each GPU stores and updates only a fraction of the total optimizer states.",
+      "quotes": [
+        {
+          "id": "S31",
+          "section": "§1 Extended Introduction",
+          "text": "ZeRO- DP removes the memory state redundancies across data-parallel processes by partitioning the model states instead of replicating them, and it retains the compute/communication efficiency by retaining the computational granularity and communication volume of DP using a dynamic communication schedule during training."
+        },
+        {
+          "id": "S32",
+          "section": "§1 Extended Introduction",
+          "text": "ZeRO-DP has three main optimization stages (as depicted in Figure 1), which correspond to the partitioning of optimizer states, gradients, and parameters."
+        },
+        {
+          "id": "S146",
+          "section": "§5 Deep Dive into ZeRO-DP",
+          "text": "For a DP degree of Nd, we group the optimizer states into Nd equal partitions, such that the ith data parallel process only updates the optimizer states corresponding to the ith partition."
+        }
+      ]
+    },
+    {
+      "title": "Gradient Partitioning",
+      "text": "During backward propagation, gradients are immediately reduced and scattered to the specific data-parallel process responsible for updating those parameters, allowing their memory to be released instantly.",
+      "quotes": [
+        {
+          "id": "S32",
+          "section": "§1 Extended Introduction",
+          "text": "ZeRO-DP has three main optimization stages (as depicted in Figure 1), which correspond to the partitioning of optimizer states, gradients, and parameters."
+        },
+        {
+          "id": "S153",
+          "section": "§5.2 Pg: Gradient Partitioning",
+          "text": "Therefore, as each gradient of each layer becomes available during the backward propagation, we only reduce them on the data parallel process responsible for updating the corresponding parameters."
+        },
+        {
+          "id": "S154",
+          "section": "§5.2 Pg: Gradient Partitioning",
+          "text": "After the reduction we no longer need the gradients and their memory can be released."
+        }
+      ]
+    },
+    {
+      "title": "Parameter Partitioning",
+      "text": "Each data-parallel process stores only the parameters corresponding to its partition, broadcasting other parameters dynamically during forward and backward propagation just before they are needed.",
+      "quotes": [
+        {
+          "id": "S32",
+          "section": "§1 Extended Introduction",
+          "text": "ZeRO-DP has three main optimization stages (as depicted in Figure 1), which correspond to the partitioning of optimizer states, gradients, and parameters."
+        },
+        {
+          "id": "S165",
+          "section": "§5.3 Pp: Parameter Partitioning",
+          "text": "Just as with the optimizer states, and the gradients, each process only stores the parameters corresponding to its partition."
+        },
+        {
+          "id": "S166",
+          "section": "§5.3 Pp: Parameter Partitioning",
+          "text": "When the parameters outside of its partition are required for forward and backward propagation, they are received from the appropriate data parallel process through broadcast."
+        }
+      ]
+    },
+    {
+      "title": "Partitioned Activation Checkpointing",
+      "text": "ZeRO removes activation redundancies in model parallelism by partitioning activation checkpoints across GPUs and gathering them on demand, or offloading them to the CPU when necessary.",
+      "quotes": [
+        {
+          "id": "S44",
+          "section": "§1 Extended Introduction",
+          "text": "Thus ZeRO-R optimizes activation memory by identifying and removing activation replication in existing MP approaches through activation partitioning."
+        },
+        {
+          "id": "S131",
+          "section": "§4.2.1 Reducing Activation Memory",
+          "text": "ZeRO removes the memory redundancies in MP by partitioning the activations checkpoints across GPUs, and uses allgather to reconstruct them on demand."
+        },
+        {
+          "id": "S183",
+          "section": "§6.1 Pa: Partitioned Activation Checkpointing",
+          "text": "Furthermore, in the case of very large models and very limited device memory, these partitioned activation checkpoints can also be offloaded to the CPU reducing the activation memory overhead to nearly zero at an additional communication cost, which we will discuss in 7."
+        }
+      ]
+    },
+    {
+      "title": "Constant Size Buffers",
+      "text": "Temporary buffers are managed with constant, performance-efficient sizes to prevent memory usage from blowing up with larger models.",
+      "quotes": [
+        {
+          "id": "S134",
+          "section": "§4.2.2 Managing Temporary buffers",
+          "text": "ZeRO-R uses constant size buffers to avoid temporary buffers from blowing up as the model size increases, while making them large enough to remain efficient."
+        },
+        {
+          "id": "S196",
+          "section": "§6.2 CB: Constant Size Buffers",
+          "text": "To address this issue, we simply use a performance-efficient constant-size fused buffer when the model becomes too large."
+        }
+      ]
+    },
+    {
+      "title": "Memory Defragmentation",
+      "text": "ZeRO proactively defragments memory on-the-fly by moving activation checkpoints and gradients into pre-allocated contiguous memory chunks to prevent allocation failures.",
+      "quotes": [
+        {
+          "id": "S47",
+          "section": "§1 Extended Introduction",
+          "text": "ZeRO-R proactively manages memory based on the different lifetime of tensors, preventing memory fragmentation."
+        },
+        {
+          "id": "S139",
+          "section": "§4.2.3 Managing fragmented Memory",
+          "text": "9 ZeRO performs on-the-fly memory defragmentation by moving activation checkpoints and gradients to pre-allocated contiguous memory buffers."
+        },
+        {
+          "id": "S207",
+          "section": "§6.3 MD: Memory Defragmentation",
+          "text": "ZeRO does memory defragmentation on-the-fly by pre-allocating contiguous memory chunks for activation checkpoints and gradients, and copying them over to the pre-allocated memory as they are produced."
+        }
+      ]
+    }
+  ],
+  "algorithms": [],
+  "figures": [
+    {
+      "label": "Figure 1",
+      "text": "Figure 1 quantifies and visualizes the per-device memory consumption of model states with the three stages of ZeRO-DP optimizations.",
+      "quotes": [
+        {
+          "id": "FIG-Figure1-M1",
+          "section": "Extended Introduction",
+          "text": "ZeRO-DP has three main optimization stages (as depicted in Figure 1), which correspond to the partitioning of optimizer states, gradients, and parameters."
+        },
+        {
+          "id": "FIG-Figure1-M2",
+          "section": "Deep Dive into ZeRO-DP",
+          "text": "Figure 1 quantifies and visualizes the memory requirement with and without ZeRO-DP."
+        }
+      ]
+    },
+    {
+      "label": "Figure 2",
+      "text": "Figure 2 compares the training throughput per GPU for varying model sizes using ZeRO-100B with model parallelism versus using Megatron model parallelism alone.",
+      "quotes": [
+        {
+          "id": "FIG-Figure2-M3",
+          "section": "Speed and Model Size",
+          "text": "Figure 2 shows throughput per GPU for varying model sizes using ZeRO-100B with MP versus using Megatron MP alone."
+        }
+      ]
+    },
+    {
+      "label": "Figure 3",
+      "text": "Figure 3 demonstrates the super-linear scalability and per-GPU training throughput of a 60B parameter model using ZeRO-100B across 64 to 400 GPUs.",
+      "quotes": [
+        {
+          "id": "FIG-Figure3",
+          "section": "Figure 3",
+          "text": "Figure 3: Superlinear scalability and per GPU training throughput of a 60B parameter model using ZeRO-100B."
+        },
+        {
+          "id": "FIG-Figure3-M1",
+          "section": "Super-Linear Scalability",
+          "text": "Figure 3 shows scalability results for a 60B parameter model going from 64 to 400 GPUs and we expect this trend to continue further for more GPUs."
+        }
+      ]
+    },
+    {
+      "label": "Figure 4",
+      "text": "Figure 4 shows that ZeRO-100B can train models with up to 13B parameters without model parallelism on 128 GPUs.",
+      "quotes": [
+        {
+          "id": "FIG-Figure4",
+          "section": "Figure 4",
+          "text": "Figure 4: Max model throughput with ZeRO-DP."
+        },
+        {
+          "id": "FIG-Figure4-M1",
+          "section": "Democratizing Large Model Training",
+          "text": "Fig. 4 shows that ZeRO-100B can train models with up to 13B parameters without MP on 128 GPUs, achieving throughput over 40 TFlops per GPU on average."
+        }
+      ]
+    },
+    {
+      "label": "Figure 6",
+      "text": "Figure 6 shows the largest trainable model achieved by enabling different ZeRO optimizations for a fixed batch size.",
+      "quotes": [
+        {
+          "id": "FIG-Figure6-M1",
+          "section": "Memory and Performance Analysis",
+          "text": "Maximum Model Size Figure 6 shows the largest trainable model by enabling different ZeRO optimizations for a fixed batch size and MP of 16."
+        }
+      ]
+    },
+    {
+      "label": "Figure 7",
+      "text": "Figure 7 shows the maximum memory cached by PyTorch during each training iteration for a 40B and a 100B parameter model.",
+      "quotes": [
+        {
+          "id": "FIG-Figure7-M1",
+          "section": "Memory and Performance Analysis",
+          "text": "Max Cached Memory Figure 7 shows the maximum memory cached by PyTorch during each training iteration for a 40B and a 100B parameter model."
+        }
+      ]
+    },
+    {
+      "label": "Figure 8",
+      "text": "Figure 8 shows the best achievable performance for different sets of optimizations, illustrating that lower memory consumption allows for larger batch sizes and improved performance.",
+      "quotes": [
+        {
+          "id": "FIG-Figure8-M2",
+          "section": "Memory and Performance Analysis",
+          "text": "Max Achievable Performance Figure 8 shows the best achievable performance for different set of optimizations."
+        }
+      ]
+    }
+  ]
+}

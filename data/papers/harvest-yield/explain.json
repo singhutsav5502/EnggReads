@@ -1,0 +1,108 @@
+{
+  "explainVersion": 1,
+  "digestVersion": 2,
+  "model": "gemini-3.5-flash-lite",
+  "checks": {
+    "kept": 6,
+    "dropped": 1,
+    "reasons": {
+      "number not in cited sources": 1
+    }
+  },
+  "summary": [
+    {
+      "text": "The paper proposes two general strategies for improving availability in large-scale cluster applications by trading strict consistency and complete answers for graceful degradation and fault containment.",
+      "quotes": [
+        {
+          "id": "S2",
+          "section": "Abstract",
+          "text": "We propose two strategies for improving overall availability using simple mechanisms that scale over large applications whose output behavior tolerates graceful degradation."
+        },
+        {
+          "id": "S11",
+          "section": "§1 Motivation, Hypothesis, Relevance",
+          "text": "In this paper we propose two general directions for future work in building large-scale robust systems."
+        },
+        {
+          "id": "S12",
+          "section": "§1 Motivation, Hypothesis, Relevance",
+          "text": "Our approaches tolerate partial failures by emphasizing simple composition mechanisms that promote fault containment, and by translating possible partial failure modes into engineering mechanisms that provide smoothly-"
+        }
+      ]
+    },
+    {
+      "text": "It characterizes application behavior using two metrics: yield, which is the probability of completing a request, and harvest, which measures the completeness of the data returned.",
+      "quotes": [
+        {
+          "id": "S16",
+          "section": "§3 Harvest, Yield, and the CAP Principle",
+          "text": "We assume that clients make queries to servers, in which case there are at least two metrics for correct behavior: yield, which is the probability of completing a request, and harvest, which measures the fraction of the data reflected in the response, i.e. the completeness of the answer to the query."
+        }
+      ]
+    }
+  ],
+  "whyItMatters": [],
+  "steps": [
+    {
+      "title": "Define Yield and Harvest",
+      "text": "Characterize correct behavior using yield as request completion probability and harvest as the fraction of data included in the response.",
+      "quotes": [
+        {
+          "id": "S16",
+          "section": "§3 Harvest, Yield, and the CAP Principle",
+          "text": "We assume that clients make queries to servers, in which case there are at least two metrics for correct behavior: yield, which is the probability of completing a request, and harvest, which measures the fraction of the data reflected in the response, i.e. the completeness of the answer to the query."
+        }
+      ]
+    },
+    {
+      "title": "Trade Harvest for Yield",
+      "text": "Accept partial failures and incomplete data responses to keep yield high instead of failing the entire service.",
+      "quotes": [
+        {
+          "id": "S19",
+          "section": "§3 Harvest, Yield, and the CAP Principle",
+          "text": "In the presence of faults there is typically a tradeoff between providing no answer (reducing yield) and providing an imperfect answer (maintaining yield, but reducing harvest)."
+        },
+        {
+          "id": "S29",
+          "section": "§3 Harvest, Yield, and the CAP Principle",
+          "text": "Strategy 1: Trading Harvest for Yield—"
+        }
+      ]
+    },
+    {
+      "title": "Decompose Application",
+      "text": "Break large applications into independent subsystems so that individual component failures only reduce utility rather than destroying the entire service.",
+      "quotes": [
+        {
+          "id": "S43",
+          "section": "§5 Strategy 2: Application Decomposition and",
+          "text": "Some large applications can be decomposed into subsystems that are independently intolerant to harvest degradation (i.e. they fail by reducing yield), but whose independent failure allows the overall application to continue functioning with reduced utility."
+        },
+        {
+          "id": "S44",
+          "section": "§5 Strategy 2: Application Decomposition and",
+          "text": "The application as a whole is then tolerant of harvest degradation."
+        }
+      ]
+    },
+    {
+      "title": "Use Orthogonal Mechanisms",
+      "text": "Isolate infrastructure concerns like high availability and scaling away from application logic using independent mechanisms with minimal runtime interfaces.",
+      "quotes": [
+        {
+          "id": "S52",
+          "section": "§5 Strategy 2: Application Decomposition and",
+          "text": "Unlike a layered mechanism, which sits above or below the next layer, an orthogonal mechanism is independent of other mechanisms, and has essentially no runtime interface to the other mechanisms (except possibly a configuration interface)."
+        },
+        {
+          "id": "S81",
+          "section": "§6 Discussion and Research Agenda",
+          "text": "The orthogonalization of these mechanisms with respect to application logic, separating the application functionality from the provision of high availability."
+        }
+      ]
+    }
+  ],
+  "algorithms": [],
+  "figures": []
+}

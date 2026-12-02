@@ -1,0 +1,221 @@
+{
+  "explainVersion": 1,
+  "digestVersion": 2,
+  "model": "gemini-3.5-flash-lite",
+  "checks": {
+    "kept": 15,
+    "dropped": 0,
+    "reasons": {}
+  },
+  "summary": [
+    {
+      "text": "Spanner is a scalable, multi-version, globally-distributed, and synchronously-replicated database built by Google.",
+      "quotes": [
+        {
+          "id": "S1",
+          "section": "Abstract",
+          "text": "Spanner is Google's scalable, multi-version, globallydistributed, and synchronously-replicated database."
+        }
+      ]
+    },
+    {
+      "text": "It shards data across many sets of Paxos state machines in datacenters spread around the world and supports externally-consistent distributed transactions.",
+      "quotes": [
+        {
+          "id": "S2",
+          "section": "Abstract",
+          "text": "It is the first system to distribute data at global scale and support externally-consistent distributed transactions."
+        },
+        {
+          "id": "S6",
+          "section": "§1 Introduction",
+          "text": "At the highest level of abstraction, it is a database that shards data across many sets of Paxos state machines in datacenters spread all over the world."
+        }
+      ]
+    }
+  ],
+  "whyItMatters": [
+    {
+      "text": "It removes the need to manually reshard growing databases and provides high availability even during wide-area natural disasters.",
+      "quotes": [
+        {
+          "id": "S10",
+          "section": "§1 Introduction",
+          "text": "Applications can use Spanner for high availability, even in the face of wide-area natural disasters, by replicating their data within or even across continents."
+        },
+        {
+          "id": "S402",
+          "section": "§5.3 TrueTime",
+          "text": "The uncompressed dataset is tens of terabytes, which is small compared to many NoSQL instances, but was large enough to cause difficulties with sharded MySQL."
+        }
+      ]
+    },
+    {
+      "text": "It introduces a novel time API called TrueTime that exposes clock uncertainty to support external consistency and lock-free read-only transactions globally.",
+      "quotes": [
+        {
+          "id": "S3",
+          "section": "Abstract",
+          "text": "This paper describes how Spanner is structured, its feature set, the rationale underlying various design decisions, and a novel time API that exposes clock uncertainty."
+        },
+        {
+          "id": "S4",
+          "section": "Abstract",
+          "text": "This API and its implementation are critical to supporting external consistency and a variety of powerful features: nonblocking reads in the past, lock-free read-only transactions, and atomic schema changes, across all of Spanner."
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "title": "Client Read-Write Buffering",
+      "text": "Writes occurring in a transaction are buffered at the client until commit, and reads use wound-wait to avoid deadlocks.",
+      "quotes": [
+        {
+          "id": "S272",
+          "section": "§4.2.1 Read-Write Transactions",
+          "text": "Like Bigtable, writes that occur in a transaction are buffered at the client until commit."
+        },
+        {
+          "id": "S275",
+          "section": "§4.2.1 Read-Write Transactions",
+          "text": "Reads within read-write transactions use woundwait to avoid deadlocks."
+        }
+      ]
+    },
+    {
+      "title": "Two-Phase Commit Coordination",
+      "text": "When the client finishes reads and buffers writes, it chooses a coordinator group and sends commit messages to participant leaders.",
+      "quotes": [
+        {
+          "id": "S278",
+          "section": "§4.2.1 Read-Write Transactions",
+          "text": "When a client has completed all reads and buffered all writes, it begins two-phase commit."
+        },
+        {
+          "id": "S279",
+          "section": "§4.2.1 Read-Write Transactions",
+          "text": "The client chooses a coordinator group and sends a commit message to each participant's leader with the identity of the coordinator and any buffered writes."
+        }
+      ]
+    },
+    {
+      "title": "Prepare and Commit Timestamp Assignment",
+      "text": "Participants acquire write locks and log prepare records, while the coordinator leader assigns a commit timestamp greater than or equal to all prepare timestamps and TT.now().latest.",
+      "quotes": [
+        {
+          "id": "S282",
+          "section": "§4.2.1 Read-Write Transactions",
+          "text": "It then chooses a prepare timestamp that must be larger than any timestamps it has assigned to previous transactions (to preserve monotonicity), and logs a prepare record through Paxos."
+        },
+        {
+          "id": "S285",
+          "section": "§4.2.1 Read-Write Transactions",
+          "text": "It chooses a timestamp for the entire transaction after hearing from all other participant leaders."
+        },
+        {
+          "id": "S286",
+          "section": "§4.2.1 Read-Write Transactions",
+          "text": "The commit timestamp s must be greater or equal to all prepare timestamps (to satisfy the constraints discussed in Section 4.1.3), greater than TT.now().latest at the time the coordinator received its commit message, and greater than any timestamps the leader has assigned to previous transactions (again, to preserve monotonicity)."
+        }
+      ]
+    },
+    {
+      "title": "Commit Wait",
+      "text": "The coordinator leader waits until TT.after(s) is true before allowing replicas to apply the commit record, ensuring external consistency.",
+      "quotes": [
+        {
+          "id": "S238",
+          "section": "§4.1.2 Assigning Timestamps to RW Transactions",
+          "text": "Commit Wait The coordinator leader ensures that clients cannot see any data committed by Ti until TT.after(si) is true."
+        },
+        {
+          "id": "S288",
+          "section": "§4.2.1 Read-Write Transactions",
+          "text": "Before allowing any coordinator replica to apply the commit record, the coordinator leader waits until TT.after(s), so as to obey the commit-wait rule described in Section 4.1.2."
+        }
+      ]
+    }
+  ],
+  "algorithms": [
+    {
+      "name": "Listing 1",
+      "text": "An example database schema demonstrating tables with primary keys and parent-child table interleaving declarations.",
+      "quotes": [
+        {
+          "id": "ALG1",
+          "section": "Listing 1",
+          "text": "Listing 1: Code in §2.3 Data Model\nCREATE TABLE Users {\n  uid INT64 NOT NULL, email STRING\n} PRIMARY KEY(uid), DIRECTORY;\nCREATE TABLE Albums {\n  uid INT64 NOT NULL, aid INT64 NOT NULL,\n  name STRING\n} PRIMARY KEY(uid, aid),\n  INTERLEAVE IN PARENT Users ON DELETE CASCADE;"
+        }
+      ]
+    }
+  ],
+  "figures": [
+    {
+      "label": "Figure 1",
+      "text": "Illustrates the servers in a Spanner universe.",
+      "quotes": [
+        {
+          "id": "FIG-Figure1-M1",
+          "section": "Implementation",
+          "text": "Figure 1 illustrates the servers in a Spanner universe."
+        }
+      ]
+    },
+    {
+      "label": "Figure 2",
+      "text": "Shows the spanserver software stack.",
+      "quotes": [
+        {
+          "id": "FIG-Figure2-M1",
+          "section": "Spanserver Software Stack",
+          "text": "The software stack is shown in Figure 2."
+        }
+      ]
+    },
+    {
+      "label": "Figure 3",
+      "text": "Shows that directories are the unit of data movement between Paxos groups.",
+      "quotes": [
+        {
+          "id": "FIG-Figure3",
+          "section": "Figure 3",
+          "text": "Figure 3: Directories are the unit of data movement between Paxos groups."
+        }
+      ]
+    },
+    {
+      "label": "Figure 4",
+      "text": "Contains an example Spanner schema for storing photo metadata on a per-user, per-album basis and the interleaving implied by INTERLEAVE IN.",
+      "quotes": [
+        {
+          "id": "FIG-Figure4",
+          "section": "Figure 4",
+          "text": "Figure 4: Example Spanner schema for photo metadata, and the interleaving implied by INTERLEAVE IN."
+        }
+      ]
+    },
+    {
+      "label": "Figure 5",
+      "text": "Illustrates the availability benefits of running Spanner in multiple datacenters.",
+      "quotes": [
+        {
+          "id": "FIG-Figure5-M1",
+          "section": "Availability",
+          "text": "Figure 5 illustrates the availability benefits of running Spanner in multiple datacenters."
+        }
+      ]
+    },
+    {
+      "label": "Figure 6",
+      "text": "Plots the 90th, 99th, and 99.9th percentiles of TrueTime epsilon values sampled right after timeslave daemons poll time masters.",
+      "quotes": [
+        {
+          "id": "FIG-Figure6",
+          "section": "Figure 6",
+          "text": "Figure 6: Distribution of TrueTime ε values, sampled right after timeslave daemon polls the time masters. 90th, 99th, and 99.9th percentiles are graphed."
+        }
+      ]
+    }
+  ]
+}

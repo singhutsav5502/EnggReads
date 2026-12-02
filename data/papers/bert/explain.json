@@ -1,0 +1,279 @@
+{
+  "explainVersion": 1,
+  "digestVersion": 2,
+  "model": "gemini-3.5-flash-lite",
+  "checks": {
+    "kept": 19,
+    "dropped": 0,
+    "reasons": {}
+  },
+  "summary": [
+    {
+      "text": "The paper introduces BERT, which stands for Bidirectional Encoder Representations from Transformers, a new language representation model.",
+      "quotes": [
+        {
+          "id": "S1",
+          "section": "Abstract",
+          "text": "We introduce a new language representation model called BERT, which stands for Bidirectional Encoder Representations from Transformers."
+        }
+      ]
+    },
+    {
+      "text": "Unlike recent unidirectional models, BERT is designed to pre-train deep bidirectional representations from unlabeled text by jointly conditioning on both left and right context in all layers.",
+      "quotes": [
+        {
+          "id": "S2",
+          "section": "Abstract",
+          "text": "Unlike recent language representation models (Peters et al., 2018a; Radford et al., 2018), BERT is designed to pretrain deep bidirectional representations from unlabeled text by jointly conditioning on both left and right context in all layers."
+        }
+      ]
+    },
+    {
+      "text": "The pre-trained BERT model can then be fine-tuned with just one additional output layer to create state-of-the-art models for a wide range of natural language processing tasks.",
+      "quotes": [
+        {
+          "id": "S3",
+          "section": "Abstract",
+          "text": "As a result, the pre-trained BERT model can be finetuned with just one additional output layer to create state-of-the-art models for a wide range of tasks, such as question answering and language inference, without substantial taskspecific architecture modifications."
+        }
+      ]
+    }
+  ],
+  "whyItMatters": [
+    {
+      "text": "Standard language models are unidirectional, which restricts the choice of architectures during pre-training and prevents tokens from incorporating context from both directions.",
+      "quotes": [
+        {
+          "id": "S13",
+          "section": "§1 Introduction",
+          "text": "The major limitation is that standard language models are unidirectional, and this limits the choice of architectures that can be used during pre-training."
+        },
+        {
+          "id": "S15",
+          "section": "§1 Introduction",
+          "text": "Such restrictions are sub-optimal for sentence-level tasks, and could be very harmful when applying finetuning based approaches to token-level tasks such as question answering, where it is crucial to incorporate context from both directions."
+        }
+      ]
+    },
+    {
+      "text": "BERT overcomes this limitation and obtains new state-of-the-art results on eleven natural language processing tasks.",
+      "quotes": [
+        {
+          "id": "S5",
+          "section": "Abstract",
+          "text": "It obtains new state-of-the-art results on eleven natural language processing tasks, including pushing the GLUE score to 80.5% (7.7% point absolute improvement), MultiNLI accuracy to 86.7% (4.6% absolute improvement), SQuAD v1.1 question answering Test F1 to 93.2 (1.5 point absolute improvement) and SQuAD v2.0 Test F1 to 83.1 (5.1 point absolute improvement)."
+        },
+        {
+          "id": "S17",
+          "section": "§1 Introduction",
+          "text": "BERT alleviates the previously mentioned unidirectionality constraint by using a \"masked language model\" (MLM) pre-training objective, inspired by the Cloze task (Taylor, 1953)."
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "title": "Construct Input Representations",
+      "text": "Input sequences pack single sentences or pairs together using WordPiece embeddings, a special classification token [CLS] at the start, and separator tokens [SEP] with learned segment embeddings.",
+      "quotes": [
+        {
+          "id": "S42",
+          "section": "§3 BERT",
+          "text": "3In all cases we set the feed-forward/filter size to be 4H, i.e., 3072 for the H = 768 and 4096 for the H = 1024. 4We note that in the literature the bidirectional Trans- Input/Output Representations To make BERT handle a variety of down-stream tasks, our input representation is able to unambiguously represent both a single sentence and a pair of sentences (e.g., ⟨ Question, Answer ⟩) in one token sequence."
+        },
+        {
+          "id": "S45",
+          "section": "§3 BERT",
+          "text": "We use WordPiece embeddings (Wu et al., 2016) with a 30,000 token vocabulary."
+        },
+        {
+          "id": "S46",
+          "section": "§3 BERT",
+          "text": "The first token of every sequence is always a special classification token ([CLS])."
+        },
+        {
+          "id": "S48",
+          "section": "§3 BERT",
+          "text": "Sentence pairs are packed together into a single sequence."
+        },
+        {
+          "id": "S50",
+          "section": "§3 BERT",
+          "text": "First, we separate them with a special token ([SEP])."
+        },
+        {
+          "id": "S51",
+          "section": "§3 BERT",
+          "text": "Second, we add a learned embedding to every token indicating whether it belongs to sentence A or sentence B."
+        }
+      ]
+    },
+    {
+      "title": "Masked Language Model Pre-training",
+      "text": "The model randomly masks 15% of tokens in each sequence and is trained to predict the original vocabulary id of the masked words using cross entropy loss.",
+      "quotes": [
+        {
+          "id": "S64",
+          "section": "§3.1 Pre-training BERT",
+          "text": "In all of our experiments, we mask 15% of all WordPiece tokens in each sequence at random."
+        },
+        {
+          "id": "S68",
+          "section": "§3.1 Pre-training BERT",
+          "text": "The training data generator chooses 15% of the token positions at random for prediction."
+        },
+        {
+          "id": "S70",
+          "section": "§3.1 Pre-training BERT",
+          "text": "Then, Ti will be used to predict the original token with cross entropy loss."
+        }
+      ]
+    },
+    {
+      "title": "Next Sentence Prediction",
+      "text": "The model is jointly pre-trained on a binarized next sentence prediction task where 50% of the time sentence B is the actual next sentence and 50% of the time it is a random sentence.",
+      "quotes": [
+        {
+          "id": "S20",
+          "section": "§1 Introduction",
+          "text": "In addition to the masked language model, we also use a \"next sentence prediction\" task that jointly pretrains text-pair representations."
+        },
+        {
+          "id": "S74",
+          "section": "§3.1 Pre-training BERT",
+          "text": "Specifically, when choosing the sentences A and B for each pretraining example, 50% of the time B is the actual next sentence that follows A (labeled as IsNext), and 50% of the time it is a random sentence from the corpus (labeled as NotNext)."
+        }
+      ]
+    },
+    {
+      "title": "Fine-Tuning on Downstream Tasks",
+      "text": "For specific tasks, the BERT model is initialized with the pre-trained parameters, and all parameters are fine-tuned end-to-end using labeled data from downstream tasks.",
+      "quotes": [
+        {
+          "id": "S32",
+          "section": "§3 BERT",
+          "text": "For finetuning, the BERT model is first initialized with the pre-trained parameters, and all of the parameters are fine-tuned using labeled data from the downstream tasks."
+        },
+        {
+          "id": "S91",
+          "section": "§3.2 Fine-tuning BERT",
+          "text": "For each task, we simply plug in the taskspecific inputs and outputs into BERT and finetune all the parameters end-to-end."
+        }
+      ]
+    }
+  ],
+  "algorithms": [
+    {
+      "name": "Figure 1",
+      "text": "Figure 1 illustrates the overall pre-training and fine-tuning procedures for BERT, showing how the same underlying architecture and pre-trained parameters are reused across different tasks with task-specific inputs and outputs.",
+      "quotes": [
+        {
+          "id": "ALG1",
+          "section": "Figure 1",
+          "text": "Figure 1: Overall pre-training and fine-tuning procedures for BERT. Apart from output layers, the same architectures are used in both pre-training and fine-tuning. The same pre-trained model parameters are used to initialize models for different down-stream tasks. During fine-tuning, all parameters are fine-tuned. [CLS] is a special symbol added in front of every input example, and [SEP] is a special separator token (e.g. separating questions/answers).\n                MNLI\n                NER\n                SQuAD\nNSP Mask LM Mask LM\n                Start/End Span\n  C\n        T1 T[SEP]\n       "
+        }
+      ]
+    }
+  ],
+  "figures": [
+    {
+      "label": "Figure 1",
+      "text": "Figure 1 outlines the pre-training and fine-tuning pipelines, demonstrating how unsupervised pre-training feeds into downstream tasks like MNLI, NER, and SQuAD.",
+      "quotes": [
+        {
+          "id": "FIG-Figure1",
+          "section": "Figure 1",
+          "text": "Figure 1: Overall pre-training and fine-tuning procedures for BERT. Apart from output layers, the same architectures are used in both pre-training and fine-tuning. The same pre-trained model parameters are used to initialize models for different down-stream tasks. During fine-tuning, all parameters are fine-tuned. [CLS] is a special symbol added in front of every input example, and [SEP] is a special separator token (e.g. separating questions/answers)."
+        }
+      ]
+    },
+    {
+      "label": "Figure 2",
+      "text": "Figure 2 visualizes how the input representation is constructed by summing token embeddings, segmentation embeddings, and position embeddings.",
+      "quotes": [
+        {
+          "id": "FIG-Figure2",
+          "section": "Figure 2",
+          "text": "Figure 2: BERT input representation. The input embeddings are the sum of the token embeddings, the segmentation embeddings and the position embeddings.\nLabels drawn in it: CLS, he, likes, play, ##ing, SEP, my, dog, is, cute, Input, E[CLS, Ehe, Elikes, Eplay, E##ing, E[SEP, Emy, Edog, Eis, Ecute, Token, Embeddings, EA, EB, Segment, E0, E6, E7, E8"
+        }
+      ]
+    },
+    {
+      "label": "Table 1",
+      "text": "Table 1 presents GLUE test results scored by the evaluation server, showing that BERT outperforms prior systems across various language understanding tasks.",
+      "quotes": [
+        {
+          "id": "FIG-Table1",
+          "section": "Table 1",
+          "text": "Table 1: GLUE Test results, scored by the evaluation server (https://gluebenchmark.com/leaderboard). The number below each task denotes the number of training examples. The \"Average\" column is slightly different than the official GLUE score, since we exclude the problematic WNLI set.8 BERT and OpenAI GPT are singlemodel, single task. F1 scores are reported for QQP and MRPC, Spearman correlations are reported for STS-B, and accuracy scores are reported for the other tasks. We exclude entries that use BERT as one of their components."
+        }
+      ]
+    },
+    {
+      "label": "Table 2",
+      "text": "Table 2 shows SQuAD 1.1 results and compares BERT single and ensemble systems against top leaderboard entries and published systems.",
+      "quotes": [
+        {
+          "id": "FIG-Table2",
+          "section": "Table 2",
+          "text": "Table 2: SQuAD 1.1 results. The BERT ensemble is 7x systems which use different pre-training checkpoints and fine-tuning seeds."
+        }
+      ]
+    },
+    {
+      "label": "Table 3",
+      "text": "Table 3 displays SQuAD 2.0 results, showing improvements over prior leaderboard entries and published work.",
+      "quotes": [
+        {
+          "id": "FIG-Table3",
+          "section": "Table 3",
+          "text": "Table 3: SQuAD 2.0 results. We exclude entries that use BERT as one of their components."
+        }
+      ]
+    },
+    {
+      "label": "Table 4",
+      "text": "Table 4 presents SWAG dev and test accuracies for grounded commonsense inference.",
+      "quotes": [
+        {
+          "id": "FIG-Table4",
+          "section": "Table 4",
+          "text": "Table 4: SWAG Dev and Test accuracies. †Human performance is measured with 100 samples, as reported in the SWAG paper."
+        }
+      ]
+    },
+    {
+      "label": "Table 5",
+      "text": "Table 5 provides an ablation over pre-training tasks using the BERTBASE architecture, highlighting the impact of removing next sentence prediction and bidirectionality.",
+      "quotes": [
+        {
+          "id": "FIG-Table5",
+          "section": "Table 5",
+          "text": "Table 5: Ablation over the pre-training tasks using the BERTBASE architecture. \"No NSP\" is trained without the next sentence prediction task. \"LTR & No NSP\" is trained as a left-to-right LM without the next sentence prediction, like OpenAI GPT. \"+ BiLSTM\" adds a randomly initialized BiLSTM on top of the \"LTR + No NSP\" model during fine-tuning."
+        }
+      ]
+    },
+    {
+      "label": "Table 6",
+      "text": "Table 6 details the ablation over BERT model size, showing layer counts, hidden sizes, attention heads, and masked LM perplexity.",
+      "quotes": [
+        {
+          "id": "FIG-Table6",
+          "section": "Table 6",
+          "text": "Table 6: Ablation over BERT model size. #L = the number of layers; #H = hidden size; #A = number of attention heads. \"LM (ppl)\" is the masked LM perplexity of held-out training data."
+        }
+      ]
+    },
+    {
+      "label": "Table 7",
+      "text": "Table 7 shows CoNLL-2003 Named Entity Recognition results comparing different feature extraction approaches.",
+      "quotes": [
+        {
+          "id": "FIG-Table7",
+          "section": "Table 7",
+          "text": "Table 7: CoNLL-2003 Named Entity Recognition results. Hyperparameters were selected using the Dev set. The reported Dev and Test scores are averaged over 5 random restarts using those hyperparameters."
+        }
+      ]
+    }
+  ]
+}

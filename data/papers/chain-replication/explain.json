@@ -1,0 +1,296 @@
+{
+  "explainVersion": 1,
+  "digestVersion": 2,
+  "model": "gemini-3.5-flash-lite",
+  "checks": {
+    "kept": 15,
+    "dropped": 0,
+    "reasons": {}
+  },
+  "summary": [
+    {
+      "text": "Chain replication is a new approach to coordinating clusters of fail-stop storage servers for large-scale storage services.",
+      "quotes": [
+        {
+          "id": "S1",
+          "section": "Abstract",
+          "text": "Chain replication is a new approach to coordinating clusters of fail-stop storage servers."
+        },
+        {
+          "id": "S2",
+          "section": "Abstract",
+          "text": "The approach is intended for supporting large-scale storage services that exhibit high throughput and availability without sacrificing strong consistency guarantees."
+        }
+      ]
+    },
+    {
+      "text": "It simultaneously supports high throughput, high availability, and strong consistency guarantees.",
+      "quotes": [
+        {
+          "id": "S24",
+          "section": "§1 Introduction",
+          "text": "And the new chain replication approach to coordinating fail-stop servers, which is the subject of this paper, simultaneously supports high throughput, availability, and strong consistency."
+        }
+      ]
+    }
+  ],
+  "whyItMatters": [
+    {
+      "text": "It removes the common compromise where system designers sacrifice strong consistency guarantees to avoid hurting throughput or availability.",
+      "quotes": [
+        {
+          "id": "S20",
+          "section": "§1 Introduction",
+          "text": "Strong consistency guarantees are often thought to be in tension with achieving high throughput and high availability."
+        },
+        {
+          "id": "S21",
+          "section": "§1 Introduction",
+          "text": "So system designers, reluctant to sacrifice system throughput or availability, regularly decline to support strong consistency guarantees."
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "title": "Forming a Chain",
+      "text": "Servers replicating a given object are linearly ordered to form a chain, where the first server is the head and the last server is the tail.",
+      "quotes": [
+        {
+          "id": "S65",
+          "section": "§3 Chain Replication Protocol",
+          "text": "In chain replication, the servers replicating a given object objID are linearly ordered to form a chain."
+        },
+        {
+          "id": "S66",
+          "section": "§3 Chain Replication Protocol",
+          "text": "The first server in the chain is called the head, the last server is called the tail, and request processing is implemented by the servers roughly as follows:"
+        }
+      ]
+    },
+    {
+      "title": "Processing Queries",
+      "text": "Every query request is directed to the tail of the chain and processed atomically using the local replica stored at the tail, and the tail generates and sends the reply.",
+      "quotes": [
+        {
+          "id": "S67",
+          "section": "§3 Chain Replication Protocol",
+          "text": "The reply for every request is"
+        },
+        {
+          "id": "S68",
+          "section": "§3 Chain Replication Protocol",
+          "text": "generated and sent by the tail."
+        },
+        {
+          "id": "S69",
+          "section": "§3 Chain Replication Protocol",
+          "text": "Each query request is directed to the tail of the chain and processed there atomically using the replica of objID stored at the tail."
+        }
+      ]
+    },
+    {
+      "title": "Processing Updates",
+      "text": "Every update request is directed to the head, processed there atomically, and then state changes are forwarded down the chain via reliable FIFO links until handled by the tail, which generates the reply.",
+      "quotes": [
+        {
+          "id": "S67",
+          "section": "§3 Chain Replication Protocol",
+          "text": "The reply for every request is"
+        },
+        {
+          "id": "S68",
+          "section": "§3 Chain Replication Protocol",
+          "text": "generated and sent by the tail."
+        },
+        {
+          "id": "S70",
+          "section": "§3 Chain Replication Protocol",
+          "text": "Each update request is directed to the head of the chain."
+        },
+        {
+          "id": "S71",
+          "section": "§3 Chain Replication Protocol",
+          "text": "The request is processed there atomically using replica of objID at the head, then state changes are forwarded along a reliable FIFO link to the next element of the chain (where it is handled and forwarded), and so on until the request is handled by the tail."
+        }
+      ]
+    },
+    {
+      "title": "Handling Head Failure",
+      "text": "When the head fails, the master removes it from the chain and promotes its successor to become the new head.",
+      "quotes": [
+        {
+          "id": "S94",
+          "section": "§3.1 Protocol Details",
+          "text": "In response to detecting the failure of a server that is part of a chain (and, by the fail-stop assumption, all such failures are detected), the chain is reconfigured to eliminate the failed server."
+        },
+        {
+          "id": "S107",
+          "section": "§3.1 Protocol Details",
+          "text": "Failure of the Head."
+        },
+        {
+          "id": "S108",
+          "section": "§3.1 Protocol Details",
+          "text": "This case is handled by the master removing H from the chain and making the successor to H the new head of the chain."
+        }
+      ]
+    },
+    {
+      "title": "Handling Tail Failure",
+      "text": "When the tail fails, the master removes it and promotes its immediate predecessor to become the new tail.",
+      "quotes": [
+        {
+          "id": "S94",
+          "section": "§3.1 Protocol Details",
+          "text": "In response to detecting the failure of a server that is part of a chain (and, by the fail-stop assumption, all such failures are detected), the chain is reconfigured to eliminate the failed server."
+        },
+        {
+          "id": "S114",
+          "section": "§3.1 Protocol Details",
+          "text": "Failure of the Tail."
+        },
+        {
+          "id": "S115",
+          "section": "§3.1 Protocol Details",
+          "text": "This case is handled by removing tail T from the chain and making predecessor T - of T the new tail of the chain."
+        }
+      ]
+    },
+    {
+      "title": "Handling Middle Server Failure",
+      "text": "When an internal server fails, the master removes it and coordinates with the predecessor to forward any unpropagated updates to the new successor using a 4-message delivery delay protocol.",
+      "quotes": [
+        {
+          "id": "S120",
+          "section": "§3.1 Protocol Details",
+          "text": "Failure of a server S internal to the chain is handled by deleting S from the chain."
+        },
+        {
+          "id": "S121",
+          "section": "§3.1 Protocol Details",
+          "text": "The master first informs S's successor S+ of the new chain configuration and then informs S's predecessor S-."
+        },
+        {
+          "id": "S127",
+          "section": "§3.1 Protocol Details",
+          "text": "The Update Propagation Invariant is preserved by requiring that the first thing a replica S- connecting to a new successor S+ does is: send to S+ (using the FIFO link that connects them) those requests in HistSobjID that might not have reached S+; only after those have been sent may S- process and forward requests that it receives subsequent to assuming its new chain position."
+        },
+        {
+          "id": "S180",
+          "section": "§4 Primary/Backup Protocols",
+          "text": "Failure of a middle server can lead to a delay in processing an update request—the protocol of Figure 3 involves 4 message delivery delays."
+        }
+      ]
+    }
+  ],
+  "algorithms": [],
+  "figures": [
+    {
+      "label": "Figure 2",
+      "text": "Figure 2 illustrates the linear chain structure with a designated head and tail.",
+      "quotes": [
+        {
+          "id": "FIG-Figure2",
+          "section": "Figure 2",
+          "text": "Figure 2: A chain.\nLabels drawn in it: TAIL, HEAD"
+        }
+      ]
+    },
+    {
+      "label": "Figure 3",
+      "text": "Figure 3 shows the space-time diagram for deleting an internal replica and coordinating state between the master, the new successor, and the predecessor.",
+      "quotes": [
+        {
+          "id": "FIG-Figure3",
+          "section": "Figure 3",
+          "text": "Figure 3: Space-time diagram for deletion of internal replica.\nLabels drawn in it: master, S+, S-"
+        },
+        {
+          "id": "FIG-Figure3-M1",
+          "section": "Protocol Details",
+          "text": "Moreover, there is no need for S- to forward the prefix of SentS- that already appears in HistS+ The protocol whose execution is depicted in Figure 3 embodies this approach (including the optimization of not sending more of the prefix than necessary)."
+        }
+      ]
+    },
+    {
+      "label": "Figure 5",
+      "text": "Figure 5 displays the average request throughput per client as a function of the number of servers for various percentages of updates.",
+      "quotes": [
+        {
+          "id": "FIG-Figure5",
+          "section": "Figure 5",
+          "text": "Figure 5: Average request throughput per client as a function of the number of servers for various percentages of updates."
+        },
+        {
+          "id": "FIG-Figure5-M1",
+          "section": "Multiple Chains, No Failures",
+          "text": "We found little or no difference among chain, p/b, weak chain, and weak p/b alternatives, so Figure 5 shows the average request throughput per client for one—chain replication—as a function of the number of servers, for varying percentages of update requests."
+        }
+      ]
+    },
+    {
+      "label": "Table 1",
+      "text": "Table 1 lists the simulated storage service characteristics inspired by GFS.",
+      "quotes": [
+        {
+          "id": "FIG-Table1",
+          "section": "Table 1",
+          "text": "Table 1: Simulated Storage Service Characteristics."
+        },
+        {
+          "id": "FIG-Table1-M1",
+          "section": "Effects of Failures on Throughput",
+          "text": "We assume a storage service characterized by the parameters in Table 1; these values are inspired by what is reported for GFS."
+        }
+      ]
+    },
+    {
+      "label": "Figure 6",
+      "text": "Figure 6 shows the query and update throughput over time when either one or two servers fail.",
+      "quotes": [
+        {
+          "id": "FIG-Figure6",
+          "section": "Figure 6",
+          "text": "Figure 6: Query and update throughput with one or two failures at time 00:30."
+        },
+        {
+          "id": "FIG-Figure6-M1",
+          "section": "Effects of Failures on Throughput",
+          "text": "Figure 6(a) shows aggregate query and update throughputs as a function of time in the case a single server F fails."
+        },
+        {
+          "id": "FIG-Figure6-M2",
+          "section": "Effects of Failures on Throughput",
+          "text": "The GFS experiments consider the case where two servers fail, too, so Figure 6(b) depicts this for our chain replication protocol."
+        }
+      ]
+    },
+    {
+      "label": "Figure 7",
+      "text": "Figure 7 illustrates the mean time between unavailability (MTBU) across different server counts, replication factors, and volume placement strategies.",
+      "quotes": [
+        {
+          "id": "FIG-Figure7",
+          "section": "Figure 7",
+          "text": "Figure 7: The MTBU and 99% confidence intervals as a function of the number of servers and replication factor for three different placement strategies: (a) DHT-based placement with maximum possible parallel recovery; (b) random placement, but with parallel recovery limited to the same degree as is possible with DHTs; (c) random placement with maximum possible parallel recovery."
+        },
+        {
+          "id": "FIG-Figure7-M1",
+          "section": "Effects of Failures on Throughput",
+          "text": "Figure 7(a) shows that the MTBU for the ring strategy appears to have an approximately Zipfian distribution as a function of the number of servers."
+        },
+        {
+          "id": "FIG-Figure7-M2",
+          "section": "Effects of Failures on Throughput",
+          "text": "Figure 7(b) shows the MTBU for rndseq."
+        },
+        {
+          "id": "FIG-Figure7-M3",
+          "section": "Effects of Failures on Throughput",
+          "text": "Figure 7(c) shows the MTBU for rndpar."
+        }
+      ]
+    }
+  ]
+}

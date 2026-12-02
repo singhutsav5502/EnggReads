@@ -47,12 +47,12 @@ jobs:
         run: |
           pip install -r scripts/papers/requirements.txt
           python scripts/papers/digest.py --queue ${{ inputs.redigest && '--force' || '' }}
-      # Batches of 12 keep scheduled runs short; anything left is picked up next run.
+      # Free quotas are per model and per day; the explainer switches models and stops cleanly when all are spent.
       - name: Explain papers with Gemini
         continue-on-error: true
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-        run: python scripts/papers/explain.py --limit 12
+        run: python scripts/papers/explain.py --upgrade --max-minutes 30
       - name: Commit data if it changed
         id: commit
         run: |

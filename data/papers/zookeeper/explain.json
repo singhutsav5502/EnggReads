@@ -1,0 +1,460 @@
+{
+  "explainVersion": 1,
+  "digestVersion": 2,
+  "model": "gemini-3.5-flash-lite",
+  "checks": {
+    "kept": 25,
+    "dropped": 0,
+    "reasons": {}
+  },
+  "summary": [
+    {
+      "text": "ZooKeeper is a replicated, centralized service for coordinating distributed application processes through a simple and high-performance kernel.",
+      "quotes": [
+        {
+          "id": "S1",
+          "section": "Abstract",
+          "text": "In this paper, we describe ZooKeeper, a service for coordinating processes of distributed applications."
+        },
+        {
+          "id": "S2",
+          "section": "Abstract",
+          "text": "Since ZooKeeper is part of critical infrastructure, ZooKeeper aims to provide a simple and high performance kernel for building more complex coordination primitives at the client."
+        },
+        {
+          "id": "S3",
+          "section": "Abstract",
+          "text": "It incorporates elements from group messaging, shared registers, and distributed lock services in a replicated, centralized service."
+        }
+      ]
+    },
+    {
+      "text": "It exposes a hierarchical namespace of wait-free data objects called znodes, resembling a file system with simplified operations.",
+      "quotes": [
+        {
+          "id": "S4",
+          "section": "Abstract",
+          "text": "The interface exposed by Zoo- Keeper has the wait-free aspects of shared registers with an event-driven mechanism similar to cache invalidations of distributed file systems to provide a simple, yet powerful coordination service."
+        },
+        {
+          "id": "S28",
+          "section": "§1 Introduction",
+          "text": "Our system, Zookeeper, hence implements an API that manipulates simple waitfree data objects organized hierarchically as in file systems."
+        },
+        {
+          "id": "S66",
+          "section": "§2 The ZooKeeper service",
+          "text": "In this paper, we use client to denote a user of the ZooKeeper service, server to denote a process providing the ZooKeeper service, and znode to denote an in-memory data node in the ZooKeeper data, which is organized in a hierarchical namespace referred to as the data tree."
+        },
+        {
+          "id": "S69",
+          "section": "§2.1 Service overview",
+          "text": "ZooKeeper provides to its clients the abstraction of a set of data nodes (znodes), organized according to a hierarchical name space."
+        }
+      ]
+    },
+    {
+      "text": "The service provides FIFO client ordering of requests and linearizability for all state-changing write requests.",
+      "quotes": [
+        {
+          "id": "S6",
+          "section": "Abstract",
+          "text": "In addition to the wait-free property, ZooKeeper provides a per client guarantee of FIFO execution of requests and linearizability for all requests that change the ZooKeeper state."
+        },
+        {
+          "id": "S119",
+          "section": "§2.3 ZooKeeper guarantees",
+          "text": "ZooKeeper has two basic ordering guarantees: Linearizable writes: all requests that update the state of ZooKeeper are serializable and respect precedence; FIFO client order: all requests from a given client are executed in the order that they were sent by the client."
+        }
+      ]
+    }
+  ],
+  "whyItMatters": [
+    {
+      "text": "By moving away from blocking primitives like locks on the server side, ZooKeeper prevents slow or faulty clients from negatively impacting faster clients.",
+      "quotes": [
+        {
+          "id": "S22",
+          "section": "§1 Introduction",
+          "text": "When designing our coordination service, we moved away from implementing specific primitives on the server side, and instead we opted for exposing an API that enables application developers to implement their own primitives."
+        },
+        {
+          "id": "S25",
+          "section": "§1 Introduction",
+          "text": "When designing the API of ZooKeeper, we moved away from blocking primitives, such as locks."
+        },
+        {
+          "id": "S26",
+          "section": "§1 Introduction",
+          "text": "Blocking primitives for a coordination service can cause, among other problems, slow or faulty clients to impact negatively the performance of faster clients."
+        }
+      ]
+    },
+    {
+      "text": "Local processing of read requests and the use of watches instead of direct cache invalidations allow the system to scale read throughput and handle tens to hundreds of thousands of transactions per second.",
+      "quotes": [
+        {
+          "id": "S8",
+          "section": "Abstract",
+          "text": "We show for the target workloads, 2:1 to 100:1 read to write ratio, that ZooKeeper can handle tens to hundreds of thousands of transactions per second."
+        },
+        {
+          "id": "S45",
+          "section": "§1 Introduction",
+          "text": "In ZooKeeper, servers process read operations locally, and we do not use Zab to totally order them."
+        },
+        {
+          "id": "S48",
+          "section": "§1 Introduction",
+          "text": "ZooKeeper uses a watch mechanism to enable clients to cache data without managing the client cache directly."
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "title": "Establish Session",
+      "text": "Clients connect to the ZooKeeper ensemble, establish a session with an associated timeout, and obtain a session handle.",
+      "quotes": [
+        {
+          "id": "S68",
+          "section": "§2 The ZooKeeper service",
+          "text": "Clients establish a session when they connect to ZooKeeper and obtain a session handle through which they issue requests."
+        },
+        {
+          "id": "S97",
+          "section": "§2.1 Service overview",
+          "text": "A client connects to ZooKeeper and initiates a session."
+        },
+        {
+          "id": "S98",
+          "section": "§2.1 Service overview",
+          "text": "Sessions have an associated timeout."
+        }
+      ]
+    },
+    {
+      "title": "Submit Request",
+      "text": "Clients submit requests asynchronously or synchronously through a client library using full paths rather than file handles.",
+      "quotes": [
+        {
+          "id": "S62",
+          "section": "§2 The ZooKeeper service",
+          "text": "Clients submit requests to ZooKeeper through a client API using a ZooKeeper client library."
+        },
+        {
+          "id": "S63",
+          "section": "§2 The ZooKeeper service",
+          "text": "In addition to exposing the ZooKeeper service interface through the client API, the client library also manages the network connections between the client and ZooKeeper servers."
+        },
+        {
+          "id": "S109",
+          "section": "§2.2 Client API",
+          "text": "All methods have both a synchronous and an asynchronous version available through the API."
+        },
+        {
+          "id": "S114",
+          "section": "§2.2 Client API",
+          "text": "Each request instead includes the full path of the znode being operated on."
+        }
+      ]
+    },
+    {
+      "title": "Local Read Execution",
+      "text": "Servers process read requests locally against their in-memory database replica without running an agreement protocol.",
+      "quotes": [
+        {
+          "id": "S45",
+          "section": "§1 Introduction",
+          "text": "In ZooKeeper, servers process read operations locally, and we do not use Zab to totally order them."
+        },
+        {
+          "id": "S269",
+          "section": "§4 ZooKeeper Implementation",
+          "text": "In the case of read requests, a server simply reads the state of the local database and generates a response to the request."
+        },
+        {
+          "id": "S319",
+          "section": "§4.4 Client-Server Interactions",
+          "text": "Read requests are handled locally at each server."
+        }
+      ]
+    },
+    {
+      "title": "Atomic Broadcast for Writes",
+      "text": "Servers forward write requests to a leader, which executes the request and broadcasts state changes using the Zab atomic broadcast protocol.",
+      "quotes": [
+        {
+          "id": "S278",
+          "section": "§4 ZooKeeper Implementation",
+          "text": "As part of the agreement protocol write requests are forwarded to a single server, called the leader1."
+        },
+        {
+          "id": "S288",
+          "section": "§4.2 Atomic Broadcast",
+          "text": "All requests that update ZooKeeper state are forwarded to the leader."
+        }
+      ]
+    },
+    {
+      "title": "Disk Logging and Database Commit",
+      "text": "Servers force updates into a write-ahead log on disk before applying them to the replicated in-memory database.",
+      "quotes": [
+        {
+          "id": "S268",
+          "section": "§4 ZooKeeper Implementation",
+          "text": "If such a request requires coordination among the servers (write requests), then they use an agreement protocol (an implementation of atomic broadcast), and finally servers commit changes to the Zoo- Keeper database fully replicated across all servers of the ensemble."
+        },
+        {
+          "id": "S272",
+          "section": "§4 ZooKeeper Implementation",
+          "text": "For recoverability, we efficiently log updates to disk, and we force writes to be on the disk media before they are applied to the in-memory database."
+        },
+        {
+          "id": "S273",
+          "section": "§4 ZooKeeper Implementation",
+          "text": "In fact, as Chubby, we keep a replay log (a write-ahead log, in our case) of committed operations and generate periodic snapshots of the in-memory database."
+        }
+      ]
+    },
+    {
+      "title": "Watch Notification",
+      "text": "Servers trigger and send one-time watch notification events to connected clients when watched data objects are updated.",
+      "quotes": [
+        {
+          "id": "S80",
+          "section": "§2.1 Service overview",
+          "text": "ZooKeeper implements watches to allow clients to receive timely notifications of changes without requiring polling."
+        },
+        {
+          "id": "S81",
+          "section": "§2.1 Service overview",
+          "text": "When a client issues a read operation with a watch flag set, the operation completes as normal except that the server promises to notify the client when the information returned has changed."
+        },
+        {
+          "id": "S82",
+          "section": "§2.1 Service overview",
+          "text": "Watches are one-time triggers associated with a session; they are unregistered once triggered or the session closes."
+        },
+        {
+          "id": "S313",
+          "section": "§4.4 Client-Server Interactions",
+          "text": "When a server processes a write request, it also sends out and clears notifications relative to any watch that corre-"
+        }
+      ]
+    }
+  ],
+  "algorithms": [
+    {
+      "name": "Listing 1",
+      "text": "Clients attempt to acquire a lock by creating an ephemeral sequential znode and checking if it has the lowest sequence number among the children.",
+      "quotes": [
+        {
+          "id": "ALG3",
+          "section": "Listing 1",
+          "text": "Listing 1: Code in §2.4 Examples of primitives\n1 n = create(l + \"/lock-\", EPHEMERAL|SEQUENTIAL)\n2 C = getChildren(l, false)\n3 if n is lowest znode in C, exit\n4 p = znode in C ordered just before n\n5 if exists(p, true) wait for watch event\n6 goto 2"
+        }
+      ]
+    },
+    {
+      "name": "Listing 2",
+      "text": "Clients request a write lock by creating a sequential znode and waiting only on the immediately preceding znode to avoid the herd effect.",
+      "quotes": [
+        {
+          "id": "ALG1",
+          "section": "Listing 2",
+          "text": "Listing 2: Code in §2.4 Examples of primitives\n1 n = create(l + \"/write-\", EPHEMERAL|SEQUENTIAL)\n2 C = getChildren(l, false)\n3 if n is lowest znode in C, exit\n4 p = znode in C ordered just before n\n5 if exists(p, true) wait for event\n6 goto 2"
+        }
+      ]
+    },
+    {
+      "name": "Listing 3",
+      "text": "Clients request a read lock by creating a sequential znode and checking for any lower-numbered write lock znodes that would block access.",
+      "quotes": [
+        {
+          "id": "ALG2",
+          "section": "Listing 3",
+          "text": "Listing 3: Code in §2.4 Examples of primitives\n1 n = create(l + \"/read-\", EPHEMERAL|SEQUENTIAL)\n2 C = getChildren(l, false)\n3 if no write znodes lower than n in C, exit\n4 p = write znode in C ordered just before n\n5 if exists(p, true) wait for event\n6 goto 3"
+        }
+      ]
+    }
+  ],
+  "figures": [
+    {
+      "label": "Figure 1",
+      "text": "Illustrates the hierarchical name space of ZooKeeper with separate subtrees for different applications.",
+      "quotes": [
+        {
+          "id": "FIG-Figure1",
+          "section": "Figure 1",
+          "text": "Figure 1: Illustration of ZooKeeper hierarchical name space.\nLabels drawn in it: except, for, ephemeral, znodes, can, have, children, /app1, /app2, /app1/p_1, /app1/p_2, /app1/p_3"
+        },
+        {
+          "id": "FIG-Figure1-M1",
+          "section": "Service overview",
+          "text": "To illustrate, in Figure 1 we have two subtrees, one for Application 1 (/app1) and another for Application 2 (/app2)."
+        }
+      ]
+    },
+    {
+      "label": "Figure 2",
+      "text": "Shows that read traffic is significantly higher than write traffic over a three-day period in a production service.",
+      "quotes": [
+        {
+          "id": "FIG-Figure2",
+          "section": "Figure 2",
+          "text": "Figure 2: Workload for one ZK server with the Fetching Service. Each point represents a one-second sample. Figure 2 shows the read and write traffic for a Zoo- Keeper server used by FS through a period of three days. To generate this graph, we count the number of operations for every second during the period, and each point corresponds to the number of operations in that second. We observe that the read traffic is much higher compared to the write traffic. During periods in which the rate is higher than 1, 000 operations per second, the read:write"
+        },
+        {
+          "id": "FIG-Figure2-M1",
+          "section": "ZooKeeper Applications",
+          "text": "Figure 2 shows the read and write traffic for a Zoo- Keeper server used by FS through a period of three days."
+        }
+      ]
+    },
+    {
+      "label": "Figure 3",
+      "text": "Displays part of the znode data layout used by the Message Broker for group membership and status information.",
+      "quotes": [
+        {
+          "id": "FIG-Figure3",
+          "section": "Figure 3",
+          "text": "Figure 3: The layout of Yahoo! Message Broker (YMB) structures in ZooKeeper\nLabels drawn in it: group, membership, and, control, system, operation, broker, domain, broker_disabled, topics, nodes, shutdown, migration_prohibited, <hostname>, load, of, <topic>, primary, backup, hostname"
+        },
+        {
+          "id": "FIG-Figure3-M1",
+          "section": "ZooKeeper Applications",
+          "text": "Figure 3 shows part of the znode data layout for YMB."
+        }
+      ]
+    },
+    {
+      "label": "Figure 4",
+      "text": "Depicts the high-level components of a server, including the request processor, atomic broadcast, and replicated database.",
+      "quotes": [
+        {
+          "id": "FIG-Figure4",
+          "section": "Figure 4",
+          "text": "Figure 4: The components of the ZooKeeper service.\nLabels drawn in it: Request, Processor, Atomic, Broadcast, Replicated, Database, ZooKeeper, Service, txn"
+        },
+        {
+          "id": "FIG-Figure4-M1",
+          "section": "ZooKeeper Implementation",
+          "text": "Figure 4 shows the highlevel components of the ZooKeeper service."
+        }
+      ]
+    },
+    {
+      "label": "Figure 5",
+      "text": "Demonstrates how system throughput changes as the ratio of read to write requests varies across different server counts.",
+      "quotes": [
+        {
+          "id": "FIG-Figure5",
+          "section": "Figure 5",
+          "text": "Figure 5: The throughput performance of a saturated system as the ratio of reads to writes vary."
+        },
+        {
+          "id": "FIG-Figure5-M1",
+          "section": "Throughput",
+          "text": "In Figure 5, we show throughput as we vary the ratio of read to write requests, and each curve corresponds to a different number of servers providing the ZooKeeper service."
+        }
+      ]
+    },
+    {
+      "label": "Figure 6",
+      "text": "Illustrates the drop in throughput when clients are forced to connect exclusively to the leader instead of local replicas.",
+      "quotes": [
+        {
+          "id": "FIG-Figure6",
+          "section": "Figure 6",
+          "text": "Figure 6: Throughput of a saturated system, varying the ratio of reads to writes when all clients connect to the leader."
+        },
+        {
+          "id": "FIG-Figure6-M1",
+          "section": "Throughput",
+          "text": "Figure 6 shows what happens if we do not take advantage of this relaxation and forced the clients to only connect to the leader."
+        }
+      ]
+    },
+    {
+      "label": "Figure 7",
+      "text": "Shows the isolated average throughput performance of the atomic broadcast component.",
+      "quotes": [
+        {
+          "id": "FIG-Figure7",
+          "section": "Figure 7",
+          "text": "Figure 7: Average throughput of the atomic broadcast component in isolation. Error bars denote the minimum and maximum values."
+        },
+        {
+          "id": "FIG-Figure7-M1",
+          "section": "Throughput",
+          "text": "Figure 7 shows the throughput of the atomic broadcast component."
+        }
+      ]
+    },
+    {
+      "label": "Figure 8",
+      "text": "Illustrates how system throughput changes over time as follower and leader failures are injected and recovered.",
+      "quotes": [
+        {
+          "id": "FIG-Figure8",
+          "section": "Figure 8",
+          "text": "Figure 8: Throughput upon failures."
+        },
+        {
+          "id": "FIG-Figure8-M1",
+          "section": "Throughput",
+          "text": "Figure 8 shows the system throughput as it changes over time."
+        }
+      ]
+    },
+    {
+      "label": "Table 1",
+      "text": "Provides numerical throughput performance numbers at the extremes of read loads.",
+      "quotes": [
+        {
+          "id": "FIG-Table1",
+          "section": "Table 1",
+          "text": "Table 1: The throughput performance of the extremes of a saturated system."
+        },
+        {
+          "id": "FIG-Table1-M1",
+          "section": "Throughput",
+          "text": "Table 1 shows the numbers at the extremes of the read loads."
+        }
+      ]
+    },
+    {
+      "label": "Table 2",
+      "text": "Presents benchmark results for create requests processed per second across varying server and worker counts.",
+      "quotes": [
+        {
+          "id": "FIG-Table2",
+          "section": "Table 2",
+          "text": "Table 2: Create requests processed per second."
+        },
+        {
+          "id": "FIG-Table2-M1",
+          "section": "Latency of requests",
+          "text": "Table 2 show the results of our benchmark."
+        }
+      ]
+    },
+    {
+      "label": "Table 3",
+      "text": "Reports the time in seconds for clients executing sequential double-barrier synchronization primitives.",
+      "quotes": [
+        {
+          "id": "FIG-Table3",
+          "section": "Table 3",
+          "text": "Table 3: Barrier experiment with time in seconds. Each point is the average of the time for each client to finish over five runs."
+        },
+        {
+          "id": "FIG-Table3-M1",
+          "section": "Performance of barriers",
+          "text": "We report the results of our experiments in Table 3."
+        }
+      ]
+    }
+  ]
+}

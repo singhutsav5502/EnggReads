@@ -1,0 +1,262 @@
+{
+  "explainVersion": 1,
+  "digestVersion": 2,
+  "model": "gemini-3.5-flash-lite",
+  "checks": {
+    "kept": 15,
+    "dropped": 0,
+    "reasons": {}
+  },
+  "summary": [
+    {
+      "text": "MapReduce is a programming model and implementation for processing large data sets using user-defined map and reduce functions.",
+      "quotes": [
+        {
+          "id": "S1",
+          "section": "Abstract",
+          "text": "MapReduce is a programming model and an associated implementation for processing and generating large data sets."
+        },
+        {
+          "id": "S2",
+          "section": "Abstract",
+          "text": "Users specify a map function that processes a key/value pair to generate a set of intermediate key/value pairs, and a reduce function that merges all intermediate values associated with the same intermediate key."
+        }
+      ]
+    },
+    {
+      "text": "The runtime system automatically handles parallelization, data distribution, load balancing, and machine failures across large clusters.",
+      "quotes": [
+        {
+          "id": "S4",
+          "section": "Abstract",
+          "text": "Programs written in this functional style are automatically parallelized and executed on a large cluster of commodity machines."
+        },
+        {
+          "id": "S5",
+          "section": "Abstract",
+          "text": "The run-time system takes care of the details of partitioning the input data, scheduling the program's execution across a set of machines, handling machine failures, and managing the required inter-machine communication."
+        },
+        {
+          "id": "S13",
+          "section": "§1 Introduction",
+          "text": "As a reaction to this complexity, we designed a new abstraction that allows us to express the simple computations we were trying to perform but hides the messy details of parallelization, fault-tolerance, data distribution and load balancing in a library."
+        }
+      ]
+    }
+  ],
+  "whyItMatters": [
+    {
+      "text": "It hides complex details of parallel and distributed systems in a library so programmers can easily utilize large clusters without writing extensive fault-tolerance code.",
+      "quotes": [
+        {
+          "id": "S6",
+          "section": "Abstract",
+          "text": "This allows programmers without any experience with parallel and distributed systems to easily utilize the resources of a large distributed system."
+        },
+        {
+          "id": "S12",
+          "section": "§1 Introduction",
+          "text": "The issues of how to parallelize the computation, distribute the data, and handle failures conspire to obscure the original simple computation with large amounts of complex code to deal with these issues."
+        },
+        {
+          "id": "S13",
+          "section": "§1 Introduction",
+          "text": "As a reaction to this complexity, we designed a new abstraction that allows us to express the simple computations we were trying to perform but hides the messy details of parallelization, fault-tolerance, data distribution and load balancing in a library."
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "title": "Input Splitting",
+      "text": "The MapReduce library in the user program splits input files into M pieces.",
+      "quotes": [
+        {
+          "id": "S84",
+          "section": "§3.1 Execution Overview",
+          "text": "The MapReduce library in the user program first splits the input files into M pieces of typically 16 megabytes to 64 megabytes (MB) per piece (controllable by the user via an optional parameter)."
+        }
+      ]
+    },
+    {
+      "title": "Map Task Execution",
+      "text": "Worker machines read assigned splits, parse key/value pairs, run the user Map function, and buffer intermediate results in memory.",
+      "quotes": [
+        {
+          "id": "S90",
+          "section": "§3.1 Execution Overview",
+          "text": "A worker who is assigned a map task reads the contents of the corresponding input split."
+        },
+        {
+          "id": "S91",
+          "section": "§3.1 Execution Overview",
+          "text": "It parses key/value pairs out of the input data and passes each pair to the user-defined Map function."
+        },
+        {
+          "id": "S92",
+          "section": "§3.1 Execution Overview",
+          "text": "The intermediate key/value pairs produced by the Map function are buffered in memory."
+        }
+      ]
+    },
+    {
+      "title": "Local Disk Buffering",
+      "text": "Buffered intermediate pairs are periodically written to local disk and partitioned into R regions.",
+      "quotes": [
+        {
+          "id": "S93",
+          "section": "§3.1 Execution Overview",
+          "text": "Periodically, the buffered pairs are written to local disk, partitioned into R regions by the partitioning function."
+        }
+      ]
+    },
+    {
+      "title": "Remote Data Shuffle",
+      "text": "Reduce workers use remote procedure calls to read the buffered data from map workers' local disks.",
+      "quotes": [
+        {
+          "id": "S95",
+          "section": "§3.1 Execution Overview",
+          "text": "When a reduce worker is notified by the master about these locations, it uses remote procedure calls to read the buffered data from the local disks of the map workers."
+        }
+      ]
+    },
+    {
+      "title": "Sorting and Reducing",
+      "text": "Reduce workers sort the data by intermediate keys and stream them into the user's Reduce function, appending outputs to final files.",
+      "quotes": [
+        {
+          "id": "S96",
+          "section": "§3.1 Execution Overview",
+          "text": "When a reduce worker has read all intermediate data, it sorts it by the intermediate keys so that all occurrences of the same key are grouped together."
+        },
+        {
+          "id": "S99",
+          "section": "§3.1 Execution Overview",
+          "text": "The reduce worker iterates over the sorted intermediate data and for each unique intermediate key encountered, it passes the key and the corresponding set of intermediate values to the user's Reduce function."
+        },
+        {
+          "id": "S100",
+          "section": "§3.1 Execution Overview",
+          "text": "The output of the Reduce function is appended to a final output file for this reduce partition."
+        }
+      ]
+    }
+  ],
+  "algorithms": [
+    {
+      "name": "Listing 1",
+      "text": "This word-counting example demonstrates a map function emitting each word with a count of 1 and a reduce function summing the counts for each word.",
+      "quotes": [
+        {
+          "id": "ALG1",
+          "section": "Listing 1",
+          "text": "Listing 1: Code in §2.1 Example\nmap(String key, String value):\n  // key: document name\n  // value: document contents\n  for each word w in value:\n    EmitIntermediate(w, \"1\");\nreduce(String key, Iterator values):\n  // key: a word\n  // values: a list of counts\n  int result = 0;\n  for each v in values:\n    result += ParseInt(v);\n  Emit(AsString(result));"
+        }
+      ]
+    },
+    {
+      "name": "Listing 2",
+      "text": "This counter example shows how a map function can increment a named counter (such as counting uppercase words) alongside emitting intermediate key/value pairs.",
+      "quotes": [
+        {
+          "id": "ALG2",
+          "section": "Listing 2",
+          "text": "Listing 2: Code in §4.9 Counters\nCounter* uppercase;\nuppercase = GetCounter(\"uppercase\");\nmap(String name, String contents):\n  for each word w in contents:\n    if(IsCapitalized(w)):\n      uppercase->Increment();\n    EmitIntermediate(w, \"1\");"
+        }
+      ]
+    }
+  ],
+  "figures": [
+    {
+      "label": "Figure 1",
+      "text": "Illustrates the overall data flow and execution overview of a MapReduce operation from input splits through map and reduce tasks to final outputs.",
+      "quotes": [
+        {
+          "id": "FIG-Figure1",
+          "section": "Figure 1",
+          "text": "Figure 1: Execution overview\nLabels drawn in it: User, Program, Master, fork, worker, assign, map, reduce, split, output, file, write, read, local, Map, phase, Intermediate, files, on, disks, Input, remote, Reduce, Output"
+        },
+        {
+          "id": "FIG-Figure1-M1",
+          "section": "Execution Overview",
+          "text": "Figure 1 shows the overall flow of a MapReduce operation in our implementation."
+        }
+      ]
+    },
+    {
+      "label": "Figure 2",
+      "text": "Shows the input data scanning rate over time during a distributed grep computation.",
+      "quotes": [
+        {
+          "id": "FIG-Figure2",
+          "section": "Figure 2",
+          "text": "Figure 2: Data transfer rate over time"
+        },
+        {
+          "id": "FIG-Figure2-M1",
+          "section": "Grep",
+          "text": "Figure 2 shows the progress of the computation over time."
+        }
+      ]
+    },
+    {
+      "label": "Figure 3",
+      "text": "Displays data transfer rates over time for different executions of the sort program, including normal execution, execution without backup tasks, and execution with 200 killed processes.",
+      "quotes": [
+        {
+          "id": "FIG-Figure3",
+          "section": "Figure 3",
+          "text": "Figure 3: Data transfer rates over time for different executions of the sort program"
+        },
+        {
+          "id": "FIG-Figure3-M1",
+          "section": "Sort",
+          "text": "Figure 3 (a) shows the progress of a normal execution of the sort program."
+        },
+        {
+          "id": "FIG-Figure3-M2",
+          "section": "Effect of Backup Tasks",
+          "text": "In Figure 3 (b), we show an execution of the sort program with backup tasks disabled."
+        },
+        {
+          "id": "FIG-Figure3-M4",
+          "section": "Machine Failures",
+          "text": "In Figure 3 (c), we show an execution of the sort program where we intentionally killed 200 out of 1746 worker processes several minutes into the computation."
+        }
+      ]
+    },
+    {
+      "label": "Figure 4",
+      "text": "Demonstrates the significant growth in the number of separate MapReduce programs checked into the primary source code management system over time.",
+      "quotes": [
+        {
+          "id": "FIG-Figure4",
+          "section": "Figure 4",
+          "text": "Figure 4: MapReduce instances over time"
+        },
+        {
+          "id": "FIG-Figure4-M1",
+          "section": "Experience",
+          "text": "Figure 4 shows the significant growth in the number of separate MapReduce programs checked into our primary source code management system over time, from 0 in early 2003 to almost 900 separate instances as of late September 2004."
+        }
+      ]
+    },
+    {
+      "label": "Table 1",
+      "text": "Provides statistics for a subset of MapReduce jobs run at Google in August 2004, such as job counts, average completion times, and data volumes.",
+      "quotes": [
+        {
+          "id": "FIG-Table1",
+          "section": "Table 1",
+          "text": "Table 1: MapReduce jobs run in August 2004"
+        },
+        {
+          "id": "FIG-Table1-M1",
+          "section": "Experience",
+          "text": "In Table 1, we show some statistics for a subset of MapReduce jobs run at Google in August 2004."
+        }
+      ]
+    }
+  ]
+}

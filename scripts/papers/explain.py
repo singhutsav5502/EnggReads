@@ -146,9 +146,12 @@ def api(path: str, key: str, body: dict | None = None, timeout: int = 180) -> di
         return json.loads(r.read())
 
 
-def pick_model(key: str) -> str:
-    if os.environ.get("GEMINI_MODEL"):
-        return os.environ["GEMINI_MODEL"].removeprefix("models/")
+def candidate_models(key: str) -> list[str]:
+    """Free-tier quotas are per model, so keep every usable Flash model as a fallback.
+
+    Order: GEMINI_MODEL if set, then gemini-X.Y-flash newest first, then
+    gemini-X.Y-flash-lite newest first, then the -latest aliases.
+    """
     models, token = [], None
     while True:
         res = api(f"models?pageSize=200{f'&pageToken={token}' if token else ''}", key)
@@ -156,20 +159,29 @@ def pick_model(key: str) -> str:
         token = res.get("nextPageToken")
         if not token:
             break
-    best = None
+    flash, lite = [], []
+    names = set()
     for m in models:
-        name = m.get("name", "")
-        found = re.fullmatch(r"models/gemini-(\d+(?:\.\d+)?)-flash", name)
-        if found and "generateContent" in m.get("supportedGenerationMethods", []):
+        if "generateContent" not in m.get("supportedGenerationMethods", []):
+            continue
+        name = m.get("name", "").removeprefix("models/")
+        names.add(name)
+        found = re.fullmatch(r"gemini-(\d+(?:\.\d+)?)-flash(-lite)?", name)
+        if found:
             version = tuple(int(x) for x in found.group(1).split("."))
-            if best is None or version > best[0]:
-                best = (version, name.removeprefix("models/"))
-    if best:
-        return best[1]
-    for alias in ("gemini-flash-latest",):
-        if any(m.get("name") == f"models/{alias}" for m in models):
-            return alias
-    raise RuntimeError("no Gemini Flash model is available to this key; set GEMINI_MODEL")
+            (lite if found.group(2) else flash).append((version, name))
+    order = [n for _, n in sorted(flash, reverse=True)] + [n for _, n in sorted(lite, reverse=True)]
+    order += [a for a in ("gemini-flash-latest", "gemini-flash-lite-latest") if a in names]
+    pinned = os.environ.get("GEMINI_MODEL", "").removeprefix("models/").strip()
+    if pinned:
+        order = [pinned] + [n for n in order if n != pinned]
+    if not order:
+        raise RuntimeError("no Gemini Flash model is available to this key; set GEMINI_MODEL")
+    return order
+
+
+class OutOfModels(Exception):
+    """Every model is out of free quota or unavailable for this run."""
 
 
 ITEM = {"type": "OBJECT", "properties": {
@@ -210,34 +222,56 @@ Return JSON:
   "Figure 3"): what the reader should take away from it."""
 
 
-def call_gemini(key: str, model: str, paper: dict, source: str) -> dict:
+def call_gemini(key: str, pool: dict, paper: dict, source: str) -> tuple[dict, str]:
+    """Try models in order; skip ones that are overloaded or out of quota. Returns (json, model)."""
     prompt = (f"{INSTRUCTIONS}\n\nPaper: {paper['title']}\n"
               f"Algorithms in the digest: {', '.join(a['name'] for a in paper.get('algorithms', [])) or 'none'}\n"
               f"Figures in the digest: {', '.join(f['label'] for f in paper.get('figures', [])) or 'none'}\n"
               f"\n# Source sentences\n{source}")
-    body = {
-        "contents": [{"role": "user", "parts": [{"text": prompt}]}],
-        "generationConfig": {"temperature": 0, "responseMimeType": "application/json", "responseSchema": SCHEMA},
-    }
-    for attempt in range(5):
-        try:
-            res = api(f"models/{model}:generateContent", key, body)
-            break
-        except urllib.error.HTTPError as err:
-            detail = err.read().decode(errors="replace")[:400]
-            if err.code == 400 and "responseSchema" in body["generationConfig"] and "schema" in detail.lower():
-                body["generationConfig"].pop("responseSchema")  # older models: JSON mode without a schema
-                continue
-            if err.code in (429, 500, 503) and attempt < 4:
-                wait = 20 * (attempt + 1)
-                print(f"  {err.code} from Gemini, retrying in {wait}s", file=sys.stderr)
-                time.sleep(wait)
-                continue
-            raise RuntimeError(f"Gemini {err.code}: {detail}") from None
-    parts = res.get("candidates", [{}])[0].get("content", {}).get("parts", [])
-    text = "".join(p.get("text", "") for p in parts if not p.get("thought"))
-    text = re.sub(r"^```(?:json)?\s*|\s*```$", "", text.strip())
-    return json.loads(text)
+    for model in pool["order"]:
+        if model in pool["out"]:
+            continue
+        body = {
+            "contents": [{"role": "user", "parts": [{"text": prompt}]}],
+            "generationConfig": {"temperature": 0, "responseMimeType": "application/json", "responseSchema": SCHEMA},
+        }
+        for attempt in range(2):
+            try:
+                res = api(f"models/{model}:generateContent", key, body, timeout=150)
+            except urllib.error.HTTPError as err:
+                detail = err.read().decode(errors="replace")
+                short = re.sub(r"\s+", " ", detail)[:700]
+                if err.code == 400 and "responseSchema" in body["generationConfig"] and "schema" in detail.lower():
+                    body["generationConfig"].pop("responseSchema")  # JSON mode without a schema
+                    continue
+                if err.code == 503 and attempt == 0:
+                    log(f"  {model}: overloaded, retrying once in 15s")
+                    time.sleep(15)
+                    continue
+                if err.code == 429 and ("PerMinute" in detail or "per minute" in detail.lower()) and attempt == 0:
+                    log(f"  {model}: per-minute limit, waiting 60s")
+                    time.sleep(60)
+                    continue
+                log(f"  {model}: giving up on this model for the run ({err.code}) {short}")
+                pool["out"].add(model)
+                break
+            except (TimeoutError, OSError) as err:
+                log(f"  {model}: {err}; trying the next model")
+                pool["out"].add(model)
+                break
+            parts = res.get("candidates", [{}])[0].get("content", {}).get("parts", [])
+            text = "".join(p.get("text", "") for p in parts if not p.get("thought"))
+            text = re.sub(r"^```(?:json)?\s*|\s*```$", "", text.strip())
+            try:
+                return json.loads(text), model
+            except ValueError:
+                log(f"  {model}: returned unreadable JSON; trying the next model")
+                break
+    raise OutOfModels("every Gemini model is out of free quota or unavailable right now")
+
+
+def log(msg: str) -> None:
+    print(msg, flush=True)
 
 
 # ---------------------------------------------------------------------------
@@ -339,15 +373,38 @@ def needs_explaining(paper: dict, path: Path, force: bool) -> bool:
     return old.get("explainVersion") != EXPLAIN_VERSION or old.get("digestVersion") != paper.get("digestVersion")
 
 
-def explain_one(key: str, model: str, slug: str, force: bool) -> str:
+def upgradable(out_path: Path, pool: dict) -> list[str]:
+    """Models ranked above the one that wrote the current explanation (empty if it's the best)."""
+    try:
+        old = json.loads(out_path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return []
+    order = pool["order"]
+    rank = order.index(old.get("model")) if old.get("model") in order else len(order)
+    tried = set(old.get("upgradeTried", []))  # better models that already lost to this explanation
+    return [m for m in order[:rank] if m not in tried]
+
+
+def explain_one(key: str, pool: dict, slug: str, force: bool, upgrade: bool = False) -> str:
     paper_path = D.PAPERS_DIR / slug / "paper.json"
     out_path = D.PAPERS_DIR / slug / "explain.json"
     paper = json.loads(paper_path.read_text(encoding="utf-8"))
+    use = pool
+    old_kept = None
     if not needs_explaining(paper, out_path, force):
-        return "current"
+        better = upgradable(out_path, pool) if upgrade else []
+        if not [m for m in better if m not in pool["out"]]:
+            return "current"
+        use = {"order": better, "out": pool["out"]}  # shares the run's list of spent models
+        old_kept = json.loads(out_path.read_text(encoding="utf-8")).get("checks", {}).get("kept", 0)
     snippets, source = build_source(paper, load_pdf(paper))
-    raw = call_gemini(key, model, paper, source)
+    raw, model = call_gemini(key, use, paper, source)
     checked, stats = check(raw, snippets, paper)
+    if old_kept is not None and stats["kept"] < 0.6 * old_kept:
+        old = json.loads(out_path.read_text(encoding="utf-8"))
+        old["upgradeTried"] = sorted(set(old.get("upgradeTried", [])) | {model})
+        out_path.write_text(json.dumps(old, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        return f"kept the existing explanation ({model} passed only {stats['kept']} checks vs {old_kept})"
     result = {
         "explainVersion": EXPLAIN_VERSION,
         "digestVersion": paper.get("digestVersion"),
@@ -361,7 +418,7 @@ def explain_one(key: str, model: str, slug: str, force: bool) -> str:
         if p["slug"] == slug:
             p["explained"] = bool(checked["summary"] or checked["steps"])
     D.INDEX.write_text(json.dumps(index, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    return f"kept {stats['kept']}, dropped {stats['dropped']} {stats['reasons'] or ''}".strip()
+    return f"{model}: kept {stats['kept']}, dropped {stats['dropped']} {stats['reasons'] or ''}".strip()
 
 
 def main() -> int:
@@ -369,36 +426,52 @@ def main() -> int:
     ap.add_argument("--only", default="", help="comma-separated slugs")
     ap.add_argument("--force", action="store_true", help="redo even current explanations")
     ap.add_argument("--limit", type=int, default=0, help="explain at most N papers this run")
+    ap.add_argument("--max-minutes", type=float, default=40, help="stop starting new papers after this long")
+    ap.add_argument("--upgrade", action="store_true",
+                    help="also redo explanations written by a weaker model, using only better models")
     args = ap.parse_args()
 
     key = os.environ.get("GEMINI_API_KEY", "").strip()
     if not key:
         print("GEMINI_API_KEY is not set; skipping explanations (the extractive digests are unaffected).")
         return 0
-    model = pick_model(key)
-    print(f"model: {model}")
+    pool = {"order": candidate_models(key), "out": set()}
+    log(f"models, in order: {', '.join(pool['order'])}")
 
     slugs = [p["slug"] for p in sorted(D.load_index()["papers"], key=lambda p: p.get("order", 0))]
     if args.only:
         wanted = {s.strip() for s in args.only.split(",") if s.strip()}
         slugs = [s for s in slugs if s in wanted]
-    done, failed = 0, 0
+    started = time.monotonic()
+    done = failed = 0
+    upgrading = args.upgrade
     for slug in slugs:
         if args.limit and done >= args.limit:
             break
+        if (time.monotonic() - started) / 60 > args.max_minutes:
+            log(f"stopping after {args.max_minutes} minutes; the rest are picked up next run")
+            break
         try:
-            note = explain_one(key, model, slug, args.force)
+            note = explain_one(key, pool, slug, args.force, upgrade=upgrading)
+        except OutOfModels as err:
+            if not needs_explaining(json.loads((D.PAPERS_DIR / slug / "paper.json").read_text(encoding="utf-8")),
+                                    D.PAPERS_DIR / slug / "explain.json", args.force):
+                log(f"  no better model is free right now; keeping existing explanations from here on")
+                upgrading = False
+                continue
+            log(f"stopping: {err}. The rest are picked up on a later run, after quotas reset.")
+            break
         except Exception as err:  # one bad paper shouldn't stop the rest
             failed += 1
-            print(f"  failed: {slug}: {err}", file=sys.stderr)
+            log(f"  failed: {slug}: {err}")
             continue
         if note == "current":
             continue
         done += 1
-        print(f"explained {slug}: {note}")
+        log(f"explained {slug} with {note}")
         time.sleep(PAUSE)
-    print(f"done: {done} explained, {failed} failed")
-    return 0 if not failed else 1
+    log(f"done: {done} explained, {failed} failed")
+    return 0
 
 
 if __name__ == "__main__":

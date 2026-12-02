@@ -1,0 +1,273 @@
+{
+  "explainVersion": 1,
+  "digestVersion": 2,
+  "model": "gemini-3.5-flash-lite",
+  "checks": {
+    "kept": 16,
+    "dropped": 1,
+    "reasons": {
+      "number not in cited sources": 1
+    }
+  },
+  "summary": [
+    {
+      "text": "TAO is a geographically distributed data store designed to provide efficient and timely access to the social graph for Facebook.",
+      "quotes": [
+        {
+          "id": "S2",
+          "section": "Abstract",
+          "text": "TAO is a geographically distributed data store that provides efficient and timely access to the social graph for Facebook's demanding workload using a fixed set of queries."
+        }
+      ]
+    },
+    {
+      "text": "The system runs on thousands of machines, serves many petabytes of data, and can process a billion reads and millions of writes each second.",
+      "quotes": [
+        {
+          "id": "S4",
+          "section": "Abstract",
+          "text": "The system runs on thousands of machines, is widely distributed, and provides access to many petabytes of data."
+        },
+        {
+          "id": "S5",
+          "section": "Abstract",
+          "text": "TAO can process a billion reads and millions of writes each second."
+        }
+      ]
+    }
+  ],
+  "whyItMatters": [
+    {
+      "text": "TAO replaces memcache for many data types by implementing a graph abstraction directly, avoiding the fundamental shortcomings of a lookaside cache architecture.",
+      "quotes": [
+        {
+          "id": "S3",
+          "section": "Abstract",
+          "text": "It is deployed at Facebook, replacing memcache for many data types that fit its model."
+        },
+        {
+          "id": "S10",
+          "section": "§1 Introduction",
+          "text": "TAO implements a graph abstraction directly, allowing it to avoid some of the fundamental shortcomings of a lookaside cache architecture."
+        }
+      ]
+    },
+    {
+      "text": "It handles a demanding Facebook workload of read-mostly access to a changing graph while favoring availability and per-machine efficiency over strong consistency.",
+      "quotes": [
+        {
+          "id": "S8",
+          "section": "§1 Introduction",
+          "text": "In this paper we introduce TAO, a read-optimized graph data store we have built to handle a demanding Facebook workload."
+        },
+        {
+          "id": "S13",
+          "section": "§1 Introduction",
+          "text": "It has a minimal API and explicitly favors availability and per-machine efficiency over strong consistency; its novelty is its scale: TAO can sustain a billion reads per second on a changing data set of many petabytes."
+        },
+        {
+          "id": "S15",
+          "section": "§1 Introduction",
+          "text": "We motivate (§2) and characterize (§7) a challenging workload: efficient and available read-mostly access to a changing graph."
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "title": "Client Request Routing",
+      "text": "Clients issue requests directly to the appropriate cache server in the caching tier.",
+      "quotes": [
+        {
+          "id": "S127",
+          "section": "§4.2 Caching Layer",
+          "text": "Clients issue requests directly to the appropriate cache server, which is then responsible for completing the read"
+        }
+      ]
+    },
+    {
+      "title": "Leader and Follower Coordination",
+      "text": "Followers handle read misses and writes by forwarding them to the leader tier.",
+      "quotes": [
+        {
+          "id": "S147",
+          "section": "§4.4 Leaders and Followers",
+          "text": "Followers (members of follower tiers) will instead forward read misses and writes to a leader."
+        }
+      ]
+    },
+    {
+      "title": "Persistent Storage Access",
+      "text": "Leaders read from and write to the underlying MySQL database shards.",
+      "quotes": [
+        {
+          "id": "S113",
+          "section": "§4.1 Storage Layer",
+          "text": "Each shard is contained in a logical database."
+        },
+        {
+          "id": "S146",
+          "section": "§4.4 Leaders and Followers",
+          "text": "Leaders (members of the leader tier) behave as described in §4.2, reading from and writing to the storage layer."
+        }
+      ]
+    },
+    {
+      "title": "Asynchronous Cache Maintenance",
+      "text": "Leaders provide eventual consistency by asynchronously sending invalidation and refill messages to followers.",
+      "quotes": [
+        {
+          "id": "S152",
+          "section": "§4.4 Leaders and Followers",
+          "text": "TAO provides eventual consistency by asynchronously sending cache maintenance messages from the leader to the followers."
+        },
+        {
+          "id": "S156",
+          "section": "§4.4 Leaders and Followers",
+          "text": "Instead, the leader sends a refill message to notify followers about an association write."
+        }
+      ]
+    }
+  ],
+  "algorithms": [],
+  "figures": [
+    {
+      "label": "Figure 1",
+      "text": "Figure 1 shows a running example of how a user's check-in and related interactions are mapped to objects and associations.",
+      "quotes": [
+        {
+          "id": "FIG-Figure1",
+          "section": "Figure 1",
+          "text": "Figure 1: A running example of how a user's checkin might be mapped to objects and associations.\nLabels drawn in it: Data, Store, for, the, Social, Graph, ge, Cabrera, Prasad, Chakka, Peter, Dimov, Sachin, Kulkarni, Harry, Li, Mark, Marchukov, Jiun, Song, Venkat, Venkataramani, book, Inc, ≤EÆ, !čaìÆEA­4, !čaìÆEA, , Äì5!čdìá, "
+        },
+        {
+          "id": "FIG-Figure1-M1",
+          "section": "TAO Data Model and API",
+          "text": "Consider the social networking example in Figure 1a, in which Alice used her mobile phone to record her visit to a famous landmark with Bob."
+        }
+      ]
+    },
+    {
+      "label": "Figure 2",
+      "text": "Figure 2 illustrates the overall multi-region architecture of the master/slate TAO system.",
+      "quotes": [
+        {
+          "id": "FIG-Figure2",
+          "section": "Figure 2",
+          "text": "Figure 2: Multi-region TAO configuration. The master region sends read misses, writes, and embedded consistency messages to the master database (A). Consistency messages are delivered to the slave leader (B) as the replication stream updates the slave database. Slave leader sends writes to the master leader (C) and read misses to the replica DB (D). The choice of master and slave is made separately for each shard.\nLabels drawn in it: A4"
+        },
+        {
+          "id": "FIG-Figure2-M1",
+          "section": "Scaling Geographically",
+          "text": "Figure 2 shows the overall architecture of the master/slave TAO system."
+        }
+      ]
+    },
+    {
+      "label": "Figure 4",
+      "text": "Figure 4 shows the distribution of return values from association count queries, where 45 percent of calls return zero.",
+      "quotes": [
+        {
+          "id": "FIG-Figure4",
+          "section": "Figure 4",
+          "text": "Figure 4: assoc count frequency in our production environment. 1% of returned counts were ≥512K."
+        },
+        {
+          "id": "FIG-Figure4-M1",
+          "section": "Production Workload",
+          "text": "Figure 4 shows the distribution of the return values from assoc count. 45% of calls return zero."
+        }
+      ]
+    },
+    {
+      "label": "Figure 5",
+      "text": "Figure 5 presents the number of edges returned by association range and time-range queries.",
+      "quotes": [
+        {
+          "id": "FIG-Figure5",
+          "section": "Figure 5",
+          "text": "Figure 5: The number of edges returned by assoc range and assoc time range queries. 64% of the non-empty results had 1 edge, 13% of which had a limit of 1."
+        },
+        {
+          "id": "FIG-Figure5-M1",
+          "section": "Production Workload",
+          "text": "Figure 5 shows the distribution of the number of asso- 1 2 4 8 25 27 29 211 213 215 217 219 221 223 225 227"
+        }
+      ]
+    },
+    {
+      "label": "Figure 6",
+      "text": "Figure 6 shows the distribution of data sizes for TAO query results, noting that the average object data size was 673 bytes and the average association data size was 97.8 bytes.",
+      "quotes": [
+        {
+          "id": "FIG-Figure6",
+          "section": "Figure 6",
+          "text": "Figure 6: The size of the data stored in associations and objects that were returned by the TAO API. Associations typically store much less data than objects. The average association data size was 97.8 bytes for the 60.5% of returned associations that had some data. The average object data size was 673 bytes."
+        },
+        {
+          "id": "FIG-Figure6-M1",
+          "section": "Production Workload",
+          "text": "Figure 6 shows the distribution of the data sizes for TAO query results. 39.5% of the associations queried by clients contained no data."
+        },
+        {
+          "id": "S333",
+          "section": "§7 Production Workload",
+          "text": "The average association data size was 97.8 bytes for the 60.5% of returned associations that had some data."
+        },
+        {
+          "id": "S334",
+          "section": "§7 Production Workload",
+          "text": "The average object data size was 673 bytes."
+        }
+      ]
+    },
+    {
+      "label": "Figure 7",
+      "text": "Figure 7 displays the throughput of an individual follower in the production environment.",
+      "quotes": [
+        {
+          "id": "FIG-Figure7",
+          "section": "Figure 7",
+          "text": "Figure 7: Throughput of an individual follower in our production environment. Cache misses and writes are more expensive than cache hits, so the peak query rate rises with hit rate. Writes are included in this graph as non-hit requests."
+        },
+        {
+          "id": "FIG-Figure7-M1",
+          "section": "Performance",
+          "text": "Figure 7 shows the highest 15- minute average throughput we observe in production for our current hardware configuration, which has 144GB of RAM, 2 Intel Xeon 8 core E5-2660 CPUs running at 2.2Ghz with Hyperthreading, and 10 Gigabit ethernet."
+        }
+      ]
+    },
+    {
+      "label": "Figure 8",
+      "text": "Figure 8 shows client-observed latencies for read requests separated by cache hits and cache misses.",
+      "quotes": [
+        {
+          "id": "FIG-Figure8",
+          "section": "Figure 8",
+          "text": "Figure 8: Client-observed TAO latency in milliseconds for read requests, including client API overheads and network traversal, separated by cache hits and cache misses."
+        },
+        {
+          "id": "FIG-Figure8-M1",
+          "section": "Performance",
+          "text": "Figure 8 shows the client-observed latencies for reads. obj get has higher miss latencies than the other reads because objects typically have more data (see Figure 6). assoc count requests to the persistent store have a larger id1 working set than other association queries, and hence make poorer use of the database's buffer cache."
+        }
+      ]
+    },
+    {
+      "label": "Figure 9",
+      "text": "Figure 9 compares write latencies for clients in the same region as database masters versus a region 58 milliseconds away.",
+      "quotes": [
+        {
+          "id": "FIG-Figure9",
+          "section": "Figure 9",
+          "text": "Figure 9: Write latency from clients in the same region as database masters, and from a region 58 msec away."
+        },
+        {
+          "id": "FIG-Figure9-M1",
+          "section": "Performance",
+          "text": "Figure 9 compares the latency in two data centers that are 58.1 milliseconds away from each other (average round trip)."
+        }
+      ]
+    }
+  ]
+}

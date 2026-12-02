@@ -1,0 +1,305 @@
+{
+  "explainVersion": 1,
+  "digestVersion": 2,
+  "model": "gemini-3.5-flash-lite",
+  "checks": {
+    "kept": 17,
+    "dropped": 1,
+    "reasons": {
+      "number not in cited sources": 1
+    }
+  },
+  "summary": [
+    {
+      "text": "FlashAttention-2 is an optimized algorithm designed to speed up the attention layer in Transformer models without making any approximations.",
+      "quotes": [
+        {
+          "id": "S3",
+          "section": "Abstract",
+          "text": "FlashAttention exploits the asymmetric GPU memory hierarchy to bring significant memory saving (linear instead of quadratic) and runtime speedup (2-4× compared to optimized baselines), with no approximation."
+        },
+        {
+          "id": "S6",
+          "section": "Abstract",
+          "text": "We propose FlashAttention-2, with better work partitioning to address these issues."
+        },
+        {
+          "id": "S34",
+          "section": "§2 Background",
+          "text": "We also describe the standard implementation of attention, as well as FlashAttention."
+        }
+      ]
+    },
+    {
+      "text": "It improves on the original FlashAttention by refining work partitioning across GPU thread blocks and warps, getting much closer to the maximum theoretical throughput of hardware primitives like GEMM.",
+      "quotes": [
+        {
+          "id": "S6",
+          "section": "Abstract",
+          "text": "We propose FlashAttention-2, with better work partitioning to address these issues."
+        },
+        {
+          "id": "S8",
+          "section": "Abstract",
+          "text": "These yield around 2× speedup compared to FlashAttention, reaching 50-73% of the theoretical maximum FLOPs/s on A100 and getting close to the efficiency of GEMM operations."
+        },
+        {
+          "id": "S23",
+          "section": "§1 Introduction",
+          "text": "Building on FlashAttention, we propose FlashAttention-2 with better parallelism and work partitioning to address these challenges."
+        }
+      ]
+    }
+  ],
+  "whyItMatters": [
+    {
+      "text": "Standard attention and original FlashAttention suffer from suboptimal work partitioning that underutilizes GPU resources and causes unnecessary shared memory traffic.",
+      "quotes": [
+        {
+          "id": "S5",
+          "section": "Abstract",
+          "text": "We observe that the inefficiency is due to suboptimal work partitioning between different thread blocks and warps on the GPU, causing either low-occupancy or unnecessary shared memory reads/writes."
+        },
+        {
+          "id": "S22",
+          "section": "§1 Introduction",
+          "text": "Through careful profiling, we observe that FlashAttention still has suboptimal work partitioning between different thread blocks and warps on the GPU, causing either low-occupancy or unnecessary shared memory reads/writes."
+        }
+      ]
+    },
+    {
+      "text": "FlashAttention-2 delivers around a 2x speedup over FlashAttention and reaches up to 50-73% of the theoretical maximum FLOPs/s on an A100 GPU.",
+      "quotes": [
+        {
+          "id": "S8",
+          "section": "Abstract",
+          "text": "These yield around 2× speedup compared to FlashAttention, reaching 50-73% of the theoretical maximum FLOPs/s on A100 and getting close to the efficiency of GEMM operations."
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "title": "Tiling and Loading Inputs",
+      "text": "The input matrices are divided into blocks and loaded from high bandwidth memory (HBM) into on-chip SRAM.",
+      "quotes": [
+        {
+          "id": "S66",
+          "section": "§2.3.1 Forward pass",
+          "text": "FlashAttention applies the classical technique of tiling to reduce memory IOs, by (1) loading blocks of inputs from HBM to SRAM, (2) computing attention with respect to that block, and then (3) updating the output without writing the large intermediate matrices S and P to HBM."
+        },
+        {
+          "id": "ALG1",
+          "section": "Algorithm 1",
+          "text": "Algorithm 1: FlashAttention-2 forward pass\nRequire: Matrices Q, K, V ∈ RN×d in HBM, block sizes Bc, Br.\n  Divide Q into Tr =\n                �\n                N\n                Br\n                �"
+        },
+        {
+          "id": "ALG2",
+          "section": "Algorithm 2",
+          "text": "Algorithm 2: FlashAttention-2 Backward Pass\nRequire: Matrices Q, K, V, O, dO ∈ RN×d in HBM, vector L ∈ RN in HBM, block sizes Bc, Br.\n  Divide Q into Tr =\n                �\n                N\n                Br\n                �"
+        }
+      ]
+    },
+    {
+      "title": "Reducing Non-Matmul FLOPs",
+      "text": "The algorithm tweaks the online softmax computation to minimize expensive non-matmul operations and retain only the logsumexp statistics needed for gradients.",
+      "quotes": [
+        {
+          "id": "S24",
+          "section": "§1 Introduction",
+          "text": "In Section 3.1, we tweak the algorithms to reduce the number of non-matmul FLOPs while not changing the output."
+        },
+        {
+          "id": "S95",
+          "section": "§2.3.2 Backward pass",
+          "text": "We describe the FlashAttention-2 algorithm, which includes several tweaks to FlashAttention to reduce the number of non-matmul FLOPs."
+        },
+        {
+          "id": "S110",
+          "section": "§3.1.1 Forward pass",
+          "text": "We do not have to save both the max m(j) and the sum of exponentials l(j) for the backward pass."
+        },
+        {
+          "id": "S137",
+          "section": "§3.1.2 Backward pass",
+          "text": "We make a minor tweak to only use the row-wise logsumexp L instead of both the row-wise max and row-wise sum of exponentials in the softmax."
+        }
+      ]
+    },
+    {
+      "title": "Sequence Length Parallelism",
+      "text": "Computation is parallelized across the sequence length dimension in addition to batch size and number of heads to increase GPU occupancy.",
+      "quotes": [
+        {
+          "id": "S27",
+          "section": "§1 Introduction",
+          "text": "We propose to parallelize both the forward pass and backward pass along the sequence length dimension, in addition to the batch and number of heads dimension."
+        },
+        {
+          "id": "S156",
+          "section": "§3.2 Parallelism",
+          "text": "In the case of long sequences (which usually means small batch sizes or small number of heads), to make better use of the multiprocessors on the GPU, we now additionally parallelize over the sequence length dimension."
+        },
+        {
+          "id": "S160",
+          "section": "§3.2 Parallelism",
+          "text": "The increased parallelism over sequence length helps improve occupancy (fraction of GPU resources being used) when the batch size and number of heads are small, leading to speedup in this case."
+        }
+      ]
+    },
+    {
+      "title": "Warp-Level Work Partitioning",
+      "text": "Work is partitioned across warps by splitting the query matrix instead of the key and value matrices, eliminating unnecessary shared memory communication.",
+      "quotes": [
+        {
+          "id": "S29",
+          "section": "§1 Introduction",
+          "text": "Even within one block of attention computation, we partition the work between different warps of a thread block to reduce communication and shared memory reads/writes."
+        },
+        {
+          "id": "S175",
+          "section": "§3.3 Work Partitioning Between Warps",
+          "text": "In FlashAttention-2, we instead split Q across 4 warps while keeping K and V accessible by all warps."
+        },
+        {
+          "id": "S177",
+          "section": "§3.3 Work Partitioning Between Warps",
+          "text": "There is no need for communication between warps."
+        }
+      ]
+    }
+  ],
+  "algorithms": [
+    {
+      "name": "Algorithm 1",
+      "text": "Executes the optimized forward pass by tiling Q, K, and V, computing local softmax blocks using updated statistics, and writing final outputs and logsumexp values back to HBM.",
+      "quotes": [
+        {
+          "id": "ALG1",
+          "section": "Algorithm 1",
+          "text": "Algorithm 1: FlashAttention-2 forward pass\nRequire: Matrices Q, K, V ∈ RN×d in HBM, block sizes Bc, Br.\n  Divide Q into Tr =\n                �\n                N\n                Br\n                �"
+        }
+      ]
+    },
+    {
+      "name": "Algorithm 2",
+      "text": "Executes the backward pass by loading blocks, recomputing attention matrices on-chip using row-wise logsumexp, and accumulating gradients like dQ, dK, and dV.",
+      "quotes": [
+        {
+          "id": "ALG2",
+          "section": "Algorithm 2",
+          "text": "Algorithm 2: FlashAttention-2 Backward Pass\nRequire: Matrices Q, K, V, O, dO ∈ RN×d in HBM, vector L ∈ RN in HBM, block sizes Bc, Br.\n  Divide Q into Tr =\n                �\n                N\n                Br\n                �"
+        }
+      ]
+    }
+  ],
+  "figures": [
+    {
+      "label": "Figure 1",
+      "text": "Shows how the forward pass uses online softmax and tiling to process blocks of K and V without materializing large intermediate matrices to HBM.",
+      "quotes": [
+        {
+          "id": "FIG-Figure1",
+          "section": "Figure 1",
+          "text": "Figure 1: Diagram of how FlashAttention forward pass is performed, when the key K is partitioned into two blocks and the value V is also partitioned into two blocks. By computing attention with respect to each block and rescaling the output, we get the right answer at the end, while avoiding expensive memory reads/writes of the intermediate matrices S and P. We simplify the diagram, omitting the step in softmax that subtracts each element by the row-wise max."
+        },
+        {
+          "id": "FIG-Figure1-M1",
+          "section": "Forward pass",
+          "text": "We show how FlashAttention uses online softmax to enable tiling (Fig. 1) to reduce memory reads/writes."
+        }
+      ]
+    },
+    {
+      "label": "Figure 2",
+      "text": "Illustrates the parallelization scheme where workers handle row blocks in the forward pass and column blocks in the backward pass.",
+      "quotes": [
+        {
+          "id": "FIG-Figure2",
+          "section": "Figure 2",
+          "text": "Figure 2: In the forward pass (left), we parallelize the workers (thread blocks) where each worker takes care of a block of rows of the attention matrix. In the backward pass (right), each worker takes care of a block of columns of the attention matrix."
+        },
+        {
+          "id": "FIG-Figure2-M1",
+          "section": "Parallelism",
+          "text": "We describe the parallelization scheme in Fig. 2."
+        }
+      ]
+    },
+    {
+      "label": "Figure 4",
+      "text": "Reports the combined forward and backward attention speeds across various sequence lengths on an A100 GPU.",
+      "quotes": [
+        {
+          "id": "FIG-Figure4",
+          "section": "Figure 4",
+          "text": "Figure 4: Attention forward + backward speed on A100 GPU\nLabels drawn in it: 1k, 2k, 4k, 8k, 16k, Sequence, length, Speed, TFLOPs/s, OOM, Attention, forward, backward, speed, A100, 80GB, SXM4, Pytorch, FlashAttention, xformers, Triton, FlashAttention-2"
+        },
+        {
+          "id": "FIG-Figure4-M1",
+          "section": "Benchmarking Attention",
+          "text": "We report the results in Fig. 4, Fig. 5 and Fig. 6, showing that FlashAttention-2 is around 2× faster than FlashAttention and FlashAttention in xformers (the \"cutlass\" implementation)."
+        }
+      ]
+    },
+    {
+      "label": "Figure 5",
+      "text": "Compares attention forward pass speeds on an A100 GPU, highlighting performance relative to theoretical maximum throughput.",
+      "quotes": [
+        {
+          "id": "FIG-Figure5-M1",
+          "section": "Introduction",
+          "text": "In particular, while FlashAttention is already 2-4× faster than a standard attention implementation, the forward pass only reaches 30-50% of the theoretical maximum FLOPs/s of the device (Fig. 5), while the backward pass is even more challenging, reaching only 25-35% of maximum throughput on A100 GPU (Fig. 6)."
+        },
+        {
+          "id": "FIG-Figure5-M2",
+          "section": "Benchmarking Attention",
+          "text": "We report the results in Fig. 4, Fig. 5 and Fig. 6, showing that FlashAttention-2 is around 2× faster than FlashAttention and FlashAttention in xformers (the \"cutlass\" implementation)."
+        }
+      ]
+    },
+    {
+      "label": "Figure 6",
+      "text": "Compares attention backward pass speeds on an A100 GPU.",
+      "quotes": [
+        {
+          "id": "FIG-Figure6-M1",
+          "section": "Introduction",
+          "text": "In particular, while FlashAttention is already 2-4× faster than a standard attention implementation, the forward pass only reaches 30-50% of the theoretical maximum FLOPs/s of the device (Fig. 5), while the backward pass is even more challenging, reaching only 25-35% of maximum throughput on A100 GPU (Fig. 6)."
+        },
+        {
+          "id": "FIG-Figure6-M2",
+          "section": "Benchmarking Attention",
+          "text": "We report the results in Fig. 4, Fig. 5 and Fig. 6, showing that FlashAttention-2 is around 2× faster than FlashAttention and FlashAttention in xformers (the \"cutlass\" implementation)."
+        }
+      ]
+    },
+    {
+      "label": "Table 1",
+      "text": "Lists end-to-end training throughput in TFLOPs/s for GPT-style models using different attention implementations on 8x A100 GPUs.",
+      "quotes": [
+        {
+          "id": "FIG-Table1",
+          "section": "Table 1",
+          "text": "Table 1: Training speed (TFLOPs/s/GPU) of GPT-style models on 8×A100 GPUs. FlashAttention-2 reaches up to 225 TFLOPs/s (72% model FLOPs utilization). We compare against a baseline running without FlashAttention."
+        },
+        {
+          "id": "FIG-Table1-M1",
+          "section": "End-to-end Performance",
+          "text": "As shown in Table 1, FlashAttention-2 yields 2.8× speedup compared to a baseline without FlashAttention and 1.3× speedup compared to FlashAttention-2, reaching up to 225 TFLOPs/s per A100 GPU."
+        }
+      ]
+    },
+    {
+      "label": "Figure 7",
+      "text": "Demonstrates attention speeds achieved when running the implementation on an H100 GPU.",
+      "quotes": [
+        {
+          "id": "FIG-Figure7-M1",
+          "section": "Benchmarking Attention",
+          "text": "Just running the same implementation on H100 GPUs (using no special instructions to make use of new features such as TMA and 4th-gen Tensor Cores), we obtain up to 335 TFLOPs/s (Fig. 7)."
+        }
+      ]
+    }
+  ]
+}
