@@ -1,9 +1,38 @@
 {
-  "generatedAt": "2026-12-02T16:37:09.475736+00:00",
+  "generatedAt": "2026-12-03T07:32:01.177771+00:00",
   "feedCount": 37,
   "fetchedOk": 37,
   "postCount": 379,
   "posts": [
+    {
+      "id": "github:https://blog.github.com/security/application-security/how-do-you-build-securely-when-ai-is-writing-more-of-the-code/",
+      "sourceId": "github",
+      "title": "How do you build securely when AI is writing more of the code?",
+      "url": "https://blog.github.com/security/application-security/how-do-you-build-securely-when-ai-is-writing-more-of-the-code/",
+      "publishedAt": "2026-12-02T18:30:34+00:00",
+      "excerpt": "AI writes more code, faster, but security still needs your judgment. See how GitHub combines static and AI-powered security analysis, right where you work. The post How do you build securely when AI is writing more of the code? appeared fir",
+      "tags": [
+        "recommended",
+        "engineering",
+        "internal",
+        "infrastructure",
+        "devops",
+        "security"
+      ]
+    },
+    {
+      "id": "nubank:https://building.nu.com/free-willy-how-a-side-project-became-nubanks-data-developer-portal/",
+      "sourceId": "nubank",
+      "title": "Free Willy: how a side project became Nubank\u2019s data developer portal",
+      "url": "https://building.nu.com/free-willy-how-a-side-project-became-nubanks-data-developer-portal/",
+      "publishedAt": "2026-12-02T16:43:16+00:00",
+      "excerpt": "How a recurring question on Slack grew into the entry point for data development at Nubank, and why interfaces built for people still matter as AI agents take on more data work The post Free Willy: how a side project became Nubank\u2019s data de",
+      "tags": [
+        "engineering",
+        "internal",
+        "backend"
+      ]
+    },
     {
       "id": "cloudflare:https://blog.cloudflare.com/varlock-joins-cloudflare/",
       "sourceId": "cloudflare",
@@ -426,23 +455,6 @@
       ]
     },
     {
-      "id": "fly:https://fly.io/blog/holding-the-door-for-agents/",
-      "sourceId": "fly",
-      "title": "Holding the Door for Agents",
-      "url": "https://fly.io/blog/holding-the-door-for-agents/",
-      "publishedAt": "2026-11-23T00:00:00+00:00",
-      "excerpt": "The agents, man. They\u2019re everywhere. At least 55% of deployments to Fly.io are now performed by agents. Bots passed humans in web traffic for the first time this year, mostly driven by the surge in agent use. Just a year ago, Cursor had 2.5",
-      "tags": [
-        "recommended",
-        "infrastructure",
-        "engineering",
-        "internal",
-        "devops",
-        "frontend",
-        "databases"
-      ]
-    },
-    {
       "id": "planetscale:https://planetscale.com/blog/why-you-shouldnt-do-app-level-sharding",
       "sourceId": "planetscale",
       "title": "Why you shouldn't do application-level sharding",
@@ -457,6 +469,23 @@
         "reliability",
         "data",
         "devops"
+      ]
+    },
+    {
+      "id": "fly:https://fly.io/blog/holding-the-door-for-agents/",
+      "sourceId": "fly",
+      "title": "Holding the Door for Agents",
+      "url": "https://fly.io/blog/holding-the-door-for-agents/",
+      "publishedAt": "2026-11-23T00:00:00+00:00",
+      "excerpt": "The agents, man. They\u2019re everywhere. At least 55% of deployments to Fly.io are now performed by agents. Bots passed humans in web traffic for the first time this year, mostly driven by the surge in agent use. Just a year ago, Cursor had 2.5",
+      "tags": [
+        "recommended",
+        "infrastructure",
+        "engineering",
+        "internal",
+        "devops",
+        "frontend",
+        "databases"
       ]
     },
     {
@@ -1109,21 +1138,6 @@
       ]
     },
     {
-      "id": "github:https://blog.github.com/ai-and-ml/github-copilot/build-once-run-on-any-agent-a-practical-guide-to-agent-skills/",
-      "sourceId": "github",
-      "title": "Build once, run on any agent: A practical guide to agent skills",
-      "url": "https://blog.github.com/ai-and-ml/github-copilot/build-once-run-on-any-agent-a-practical-guide-to-agent-skills/",
-      "publishedAt": "2026-11-12T22:54:52+00:00",
-      "excerpt": "Agent skills capture repeatable engineering work in files teams can review and reuse, while tools, project context, and permissions remain specific to the host that runs them. The post Build once, run on any agent: A practical guide to agen",
-      "tags": [
-        "recommended",
-        "engineering",
-        "internal",
-        "infrastructure",
-        "devops"
-      ]
-    },
-    {
       "id": "sentry:https://blog.sentry.io/slopware-factory/",
       "sourceId": "sentry",
       "title": "We have a Slopware Factory",
@@ -1738,6 +1752,20 @@
       ]
     },
     {
+      "id": "planetscale:https://planetscale.com/blog/shard-groups-the-unit-of-co-location",
+      "sourceId": "planetscale",
+      "title": "Shard design doesn't start from your tables",
+      "url": "https://planetscale.com/blog/shard-groups-the-unit-of-co-location",
+      "publishedAt": "2026-10-23T00:00:00+00:00",
+      "excerpt": "Previously, in The lifecycle of a sharded Postgres query , the router had to join customers and orders itself, because each table was sharded by its own ID. The fix was to shard orders by customer_id , hashed and mapped the same way as cust",
+      "tags": [
+        "databases",
+        "engineering",
+        "internal",
+        "infrastructure"
+      ]
+    },
+    {
       "id": "fly:https://fly.io/blog/feng-shui-for-robots/",
       "sourceId": "fly",
       "title": "Feng Shui for Robots: The Fly MCP Server",
@@ -1752,20 +1780,6 @@
         "devops",
         "frontend",
         "databases"
-      ]
-    },
-    {
-      "id": "planetscale:https://planetscale.com/blog/shard-groups-the-unit-of-co-location",
-      "sourceId": "planetscale",
-      "title": "Shard design doesn't start from your tables",
-      "url": "https://planetscale.com/blog/shard-groups-the-unit-of-co-location",
-      "publishedAt": "2026-10-23T00:00:00+00:00",
-      "excerpt": "Previously, in The lifecycle of a sharded Postgres query , the router had to join customers and orders itself, because each table was sharded by its own ID. The fix was to shard orders by customer_id , hashed and mapped the same way as cust",
-      "tags": [
-        "databases",
-        "engineering",
-        "internal",
-        "infrastructure"
       ]
     },
     {
@@ -1801,19 +1815,6 @@
         "devops",
         "reliability",
         "databases"
-      ]
-    },
-    {
-      "id": "nubank:https://building.nu.com/from-support-to-root-cause-what-a-cx-person-really-does-at-nubank/",
-      "sourceId": "nubank",
-      "title": "From support to root cause: what a CX person really does at Nubank",
-      "url": "https://building.nu.com/from-support-to-root-cause-what-a-cx-person-really-does-at-nubank/",
-      "publishedAt": "2026-10-21T12:57:09+00:00",
-      "excerpt": "Why solving the customer's case is only half the job, and how data and artificial intelligence help solve the other half. The post From support to root cause: what a CX person really does at Nubank appeared first on Building Nubank .",
-      "tags": [
-        "engineering",
-        "internal",
-        "backend"
       ]
     },
     {
