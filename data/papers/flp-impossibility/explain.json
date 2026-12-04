@@ -1,15 +1,15 @@
 {
   "explainVersion": 1,
   "digestVersion": 2,
-  "model": "gemini-3.5-flash",
+  "model": "gemini-3.6-flash",
   "checks": {
-    "kept": 6,
+    "kept": 7,
     "dropped": 0,
     "reasons": {}
   },
   "summary": [
     {
-      "text": "The paper examines the consensus problem where reliable processes in an asynchronous network must agree on a binary value.",
+      "text": "In an asynchronous system with potentially unreliable processes, the goal of consensus is for reliable processes to agree on a binary value.",
       "quotes": [
         {
           "id": "S1",
@@ -24,7 +24,7 @@
       ]
     },
     {
-      "text": "It demonstrates that every protocol for this task can fail to terminate, even when only one process is faulty.",
+      "text": "The paper shows that every protocol attempting this task has a possibility of nontermination, even if only one process is faulty.",
       "quotes": [
         {
           "id": "S3",
@@ -36,13 +36,18 @@
   ],
   "whyItMatters": [
     {
-      "text": "This shows an impossibility bound for asynchronous consensus, contrasting with synchronous environments where solutions are known.",
+      "text": "It proves that nontermination cannot be completely avoided in asynchronous consensus protocols when even one process fails.",
       "quotes": [
         {
           "id": "S3",
           "section": "Abstract",
           "text": "In this paper, it is shown that every protocol for this problem has the possibility of nontermination, even with only one faulty process."
-        },
+        }
+      ]
+    },
+    {
+      "text": "This creates a clear contrast with synchronous environments where solutions like the Byzantine Generals protocols are possible.",
+      "quotes": [
         {
           "id": "S4",
           "section": "Abstract",
@@ -56,7 +61,7 @@
   "figures": [
     {
       "label": "Figure 1",
-      "text": "Figure 1 includes text labels for the title of the paper.",
+      "text": "This diagram displays labels containing the title Impossibility of Distributed Consensus with One Faulty Process.",
       "quotes": [
         {
           "id": "FIG-Figure1",
@@ -67,7 +72,7 @@
     },
     {
       "label": "Figure 2",
-      "text": "Figure 2 includes text labels for the title of the paper.",
+      "text": "This diagram includes labels reading Impossibility of Distributed Consensus with One Faulty Process.",
       "quotes": [
         {
           "id": "FIG-Figure2",
@@ -78,7 +83,7 @@
     },
     {
       "label": "Figure 3",
-      "text": "Figure 3 contains the label FIGURE.",
+      "text": "This figure contains the label text FIGURE.",
       "quotes": [
         {
           "id": "FIG-Figure3",

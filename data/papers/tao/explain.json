@@ -1,27 +1,82 @@
 {
   "explainVersion": 1,
   "digestVersion": 2,
-  "model": "gemini-3.5-flash-lite",
+  "model": "gemini-3.6-flash",
   "checks": {
-    "kept": 16,
-    "dropped": 1,
-    "reasons": {
-      "number not in cited sources": 1
-    }
+    "kept": 19,
+    "dropped": 0,
+    "reasons": {}
   },
   "summary": [
     {
-      "text": "TAO is a geographically distributed data store designed to provide efficient and timely access to the social graph for Facebook.",
+      "text": "TAO is a geographically distributed data store designed to serve Facebook's social graph using a graph data model made of objects and associations.",
       "quotes": [
+        {
+          "id": "S1",
+          "section": "Abstract",
+          "text": "We introduce a simple data model and API tailored for serving the social graph, and TAO, an implementation of this model."
+        },
         {
           "id": "S2",
           "section": "Abstract",
           "text": "TAO is a geographically distributed data store that provides efficient and timely access to the social graph for Facebook's demanding workload using a fixed set of queries."
+        },
+        {
+          "id": "S55",
+          "section": "§3.1 Objects and Associations",
+          "text": "TAO objects are typed nodes, and TAO associations are typed directed edges between objects."
         }
       ]
     },
     {
-      "text": "The system runs on thousands of machines, serves many petabytes of data, and can process a billion reads and millions of writes each second.",
+      "text": "It sits between application clients and persistent storage, providing a graph-aware caching layer optimized for high-volume read traffic.",
+      "quotes": [
+        {
+          "id": "S8",
+          "section": "§1 Introduction",
+          "text": "In this paper we introduce TAO, a read-optimized graph data store we have built to handle a demanding Facebook workload."
+        },
+        {
+          "id": "S11",
+          "section": "§1 Introduction",
+          "text": "TAO continues to use MySQL for persistent storage, but mediates access to the database and uses its own graph-aware cache."
+        },
+        {
+          "id": "S105",
+          "section": "§4 TAO Architecture",
+          "text": "TAO is separated into two caching layers and a storage layer."
+        }
+      ]
+    }
+  ],
+  "whyItMatters": [
+    {
+      "text": "Before TAO, accessing MySQL directly while using memcache as a lookaside cache suffered from inefficient edge list handling, distributed control logic on clients, and expensive consistency maintenance.",
+      "quotes": [
+        {
+          "id": "S9",
+          "section": "§1 Introduction",
+          "text": "Before TAO, Facebook's web servers directly accessed MySQL to read or write the social graph, aggressively using memcache as a lookaside cache."
+        },
+        {
+          "id": "S29",
+          "section": "§2.1 Serving the Graph from Memcache",
+          "text": "We were motivated by encapsulation failures in the PHP API, by the opportunity to access the graph easily from non-PHP services, and by several fundamental problems with the lookaside cache architecture: Inefficient edge lists: A key-value cache is not a good semantic fit for lists of edges; queries must always fetch the entire edge list and changes to a single edge require the entire list to be reloaded."
+        },
+        {
+          "id": "S31",
+          "section": "§2.1 Serving the Graph from Memcache",
+          "text": "Distributed control logic: In a lookaside cache architecture the control logic is run on clients that don't communicate with each other."
+        },
+        {
+          "id": "S35",
+          "section": "§2.1 Serving the Graph from Memcache",
+          "text": "Expensive read-after-write consistency: Facebook uses asynchronous master/slave replication for MySQL, which poses a problem for caches in data centers using a replica."
+        }
+      ]
+    },
+    {
+      "text": "TAO supports extreme workloads by processing a billion reads and millions of writes per second across petabytes of data while prioritizing availability and efficiency over strong consistency.",
       "quotes": [
         {
           "id": "S4",
@@ -32,33 +87,6 @@
           "id": "S5",
           "section": "Abstract",
           "text": "TAO can process a billion reads and millions of writes each second."
-        }
-      ]
-    }
-  ],
-  "whyItMatters": [
-    {
-      "text": "TAO replaces memcache for many data types by implementing a graph abstraction directly, avoiding the fundamental shortcomings of a lookaside cache architecture.",
-      "quotes": [
-        {
-          "id": "S3",
-          "section": "Abstract",
-          "text": "It is deployed at Facebook, replacing memcache for many data types that fit its model."
-        },
-        {
-          "id": "S10",
-          "section": "§1 Introduction",
-          "text": "TAO implements a graph abstraction directly, allowing it to avoid some of the fundamental shortcomings of a lookaside cache architecture."
-        }
-      ]
-    },
-    {
-      "text": "It handles a demanding Facebook workload of read-mostly access to a changing graph while favoring availability and per-machine efficiency over strong consistency.",
-      "quotes": [
-        {
-          "id": "S8",
-          "section": "§1 Introduction",
-          "text": "In this paper we introduce TAO, a read-optimized graph data store we have built to handle a demanding Facebook workload."
         },
         {
           "id": "S13",
@@ -66,55 +94,112 @@
           "text": "It has a minimal API and explicitly favors availability and per-machine efficiency over strong consistency; its novelty is its scale: TAO can sustain a billion reads per second on a changing data set of many petabytes."
         },
         {
-          "id": "S15",
-          "section": "§1 Introduction",
-          "text": "We motivate (§2) and characterize (§7) a challenging workload: efficient and available read-mostly access to a changing graph."
+          "id": "S41",
+          "section": "§2.2 TAO's Goal",
+          "text": "It is optimized heavily for reads, and explicitly favors efficiency and availability over consistency."
         }
       ]
     }
   ],
   "steps": [
     {
-      "title": "Client Request Routing",
-      "text": "Clients issue requests directly to the appropriate cache server in the caching tier.",
+      "title": "Model nodes and edges",
+      "text": "Applications model entities as 64-bit object IDs and directed relationships as associations ordered by time.",
+      "quotes": [
+        {
+          "id": "S56",
+          "section": "§3.1 Objects and Associations",
+          "text": "Objects are identified by a 64-bit integer (id) that is unique across all objects, regardless of object type (otype)."
+        },
+        {
+          "id": "S57",
+          "section": "§3.1 Objects and Associations",
+          "text": "Associations are identified by the source object (id1), association type (atype) and destination object (id2)."
+        },
+        {
+          "id": "S95",
+          "section": "§3.4 Association Query API",
+          "text": "We define an association list to be the list of all associations with a particular id1 and atype, arranged in descending order by the time field:"
+        }
+      ]
+    },
+    {
+      "title": "Receive client request",
+      "text": "Clients send requests to the nearest follower cache tier in their region, which returns local cache hits directly.",
       "quotes": [
         {
           "id": "S127",
           "section": "§4.2 Caching Layer",
           "text": "Clients issue requests directly to the appropriate cache server, which is then responsible for completing the read"
+        },
+        {
+          "id": "S148",
+          "section": "§4.4 Leaders and Followers",
+          "text": "Clients communicate with the closest follower tier and never contact leaders directly; if the closest follower is unavailable they fail over to another nearby follower tier."
+        },
+        {
+          "id": "S180",
+          "section": "§4.5 Scaling Geographically",
+          "text": "Followers behave identically in all regions, forwarding read misses and writes to the local region's leader tier."
+        },
+        {
+          "id": "S183",
+          "section": "§4.5 Scaling Geographically",
+          "text": "This means that read latency is independent of inter-region latency."
         }
       ]
     },
     {
-      "title": "Leader and Follower Coordination",
-      "text": "Followers handle read misses and writes by forwarding them to the leader tier.",
+      "title": "Forward cache miss",
+      "text": "When a read misses at a follower cache, the follower forwards the query to the local leader cache tier.",
       "quotes": [
         {
           "id": "S147",
           "section": "§4.4 Leaders and Followers",
           "text": "Followers (members of follower tiers) will instead forward read misses and writes to a leader."
+        },
+        {
+          "id": "S180",
+          "section": "§4.5 Scaling Geographically",
+          "text": "Followers behave identically in all regions, forwarding read misses and writes to the local region's leader tier."
+        },
+        {
+          "id": "S181",
+          "section": "§4.5 Scaling Geographically",
+          "text": "Leaders query the local region's database regardless of whether it is the master or slave."
         }
       ]
     },
     {
-      "title": "Persistent Storage Access",
-      "text": "Leaders read from and write to the underlying MySQL database shards.",
+      "title": "Route write requests",
+      "text": "The local leader tier forwards write requests across regions to the master leader tier for that shard.",
       "quotes": [
         {
-          "id": "S113",
-          "section": "§4.1 Storage Layer",
-          "text": "Each shard is contained in a logical database."
-        },
+          "id": "S182",
+          "section": "§4.5 Scaling Geographically",
+          "text": "Writes, however, are forwarded by the local leader to the leader that is in the region with the master database."
+        }
+      ]
+    },
+    {
+      "title": "Persist to storage",
+      "text": "The master leader executes writes synchronously to the primary MySQL database.",
+      "quotes": [
         {
           "id": "S146",
           "section": "§4.4 Leaders and Followers",
           "text": "Leaders (members of the leader tier) behave as described in §4.2, reading from and writing to the storage layer."
+        },
+        {
+          "id": "S259",
+          "section": "§6.1 Consistency",
+          "text": "Although TAO does not provide strong consistency for its clients, because it writes to MySQL synchronously the master database is a consistent source of truth."
         }
       ]
     },
     {
-      "title": "Asynchronous Cache Maintenance",
-      "text": "Leaders provide eventual consistency by asynchronously sending invalidation and refill messages to followers.",
+      "title": "Replicate asynchronously",
+      "text": "Updates are sent to slave databases, which embed cache invalidation and refill messages into the replication stream for regional followers.",
       "quotes": [
         {
           "id": "S152",
@@ -122,9 +207,14 @@
           "text": "TAO provides eventual consistency by asynchronously sending cache maintenance messages from the leader to the followers."
         },
         {
-          "id": "S156",
-          "section": "§4.4 Leaders and Followers",
-          "text": "Instead, the leader sends a refill message to notify followers about an association write."
+          "id": "S189",
+          "section": "§4.5 Scaling Geographically",
+          "text": "TAO embeds invalidation and refill messages in the database replication stream."
+        },
+        {
+          "id": "S190",
+          "section": "§4.5 Scaling Geographically",
+          "text": "These messages are delivered in a region immediately after a transaction has been replicated to a slave database."
         }
       ]
     }
@@ -133,7 +223,7 @@
   "figures": [
     {
       "label": "Figure 1",
-      "text": "Figure 1 shows a running example of how a user's check-in and related interactions are mapped to objects and associations.",
+      "text": "Illustrates how real-world social activities like checkins, comments, and likes are represented as object nodes and association edges.",
       "quotes": [
         {
           "id": "FIG-Figure1",
@@ -141,15 +231,25 @@
           "text": "Figure 1: A running example of how a user's checkin might be mapped to objects and associations.\nLabels drawn in it: Data, Store, for, the, Social, Graph, ge, Cabrera, Prasad, Chakka, Peter, Dimov, Sachin, Kulkarni, Harry, Li, Mark, Marchukov, Jiun, Song, Venkat, Venkataramani, book, Inc, ≤EÆ, !čaìÆEA­4, !čaìÆEA, , Äì5!čdìá, "
         },
         {
-          "id": "FIG-Figure1-M1",
-          "section": "TAO Data Model and API",
-          "text": "Consider the social networking example in Figure 1a, in which Alice used her mobile phone to record her visit to a famous landmark with Bob."
+          "id": "S52",
+          "section": "§3 TAO Data Model and API",
+          "text": "The social graph includes the users (Alice, Bob, Cathy, and David), their relationships, their actions (checking in, commenting, and liking), and a physical location (the Golden Gate Bridge)."
+        },
+        {
+          "id": "S62",
+          "section": "§3.1 Objects and Associations",
+          "text": "Object: (id) → (otype, (key � value)∗) Assoc.: (id1, atype, id2) → (time, (key � value)∗) Figure 1b shows how TAO objects and associations might encode the example, with some data and times omitted for clarity."
+        },
+        {
+          "id": "S64",
+          "section": "§3.1 Objects and Associations",
+          "text": "Associations capture the users' friendships, authorship of the checkin and comment, and the binding between the checkin and its location and comments."
         }
       ]
     },
     {
       "label": "Figure 2",
-      "text": "Figure 2 illustrates the overall multi-region architecture of the master/slate TAO system.",
+      "text": "Shows the multi-region master/slave architecture and how read misses, writes, and consistency messages flow between follower caches, leaders, and databases.",
       "quotes": [
         {
           "id": "FIG-Figure2",
@@ -160,12 +260,53 @@
           "id": "FIG-Figure2-M1",
           "section": "Scaling Geographically",
           "text": "Figure 2 shows the overall architecture of the master/slave TAO system."
+        },
+        {
+          "id": "S168",
+          "section": "§4.5 Scaling Geographically",
+          "text": "region sends read misses, writes, and embedded consistency messages to the master database (A)."
+        },
+        {
+          "id": "S169",
+          "section": "§4.5 Scaling Geographically",
+          "text": "Consistency messages are delivered to the slave leader (B) as the replication stream updates the slave database."
+        },
+        {
+          "id": "S170",
+          "section": "§4.5 Scaling Geographically",
+          "text": "Slave leader sends writes to the master leader (C) and read misses to the replica DB (D)."
+        }
+      ]
+    },
+    {
+      "label": "Figure 3",
+      "text": "Breaks down query frequencies, showing that 99.8% of API calls are read requests while only 0.2% are write requests.",
+      "quotes": [
+        {
+          "id": "FIG-Figure3",
+          "section": "Figure 3",
+          "text": "Figure 3: Relative frequencies for client requests to TAO from all Facebook products. Reads account for almost all of the calls to the API.\nLabels drawn in it: read, requests, write, assoc, get, add, range, del, time, change, type, count, obj, update, delete"
+        },
+        {
+          "id": "FIG-Figure3-M1",
+          "section": "Production Workload",
+          "text": "Figure 3 breaks down the load on TAO."
+        },
+        {
+          "id": "S295",
+          "section": "§6.2 Failure Detection and Handling",
+          "text": "read requests 99.8 % write requests 0.2 % assoc get 15.7 % assoc add 52.5 % assoc range 40.9 % assoc del 8.3 % assoc time range 2.8 % assoc change type 0.9 % assoc count 11.7 % obj add 16.5 % obj get 28.9 % obj update 20.7 % obj delete 2.0 %"
+        },
+        {
+          "id": "S311",
+          "section": "§7 Production Workload",
+          "text": "Reads dominate, with only 0.2% of requests involving a write."
         }
       ]
     },
     {
       "label": "Figure 4",
-      "text": "Figure 4 shows the distribution of return values from association count queries, where 45 percent of calls return zero.",
+      "text": "Displays association count request frequencies, showing 45% return zero while 1% return counts greater than or equal to 512K.",
       "quotes": [
         {
           "id": "FIG-Figure4",
@@ -176,12 +317,17 @@
           "id": "FIG-Figure4-M1",
           "section": "Production Workload",
           "text": "Figure 4 shows the distribution of the return values from assoc count. 45% of calls return zero."
+        },
+        {
+          "id": "S317",
+          "section": "§7 Production Workload",
+          "text": "ronment. 1% of returned counts were ≥512K."
         }
       ]
     },
     {
       "label": "Figure 5",
-      "text": "Figure 5 presents the number of edges returned by association range and time-range queries.",
+      "text": "Shows the distribution of returned edges for association range queries, where 64% of non-empty results returned 1 edge.",
       "quotes": [
         {
           "id": "FIG-Figure5",
@@ -192,12 +338,17 @@
           "id": "FIG-Figure5-M1",
           "section": "Production Workload",
           "text": "Figure 5 shows the distribution of the number of asso- 1 2 4 8 25 27 29 211 213 215 217 219 221 223 225 227"
+        },
+        {
+          "id": "S319",
+          "section": "§7 Production Workload",
+          "text": "and assoc time range queries. 64% of the non-empty results had 1 edge, 13% of which had a limit of 1."
         }
       ]
     },
     {
       "label": "Figure 6",
-      "text": "Figure 6 shows the distribution of data sizes for TAO query results, noting that the average object data size was 673 bytes and the average association data size was 97.8 bytes.",
+      "text": "Shows data sizes for query results, with returned associations averaging 97.8 bytes and objects averaging 673 bytes.",
       "quotes": [
         {
           "id": "FIG-Figure6",
@@ -223,7 +374,7 @@
     },
     {
       "label": "Figure 7",
-      "text": "Figure 7 displays the throughput of an individual follower in the production environment.",
+      "text": "Demonstrates how an individual follower cache's peak query throughput rises with hit rate on hardware with 144GB RAM and 10 Gigabit ethernet.",
       "quotes": [
         {
           "id": "FIG-Figure7",
@@ -234,12 +385,17 @@
           "id": "FIG-Figure7-M1",
           "section": "Performance",
           "text": "Figure 7 shows the highest 15- minute average throughput we observe in production for our current hardware configuration, which has 144GB of RAM, 2 Intel Xeon 8 core E5-2660 CPUs running at 2.2Ghz with Hyperthreading, and 10 Gigabit ethernet."
+        },
+        {
+          "id": "S349",
+          "section": "§8 Performance",
+          "text": "Figure 7 shows the highest 15- minute average throughput we observe in production for our current hardware configuration, which has 144GB of RAM, 2 Intel Xeon 8 core E5-2660 CPUs running at 2.2Ghz with Hyperthreading, and 10 Gigabit ethernet."
         }
       ]
     },
     {
       "label": "Figure 8",
-      "text": "Figure 8 shows client-observed latencies for read requests separated by cache hits and cache misses.",
+      "text": "Compares client-observed latencies across different read operations for cache hits and cache misses.",
       "quotes": [
         {
           "id": "FIG-Figure8",
@@ -250,12 +406,17 @@
           "id": "FIG-Figure8-M1",
           "section": "Performance",
           "text": "Figure 8 shows the client-observed latencies for reads. obj get has higher miss latencies than the other reads because objects typically have more data (see Figure 6). assoc count requests to the persistent store have a larger id1 working set than other association queries, and hence make poorer use of the database's buffer cache."
+        },
+        {
+          "id": "S353",
+          "section": "§8 Performance",
+          "text": "Figure 8 shows the client-observed latencies for reads. obj get has higher miss latencies than the other reads because objects typically have more data (see Figure 6). assoc count requests to the persistent store have a larger id1 working set than other association queries, and hence make poorer use of the database's buffer cache."
         }
       ]
     },
     {
       "label": "Figure 9",
-      "text": "Figure 9 compares write latencies for clients in the same region as database masters versus a region 58 milliseconds away.",
+      "text": "Compares client write latency when operating in the master database's region versus from a region 58.1 milliseconds away.",
       "quotes": [
         {
           "id": "FIG-Figure9",
@@ -265,6 +426,11 @@
         {
           "id": "FIG-Figure9-M1",
           "section": "Performance",
+          "text": "Figure 9 compares the latency in two data centers that are 58.1 milliseconds away from each other (average round trip)."
+        },
+        {
+          "id": "S355",
+          "section": "§8 Performance",
           "text": "Figure 9 compares the latency in two data centers that are 58.1 milliseconds away from each other (average round trip)."
         }
       ]

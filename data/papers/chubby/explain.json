@@ -1,52 +1,94 @@
 {
   "explainVersion": 1,
   "digestVersion": 2,
-  "model": "gemini-3.5-flash-lite",
+  "model": "gemini-3.6-flash",
   "checks": {
-    "kept": 12,
-    "dropped": 0,
-    "reasons": {}
+    "kept": 14,
+    "dropped": 1,
+    "reasons": {
+      "number not in cited sources": 1
+    }
   },
   "summary": [
     {
-      "text": "Chubby is a lock service that provides coarse-grained locking and reliable, low-volume storage for loosely-coupled distributed systems.",
+      "text": "Chubby is a distributed lock service designed to provide coarse-grained locking and reliable, low-volume storage for loosely-coupled distributed systems.",
       "quotes": [
         {
           "id": "S1",
           "section": "Abstract",
           "text": "We describe our experiences with the Chubby lock service, which is intended to provide coarse-grained locking as well as reliable (though low-volume) storage for a loosely-coupled distributed system."
+        },
+        {
+          "id": "S2",
+          "section": "Abstract",
+          "text": "Chubby provides an interface much like a distributed file system with advisory locks, but the design emphasis is on availability and reliability, as opposed to high performance."
+        },
+        {
+          "id": "S9",
+          "section": "§1 Introduction",
+          "text": "The purpose of the lock service is to allow its clients to synchronize their activities and to agree on basic information about their environment."
         }
       ]
     },
     {
-      "text": "A Chubby cell consists of a small set of server replicas (typically five) that use distributed consensus to elect a master, alongside a client library that applications link against.",
+      "text": "In addition to locking, Chubby acts as a primary name server and metadata store for Google systems such as GFS and Bigtable.",
       "quotes": [
         {
-          "id": "S86",
-          "section": "§2.2 System structure",
-          "text": "Chubby has two main components that communicate via RPC: a server, and a library that client applications link against; see Figure 1."
+          "id": "S13",
+          "section": "§1 Introduction",
+          "text": "example, the Google File System uses a Chubby lock to appoint a GFS master server, and Bigtable uses Chubby in several ways: to elect a master, to allow the master to discover the servers it controls, and to permit clients to find the master."
         },
         {
-          "id": "S89",
-          "section": "§2.2 System structure",
-          "text": "A Chubby cell consists of a small set of servers (typically five) known as replicas, placed so as to reduce the likelihood of correlated failure (for example, in different racks)."
+          "id": "S14",
+          "section": "§1 Introduction",
+          "text": "In addition, both GFS and Bigtable use Chubby as a well-known and available location to store a small amount of meta-data; in effect they use Chubby as the root of their distributed data structures."
+        },
+        {
+          "id": "S512",
+          "section": "§6 Summary",
+          "text": "Chubby is a distributed lock service intended for coarsegrained synchronization of activities within Google's distributed systems; it has found wider use as a name service and repository for configuration information."
+        },
+        {
+          "id": "S516",
+          "section": "§6 Summary",
+          "text": "Chubby has become Google's primary internal name service; it is a common rendezvous mechanism for systems such as MapReduce; the storage systems GFS and Bigtable use Chubby to elect a primary from redundant replicas; and it is a standard repository for files that require high availability, such as access control lists."
         }
       ]
     }
   ],
   "whyItMatters": [
     {
-      "text": "It eliminates the need for developers to implement complex consensus protocols themselves while allowing systems to elect leaders and synchronize activities reliably.",
+      "text": "It replaces manual interventions and ad hoc failover techniques with automated primary election to improve availability during system failures.",
       "quotes": [
         {
-          "id": "S9",
+          "id": "S16",
           "section": "§1 Introduction",
-          "text": "The purpose of the lock service is to allow its clients to synchronize their activities and to agree on basic information about their environment."
+          "text": "Before Chubby was deployed, most distributed systems at Google used ad hoc methods for primary election (when work could be duplicated without harm), or required operator intervention (when correctness was essential)."
         },
         {
-          "id": "S12",
+          "id": "S18",
           "section": "§1 Introduction",
-          "text": "We expected Chubby to help developers deal with coarse-grained synchronization within their systems, and in particular to deal with the problem of electing a leader from among a set of otherwise equivalent servers."
+          "text": "In the latter case, it achieved a significant improvement in availability in systems that no longer required human intervention on failure."
+        }
+      ]
+    },
+    {
+      "text": "A central lock service allows a client system to make progress safely with even a single active client, keeping consensus logic out of complex client application code.",
+      "quotes": [
+        {
+          "id": "S38",
+          "section": "§2.1 Rationale",
+          "text": "While this could be done with a library that provides distributed consensus, a lock server makes it easier to maintain existing program structure and communication patterns."
+        },
+        {
+          "id": "S54",
+          "section": "§2.1 Rationale",
+          "text": "In contrast, if a client system uses a lock service, even a single client can obtain a lock and make progress safely."
+        },
+        {
+          "id": "S55",
+          "section": "§2.1 Rationale",
+          "text": "Thus, a lock service reduces the number of servers needed for a reliable client system to make progress."
         },
         {
           "id": "S85",
@@ -56,62 +98,61 @@
       ]
     },
     {
-      "text": "It provides a highly available name service and repository for small metadata files, replacing ad-hoc primary elections and error-prone time-based DNS caching with consistent client caching.",
+      "text": "Using invalidation-based caching instead of time-based DNS caching prevents high lookup loads on servers while maintaining rapid fail-over capability.",
       "quotes": [
-        {
-          "id": "S14",
-          "section": "§1 Introduction",
-          "text": "In addition, both GFS and Bigtable use Chubby as a well-known and available location to store a small amount of meta-data; in effect they use Chubby as the root of their distributed data structures."
-        },
-        {
-          "id": "S16",
-          "section": "§1 Introduction",
-          "text": "Before Chubby was deployed, most distributed systems at Google used ad hoc methods for primary election (when work could be duplicated without harm), or required operator intervention (when correctness was essential)."
-        },
         {
           "id": "S44",
           "section": "§2.1 Rationale",
           "text": "Chubby's success as a name server owes much to its use of consistent client caching, rather than time-based caching."
         },
         {
-          "id": "S512",
-          "section": "§6 Summary",
-          "text": "Chubby is a distributed lock service intended for coarsegrained synchronization of activities within Google's distributed systems; it has found wider use as a name service and repository for configuration information."
+          "id": "S46",
+          "section": "§2.1 Rationale",
+          "text": "to choose a cache timeout such as the DNS time-to-live value, which if chosen poorly can lead to high DNS load, or long client fail-over times."
+        },
+        {
+          "id": "S422",
+          "section": "§4.3 Use as a name service",
+          "text": "In contrast, Chubby's caching uses explicit invalidations so a constant rate of session KeepAlive requests can maintain an arbitrary number of cache entries indefinitely at a client, in the absence of changes."
+        },
+        {
+          "id": "S424",
+          "section": "§4.3 Use as a name service",
+          "text": "The ability to provide swift name updates without polling each name individually is so appealing that Chubby now provides name service for most of the company's systems."
         }
       ]
     }
   ],
   "steps": [
     {
-      "title": "Master Election",
-      "text": "Replicas use a distributed consensus protocol to elect a master, requiring votes from a majority of replicas plus promises not to elect a different master for the duration of the master lease.",
+      "title": "Master Election and Discovery",
+      "text": "Replicas in a cell elect a master using Paxos consensus to obtain a master lease, and clients discover this master by querying cell addresses in DNS.",
       "quotes": [
+        {
+          "id": "S21",
+          "section": "§1 Introduction",
+          "text": "Asynchronous consensus is solved by the Paxos protocol."
+        },
         {
           "id": "S90",
           "section": "§2.2 System structure",
           "text": "The replicas use a distributed consensus protocol to elect a master; the master must obtain votes from a majority of the replicas, plus promises that those replicas will not elect a different master for an interval of a few seconds known as the master lease."
-        }
-      ]
-    },
-    {
-      "title": "Master Location",
-      "text": "Clients find the master by sending master location requests to the replicas listed in DNS, and subsequently direct all requests to that master.",
-      "quotes": [
+        },
         {
           "id": "S94",
           "section": "§2.2 System structure",
           "text": "Clients find the master by sending master location requests to the replicas listed in the DNS."
         },
         {
-          "id": "S96",
+          "id": "S95",
           "section": "§2.2 System structure",
-          "text": "Once a client has located the master, the client directs all requests to it either until it ceases to respond, or until it indicates that it is no longer the master."
+          "text": "Non-master replicas respond to such requests by returning the identity of the master."
         }
       ]
     },
     {
-      "title": "Session Establishment",
-      "text": "Upon contacting the master, the client establishes a session which is maintained by periodic KeepAlive handshakes that also transmit cache invalidations and events.",
+      "title": "Session Maintenance via KeepAlives",
+      "text": "Clients initiate a session and maintain it through continuous KeepAlive RPCs that extend the master session lease by a default interval such as 12s.",
       "quotes": [
         {
           "id": "S233",
@@ -124,15 +165,25 @@
           "text": "A client requests a new session on first contacting the master of a Chubby cell."
         },
         {
-          "id": "S249",
+          "id": "S242",
           "section": "§2.8 Sessions and KeepAlives",
-          "text": "As well as extending the client's lease, the KeepAlive reply is used to transmit events and cache invalidations back to the client."
+          "text": "The master advances the lease timeout in three circumstances: on creation of the session, when a master fail-over occurs (see below), and when it responds to a KeepAlive RPC from the client."
+        },
+        {
+          "id": "S246",
+          "section": "§2.8 Sessions and KeepAlives",
+          "text": "The default extension is 12s, but an overloaded master may use higher values to reduce the number of KeepAlive calls it must process."
+        },
+        {
+          "id": "S248",
+          "section": "§2.8 Sessions and KeepAlives",
+          "text": "Thus, the client ensures that there is almost always a KeepAlive call blocked at the master."
         }
       ]
     },
     {
-      "title": "Consistent Caching",
-      "text": "Clients cache file data and metadata in memory, while the master maintains consistency by blocking modifications and sending cache invalidations to clients.",
+      "title": "Consistent Data Caching",
+      "text": "Clients cache file contents and metadata in memory, while the master blocks write modifications until cached invalidations are acknowledged or lease timeouts expire.",
       "quotes": [
         {
           "id": "S213",
@@ -140,30 +191,107 @@
           "text": "To reduce read traffic, Chubby clients cache file data and node meta-data (including file absence) in a consistent, write-through cache held in memory."
         },
         {
+          "id": "S214",
+          "section": "§2.7 Caching",
+          "text": "The cache is maintained by a lease mechanism described below, and kept consistent by invalidations sent by the master, which keeps a list of what each client may be caching."
+        },
+        {
           "id": "S216",
           "section": "§2.7 Caching",
           "text": "When file data or meta-data is to be changed, the modification is blocked while the master sends invalidations for the data to every client that may have cached it; this mechanism sits on top of KeepAlive RPCs, discussed more fully in the next section."
+        },
+        {
+          "id": "S218",
+          "section": "§2.7 Caching",
+          "text": "The modification proceeds only after the server knows that each client has invalidated its cache, either because the client acknowledged the invalidation, or because the client allowed its cache lease to expire."
+        },
+        {
+          "id": "S249",
+          "section": "§2.8 Sessions and KeepAlives",
+          "text": "As well as extending the client's lease, the KeepAlive reply is used to transmit events and cache invalidations back to the client."
         }
       ]
     },
     {
-      "title": "Fail-over Handling",
-      "text": "If a master fails, clients use local approximate lease timeouts and a grace period to preserve their sessions while waiting for a new master to be elected and reconstruct state.",
+      "title": "Acquiring Advisory Locks",
+      "text": "Applications open handles to Chubby nodes to acquire shared or exclusive advisory locks for coarse-grained resource synchronization.",
       "quotes": [
+        {
+          "id": "S125",
+          "section": "§2.3 Files, directories, and handles",
+          "text": "Any node can act as an advisory reader/writer lock; these locks are described in more detail in Section 2.4."
+        },
+        {
+          "id": "S135",
+          "section": "§2.3 Files, directories, and handles",
+          "text": "Clients open nodes to obtain handles that are analogous to UNIX file descriptors."
+        },
+        {
+          "id": "S137",
+          "section": "§2.4 Locks and sequencers",
+          "text": "Each Chubby file and directory can act as a reader-writer lock: either one client handle may hold the lock in exclusive (writer) mode, or any number of client handles may hold the lock in shared (reader) mode."
+        },
+        {
+          "id": "S138",
+          "section": "§2.4 Locks and sequencers",
+          "text": "Like the mutexes known to most programmers, locks are advisory."
+        }
+      ]
+    },
+    {
+      "title": "Validating Requests with Sequencers",
+      "text": "Lock holders request string sequencers containing generation numbers to attach to external RPCs so destination servers can reject delayed or out-of-order requests.",
+      "quotes": [
+        {
+          "id": "S151",
+          "section": "§2.4 Locks and sequencers",
+          "text": "Instead, Chubby provides a means by which sequence numbers can be introduced into only those interactions that make use of locks."
+        },
+        {
+          "id": "S152",
+          "section": "§2.4 Locks and sequencers",
+          "text": "At any time, a lock holder may request a sequencer, an opaque byte-string that describes the state of the lock immediately after acquisition."
+        },
+        {
+          "id": "S154",
+          "section": "§2.4 Locks and sequencers",
+          "text": "The client passes the sequencer to servers (such as file servers) if it expects the operation to be protected by the lock."
+        },
+        {
+          "id": "S155",
+          "section": "§2.4 Locks and sequencers",
+          "text": "The recipient server is expected to test whether the sequencer is still valid and has the appropriate mode;"
+        }
+      ]
+    },
+    {
+      "title": "Master Fail-Over Recovery",
+      "text": "If a master fails, clients enter a 45s grace period while a newly elected master reconstructs session state from disk and active client interactions before unblocking API operations.",
+      "quotes": [
+        {
+          "id": "S257",
+          "section": "§2.8 Sessions and KeepAlives",
+          "text": "The client waits a further interval called the grace period, 45s by default."
+        },
         {
           "id": "S274",
           "section": "§2.9 Fail-overs",
           "text": "If the election takes a long time, clients flush their caches and wait for the grace period while trying to find the new master."
         },
         {
-          "id": "S275",
+          "id": "S296",
           "section": "§2.9 Fail-overs",
-          "text": "Thus the grace period allows sessions to be maintained across fail-overs that exceed the normal lease timeout."
+          "text": "To achieve this, the new master must reconstruct a conservative approximation of the in-memory state that the previous master had."
         },
         {
           "id": "S297",
           "section": "§2.9 Fail-overs",
           "text": "It does this partly by reading data stored stably on disc (replicated via the normal database replication protocol), partly by obtaining state from clients, and partly by conservative assumptions."
+        },
+        {
+          "id": "S309",
+          "section": "§2.9 Fail-overs",
+          "text": "The master allows all operations to proceed. 8."
         }
       ]
     }
@@ -172,8 +300,18 @@
   "figures": [
     {
       "label": "Figure 1",
-      "text": "Shows the system structure where Chubby's two main components, the server and the client library, communicate via RPC.",
+      "text": "Illustrates Chubby system architecture, showing how client processes interact through the client library via RPCs with the master and replicas of a 5 server cell.",
       "quotes": [
+        {
+          "id": "S84",
+          "section": "§2.1 Rationale",
+          "text": "5 servers of a Chubby cell"
+        },
+        {
+          "id": "S86",
+          "section": "§2.2 System structure",
+          "text": "Chubby has two main components that communicate via RPC: a server, and a library that client applications link against; see Figure 1."
+        },
         {
           "id": "FIG-Figure1-M1",
           "section": "System structure",
@@ -183,8 +321,23 @@
     },
     {
       "label": "Figure 2",
-      "text": "Illustrates the sequence of events during a lengthy master fail-over where a client uses its grace period to preserve its session.",
+      "text": "Details the sequence of events during a master fail-over, showing how a client uses a 45s grace period and jeopardy events to preserve its session until lease C3 is granted by the new master.",
       "quotes": [
+        {
+          "id": "S257",
+          "section": "§2.8 Sessions and KeepAlives",
+          "text": "The client waits a further interval called the grace period, 45s by default."
+        },
+        {
+          "id": "S287",
+          "section": "§2.9 Fail-overs",
+          "text": "At the start of the grace period, the Chubby library sends a jeopardy event to the application to allow it to quiesce itself until it can be sure of the status of its session."
+        },
+        {
+          "id": "S292",
+          "section": "§2.9 Fail-overs",
+          "text": "However the reply (7) allows the client to extend its lease (C3) once more, and optionally inform the application that its session is no longer in jeopardy."
+        },
         {
           "id": "FIG-Figure2-M1",
           "section": "Fail-overs",
@@ -194,17 +347,17 @@
     },
     {
       "label": "Diagram 1",
-      "text": "Presents a snapshot table of statistics for a typical Chubby cell, including active clients, open files, cache entries, and RPC rate distributions.",
+      "text": "Provides operational snapshot metrics from a production cell, including a 14s fail-over duration, 22k direct clients, 32k proxied clients, 230k client cached entries for 24k files, and 1k exclusive locks.",
       "quotes": [
-        {
-          "id": "S375",
-          "section": "§4.1 Use and behaviour",
-          "text": "The following table gives statistics taken as a snapshot of a Chubby cell; the RPC rate was a seen over a ten-minute period."
-        },
         {
           "id": "S377",
           "section": "§4.1 Use and behaviour",
           "text": "time since last fail-over 18 days fail-over duration 14s active clients (direct) 22k additional proxied clients 32k files open 12k naming-related 60% client-is-caching-file entries 230k distinct files cached 24k names negatively cached 32k exclusive locks 1k shared locks 0 stored directories 8k ephemeral 0.1% stored files 22k 0-1k bytes 90% 1k-10k bytes 10% > 10k bytes 0.2% naming-related 46% mirrored ACLs & config info 27% GFS and Bigtable meta-data 11% ephemeral 3% RPC rate 1-2k/s KeepAlive 93% GetStat 2% Open 1% CreateSession 1% GetContentsAndStat 0.4% SetContents 680ppm Acquire 31ppm"
+        },
+        {
+          "id": "FIG-Diagram1",
+          "section": "Diagram 1",
+          "text": "Diagram 1: Uncaptioned diagram in §4.1 Use and behaviour\nLabels drawn in it: time, since, last, fail-over, days, duration, 14s, active, clients, direct, 22k, additional, proxied, 32k, files, open, 12k, naming-related, client-is-caching-file, entries, 230k, distinct, cached, 24k, names, negatively, exclusive, locks, 1k, shared"
         }
       ]
     }

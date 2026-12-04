@@ -1,9 +1,54 @@
 {
-  "generatedAt": "2026-12-03T07:32:01.177771+00:00",
+  "generatedAt": "2026-12-04T07:58:18.880952+00:00",
   "feedCount": 37,
   "fetchedOk": 37,
   "postCount": 379,
   "posts": [
+    {
+      "id": "grab:https://engineering.grab.com/art-of-sending-less",
+      "sourceId": "grab",
+      "title": "The art of sending less: reducing mobile API payloads without breaking clients",
+      "url": "https://engineering.grab.com/art-of-sending-less",
+      "publishedAt": "2026-12-05T00:00:00+00:00",
+      "excerpt": "Introduction We handle a lot of traffic, so we keep looking for ways to make our systems more efficient. One question led us to look closer at our application programming interface (API) responses: how much data were we sending more than on",
+      "tags": [
+        "engineering",
+        "internal",
+        "data",
+        "mobile",
+        "reliability",
+        "frontend"
+      ]
+    },
+    {
+      "id": "cloudflare:https://blog.cloudflare.com/project-quantum-leap/",
+      "sourceId": "cloudflare",
+      "title": "Project Quantum Leap: Cloudflare will be fully post-quantum in 2027",
+      "url": "https://blog.cloudflare.com/project-quantum-leap/",
+      "publishedAt": "2026-12-03T12:13:29+00:00",
+      "excerpt": "Cloudflare spent almost a decade helping push the industry to post-quantum cryptography. Now that AI-accelerated research has made the move to post-quantum even more urgent we\u2019ve moved our deadline to be fully post-quantum from 2029 to 2027",
+      "tags": [
+        "recommended",
+        "infrastructure",
+        "security",
+        "engineering",
+        "internal"
+      ]
+    },
+    {
+      "id": "sentry:https://blog.sentry.io/python-sdk-3/",
+      "sourceId": "sentry",
+      "title": "Prettier API, better PII controls: Python SDK 3.0 is available",
+      "url": "https://blog.sentry.io/python-sdk-3/",
+      "publishedAt": "2026-12-03T09:00:00+00:00",
+      "excerpt": "Python SDK 3.0 replaces transactions with a span-only tracing API, streams spans by default, and swaps send_default_pii for per-category data controls.",
+      "tags": [
+        "engineering",
+        "internal",
+        "reliability",
+        "frontend"
+      ]
+    },
     {
       "id": "github:https://blog.github.com/security/application-security/how-do-you-build-securely-when-ai-is-writing-more-of-the-code/",
       "sourceId": "github",
@@ -18,6 +63,21 @@
         "infrastructure",
         "devops",
         "security"
+      ]
+    },
+    {
+      "id": "meta:https://engineering.fb.com/2026/12/02/security/using-ai-to-expand-the-cryptanalytic-frontiers-of-aegis-128l/",
+      "sourceId": "meta",
+      "title": "Using AI to Expand the Cryptanalytic Frontiers of AEGIS-128L",
+      "url": "https://engineering.fb.com/2026/12/02/security/using-ai-to-expand-the-cryptanalytic-frontiers-of-aegis-128l/",
+      "publishedAt": "2026-12-02T18:00:15+00:00",
+      "excerpt": "We used AI to take a sharper measure of the safety margin of AEGIS-128L, a fast industry-standard cipher. We beat the best published cryptanalysis results on two distinct fronts: Our attacks went further into the cipher than earlier publish",
+      "tags": [
+        "recommended",
+        "engineering",
+        "internal",
+        "ai",
+        "infrastructure"
       ]
     },
     {
@@ -455,23 +515,6 @@
       ]
     },
     {
-      "id": "planetscale:https://planetscale.com/blog/why-you-shouldnt-do-app-level-sharding",
-      "sourceId": "planetscale",
-      "title": "Why you shouldn't do application-level sharding",
-      "url": "https://planetscale.com/blog/why-you-shouldnt-do-app-level-sharding",
-      "publishedAt": "2026-11-23T00:00:00+00:00",
-      "excerpt": "This is application-level sharding. When an OLTP database like Postgres or MySQL grows so large that it no longer \"fits\" on one server, the common approach to scaling is sharding. One way to do it is app-level sharding, where all the logic ",
-      "tags": [
-        "databases",
-        "engineering",
-        "internal",
-        "infrastructure",
-        "reliability",
-        "data",
-        "devops"
-      ]
-    },
-    {
       "id": "fly:https://fly.io/blog/holding-the-door-for-agents/",
       "sourceId": "fly",
       "title": "Holding the Door for Agents",
@@ -486,6 +529,23 @@
         "devops",
         "frontend",
         "databases"
+      ]
+    },
+    {
+      "id": "planetscale:https://planetscale.com/blog/why-you-shouldnt-do-app-level-sharding",
+      "sourceId": "planetscale",
+      "title": "Why you shouldn't do application-level sharding",
+      "url": "https://planetscale.com/blog/why-you-shouldnt-do-app-level-sharding",
+      "publishedAt": "2026-11-23T00:00:00+00:00",
+      "excerpt": "This is application-level sharding. When an OLTP database like Postgres or MySQL grows so large that it no longer \"fits\" on one server, the common approach to scaling is sharding. One way to do it is app-level sharding, where all the logic ",
+      "tags": [
+        "databases",
+        "engineering",
+        "internal",
+        "infrastructure",
+        "reliability",
+        "data",
+        "devops"
       ]
     },
     {
@@ -1049,21 +1109,6 @@
       ]
     },
     {
-      "id": "cloudflare:https://blog.cloudflare.com/adapting-to-ai-penetration-testing-orchestrators/",
-      "sourceId": "cloudflare",
-      "title": "Adapting to AI penetration testing orchestrators: The Modern Security Model",
-      "url": "https://blog.cloudflare.com/adapting-to-ai-penetration-testing-orchestrators/",
-      "publishedAt": "2026-11-13T19:26:07+00:00",
-      "excerpt": "AI-orchestrated penetration testing platforms like ARTEX have become increasingly powerful tools enabling effective attacks on exposed infrastructure. Here we share Cloudflare\u2019s observations and recommended countermeasures.",
-      "tags": [
-        "recommended",
-        "infrastructure",
-        "security",
-        "engineering",
-        "internal"
-      ]
-    },
-    {
       "id": "meta:https://engineering.fb.com/2026/11/13/android/cuttlefish-on-mac/",
       "sourceId": "meta",
       "title": "Cuttlefish on Mac: Running Android\u2019s Virtual Device Framework Natively on Apple Silicon",
@@ -1360,21 +1405,6 @@
       ]
     },
     {
-      "id": "sentry:https://blog.sentry.io/broken-release-database-load/",
-      "sourceId": "sentry",
-      "title": "How a broken release name overloaded our symbolication database",
-      "url": "https://blog.sentry.io/broken-release-database-load/",
-      "publishedAt": "2026-11-09T09:00:00+00:00",
-      "excerpt": "An unexpanded env var filled one release with 44M URL index rows. Capping lookups cut database CPU from 76% to 19% and symbolication timeouts by 98%.",
-      "tags": [
-        "engineering",
-        "internal",
-        "reliability",
-        "frontend",
-        "databases"
-      ]
-    },
-    {
       "id": "yelp:https://engineeringblog.yelp.com/2026/11/zero-copy-cassandra-kubernetes-migration.html",
       "sourceId": "yelp",
       "title": "Zero-Copy Migration: How Yelp Moved Its Cassandra Fleet Between Kubernetes Clusters",
@@ -1631,21 +1661,6 @@
       ]
     },
     {
-      "id": "meta:https://engineering.fb.com/2026/10/29/security/catching-bugs-before-they-land-jittestings-human-on-the-loop-approach-at-full-scale/",
-      "sourceId": "meta",
-      "title": "Catching Bugs Before They Land: JiTTesting\u2019s Human-on-the-Loop Approach at Full Scale",
-      "url": "https://engineering.fb.com/2026/10/29/security/catching-bugs-before-they-land-jittestings-human-on-the-loop-approach-at-full-scale/",
-      "publishedAt": "2026-10-29T16:00:12+00:00",
-      "excerpt": "Over the last year we\u2019ve been sharing our work leveraging large language models to catch bugs on the fly \u2014 a novel approach we call Catching Just-in-Time Tests (JiTTests). Now, we\u2019re sharing the results and positive impact we\u2019ve seen with C",
-      "tags": [
-        "recommended",
-        "engineering",
-        "internal",
-        "ai",
-        "infrastructure"
-      ]
-    },
-    {
       "id": "planetscale:https://planetscale.com/blog/designing-a-planned-switchover-for-minimum-disruption",
       "sourceId": "planetscale",
       "title": "Designing a planned switchover for minimum disruption",
@@ -1752,20 +1767,6 @@
       ]
     },
     {
-      "id": "planetscale:https://planetscale.com/blog/shard-groups-the-unit-of-co-location",
-      "sourceId": "planetscale",
-      "title": "Shard design doesn't start from your tables",
-      "url": "https://planetscale.com/blog/shard-groups-the-unit-of-co-location",
-      "publishedAt": "2026-10-23T00:00:00+00:00",
-      "excerpt": "Previously, in The lifecycle of a sharded Postgres query , the router had to join customers and orders itself, because each table was sharded by its own ID. The fix was to shard orders by customer_id , hashed and mapped the same way as cust",
-      "tags": [
-        "databases",
-        "engineering",
-        "internal",
-        "infrastructure"
-      ]
-    },
-    {
       "id": "fly:https://fly.io/blog/feng-shui-for-robots/",
       "sourceId": "fly",
       "title": "Feng Shui for Robots: The Fly MCP Server",
@@ -1780,6 +1781,20 @@
         "devops",
         "frontend",
         "databases"
+      ]
+    },
+    {
+      "id": "planetscale:https://planetscale.com/blog/shard-groups-the-unit-of-co-location",
+      "sourceId": "planetscale",
+      "title": "Shard design doesn't start from your tables",
+      "url": "https://planetscale.com/blog/shard-groups-the-unit-of-co-location",
+      "publishedAt": "2026-10-23T00:00:00+00:00",
+      "excerpt": "Previously, in The lifecycle of a sharded Postgres query , the router had to join customers and orders itself, because each table was sharded by its own ID. The fix was to shard orders by customer_id , hashed and mapped the same way as cust",
+      "tags": [
+        "databases",
+        "engineering",
+        "internal",
+        "infrastructure"
       ]
     },
     {
@@ -2411,21 +2426,6 @@
         "data",
         "ai",
         "databases"
-      ]
-    },
-    {
-      "id": "grab:https://engineering.grab.com/automated-merchant-review-summary-system-with-integrated-feedback",
-      "sourceId": "grab",
-      "title": "Automated merchant review summary system with integrated feedback",
-      "url": "https://engineering.grab.com/automated-merchant-review-summary-system-with-integrated-feedback",
-      "publishedAt": "2026-09-25T00:00:00+00:00",
-      "excerpt": "Introduction Merchant reviews contain useful details about food quality, portion size, packaging, and value. Finding these details often requires reading many comments. Aggregate ratings simplify comparisons, but they do not explain what sh",
-      "tags": [
-        "engineering",
-        "internal",
-        "data",
-        "mobile",
-        "ai"
       ]
     },
     {

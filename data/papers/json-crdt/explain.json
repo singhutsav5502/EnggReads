@@ -1,57 +1,50 @@
 {
   "explainVersion": 1,
   "digestVersion": 2,
-  "model": "gemini-3.5-flash-lite",
+  "model": "gemini-3.6-flash",
   "checks": {
-    "kept": 21,
+    "kept": 22,
     "dropped": 0,
     "reasons": {}
   },
   "summary": [
     {
-      "text": "The paper presents an algorithm and formal semantics for a JSON Conflict-Free Replicated Datatype (CRDT) that automatically resolves concurrent modifications without losing updates and ensures all replicas converge to the same state.",
+      "text": "The paper presents a Conflict-Free Replicated Datatype algorithm and formal semantics for JSON data structures. It allows replicas to make local modifications to arbitrarily nested lists and maps while automatically converging to the same state without lost updates.",
       "quotes": [
         {
           "id": "S4",
           "section": "Abstract",
           "text": "In this paper we present an algorithm and formal semantics for a JSON data structure that automatically resolves concurrent modifications such that no updates are lost, and such that all replicas converge towards the same state (a conflict-free replicated datatype or CRDT)."
-        }
-      ]
-    },
-    {
-      "text": "It supports arbitrarily nested lists and maps, which can be modified using insertion, deletion, and assignment, with all merging performed client-side without relying on network ordering guarantees.",
-      "quotes": [
+        },
         {
           "id": "S5",
           "section": "Abstract",
           "text": "It supports arbitrarily nested list and map types, which can be modified by insertion, deletion and assignment."
         },
         {
+          "id": "S60",
+          "section": "§1.2 Replication and Conflict Resolution",
+          "text": "1) All replicas of the data structure should automatically converge towards the same state (a requirement known as strong eventual consistency). 2) No user input should be lost due to concurrent modifications. 3) If all sequential permutations of a set of updates lead to the same state, then concurrent execution of those updates also leads to the same state."
+        }
+      ]
+    },
+    {
+      "text": "All merging is performed client-side without relying on network ordering guarantees, making it suitable for peer-to-peer networks and mobile devices with poor network connectivity.",
+      "quotes": [
+        {
           "id": "S6",
           "section": "Abstract",
           "text": "The algorithm performs all merging client-side and does not depend on ordering guarantees from the network, making it suitable for deployment on mobile devices with poor network connectivity, in peer-to-peer networks, and in messaging systems with end-to-end encryption."
-        }
-      ]
-    }
-  ],
-  "whyItMatters": [
-    {
-      "text": "It removes the need to discard updates using arbitrary policies like last writer wins or to rely on tedious manual conflict resolution, avoiding data loss in offline or peer-to-peer environments.",
-      "quotes": [
-        {
-          "id": "S21",
-          "section": "§1 Introduction",
-          "text": "The simplest way to resolve conflicts is to discard some modifications when a conflict occurs, for example using a \"last writer wins\" policy."
         },
         {
-          "id": "S22",
-          "section": "§1 Introduction",
-          "text": "However, this approach is undesirable as it incurs data loss."
+          "id": "S53",
+          "section": "§1.2 Replication and Conflict Resolution",
+          "text": "Our only requirement of the network is that messages sent by one replica are eventually delivered to all other replicas, by retrying if delivery fails."
         },
         {
-          "id": "S23",
-          "section": "§1 Introduction",
-          "text": "An alternative is to let the user manually resolve the conflict, which is tedious and errorprone, and therefore should be avoided whenever possible."
+          "id": "S54",
+          "section": "§1.2 Replication and Conflict Resolution",
+          "text": "We assume the network may arbitrarily delay, reorder and duplicate messages."
         },
         {
           "id": "S56",
@@ -61,10 +54,52 @@
       ]
     }
   ],
+  "whyItMatters": [
+    {
+      "text": "Traditional concurrency controls like serializability cause applications to become unusable during poor network connectivity, while simple conflict resolution policies like last writer wins cause data loss.",
+      "quotes": [
+        {
+          "id": "S19",
+          "section": "§1 Introduction",
+          "text": "The traditional approach to concurrency control, serializability, would cause the application to become unusable at times of poor network connectivity."
+        },
+        {
+          "id": "S21",
+          "section": "§1 Introduction",
+          "text": "The simplest way to resolve conflicts is to discard some modifications when a conflict occurs, for example using a \"last writer wins\" policy."
+        },
+        {
+          "id": "S22",
+          "section": "§1 Introduction",
+          "text": "However, this approach is undesirable as it incurs data loss."
+        }
+      ]
+    },
+    {
+      "text": "It provides a unified datatype model for arbitrarily nested maps, lists, and registers, resolving concurrent modifications across complex JSON document structures without data loss.",
+      "quotes": [
+        {
+          "id": "S25",
+          "section": "§1 Introduction",
+          "text": "In this paper we present a general-purpose datatype that provides the full expressiveness of the JSON data model, and supports concurrent modifications without loss of information."
+        },
+        {
+          "id": "S62",
+          "section": "§1.3 Our Contributions",
+          "text": "Although similar algorithms have previously been defined for lists, maps and registers individually (see Section 2), to our knowledge this paper is the first to integrate all of these structures into an arbitrarily composable datatype that can be deployed on any network topology."
+        },
+        {
+          "id": "S65",
+          "section": "§1.3 Our Contributions",
+          "text": "Composing maps and lists into arbitrarily nested structures opens up subtle challenges that do not arise in flat structures, due to the possibility of concurrent edits at different levels of the tree."
+        }
+      ]
+    }
+  ],
   "steps": [
     {
-      "title": "Evaluate Commands and Generate Operations",
-      "text": "The local application executes commands against the replica state, creating an operation tuple containing a Lamport timestamp, causal dependencies, a cursor, and the mutation.",
+      "title": "Expressing local document commands",
+      "text": "The local application executes API commands using expressions that construct cursors to navigate through nested maps and lists in the document tree.",
       "quotes": [
         {
           "id": "S143",
@@ -72,41 +107,87 @@
           "text": "To define the semantics for collaboratively editable data structures, we first define a simple command language that is executed locally at any of the replicas, and which allows that replica's local copy of the document to be queried and modified."
         },
         {
-          "id": "S219",
-          "section": "§4.2 Generating Operations",
-          "text": "In our semantics, a command never directly modifies the local replica state Ap, but only generates an operation."
+          "id": "S144",
+          "section": "§3.3 Document Editing API",
+          "text": "Performing read-only queries has no side-effects, but modifying the document has the effect of producing operations describing the mutation."
         },
         {
-          "id": "S234",
-          "section": "§4.2 Generating Operations",
-          "text": "4.2.2 Operation Structure An operation is a tuple of the form"
+          "id": "S152",
+          "section": "§3.3 Document Editing API",
+          "text": "The expression construct EXPR is used to construct a cursor which identifies a position in the document."
+        },
+        {
+          "id": "S154",
+          "section": "§3.3 Document Editing API",
+          "text": "The expression defines, left to right, the path the cursor takes as it navigates through the tree towards the leaves: the operator.get(key) selects a key within a map, and.idx(n) selects the nth element of an ordered list."
         }
       ]
     },
     {
-      "title": "Apply Locally and Broadcast",
-      "text": "The generated operation is immediately applied to the local replica state, added to the operation queue, and asynchronously broadcast to other replicas.",
+      "title": "Assigning Lamport timestamps",
+      "text": "Mutating commands trigger operation generation, attaching a unique Lamport timestamp tuple containing a counter and replica identifier to order operations deterministically.",
       "quotes": [
         {
-          "id": "S248",
+          "id": "S218",
           "section": "§4.2 Generating Operations",
-          "text": "MAKE-OP constructs an op() tuple of the form described above, and delegates to the APPLY-LOCAL rule to process the operation."
+          "text": "When commands mutate the state of the document, they generate operations that describe the mutation."
+        },
+        {
+          "id": "S223",
+          "section": "§4.2 Generating Operations",
+          "text": "In order to generate globally unique operation identifiers without requiring synchronous coordination between replicas we use Lamport timestamps."
+        },
+        {
+          "id": "S224",
+          "section": "§4.2 Generating Operations",
+          "text": "A Lamport timestamp is a pair (c, p) where p ∈ ReplicaID is the unique identifier of the replica on which the edit is made (for example, a hash of its public key), and c ∈ N is a counter that is stored at each replica and incremented for every operation."
+        },
+        {
+          "id": "S232",
+          "section": "§4.2 Generating Operations",
+          "text": "If two operations are concurrent, their order according to < is arbitrary but deterministic."
+        },
+        {
+          "id": "S247",
+          "section": "§4.2 Generating Operations",
+          "text": "MAKE-OP generates a new Lamport timestamp by choosing a counter value that is 1 greater than any existing counter in Ap(ops), the set of all operation IDs that have been applied to replica p."
+        }
+      ]
+    },
+    {
+      "title": "Applying local updates and queuing operations",
+      "text": "The operation is immediately applied to update the local replica state, and it is added to a local operation queue and tracking set.",
+      "quotes": [
+        {
+          "id": "S220",
+          "section": "§4.2 Generating Operations",
+          "text": "That operation is then immediately applied to Ap so that it takes effect locally, and the same operation is also asynchronously broadcast to the other replicas."
+        },
+        {
+          "id": "S249",
+          "section": "§4.2 Generating Operations",
+          "text": "APPLY-LOCAL does three things: it evaluates the operation to produce a modified local state A′ p, it adds the operation to the queue of generated operations Ap(queue), and it adds the ID to the set of processed operations Ap(ops)."
+        }
+      ]
+    },
+    {
+      "title": "Asynchronously transmitting operations",
+      "text": "When the yield command executes, operations are moved from the local queue into a send buffer to be delivered across the network to other replicas.",
+      "quotes": [
+        {
+          "id": "S250",
+          "section": "§4.2 Generating Operations",
+          "text": "The yield command, inspired by Burckhardt et al., performs network communication: sending and receiving operations to and from other replicas, and applying operations from remote replicas."
+        },
+        {
+          "id": "S253",
+          "section": "§4.2 Generating Operations",
+          "text": "The SEND rule takes any operations that were placed in Ap(queue) by APPLY-LOCAL and adds them to a send buffer Ap(send)."
         },
         {
           "id": "S268",
           "section": "§4.2 Generating Operations",
           "text": "SEND Ap, yield =⇒ Ap[send �→ Ap(send) ∪ Ap(queue)]"
-        }
-      ]
-    },
-    {
-      "title": "Receive Remote Operations",
-      "text": "Replicas receive operations from other nodes through an asynchronous network model that may delay, reorder, or duplicate messages.",
-      "quotes": [
-        {
-          "id": "S54",
-          "section": "§1.2 Replication and Conflict Resolution",
-          "text": "We assume the network may arbitrarily delay, reorder and duplicate messages."
         },
         {
           "id": "S269",
@@ -116,8 +197,8 @@
       ]
     },
     {
-      "title": "Validate Dependencies and Apply Remotely",
-      "text": "Before applying a remote operation, a replica checks that the operation has not been processed yet and that all its causal dependencies are satisfied.",
+      "title": "Clearing causal dependencies and applying remote operations",
+      "text": "When a remote operation arrives and its dependencies are satisfied, prior causally preceding state is cleared while concurrent updates are preserved.",
       "quotes": [
         {
           "id": "S266",
@@ -128,32 +209,11 @@
           "id": "S273",
           "section": "§4.2 Generating Operations",
           "text": "that its causal dependencies are satisfied, APPLY-REMOTE applies the operation in the same way as APPLY-LOCAL, and adds its ID to the set of processed operations Ap(ops)."
-        }
-      ]
-    },
-    {
-      "title": "Clear Prior State and Merge",
-      "text": "Assignment and deletion operations clear out prior states by removing causally preceding operation IDs while preserving concurrent modifications, ensuring tree convergence.",
-      "quotes": [
-        {
-          "id": "S281",
-          "section": "§4.3 Applying Operations",
-          "text": "The DESCEND rule also invokes ADD-ID1,2 at each tree node along the path described by the cursor, adding the operation ID to the presence set pres(k) to indicate that the subtree includes a mutation made by this operation."
         },
         {
-          "id": "S291",
+          "id": "S294",
           "section": "§4.3 Applying Operations",
-          "text": "4.3.1 Clearing Prior State"
-        },
-        {
-          "id": "S333",
-          "section": "§4.3 Applying Operations",
-          "text": "CLEAR-REG updates a register by removing all operation IDs that appear in deps (i.e., which causally precede the clearing operation), but retaining all operation IDs that do not appear in deps (from assignment operations that are concurrent with the clearing operation)."
-        },
-        {
-          "id": "S338",
-          "section": "§4.4 Convergence",
-          "text": "As outlined in Section 1.2, we require that all replicas automatically converge towards the same state – a key requirement of a CRDT."
+          "text": "Intuitively, the effect of clearing something is to reset it to its empty state by undoing any operations that causally precede the current operation, while leaving the effect of any concurrent operations untouched."
         }
       ]
     }
@@ -161,12 +221,27 @@
   "algorithms": [
     {
       "name": "Fig 8",
-      "text": "It demonstrates how a client programmatically constructs a JSON document, inserts elements relative to cursor identities rather than fixed indexes, and produces a final shopping list state.",
+      "text": "Demonstrates how to programmatically construct a JSON document structure using local commands. It initializes a map, creates a list under a key, selects a cursor, and inserts list elements.",
       "quotes": [
         {
           "id": "ALG1",
           "section": "Fig 8",
           "text": "Fig 8: Example of programmatically constructing a JSON document.\ndoc:= {};\ndoc.get(\"shopping\"):= [];\nlet head = doc.get(\"shopping\").idx(0);\nhead.insertAfter(\"eggs\");\nlet eggs = doc.get(\"shopping\").idx(1);\nhead.insertAfter(\"cheese\");\neggs.insertAfter(\"milk\");\n// Final state:\n{\"shopping\": [\"cheese\", \"eggs\", \"milk\"]}"
+        },
+        {
+          "id": "S160",
+          "section": "§3.3 Document Editing API",
+          "text": "Figure 8 shows an example sequence of commands that constructs a new document representing a shopping list."
+        },
+        {
+          "id": "S161",
+          "section": "§3.3 Document Editing API",
+          "text": "First doc is set to {}, the empty map literal, and then the key \"shopping\" within that map is set to the empty list []."
+        },
+        {
+          "id": "S162",
+          "section": "§3.3 Document Editing API",
+          "text": "The third line navigates to the key \"shopping\" and selects the head of the list, placing the cursor in a variable called head."
         },
         {
           "id": "S166",
@@ -179,17 +254,22 @@
   "figures": [
     {
       "label": "Figure 1",
-      "text": "It illustrates concurrent assignments to the same map key by two replicas, resulting in a multi-value register.",
+      "text": "Illustrates concurrent writes to the same register key by two replicas, resulting in a multi-value register that preserves both concurrent values.",
       "quotes": [
         {
-          "id": "FIG-Figure1",
-          "section": "Figure 1",
-          "text": "Figure 1: Concurrent assignment to the register at doc.get(\"key\") by replicas p and q.\nLabels drawn in it: \"B\", \"C\"}}, {\"key\", {\"B, network, communication"
+          "id": "S78",
+          "section": "§3.1 Concurrent Editing Examples",
+          "text": "Our first example is shown in Figure 1."
         },
         {
           "id": "S79",
           "section": "§3.1 Concurrent Editing Examples",
           "text": "In a document that maps \"key\" to a register with value \"A\", replica p sets the value of the register to \"B\", while replica q concurrently sets it to \"C\"."
+        },
+        {
+          "id": "S80",
+          "section": "§3.1 Concurrent Editing Examples",
+          "text": "As the replicas subsequently exchange edits via network communication, they detect the conflict."
         },
         {
           "id": "S82",
@@ -200,17 +280,17 @@
     },
     {
       "label": "Figure 2",
-      "text": "It shows how concurrent edits at different levels of the tree are merged to preserve additions inside an overwritten map.",
+      "text": "Shows concurrent edits at different tree levels, where clearing a map removes existing keys but retains concurrent key insertions at lower levels.",
       "quotes": [
-        {
-          "id": "FIG-Figure2",
-          "section": "Figure 2",
-          "text": "Figure 2: Modifying the contents of a nested map while concurrently the entire map is overwritten.\nLabels drawn in it: {\"colors\", {\"blue\", \"#0000ff\"}}, \"#0000ff\", \"red\", \"#ff0000\"}}, {}}, {\"green\", \"#00ff00\"}}, {\"red\", \"#ff0000\", \"green\", network, communication, doc.get(\"colors\").get(\"red\", doc.get(\"colors\", {}, doc.get(\"colors\").get(\"green\", \"#00ff00\""
-        },
         {
           "id": "S86",
           "section": "§3.1 Concurrent Editing Examples",
           "text": "Figure 2 gives an example of concurrent edits at different levels of the JSON tree."
+        },
+        {
+          "id": "S87",
+          "section": "§3.1 Concurrent Editing Examples",
+          "text": "Here, replica p adds \"red\" to a map of colors, while replica q concurrently blanks out the entire map of colors and then adds \"green\"."
         },
         {
           "id": "S111",
@@ -221,49 +301,54 @@
     },
     {
       "label": "Figure 3",
-      "text": "It demonstrates two replicas concurrently inserting the same map key with list values, which are automatically merged.",
+      "text": "Demonstrates two replicas concurrently creating list values under the same map key, which are merged together into a single list while preserving item ordering.",
       "quotes": [
-        {
-          "id": "FIG-Figure3",
-          "section": "Figure 3",
-          "text": "Figure 3: Two replicas concurrently create ordered lists under the same map key.\nLabels drawn in it: gg, ham\", \"milk\", \"flour\"]}, {\"grocery\", \"eggs\", \"ha, network, communication"
-        },
         {
           "id": "S113",
           "section": "§3.1 Concurrent Editing Examples",
           "text": "Figure 3 illustrates another problem with maps: two replicas can concurrently insert the same map key."
         },
         {
+          "id": "S114",
+          "section": "§3.1 Concurrent Editing Examples",
+          "text": "Here, p and q each independently create a new shopping list under the same map key \"grocery\", and add items to the list."
+        },
+        {
           "id": "S115",
           "section": "§3.1 Concurrent Editing Examples",
           "text": "In the case of Figure 1, concurrent assignments to the same map key were left to be resolved by the application, but in Figure 3, both values are lists and so they can be merged automatically."
+        },
+        {
+          "id": "S116",
+          "section": "§3.1 Concurrent Editing Examples",
+          "text": "We preserve the ordering and adjacency of items inserted at each replica, so \"ham\" appears after \"eggs\", and \"flour\" appears after \"milk\" in the merged result."
         }
       ]
     },
     {
       "label": "Figure 4",
-      "text": "It shows how a collaborative text editor is implemented by treating a document as an ordered list of characters.",
+      "text": "Shows how a collaborative text editor can be implemented by modeling a document as an ordered list of characters subjected to concurrent edits.",
       "quotes": [
-        {
-          "id": "FIG-Figure4",
-          "section": "Figure 4",
-          "text": "Figure 4: Concurrent editing of an ordered list of characters (i.e., a text document).\nLabels drawn in it: Replica, \"a\", \"b\", \"c\", \"x\", \"y\", \"z\", network, communication, doc.idx(2).delete, doc.idx(1).insertAfter(\"x\", doc.idx(0).insertAfter(\"y\", doc.idx(2).insertAfter(\"z\""
-        },
         {
           "id": "S118",
           "section": "§3.1 Concurrent Editing Examples",
           "text": "Figure 4 shows how a collaborative text editor can be implemented, by treating the document as a list of characters."
+        },
+        {
+          "id": "S119",
+          "section": "§3.1 Concurrent Editing Examples",
+          "text": "All changes are preserved in the merged result: \"y\" is inserted before \"a\"; \"x\" and \"z\" are inserted between \"a\" and \"c\"; and \"b\" is deleted."
         }
       ]
     },
     {
       "label": "Figure 5",
-      "text": "It demonstrates concurrently assigning different datatypes to the same map key, which are kept separate using type annotations.",
+      "text": "Illustrates two replicas concurrently assigning different datatypes to the same key, which are preserved separately using type tags.",
       "quotes": [
         {
-          "id": "FIG-Figure5",
-          "section": "Figure 5",
-          "text": "Figure 5: Concurrently assigning values of different types to the same map key.\nLabels drawn in it: {}, {\"a\", {}}, {\"x\", \"y\"}}, {mapT(\"a\", \"y\"}, listT(\"a\", \"z\"]}, network, communication, doc.get(\"a\", doc.get(\"a\").get(\"x\", \"y\", doc.get(\"a\").idx(0).insertAfter(\"z\""
+          "id": "S120",
+          "section": "§3.1 Concurrent Editing Examples",
+          "text": "Figure 5 demonstrates a variant of the situation in Figure 3, where two replicas concurrently insert the same map key, but they do so with different datatypes as values: p inserts a nested map, whereas q inserts a list."
         },
         {
           "id": "S121",
@@ -279,12 +364,12 @@
     },
     {
       "label": "Figure 6",
-      "text": "It illustrates a case where updating a map key concurrently with deleting a list item resurrects the list item without a title.",
+      "text": "Demonstrates a limitation where updating a field of a concurrently deleted list item causes the item to be resurrected without its title.",
       "quotes": [
         {
-          "id": "FIG-Figure6",
-          "section": "Figure 6",
-          "text": "Figure 6: One replica removes a list element, while another concurrently updates its contents.\nLabels drawn in it: {\"todo\", {\"do, twork, communication"
+          "id": "S123",
+          "section": "§3.1 Concurrent Editing Examples",
+          "text": "Finally, Figure 6 shows a limitation of the principle of preserving all user input."
         },
         {
           "id": "S124",
@@ -300,45 +385,40 @@
     },
     {
       "label": "Figure 7",
-      "text": "It defines the command language syntax used locally to query and modify document states.",
+      "text": "Lays out the syntax of the command language used to query and modify document state through expressions, variables, and mutations.",
       "quotes": [
+        {
+          "id": "S146",
+          "section": "§3.3 Document Editing API",
+          "text": "The syntax of the command language is given in Figure 7."
+        },
         {
           "id": "FIG-Figure7",
           "section": "Figure 7",
           "text": "Figure 7: Syntax of command language for querying and modifying a document.\nLabels drawn in it: CMD, let, EXPR, ∈VAR, ∈VAL, EXPR.insertAfter(v, EXPR.delete, yield, doc, EXPR.get(key, key, ∈String, EXPR.idx(i, ≥0, EXPR.keys, EXPR.values, VAR, ∈VarString, VAL, ∈Number, str, true, false, null, {}"
-        },
-        {
-          "id": "S143",
-          "section": "§3.3 Document Editing API",
-          "text": "To define the semantics for collaboratively editable data structures, we first define a simple command language that is executed locally at any of the replicas, and which allows that replica's local copy of the document to be queried and modified."
         }
       ]
     },
     {
       "label": "Figure 8",
-      "text": "It provides an example sequence of commands for building a shopping list document.",
+      "text": "Shows an example sequence of commands that programmatically constructs a JSON document representing a shopping list.",
       "quotes": [
-        {
-          "id": "FIG-Figure8",
-          "section": "Figure 8",
-          "text": "Figure 8: Example of programmatically constructing a JSON document.\nLabels drawn in it: Fig, Syntax, of, command, language, for, querying, and, modify, document, doc, {}, doc.get(\"shopping\", let, head, doc.get(\"shopping\").idx(0, head.insertAfter(\"eggs\", eggs, doc.get(\"shopping\").idx(1, head.insertAfter(\"cheese\", eggs.insertAfter(\"milk\", //, Final, state, {\"shopping\", \"cheese\", \"eggs\", \"milk\"]}"
-        },
         {
           "id": "S160",
           "section": "§3.3 Document Editing API",
           "text": "Figure 8 shows an example sequence of commands that constructs a new document representing a shopping list."
+        },
+        {
+          "id": "FIG-Figure8",
+          "section": "Figure 8",
+          "text": "Figure 8: Example of programmatically constructing a JSON document.\nLabels drawn in it: Fig, Syntax, of, command, language, for, querying, and, modify, document, doc, {}, doc.get(\"shopping\", let, head, doc.get(\"shopping\").idx(0, head.insertAfter(\"eggs\", eggs, doc.get(\"shopping\").idx(1, head.insertAfter(\"cheese\", eggs.insertAfter(\"milk\", //, Final, state, {\"shopping\", \"cheese\", \"eggs\", \"milk\"]}"
         }
       ]
     },
     {
       "label": "Figure 9",
-      "text": "It details the rules for evaluating expressions and resolving cursors against the local replica state.",
+      "text": "Outlines formal rules for evaluating expressions into cursors that navigate JSON document paths in local replica state.",
       "quotes": [
-        {
-          "id": "FIG-Figure9",
-          "section": "Figure 9",
-          "text": "Figure 9: Rules for evaluating expressions.\nLabels drawn in it: cmd1, CMD, Ap, =⇒A′, EXEC, ⟨cmd1, cmd2, ⟩=⇒A′, ⟨cmd2, expr, =⇒cur, LET, let, =⇒Ap, 7→cu, =⇒cursor(⟨k1, GET, expr.get(key, =⇒curso, kn-1⟩, kn, IDX1, expr.id, k1, ∈dom(ctx, ctx(k1, cursor(⟨k2, IDX2, ctx, cursor(⟨k1"
-        },
         {
           "id": "S173",
           "section": "§4.1 Expression Evaluation",
@@ -348,59 +428,89 @@
           "id": "S177",
           "section": "§4.1 Expression Evaluation",
           "text": "The following rules in Figure 9 show how an expression is evaluated to a cursor, which unambiguously identifies a particular position in a JSON document by describing a path from the root of the document tree to some branch or leaf node."
+        },
+        {
+          "id": "FIG-Figure9",
+          "section": "Figure 9",
+          "text": "Figure 9: Rules for evaluating expressions.\nLabels drawn in it: cmd1, CMD, Ap, =⇒A′, EXEC, ⟨cmd1, cmd2, ⟩=⇒A′, ⟨cmd2, expr, =⇒cur, LET, let, =⇒Ap, 7→cu, =⇒cursor(⟨k1, GET, expr.get(key, =⇒curso, kn-1⟩, kn, IDX1, expr.id, k1, ∈dom(ctx, ctx(k1, cursor(⟨k2, IDX2, ctx, cursor(⟨k1"
         }
       ]
     },
     {
       "label": "Figure 10",
-      "text": "It outlines the rules for generating, sending, and receiving operations asynchronously.",
+      "text": "Defines formal rules for generating mutation operations with unique timestamps, applying them locally, and transmitting them across replicas.",
       "quotes": [
-        {
-          "id": "FIG-Figure10",
-          "section": "Figure 10",
-          "text": "Figure 10: Rules for generating, sending, and receiving operations.\nLabels drawn in it: Ap, expr, =⇒cur, val, VA, MAKE-ASSIGN, ex, MAKE-INSERT, expr.in, MAKE-DELETE, ctr, max({0}, ∪{ci, ci, pi, ∈Ap(ops)}, MAKE-OP, makeOp, APPLY-LOCAL, apply(op, =⇒A′, queue, 7→A, op, ∈Ap(recv, op.id, /∈Ap(op, APPLY-REMOTE, yield, =⇒A"
-        },
         {
           "id": "S245",
           "section": "§4.2 Generating Operations",
           "text": "4.2.3 Semantics of Generating Operations The evaluation rules for commands are given in Figure 10."
+        },
+        {
+          "id": "S251",
+          "section": "§4.2 Generating Operations",
+          "text": "The rules APPLY-REMOTE, SEND, RECV and YIELD define the semantics of yield."
+        },
+        {
+          "id": "FIG-Figure10",
+          "section": "Figure 10",
+          "text": "Figure 10: Rules for generating, sending, and receiving operations.\nLabels drawn in it: Ap, expr, =⇒cur, val, VA, MAKE-ASSIGN, ex, MAKE-INSERT, expr.in, MAKE-DELETE, ctr, max({0}, ∪{ci, ci, pi, ∈Ap(ops)}, MAKE-OP, makeOp, APPLY-LOCAL, apply(op, =⇒A′, queue, 7→A, op, ∈Ap(recv, op.id, /∈Ap(op, APPLY-REMOTE, yield, =⇒A"
         }
       ]
     },
     {
       "label": "Figure 11",
-      "text": "It shows the rules for applying insertion and assignment operations to update replica states.",
+      "text": "Provides rules for applying insertion and assignment operations to update the state of a replica.",
       "quotes": [
-        {
-          "id": "FIG-Figure11",
-          "section": "Figure 11",
-          "text": "Figure 11: Rules for applying insertion and assignment operations to update the state of a replica.\nLabels drawn in it: ctx, addId(mapT(k, id, assign(val, =⇒ctx, ′′, mapT(k, =⇒child, 7→child, addId(listT(k, listT(k, tail, op(id, deps, cursor(⟨⟩, rt(val, next(prev, 7→id, next(id, 7→next, next, insert(val, ursor(⟨⟩, prev"
-        },
         {
           "id": "S275",
           "section": "§4.3 Applying Operations",
           "text": "Figure 11 gives the rules that apply an operation op to a context ctx, producing an updated context ctx′."
+        },
+        {
+          "id": "S278",
+          "section": "§4.3 Applying Operations",
+          "text": "When the operation cursor's vector of keys is non-empty, the DESCEND rule first applies."
+        },
+        {
+          "id": "S285",
+          "section": "§4.3 Applying Operations",
+          "text": "The INSERT1,2 rules handle insertion of a new element into an ordered list."
+        },
+        {
+          "id": "FIG-Figure11",
+          "section": "Figure 11",
+          "text": "Figure 11: Rules for applying insertion and assignment operations to update the state of a replica.\nLabels drawn in it: ctx, addId(mapT(k, id, assign(val, =⇒ctx, ′′, mapT(k, =⇒child, 7→child, addId(listT(k, listT(k, tail, op(id, deps, cursor(⟨⟩, rt(val, next(prev, 7→id, next(id, 7→next, next, insert(val, ursor(⟨⟩, prev"
         }
       ]
     },
     {
       "label": "Figure 12",
-      "text": "It provides the rules for clearing prior state during deletion operations while retaining concurrent edits.",
+      "text": "Details rules for applying deletion operations and clearing prior causal state while retaining concurrent edits.",
       "quotes": [
-        {
-          "id": "FIG-Figure12",
-          "section": "Figure 12",
-          "text": "Figure 12: Rules for applying deletion operations to update the state of a replica.\nLabels drawn in it: ctx, ea, DELETE, op(id, deps, curs, clearAny(deps, =⇒ctx, pres1, CLEAR-ELEM, clearElem(deps, clear(deps, mapT(k, =⇒, CLEAR-ANY, CLEAR-NONE, clear, regT(k, ∈dom(ctx, concurrent, CLEAR-REG, ctx(ma, CLEAR-MAP1, ∈keys(ctx, ∧k, /∈done, clearElem, CLEAR-MAP2, clearMap(deps, do"
-        },
-        {
-          "id": "S291",
-          "section": "§4.3 Applying Operations",
-          "text": "4.3.1 Clearing Prior State"
-        },
         {
           "id": "S293",
           "section": "§4.3 Applying Operations",
           "text": "The rules to handle this clearing process are given in Figure 12."
+        },
+        {
+          "id": "S295",
+          "section": "§4.3 Applying Operations",
+          "text": "A delete operation can be used to delete either an element from an ordered list or a key from a map, depending on what the cursor refers to."
+        },
+        {
+          "id": "S329",
+          "section": "§4.3 Applying Operations",
+          "text": "this operation is evaluated by delegating to CLEAR-ELEM."
+        },
+        {
+          "id": "S330",
+          "section": "§4.3 Applying Operations",
+          "text": "In turn, CLEAR-ELEM uses CLEAR-ANY to clear out any data with a given key, regardless of whether it is of type mapT, listT or regT, and also updates the presence set to include any nested operation IDs, but exclude any operations in deps."
+        },
+        {
+          "id": "FIG-Figure12",
+          "section": "Figure 12",
+          "text": "Figure 12: Rules for applying deletion operations to update the state of a replica.\nLabels drawn in it: ctx, ea, DELETE, op(id, deps, curs, clearAny(deps, =⇒ctx, pres1, CLEAR-ELEM, clearElem(deps, clear(deps, mapT(k, =⇒, CLEAR-ANY, CLEAR-NONE, clear, regT(k, ∈dom(ctx, concurrent, CLEAR-REG, ctx(ma, CLEAR-MAP1, ∈keys(ctx, ∧k, /∈done, clearElem, CLEAR-MAP2, clearMap(deps, do"
         }
       ]
     }
