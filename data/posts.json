@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-04T07:58:18.880952+00:00",
+  "generatedAt": "2026-12-04T20:54:30.536811+00:00",
   "feedCount": 37,
   "fetchedOk": 37,
   "postCount": 379,
@@ -18,6 +18,34 @@
         "mobile",
         "reliability",
         "frontend"
+      ]
+    },
+    {
+      "id": "meta:https://engineering.fb.com/2026/12/04/ml-applications/meta-long-memory-search/",
+      "sourceId": "meta",
+      "title": "Meta Long Memory Search Modeling: How Meta Is Scaling Extended History Context for Ads Recommendation Modeling",
+      "url": "https://engineering.fb.com/2026/12/04/ml-applications/meta-long-memory-search/",
+      "publishedAt": "2026-12-04T18:56:54+00:00",
+      "excerpt": "Meta Long Memory Search Modeling is Meta\u2019s machine learning (ML) technology that leverages longer user engagement history to improve ads recommendations and deliver value to people and our advertisers. This modeling approach adapts retrieva",
+      "tags": [
+        "recommended",
+        "engineering",
+        "internal",
+        "ai",
+        "infrastructure"
+      ]
+    },
+    {
+      "id": "nubank:https://building.nu.com/less-switching-faster-shipping-a-chrome-extension-that-meets-data-developers-where-they-are/",
+      "sourceId": "nubank",
+      "title": "Less switching, faster shipping: a Chrome extension that meets data developers where they are",
+      "url": "https://building.nu.com/less-switching-faster-shipping-a-chrome-extension-that-meets-data-developers-where-they-are/",
+      "publishedAt": "2026-12-04T13:36:21+00:00",
+      "excerpt": "How we brought Free Willy into GitHub and Databricks, starting with a simple announcements feature and growing into some of Nubank's most critical data workflows The post Less switching, faster shipping: a Chrome extension that meets data d",
+      "tags": [
+        "engineering",
+        "internal",
+        "backend"
       ]
     },
     {
@@ -1548,21 +1576,6 @@
       ]
     },
     {
-      "id": "meta:https://engineering.fb.com/2026/11/03/ml-applications/f3-lightning-how-meta-accelerates-ads-ml-features-to-production/",
-      "sourceId": "meta",
-      "title": "F3 Lightning: How Meta Accelerates Ads ML Features to Production at Scale",
-      "url": "https://engineering.fb.com/2026/11/03/ml-applications/f3-lightning-how-meta-accelerates-ads-ml-features-to-production/",
-      "publishedAt": "2026-11-03T17:00:35+00:00",
-      "excerpt": "Facebook Feature Framework (F3) is Meta\u2019s framework for authoring, compiling, and serving the machine learning features underlying ads ranking models, where a single request can require more than 20,000 features. We first presented F3 at AI",
-      "tags": [
-        "recommended",
-        "engineering",
-        "internal",
-        "ai",
-        "infrastructure"
-      ]
-    },
-    {
       "id": "wise:https://medium.com/wise-engineering/from-onboarding-to-production-how-i-built-dynamic-vendor-switching-at-wise-876942d6031f?source=rss----f2565bbe9c46---4",
       "sourceId": "wise",
       "title": "From Onboarding to Production: How I Built Dynamic Vendor Switching at Wise",
@@ -1672,19 +1685,6 @@
         "engineering",
         "internal",
         "infrastructure"
-      ]
-    },
-    {
-      "id": "nubank:https://building.nu.com/beyond-the-dashboard-what-i-learned-about-data-without-an-analytical-background/",
-      "sourceId": "nubank",
-      "title": "Beyond the dashboard: What I learned about data without an analytical background",
-      "url": "https://building.nu.com/beyond-the-dashboard-what-i-learned-about-data-without-an-analytical-background/",
-      "publishedAt": "2026-10-28T14:21:45+00:00",
-      "excerpt": "How moving from manufacturing engineering into a senior business analyst role taught me that SQL and Scala can be learned quickly, and that the real work starts with \"so what?\" The post Beyond the dashboard: What I learned about data withou",
-      "tags": [
-        "engineering",
-        "internal",
-        "backend"
       ]
     },
     {
