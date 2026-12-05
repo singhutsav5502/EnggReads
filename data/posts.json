@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-04T20:54:30.536811+00:00",
+  "generatedAt": "2026-12-05T07:54:25.856429+00:00",
   "feedCount": 37,
   "fetchedOk": 37,
   "postCount": 379,
@@ -543,23 +543,6 @@
       ]
     },
     {
-      "id": "fly:https://fly.io/blog/holding-the-door-for-agents/",
-      "sourceId": "fly",
-      "title": "Holding the Door for Agents",
-      "url": "https://fly.io/blog/holding-the-door-for-agents/",
-      "publishedAt": "2026-11-23T00:00:00+00:00",
-      "excerpt": "The agents, man. They\u2019re everywhere. At least 55% of deployments to Fly.io are now performed by agents. Bots passed humans in web traffic for the first time this year, mostly driven by the surge in agent use. Just a year ago, Cursor had 2.5",
-      "tags": [
-        "recommended",
-        "infrastructure",
-        "engineering",
-        "internal",
-        "devops",
-        "frontend",
-        "databases"
-      ]
-    },
-    {
       "id": "planetscale:https://planetscale.com/blog/why-you-shouldnt-do-app-level-sharding",
       "sourceId": "planetscale",
       "title": "Why you shouldn't do application-level sharding",
@@ -574,6 +557,23 @@
         "reliability",
         "data",
         "devops"
+      ]
+    },
+    {
+      "id": "fly:https://fly.io/blog/holding-the-door-for-agents/",
+      "sourceId": "fly",
+      "title": "Holding the Door for Agents",
+      "url": "https://fly.io/blog/holding-the-door-for-agents/",
+      "publishedAt": "2026-11-23T00:00:00+00:00",
+      "excerpt": "The agents, man. They\u2019re everywhere. At least 55% of deployments to Fly.io are now performed by agents. Bots passed humans in web traffic for the first time this year, mostly driven by the surge in agent use. Just a year ago, Cursor had 2.5",
+      "tags": [
+        "recommended",
+        "infrastructure",
+        "engineering",
+        "internal",
+        "devops",
+        "frontend",
+        "databases"
       ]
     },
     {
@@ -1767,6 +1767,20 @@
       ]
     },
     {
+      "id": "planetscale:https://planetscale.com/blog/shard-groups-the-unit-of-co-location",
+      "sourceId": "planetscale",
+      "title": "Shard design doesn't start from your tables",
+      "url": "https://planetscale.com/blog/shard-groups-the-unit-of-co-location",
+      "publishedAt": "2026-10-23T00:00:00+00:00",
+      "excerpt": "Previously, in The lifecycle of a sharded Postgres query , the router had to join customers and orders itself, because each table was sharded by its own ID. The fix was to shard orders by customer_id , hashed and mapped the same way as cust",
+      "tags": [
+        "databases",
+        "engineering",
+        "internal",
+        "infrastructure"
+      ]
+    },
+    {
       "id": "fly:https://fly.io/blog/feng-shui-for-robots/",
       "sourceId": "fly",
       "title": "Feng Shui for Robots: The Fly MCP Server",
@@ -1781,20 +1795,6 @@
         "devops",
         "frontend",
         "databases"
-      ]
-    },
-    {
-      "id": "planetscale:https://planetscale.com/blog/shard-groups-the-unit-of-co-location",
-      "sourceId": "planetscale",
-      "title": "Shard design doesn't start from your tables",
-      "url": "https://planetscale.com/blog/shard-groups-the-unit-of-co-location",
-      "publishedAt": "2026-10-23T00:00:00+00:00",
-      "excerpt": "Previously, in The lifecycle of a sharded Postgres query , the router had to join customers and orders itself, because each table was sharded by its own ID. The fix was to shard orders by customer_id , hashed and mapped the same way as cust",
-      "tags": [
-        "databases",
-        "engineering",
-        "internal",
-        "infrastructure"
       ]
     },
     {

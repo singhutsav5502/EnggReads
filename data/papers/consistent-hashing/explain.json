@@ -1,35 +1,45 @@
 {
   "explainVersion": 1,
   "digestVersion": 2,
-  "model": "gemini-3.6-flash",
+  "model": "gemini-3.8-flash",
   "checks": {
-    "kept": 6,
+    "kept": 5,
     "dropped": 0,
     "reasons": {}
   },
   "summary": [
     {
-      "text": "This work introduces distributed caching protocols designed to reduce or eliminate network hot spots. These protocols rely on a technique called consistent hashing.",
+      "text": "The authors present distributed caching protocols designed to alleviate or eliminate network hot spots.",
       "quotes": [
         {
           "id": "S1",
           "section": "Abstract",
           "text": "We describe a family of caching protocols for distrib-uted networks that can be used to decrease or eliminate the occurrence of hot spots in the network."
-        },
-        {
-          "id": "S5",
-          "section": "Abstract",
-          "text": "Our caching protocols are based on a special kind of hashing that we call consistent hashing."
         }
       ]
     },
     {
-      "text": "Consistent hash functions alter their output minimally when their range changes. This enables caching systems to operate even if participants lack an accurate or uniform view of the entire system state.",
+      "text": "The protocols are based on consistent hashing, a hashing technique where mappings change minimally as the function range changes.",
       "quotes": [
+        {
+          "id": "S5",
+          "section": "Abstract",
+          "text": "Our caching protocols are based on a special kind of hashing that we call consistent hashing."
+        },
         {
           "id": "S6",
           "section": "Abstract",
           "text": "Roughly speaking, a consistent hash function is one which changes minimally as the range of the function changes."
+        }
+      ]
+    },
+    {
+      "text": "This strategy allows the caching system to operate via local control without requiring participants to share a unified or up-to-date view of the entire network.",
+      "quotes": [
+        {
+          "id": "S4",
+          "section": "Abstract",
+          "text": "The protocols work with local control, make efficient use of existing resources, and scale gracefully as the network grows."
         },
         {
           "id": "S7",
@@ -41,13 +51,18 @@
   ],
   "whyItMatters": [
     {
-      "text": "Large systems suffer severe delays from hot spots, yet individual servers cannot maintain complete knowledge of the entire network state. The proposed caching protocols operate locally with low overhead and scale cleanly as the network expands.",
+      "text": "Large networks face severe delays from hot spots, but tracking complete network state across every server is infeasible.",
       "quotes": [
         {
           "id": "S2",
           "section": "Abstract",
           "text": "Our protocols are particularly designed for use with very large networks such as the Internet, where delays caused by hot spots can be severe, and where it is not feasible for every server to have complete information about the current state of the entire network."
-        },
+        }
+      ]
+    },
+    {
+      "text": "The protocols can be deployed over existing standards like TCP/IP with low overhead, scale gracefully as networks expand, and may benefit other systems such as distributed name servers or quorum systems.",
+      "quotes": [
         {
           "id": "S3",
           "section": "Abstract",
@@ -57,55 +72,16 @@
           "id": "S4",
           "section": "Abstract",
           "text": "The protocols work with local control, make efficient use of existing resources, and scale gracefully as the network grows."
+        },
+        {
+          "id": "S8",
+          "section": "Abstract",
+          "text": "We believe that consistent hash functions may eventually prove to be useful in other applications such as distributed name servers and/or quorum systems."
         }
       ]
     }
   ],
-  "steps": [
-    {
-      "title": "Apply consistent hashing",
-      "text": "Base the distributed caching protocol on consistent hash functions that adjust minimally when the function range changes.",
-      "quotes": [
-        {
-          "id": "S5",
-          "section": "Abstract",
-          "text": "Our caching protocols are based on a special kind of hashing that we call consistent hashing."
-        },
-        {
-          "id": "S6",
-          "section": "Abstract",
-          "text": "Roughly speaking, a consistent hash function is one which changes minimally as the range of the function changes."
-        }
-      ]
-    },
-    {
-      "title": "Execute local control",
-      "text": "Allow nodes to run caching actions using local information without needing a global or consistent view of the network.",
-      "quotes": [
-        {
-          "id": "S4",
-          "section": "Abstract",
-          "text": "The protocols work with local control, make efficient use of existing resources, and scale gracefully as the network grows."
-        },
-        {
-          "id": "S7",
-          "section": "Abstract",
-          "text": "Through the development of good consistent hash functions, we are able to develop caching protocols which do not require users to have a current or even consistent view of the network."
-        }
-      ]
-    },
-    {
-      "title": "Deploy over existing protocols",
-      "text": "Implement the caching mechanisms on top of standard network protocols like TCP/IP with low operational overhead.",
-      "quotes": [
-        {
-          "id": "S3",
-          "section": "Abstract",
-          "text": "The protocols are easy to implement using existing network protocols such as TCP/IP, and require very little overhead."
-        }
-      ]
-    }
-  ],
+  "steps": [],
   "algorithms": [],
   "figures": []
 }

@@ -1,15 +1,35 @@
 {
   "explainVersion": 1,
   "digestVersion": 2,
-  "model": "gemini-3.6-flash",
+  "model": "gemini-3.8-flash",
   "checks": {
-    "kept": 10,
+    "kept": 11,
     "dropped": 0,
     "reasons": {}
   },
   "summary": [
     {
-      "text": "The paper defines availability using harvest, which is the completeness of a query response, and yield, which is the probability of completing a request.",
+      "text": "Large-scale Internet applications can maintain high availability during faults by broadening the definition of correct behavior to accept graceful degradation.",
+      "quotes": [
+        {
+          "id": "S1",
+          "section": "Abstract",
+          "text": "The cost of reconciling consistency and state management with high availability is highly magnified by the unprecedented scale and robustness requirements of today's Internet applications."
+        },
+        {
+          "id": "S2",
+          "section": "Abstract",
+          "text": "We propose two strategies for improving overall availability using simple mechanisms that scale over large applications whose output behavior tolerates graceful degradation."
+        },
+        {
+          "id": "S15",
+          "section": "§3 Harvest, Yield, and the CAP Principle",
+          "text": "Both strategies we propose for improving availability with simple mechanisms rely on the ability to broaden our notion of \"correct behavior\" for the target application, and then exploit the tradeoffs in the CAP principle to improve availability at large scale."
+        }
+      ]
+    },
+    {
+      "text": "System behavior can be quantified through yield, the probability of completing a request, and harvest, the fraction of data reflected in a response.",
       "quotes": [
         {
           "id": "S16",
@@ -19,64 +39,39 @@
       ]
     },
     {
-      "text": "To improve availability under faults, systems can gracefully trade harvest for yield or decompose applications into independent subsystems.",
+      "text": "Systems can preserve yield by trading harvest directly or by decomposing applications into decoupled subsystems to constrain the blast radius of failures.",
       "quotes": [
         {
-          "id": "S2",
+          "id": "S3",
           "section": "Abstract",
-          "text": "We propose two strategies for improving overall availability using simple mechanisms that scale over large applications whose output behavior tolerates graceful degradation."
-        },
-        {
-          "id": "S12",
-          "section": "§1 Motivation, Hypothesis, Relevance",
-          "text": "Our approaches tolerate partial failures by emphasizing simple composition mechanisms that promote fault containment, and by translating possible partial failure modes into engineering mechanisms that provide smoothly-"
-        },
-        {
-          "id": "S13",
-          "section": "§1 Motivation, Hypothesis, Relevance",
-          "text": "degrading functionality rather than lack of availability of the service as a whole."
+          "text": "We characterize this degradation in terms of harvest and yield, and map it directly onto engineering mechanisms that enhance availability by improving fault isolation, and in some cases also simplify programming."
         },
         {
           "id": "S19",
           "section": "§3 Harvest, Yield, and the CAP Principle",
           "text": "In the presence of faults there is typically a tradeoff between providing no answer (reducing yield) and providing an imperfect answer (maintaining yield, but reducing harvest)."
-        }
-      ]
-    },
-    {
-      "text": "Large-scale cluster applications can use decoupled, orthogonal mechanisms like timeouts, retries, and soft state to contain failures without entangling application logic.",
-      "quotes": [
+        },
         {
-          "id": "S52",
+          "id": "S43",
           "section": "§5 Strategy 2: Application Decomposition and",
-          "text": "Unlike a layered mechanism, which sits above or below the next layer, an orthogonal mechanism is independent of other mechanisms, and has essentially no runtime interface to the other mechanisms (except possibly a configuration interface)."
+          "text": "Some large applications can be decomposed into subsystems that are independently intolerant to harvest degradation (i.e. they fail by reducing yield), but whose independent failure allows the overall application to continue functioning with reduced utility."
         },
         {
-          "id": "S60",
-          "section": "§5.1 Programming With Orthogonal Mechanisms",
-          "text": "Although this constraint is nontrivial, it allows SNS to use simple orthogonal mechanisms such as timeouts, retries, and sandboxing to automatically handle a variety of transient faults and load imbalances in the cluster and keep application modules available while doing a reasonable job of automatic load balancing."
-        },
-        {
-          "id": "S78",
-          "section": "§6 Discussion and Research Agenda",
-          "text": "In the case of the SNS cluster-based application server, the constraint that application modules must be restartable allows the use of simple scaling and reliability mechanisms, including orthogonal mechanisms such as timeouts and retries, and the restartability constraint is addressed by composing the applications with orthogonal state maintenance mechanisms such as SRM."
-        },
-        {
-          "id": "S83",
-          "section": "§6 Discussion and Research Agenda",
-          "text": "The replacement of hard state with refreshable soft state, which often has the beneficial side effect of making the recovery code the same as the mainline code."
+          "id": "S46",
+          "section": "§5 Strategy 2: Application Decomposition and",
+          "text": "The actual benefit is the ability to provision each subsystem's state management separately, providing strong consistency or persistent state only for the subsystems that need it, not for the entire application."
         }
       ]
     }
   ],
   "whyItMatters": [
     {
-      "text": "Scaling services across PC clusters makes automating partial-failure handling a major operational challenge that threatens availability.",
+      "text": "Large cluster architectures struggle with the software engineering overhead required to manage partial failures and enforce strict consistency across entire services.",
       "quotes": [
         {
-          "id": "S8",
-          "section": "§1 Motivation, Hypothesis, Relevance",
-          "text": "The current trend of harnessing commodity-PC clusters for scalability and availability is reflected in the largest web server installations."
+          "id": "S1",
+          "section": "Abstract",
+          "text": "The cost of reconciling consistency and state management with high availability is highly magnified by the unprecedented scale and robustness requirements of today's Internet applications."
         },
         {
           "id": "S10",
@@ -91,13 +86,28 @@
       ]
     },
     {
-      "text": "Decomposing an application into independent subsystems avoids applying complex consistency and state management machinery across the entire system.",
+      "text": "Trading harvest for yield allows applications to continue returning answers rather than failing requests outright when nodes experience faults.",
       "quotes": [
         {
-          "id": "S43",
-          "section": "§5 Strategy 2: Application Decomposition and",
-          "text": "Some large applications can be decomposed into subsystems that are independently intolerant to harvest degradation (i.e. they fail by reducing yield), but whose independent failure allows the overall application to continue functioning with reduced utility."
+          "id": "S19",
+          "section": "§3 Harvest, Yield, and the CAP Principle",
+          "text": "In the presence of faults there is typically a tradeoff between providing no answer (reducing yield) and providing an imperfect answer (maintaining yield, but reducing harvest)."
         },
+        {
+          "id": "S76",
+          "section": "§6 Discussion and Research Agenda",
+          "text": "In the case of the Inktomi search engine, per-node timeout constraints keep the overall system yield constant at the expense of probabilistic harvest degradation."
+        },
+        {
+          "id": "S77",
+          "section": "§6 Discussion and Research Agenda",
+          "text": "In general, it maps faults to degradation in harvest rather than yield, thus providing probabilistically good answers essentially all the time (although the yield cannot be 100%)."
+        }
+      ]
+    },
+    {
+      "text": "Decomposing services into independent subsystems allows persistent state and strong consistency to be restricted to the few parts that truly require them.",
+      "quotes": [
         {
           "id": "S46",
           "section": "§5 Strategy 2: Application Decomposition and",
@@ -113,39 +123,44 @@
   ],
   "steps": [
     {
-      "title": "Identify Acceptable Degradation",
-      "text": "Determine if the target application can tolerate harvest degradation by delivering approximate or partial results during faults.",
+      "title": "Define Degradation Boundaries",
+      "text": "Identify whether the overall service or its constituent modules can tolerate degraded harvest instead of dropping requests when faults occur.",
       "quotes": [
-        {
-          "id": "S15",
-          "section": "§3 Harvest, Yield, and the CAP Principle",
-          "text": "Both strategies we propose for improving availability with simple mechanisms rely on the ability to broaden our notion of \"correct behavior\" for the target application, and then exploit the tradeoffs in the CAP principle to improve availability at large scale."
-        },
         {
           "id": "S16",
           "section": "§3 Harvest, Yield, and the CAP Principle",
           "text": "We assume that clients make queries to servers, in which case there are at least two metrics for correct behavior: yield, which is the probability of completing a request, and harvest, which measures the fraction of the data reflected in the response, i.e. the completeness of the answer to the query."
         },
         {
-          "id": "S21",
+          "id": "S19",
           "section": "§3 Harvest, Yield, and the CAP Principle",
-          "text": "For example, a sensor application that must provide a binary sensor reading (presence/absence) does not tolerate degradation of the output.1 On the other hand, some applications tolerate graceful degradation of harvest: online aggregation allows a user to explicitly trade running time for precision and confidence in performing arithmetic aggregation queries over a large dataset, thereby smoothly trading harvest for response time, which is particularly useful for approximate answers and for avoiding work that looks unlikely to be worthwhile based on preliminary results."
+          "text": "In the presence of faults there is typically a tradeoff between providing no answer (reducing yield) and providing an imperfect answer (maintaining yield, but reducing harvest)."
+        },
+        {
+          "id": "S20",
+          "section": "§3 Harvest, Yield, and the CAP Principle",
+          "text": "Some applications do not tolerate harvest degradation because any deviation from the single well-defined correct behavior renders the result useless."
+        },
+        {
+          "id": "S43",
+          "section": "§5 Strategy 2: Application Decomposition and",
+          "text": "Some large applications can be decomposed into subsystems that are independently intolerant to harvest degradation (i.e. they fail by reducing yield), but whose independent failure allows the overall application to continue functioning with reduced utility."
         }
       ]
     },
     {
-      "title": "Map Faults to Harvest Reduction",
-      "text": "Distribute data across nodes so that node failures remove only a proportional fraction of response completeness while maintaining request completion yield.",
+      "title": "Distribute Data and Bound Latency",
+      "text": "Place data randomly across nodes and apply timeouts so that node faults cause predictable, proportional degradation in harvest while maintaining yield.",
       "quotes": [
-        {
-          "id": "S34",
-          "section": "§3 Harvest, Yield, and the CAP Principle",
-          "text": "For example, node faults in the Inktomi search engine remove a proportional fraction of the search database."
-        },
         {
           "id": "S35",
           "section": "§3 Harvest, Yield, and the CAP Principle",
           "text": "Thus in a 100-node cluster a single-node fault reduces the harvest by 1% during the duration of the fault (the overall harvest is usually measured over a longer interval)."
+        },
+        {
+          "id": "S36",
+          "section": "§3 Harvest, Yield, and the CAP Principle",
+          "text": "Implicit in this approach is graceful degradation under multiple node faults, specifically, linear degradation in harvest."
         },
         {
           "id": "S37",
@@ -156,17 +171,12 @@
           "id": "S76",
           "section": "§6 Discussion and Research Agenda",
           "text": "In the case of the Inktomi search engine, per-node timeout constraints keep the overall system yield constant at the expense of probabilistic harvest degradation."
-        },
-        {
-          "id": "S77",
-          "section": "§6 Discussion and Research Agenda",
-          "text": "In general, it maps faults to degradation in harvest rather than yield, thus providing probabilistically good answers essentially all the time (although the yield cannot be 100%)."
         }
       ]
     },
     {
-      "title": "Selectively Replicate Priority Data",
-      "text": "Replicate high-priority data subsets to reduce the probability of losing critical data without incurring the cost of full replication.",
+      "title": "Selectively Replicate Critical Data",
+      "text": "Replicate high-priority subsets of data to reduce the risk of missing critical elements without incurring the high cost of full replication.",
       "quotes": [
         {
           "id": "S38",
@@ -186,8 +196,8 @@
       ]
     },
     {
-      "title": "Decompose into Subsystems",
-      "text": "Break the application into decoupled subsystems with separate state management requirements so that failure in non-essential modules does not bring down the whole service.",
+      "title": "Decompose into Orthogonal Subsystems",
+      "text": "Partition the application into decoupled subsystems with independent state management so that non-critical component failures do not disable the entire system.",
       "quotes": [
         {
           "id": "S43",
@@ -208,17 +218,27 @@
           "id": "S49",
           "section": "§5 Strategy 2: Application Decomposition and",
           "text": "Any of these subsystems, except possibly billing, can fail without rendering the whole service useless."
-        }
-      ]
-    },
-    {
-      "title": "Apply Orthogonal Failure Handling",
-      "text": "Use independent mechanisms like timeouts, retries, sandboxing, and refreshable soft state to handle operational failures without altering mainline application code.",
-      "quotes": [
+        },
+        {
+          "id": "S50",
+          "section": "§5 Strategy 2: Application Decomposition and",
+          "text": "If the user profile store fails, users may still browse merchandise but without the benefit of personalized presentation; if the shopping cart mechanism fails, one-at-a-time purchases are still possible; and so on."
+        },
         {
           "id": "S52",
           "section": "§5 Strategy 2: Application Decomposition and",
           "text": "Unlike a layered mechanism, which sits above or below the next layer, an orthogonal mechanism is independent of other mechanisms, and has essentially no runtime interface to the other mechanisms (except possibly a configuration interface)."
+        }
+      ]
+    },
+    {
+      "title": "Enforce Restartability and Soft State",
+      "text": "Structure application modules to be restartable and use refreshable soft state so orthogonal mechanisms like timeouts, retries, and sandboxing can manage fault recovery automatically.",
+      "quotes": [
+        {
+          "id": "S59",
+          "section": "§5.1 Programming With Orthogonal Mechanisms",
+          "text": "In fact, a programming requirement for SNS-hosted applications, which are structured as composable subsystems as described above, is that each application module be restartable at essentially arbitrary times."
         },
         {
           "id": "S60",
@@ -226,9 +246,14 @@
           "text": "Although this constraint is nontrivial, it allows SNS to use simple orthogonal mechanisms such as timeouts, retries, and sandboxing to automatically handle a variety of transient faults and load imbalances in the cluster and keep application modules available while doing a reasonable job of automatic load balancing."
         },
         {
-          "id": "S68",
-          "section": "§5.2 Related Uses of Orthogonal Mechanisms",
-          "text": "The practical implication of these effects is that application writers need not concern themselves directly with the provision of incremental scaling (replication and load management) and high availability: the simple mechanisms in SNS perform these functions for all applications."
+          "id": "S63",
+          "section": "§5.1 Programming With Orthogonal Mechanisms",
+          "text": "In SRM applications, there are no hard copies of group or session state, but a soft copy is maintained by each peer in the session, and a multicast-based repair mechanism provides the basis for collaborative state maintenance."
+        },
+        {
+          "id": "S64",
+          "section": "§5.1 Programming With Orthogonal Mechanisms",
+          "text": "Crash recovery is based on refreshing the soft state via the repair mechanism."
         },
         {
           "id": "S83",
