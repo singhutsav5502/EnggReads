@@ -1,15 +1,15 @@
 {
   "explainVersion": 1,
   "digestVersion": 2,
-  "model": "gemini-3.5-flash-lite",
+  "model": "gemini-3.5-flash",
   "checks": {
-    "kept": 13,
+    "kept": 21,
     "dropped": 0,
     "reasons": {}
   },
   "summary": [
     {
-      "text": "The paper studies empirical scaling laws for language model performance measured by cross-entropy loss, showing that loss scales as a power-law with model size, dataset size, and training compute over more than seven orders of magnitude.",
+      "text": "Language model cross-entropy loss improves predictably following power-law scalings with non-embedding parameter count, dataset size, and compute budget, while architectural hyperparameters like depth and width have minimal impact.",
       "quotes": [
         {
           "id": "S1",
@@ -20,11 +20,83 @@
           "id": "S2",
           "section": "Abstract",
           "text": "The loss scales as a power-law with model size, dataset size, and the amount of compute used for training, with some trends spanning more than seven orders of magnitude."
+        },
+        {
+          "id": "S3",
+          "section": "Abstract",
+          "text": "Other architectural details such as network width or depth have minimal effects within a wide range."
+        },
+        {
+          "id": "S34",
+          "section": "§1.1 Summary",
+          "text": "Performance depends strongly on scale, weakly on model shape: Model performance depends most strongly on scale, which consists of three factors: the number of model parameters N (excluding embeddings), the size of the dataset D, and the amount of compute C used for training."
+        },
+        {
+          "id": "S35",
+          "section": "§1.1 Summary",
+          "text": "Within reasonable limits, performance depends very weakly on other architectural hyperparameters such as depth vs. width."
+        },
+        {
+          "id": "S36",
+          "section": "§1.1 Summary",
+          "text": "Smooth power laws: Performance has a power-law relationship with each of the three scale factors N, D, C when not bottlenecked by the other two, with trends spanning more than six orders of magnitude (see Figure 1)."
         }
       ]
     },
     {
-      "text": "Architectural details like network depth or width have minimal effects within a wide range, while simple equations govern overfitting, training speed, and the optimal allocation of a fixed compute budget.",
+      "text": "To train efficiently within a fixed compute budget, most compute increases should be spent on building larger models rather than expanding data or serial training steps, stopping well short of full convergence.",
+      "quotes": [
+        {
+          "id": "S6",
+          "section": "Abstract",
+          "text": "Larger models are significantly more sampleefficient, such that optimally compute-efficient training involves training very large models on a relatively modest amount of data and stopping significantly before convergence."
+        },
+        {
+          "id": "S44",
+          "section": "§1.1 Summary",
+          "text": "Convergence is inefficient: When working within a fixed compute budget C but without any other restrictions on the model size N or available data D, we attain optimal performance by training very large models and stopping significantly short of convergence (see Figure 3)."
+        },
+        {
+          "id": "S55",
+          "section": "§1.1 Summary",
+          "text": "For optimally compute-efficient training, most of the increase should go towards increased model size."
+        },
+        {
+          "id": "S86",
+          "section": "§1.2 Summary of Scaling Laws",
+          "text": "As the computational budget C increases, it should be spent primarily on larger models, without dramatic increases in training time or dataset size (see Figure 3)."
+        }
+      ]
+    }
+  ],
+  "whyItMatters": [
+    {
+      "text": "Training very large models and stopping them early achieves optimal performance and sample efficiency compared to fully training smaller models.",
+      "quotes": [
+        {
+          "id": "S6",
+          "section": "Abstract",
+          "text": "Larger models are significantly more sampleefficient, such that optimally compute-efficient training involves training very large models on a relatively modest amount of data and stopping significantly before convergence."
+        },
+        {
+          "id": "S44",
+          "section": "§1.1 Summary",
+          "text": "Convergence is inefficient: When working within a fixed compute budget C but without any other restrictions on the model size N or available data D, we attain optimal performance by training very large models and stopping significantly short of convergence (see Figure 3)."
+        },
+        {
+          "id": "S45",
+          "section": "§1.1 Summary",
+          "text": "Maximally compute-efficient training would therefore be far more sample efficient than one might expect based on training small models to convergence, with data requirements growing very slowly as D ∼ C0.27 with training compute."
+        },
+        {
+          "id": "S88",
+          "section": "§1.2 Summary of Scaling Laws",
+          "text": "In practice, researchers typically train smaller models for longer than would be maximally compute-efficient because of hardware constraints."
+        }
+      ]
+    },
+    {
+      "text": "Architectural shape choices such as depth versus width have very little effect on loss, enabling engineers to focus optimization primarily on overall model scale.",
       "quotes": [
         {
           "id": "S3",
@@ -32,61 +104,27 @@
           "text": "Other architectural details such as network width or depth have minimal effects within a wide range."
         },
         {
-          "id": "S4",
-          "section": "Abstract",
-          "text": "Simple equations govern the dependence of overfitting on model/dataset size and the dependence of training speed on model size."
+          "id": "S35",
+          "section": "§1.1 Summary",
+          "text": "Within reasonable limits, performance depends very weakly on other architectural hyperparameters such as depth vs. width."
         },
         {
-          "id": "S5",
-          "section": "Abstract",
-          "text": "These relationships allow us to determine the optimal allocation of a fixed compute budget."
-        }
-      ]
-    }
-  ],
-  "whyItMatters": [
-    {
-      "text": "It demonstrates that larger models are significantly more sample-efficient, meaning compute-efficient training involves training very large models on modest data and stopping significantly before convergence.",
-      "quotes": [
+          "id": "S70",
+          "section": "§1.2 Summary of Scaling Laws",
+          "text": "They depend very weakly on model shape and other Transformer hyperparameters (depth, width, number of self-attention heads), with specific numerical values associated with the Webtext2 training set [RWC+19]."
+        },
         {
-          "id": "S6",
-          "section": "Abstract",
-          "text": "Larger models are significantly more sampleefficient, such that optimally compute-efficient training involves training very large models on a relatively modest amount of data and stopping significantly before convergence."
+          "id": "S151",
+          "section": "§3.1 Approximate Transformer Shape and Hyperparameter Independence",
+          "text": "Transformer performance depends very weakly on the shape parameters nlayer, nheads, and dffwhen we hold the total non-embedding parameter count N fixed."
         }
       ]
     }
   ],
   "steps": [
     {
-      "title": "Data and Tokenization",
-      "text": "Train models on the WebText2 dataset tokenized using byte-pair encoding with a vocabulary size of 50257.",
-      "quotes": [
-        {
-          "id": "S99",
-          "section": "§2 Background and Methods",
-          "text": "We train language models on WebText2, an extended version of the WebText [RWC+19] dataset, tokenized using byte-pair encoding [SHB15] with a vocabulary size nvocab = 50257."
-        }
-      ]
-    },
-    {
-      "title": "Model Training",
-      "text": "Train decoder-only Transformer models primarily using the Adam optimizer for a fixed number of steps with specific batch sizes.",
-      "quotes": [
-        {
-          "id": "S102",
-          "section": "§2 Background and Methods",
-          "text": "We primarily train decoder-only [LSP+18, RNSS18] Transformer [VSP+17] models, though we also train LSTM models and Universal Transformers [DGV+18] for comparison."
-        },
-        {
-          "id": "S123",
-          "section": "§2.2 Training Procedures",
-          "text": "Unless otherwise noted, we train models with the Adam optimizer [KB14] for a fixed 2.5 × 105 steps with a batch size of 512 sequences of 1024 tokens."
-        }
-      ]
-    },
-    {
-      "title": "Compute and Parameter Tracking",
-      "text": "Track non-embedding parameter count N and estimate non-embedding training compute C using batch size and step counts.",
+      "title": "Exclude Embedding Parameters",
+      "text": "Define model size strictly using non-embedding parameters to ensure clean, predictable scaling laws.",
       "quotes": [
         {
           "id": "S94",
@@ -97,43 +135,104 @@
           "id": "S105",
           "section": "§2.1 Parameter and Compute Scaling of Transformers",
           "text": "We use N to denote the model size, which we define as the number of non-embedding parameters"
+        },
+        {
+          "id": "S109",
+          "section": "§2.1 Parameter and Compute Scaling of Transformers",
+          "text": "Our models also have nvocabdmodel parameters in an embedding matrix, and use nctxdmodel parameters for positional embeddings, but we do not include these when discussing the 'model size' N; we will see that this produces significantly cleaner scaling laws."
+        },
+        {
+          "id": "S163",
+          "section": "§3.2 Performance with Non-Embedding Parameter Count N",
+          "text": "To observe these trends it is crucial to study performance as a function of N; if we instead use the total parameter count (including the embedding parameters) the trend is somewhat obscured (see Figure 6)."
         }
       ]
     },
     {
-      "title": "Power-Law Fitting",
-      "text": "Fit empirical power-law relationships between test loss and individual factors like model size N, dataset size D, and training compute Cmin.",
+      "title": "Measure Critical Batch Size",
+      "text": "Calculate the critical batch size for a target loss level to find the optimal trade-off between serial steps and compute efficiency.",
       "quotes": [
         {
-          "id": "S36",
+          "id": "S46",
           "section": "§1.1 Summary",
-          "text": "Smooth power laws: Performance has a power-law relationship with each of the three scale factors N, D, C when not bottlenecked by the other two, with trends spanning more than six orders of magnitude (see Figure 1)."
+          "text": "Optimal batch size: The ideal batch size for training these models is roughly a power of the loss only, and continues to be determinable by measuring the gradient noise scale [MKAT18]; it is roughly 1-2 million tokens at convergence for the largest models we can train."
         },
         {
-          "id": "S58",
+          "id": "S74",
           "section": "§1.2 Summary of Scaling Laws",
-          "text": "The test loss of a Transformer trained to autoregressively model language can be predicted using a power-law when performance is limited by only either the number of non-embedding parameters N, the dataset size D, or the optimally allocated compute budget Cmin (see Figure 1):"
+          "text": "The critical batch size, which determines the speed/efficiency tradeoff for data parallelism ([MKAT18]), also roughly obeys a power law in L:"
+        },
+        {
+          "id": "S95",
+          "section": "§1.3 Notation",
+          "text": "We quote numerical values in PF-days, where one PF-day = 1015 × 24 × 3600 = 8.64 × 1019 floating point operations. • D – the dataset size in tokens • Bcrit – the critical batch size [MKAT18], defined and discussed in Section 5.1."
+        },
+        {
+          "id": "S96",
+          "section": "§1.3 Notation",
+          "text": "Training at the critical batch size provides a roughly optimal compromise between time and compute efficiency. • Cmin – an estimate of the minimum amount of non-embedding compute to reach a given value of the loss."
+        },
+        {
+          "id": "S272",
+          "section": "§5.1 Adjustment for Training at Bcrit(L)",
+          "text": "To utilize both training time and compute as effectively as possible, it is best to train with a batch size B ≈ Bcrit."
         }
       ]
     },
     {
-      "title": "Compute Allocation",
-      "text": "Determine the optimal allocation of a fixed compute budget to favor larger models and larger batch sizes over excessive training steps.",
+      "title": "Standardize Steps and Compute",
+      "text": "Convert observed parameter updates and compute measurements into baseline values corresponding to training at or below the critical batch size.",
       "quotes": [
         {
-          "id": "S5",
-          "section": "Abstract",
-          "text": "These relationships allow us to determine the optimal allocation of a fixed compute budget."
+          "id": "S96",
+          "section": "§1.3 Notation",
+          "text": "Training at the critical batch size provides a roughly optimal compromise between time and compute efficiency. • Cmin – an estimate of the minimum amount of non-embedding compute to reach a given value of the loss."
         },
+        {
+          "id": "S97",
+          "section": "§1.3 Notation",
+          "text": "This is the training compute that would be used if the model were trained at a batch size much less than the critical batch size. • Smin – an estimate of the minimal number of training steps needed to reach a given value of the loss."
+        },
+        {
+          "id": "S293",
+          "section": "§5.1 Adjustment for Training at Bcrit(L)",
+          "text": "Smin(S) ≡ S 1 + Bcrit(L)/B (minimum steps, at B ≫ Bcrit) (5.4)"
+        },
+        {
+          "id": "S296",
+          "section": "§5.1 Adjustment for Training at Bcrit(L)",
+          "text": "Cmin(C) ≡ C 1 + B/Bcrit(L) (minimum compute, at B ≪ Bcrit) (5.5)"
+        }
+      ]
+    },
+    {
+      "title": "Allocate Compute Budget to Model Scale",
+      "text": "Direct additional training compute primarily into scaling model size, while expanding batch size and keeping serial update steps nearly constant.",
+      "quotes": [
         {
           "id": "S55",
           "section": "§1.1 Summary",
           "text": "For optimally compute-efficient training, most of the increase should go towards increased model size."
         },
         {
-          "id": "S57",
-          "section": "§1.1 Summary",
-          "text": "Of the increase in data, most can be used to increase parallelism through larger batch sizes, with only a very small increase in serial training time required."
+          "id": "S82",
+          "section": "§1.2 Summary of Scaling Laws",
+          "text": "When training within a fixed compute budget C, but with no other constraints, Equation (1.6) leads to the prediction that the optimal model size N, optimal batch size B, optimal number of steps S, and dataset size D should grow as"
+        },
+        {
+          "id": "S84",
+          "section": "§1.2 Summary of Scaling Laws",
+          "text": "C = 1/ (1/αS + 1/αB + 1/αN) (1.8) which closely matches the empirically optimal results N ∝ C0.73"
+        },
+        {
+          "id": "S85",
+          "section": "§1.2 Summary of Scaling Laws",
+          "text": "min, and S ∝ C0.03 min."
+        },
+        {
+          "id": "S86",
+          "section": "§1.2 Summary of Scaling Laws",
+          "text": "As the computational budget C increases, it should be spent primarily on larger models, without dramatic increases in training time or dataset size (see Figure 3)."
         }
       ]
     }
@@ -142,76 +241,314 @@
   "figures": [
     {
       "label": "Figure 7",
-      "text": "Compares LSTM and Transformer performance across token positions, showing that LSTMs match Transformers early in the context but fail to match Transformer performance for later tokens.",
+      "text": "LSTMs match Transformer performance on early context tokens, but cannot maintain equivalent performance on tokens deeper in the context.",
       "quotes": [
         {
-          "id": "FIG-Figure7-M1",
-          "section": "Comparing to LSTMs and Universal Transformers",
+          "id": "S166",
+          "section": "§3.2.1 Comparing to LSTMs and Universal Transformers",
           "text": "In Figure 7 we compare LSTM and Transformer performance as a function of non-embedding parameter count N."
         },
         {
           "id": "S168",
           "section": "§3.2.1 Comparing to LSTMs and Universal Transformers",
           "text": "We see from these figures that the LSTMs perform as well as Transformers for tokens appearing early in the context, but cannot match the Transformer performance for later tokens."
+        },
+        {
+          "id": "FIG-Figure7",
+          "section": "Figure 7",
+          "text": "Figure 7: \nLabels drawn in it: Transformer, improves, through, the, whole, context, 2M, 200M, 3M, 300M, Token, Index, in, Context, due, to, improved, use, of, long, contexts, Parameters, non-embedding, Transformers, LSTMs, Layer, Layers, Loss, Per-token, Test"
+        },
+        {
+          "id": "FIG-Figure7-M1",
+          "section": "Comparing to LSTMs and Universal Transformers",
+          "text": "In Figure 7 we compare LSTM and Transformer performance as a function of non-embedding parameter count N."
         }
       ]
     },
     {
       "label": "Figure 10",
-      "text": "Plots the critical batch size and gradient noise scale as a function of training loss, showing that critical batch size is independent of model size and depends only on the loss.",
+      "text": "The critical batch size depends directly on the achieved training loss level rather than on the specific size of the model.",
       "quotes": [
         {
-          "id": "FIG-Figure10-M1",
-          "section": "Adjustment for Training at Bcrit(L)",
+          "id": "S283",
+          "section": "§5.1 Adjustment for Training at Bcrit(L)",
           "text": "In Figure 10 we have plotted the critical batch size and gradient noise scale5 as a function of training loss for two different models."
         },
         {
           "id": "S284",
           "section": "§5.1 Adjustment for Training at Bcrit(L)",
           "text": "We see that Bcrit(L) is independent of model size, and only depends on the loss L."
+        },
+        {
+          "id": "FIG-Figure10",
+          "section": "Figure 10",
+          "text": "Figure 10: \nLabels drawn in it: WebText2, Train, Loss, Critical, Batch, Size, Tokens, vs, Performance, Empirical, Bcrit, 3M, 85M, tokens, Noise, Scale, Measurement"
+        },
+        {
+          "id": "FIG-Figure10-M1",
+          "section": "Adjustment for Training at Bcrit(L)",
+          "text": "In Figure 10 we have plotted the critical batch size and gradient noise scale5 as a function of training loss for two different models."
         }
       ]
     },
     {
       "label": "Figure 14",
-      "text": "Shows that optimal model size grows rapidly with compute, increasing by 5x for each 10x increase in compute while the number of processed data examples grows more modestly.",
+      "text": "Increasing compute budget requires rapid growth in model size, whereas the required serial training steps increase extremely slowly.",
       "quotes": [
+        {
+          "id": "S342",
+          "section": "§6.1 Optimal Performance and Allocations",
+          "text": "The optimal model size is shown in Figure 14."
+        },
+        {
+          "id": "S355",
+          "section": "§6.1 Optimal Performance and Allocations",
+          "text": "Smin ∝ (Cmin)0.03, (6.2)"
+        },
+        {
+          "id": "S356",
+          "section": "§6.1 Optimal Performance and Allocations",
+          "text": "matching the empirical results in Figure 14."
+        },
+        {
+          "id": "FIG-Figure14",
+          "section": "Figure 14",
+          "text": "Figure 14: \nLabels drawn in it: Compute, PF-days, non-embedding, Parameters, C0.73, min, C0.88, excluding, embeddings, Steps, Smin, adjusted, C0.03, fixed-batch"
+        },
         {
           "id": "FIG-Figure14-M1",
           "section": "Optimal Performance and Allocations",
           "text": "The optimal model size is shown in Figure 14."
-        },
-        {
-          "id": "FIG-Figure14-M2",
-          "section": "Optimal Performance and Allocations",
-          "text": "matching the empirical results in Figure 14."
-        },
-        {
-          "id": "S347",
-          "section": "§6.1 Optimal Performance and Allocations",
-          "text": "Optimal model size grows very rapidly with Cmin, increasing by 5x for each 10x increase in compute."
         }
       ]
     },
     {
       "label": "Table 5",
-      "text": "Provides key parameters and numerical values for the power-law trend fits.",
+      "text": "Presents empirical fit parameters and scale constants for the various power laws governing model scaling.",
       "quotes": [
         {
           "id": "S622",
           "section": "§D.8 Generalization and Architecture",
           "text": "5 Key parameters to trend fits................................... 20"
+        },
+        {
+          "id": "FIG-Table5",
+          "section": "Table 5",
+          "text": "Table 5: "
         }
       ]
     },
     {
       "label": "Table 6",
-      "text": "Summarizes the computed trends and optimal parameters for compute-efficient training.",
+      "text": "Summarizes scaling exponents and optimal parameters required for compute-efficient language model training.",
       "quotes": [
         {
-          "id": "S622",
+          "id": "S623",
           "section": "§D.8 Generalization and Architecture",
-          "text": "5 Key parameters to trend fits................................... 20"
+          "text": "6 Trends for compute-efficient training.............................. 20"
+        },
+        {
+          "id": "FIG-Table6",
+          "section": "Table 6",
+          "text": "Table 6: "
+        }
+      ]
+    },
+    {
+      "label": "Diagram 1",
+      "text": "Illustrates how test loss varies smoothly with dataset size, model size, and step counts across multiple orders of magnitude.",
+      "quotes": [
+        {
+          "id": "S67",
+          "section": "§1.2 Summary of Scaling Laws",
+          "text": "Figure 4 Left: The early-stopped test loss L(N, D) varies predictably with the dataset size D and model size N according to Equation (1.5)."
+        },
+        {
+          "id": "S68",
+          "section": "§1.2 Summary of Scaling Laws",
+          "text": "Right: After an initial transient period, learning curves for all model sizes N can be fit with Equation (1.6), which is parameterized in terms of Smin, the number of steps when training at large batch size (details in Section 5.1)."
+        },
+        {
+          "id": "FIG-Diagram1",
+          "section": "Diagram 1",
+          "text": "Diagram 1: Uncaptioned diagram in §1.2 Summary of Scaling Laws\nLabels drawn in it: Tokens, in, Dataset, Loss, vs, Model, and, Size, Params, 708M, 302M, 85M, 3M, 25M, 393.2K, Estimated, Smin, Training, Steps, Parameters, non-embed"
+        }
+      ]
+    },
+    {
+      "label": "Diagram 2",
+      "text": "Shows that out-of-distribution generalization loss tracks in-distribution validation performance throughout the course of training.",
+      "quotes": [
+        {
+          "id": "S185",
+          "section": "§3.3 Performance with Dataset Size and Compute",
+          "text": "Figure 8 Left: Generalization performance to other data distributions improves smoothly with model size, with only a small and very slowly growing offset from the WebText2 training distribution."
+        },
+        {
+          "id": "S186",
+          "section": "§3.3 Performance with Dataset Size and Compute",
+          "text": "Right: Generalization performance depends only on training distribution performance, and not on the phase of training."
+        },
+        {
+          "id": "S187",
+          "section": "§3.3 Performance with Dataset Size and Compute",
+          "text": "We compare generalization of converged models (points) to that of a single large model (dashed curves) as it trains."
+        },
+        {
+          "id": "FIG-Diagram2",
+          "section": "Diagram 2",
+          "text": "Diagram 2: Uncaptioned diagram in §3.3 Performance with Dataset Size and Compute\nLabels drawn in it: Test, Loss, on, Training, Distribution, Other, Books, during, training, Wikipedia, at, convergence"
+        }
+      ]
+    },
+    {
+      "label": "Diagram 3",
+      "text": "Demonstrates that generalization loss across different text distributions improves smoothly as non-embedding parameter count increases.",
+      "quotes": [
+        {
+          "id": "S173",
+          "section": "§3.2.2 Generalization Among Data Distributions",
+          "text": "The test loss on these datasets as a function of model size is shown in Figure 8; in all cases the models were trained only on the WebText2 dataset."
+        },
+        {
+          "id": "S174",
+          "section": "§3.2.2 Generalization Among Data Distributions",
+          "text": "We see that the loss on these other data distributions improves smoothly with model size, in direct parallel with the improvement on WebText2."
+        },
+        {
+          "id": "S185",
+          "section": "§3.3 Performance with Dataset Size and Compute",
+          "text": "Figure 8 Left: Generalization performance to other data distributions improves smoothly with model size, with only a small and very slowly growing offset from the WebText2 training distribution."
+        },
+        {
+          "id": "FIG-Diagram3",
+          "section": "Diagram 3",
+          "text": "Diagram 3: Uncaptioned diagram in §3.3 Performance with Dataset Size and Compute\nLabels drawn in it: Parameters, non-embedding, Test, Loss, WebText2, Internet, Books, Wikipedia, Common, Crawl, on, Other, Distribution"
+        }
+      ]
+    },
+    {
+      "label": "Diagram 4",
+      "text": "Shows that model performance plateaus and begins overfitting when model size increases while dataset size is held fixed.",
+      "quotes": [
+        {
+          "id": "S209",
+          "section": "§4.1 Proposed L(N, D) Equation",
+          "text": "Figure 9 The early-stopped test loss L(N, D) depends predictably on the dataset size D and model size N according to Equation (1.5)."
+        },
+        {
+          "id": "S210",
+          "section": "§4.1 Proposed L(N, D) Equation",
+          "text": "Left: For large D, performance is a straight power law in N."
+        },
+        {
+          "id": "S211",
+          "section": "§4.1 Proposed L(N, D) Equation",
+          "text": "For a smaller fixed D, performance stops improving as N increases and the model begins to overfit."
+        },
+        {
+          "id": "FIG-Diagram4",
+          "section": "Diagram 4",
+          "text": "Diagram 4: Uncaptioned diagram in §4.1 Proposed L(N, D) Equation\nLabels drawn in it: Params, non-embed, Test, Loss, Data, Size, Bottleneck, 21M, 43M, 86M, 172M, 344M, 688M, 1.4B, 22.0B, L/L(D"
+        }
+      ]
+    },
+    {
+      "label": "Diagram 5",
+      "text": "Demonstrates that the degree of overfitting is governed by a specific ratio combining model parameters and dataset tokens.",
+      "quotes": [
+        {
+          "id": "S213",
+          "section": "§4.1 Proposed L(N, D) Equation",
+          "text": "Right: The extent of overfitting depends predominantly on the ratio N"
+        },
+        {
+          "id": "S214",
+          "section": "§4.1 Proposed L(N, D) Equation",
+          "text": "αD /D, as predicted in equation (4.3)."
+        },
+        {
+          "id": "S215",
+          "section": "§4.1 Proposed L(N, D) Equation",
+          "text": "The line is our fit to that equation."
+        },
+        {
+          "id": "FIG-Diagram5",
+          "section": "Diagram 5",
+          "text": "Diagram 5: Uncaptioned diagram in §4.1 Proposed L(N, D) Equation\nLabels drawn in it: N/, D/D, L/L(D, Overfitting, Data, Size, 21M, 43M, 86M, 172M, 344M, 688M, 1.4B, 22.0B"
+        }
+      ]
+    },
+    {
+      "label": "Diagram 6",
+      "text": "Shows that for any fixed training compute budget, there is a specific optimal model size that minimizes test loss.",
+      "quotes": [
+        {
+          "id": "S302",
+          "section": "§5.2 Results for L(N, Smin) and Performance with Model Size and Compute",
+          "text": "Figure 11 When we hold either total compute or number of training steps fixed, performance follows L(N, S) from Equation (5.6)."
+        },
+        {
+          "id": "S303",
+          "section": "§5.2 Results for L(N, Smin) and Performance with Model Size and Compute",
+          "text": "Each value of compute budget has an associated optimal model size that maximizes performance."
+        },
+        {
+          "id": "S311",
+          "section": "§5.2 Results for L(N, Smin) and Performance with Model Size and Compute",
+          "text": "There we study the test loss as a function of model size while fixing either the total non-embedding compute C used in training, or the number of steps S."
+        },
+        {
+          "id": "FIG-Diagram6",
+          "section": "Diagram 6",
+          "text": "Diagram 6: Uncaptioned diagram in §5.2 Results for L(N, Smin) and Performance with Model Size and Compute\nLabels drawn in it: Parameters, non-embedding, Test, Loss, Performance, vs, Compute, Budget, PF-dayss"
+        }
+      ]
+    },
+    {
+      "label": "Diagram 7",
+      "text": "Displays test loss across different model sizes when holding the number of training parameter updates fixed.",
+      "quotes": [
+        {
+          "id": "S302",
+          "section": "§5.2 Results for L(N, Smin) and Performance with Model Size and Compute",
+          "text": "Figure 11 When we hold either total compute or number of training steps fixed, performance follows L(N, S) from Equation (5.6)."
+        },
+        {
+          "id": "S311",
+          "section": "§5.2 Results for L(N, Smin) and Performance with Model Size and Compute",
+          "text": "There we study the test loss as a function of model size while fixing either the total non-embedding compute C used in training, or the number of steps S."
+        },
+        {
+          "id": "FIG-Diagram7",
+          "section": "Diagram 7",
+          "text": "Diagram 7: Uncaptioned diagram in §5.2 Results for L(N, Smin) and Performance with Model Size and Compute\nLabels drawn in it: Parameters, non-embedding, Test, Loss, Performance, vs, Steps"
+        }
+      ]
+    },
+    {
+      "label": "Diagram 8",
+      "text": "Illustrates training and test loss dynamics along with early stopping points for models trained on reduced data subsets.",
+      "quotes": [
+        {
+          "id": "S517",
+          "section": "§C Caveats",
+          "text": "Figure 16 Left: We characterize the step on which early stopping occurs, as a function of the extent of overfitting."
+        },
+        {
+          "id": "S520",
+          "section": "§C Caveats",
+          "text": "The test loss typically follows that of a run done with unrestricted data until diverging."
+        },
+        {
+          "id": "S521",
+          "section": "§C Caveats",
+          "text": "Note that the degree of overfitting (as compared to the infinite data limit) is significantly overestimated by Ltest - Ltrain (denoted by a black bar for each run)."
+        },
+        {
+          "id": "FIG-Diagram8",
+          "section": "Diagram 8",
+          "text": "Diagram 8: Uncaptioned diagram in §C Caveats\nLabels drawn in it: Step, Loss, Test, Train, Dataset, Size, Tokens"
         }
       ]
     }

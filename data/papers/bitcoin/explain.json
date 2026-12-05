@@ -1,15 +1,15 @@
 {
   "explainVersion": 1,
   "digestVersion": 2,
-  "model": "gemini-3.6-flash",
+  "model": "gemini-3.8-flash",
   "checks": {
-    "kept": 17,
+    "kept": 18,
     "dropped": 0,
     "reasons": {}
   },
   "summary": [
     {
-      "text": "The paper presents a peer-to-peer electronic cash system that allows payments to be sent directly between parties without relying on a central financial institution.",
+      "text": "The paper introduces a peer-to-peer electronic cash system that enables direct online payments between parties without relying on financial institutions.",
       "quotes": [
         {
           "id": "S1",
@@ -17,14 +17,14 @@
           "text": "A purely peer-to-peer version of electronic cash would allow online payments to be sent directly from one party to another without going through a financial institution."
         },
         {
-          "id": "S3",
-          "section": "Abstract",
-          "text": "We propose a solution to the double-spending problem using a peer-to-peer network."
+          "id": "S17",
+          "section": "§1 Introduction",
+          "text": "What is needed is an electronic payment system based on cryptographic proof instead of trust, allowing any two willing parties to transact directly with each other without the need for a trusted third party."
         }
       ]
     },
     {
-      "text": "It resolves the double-spending problem by using a peer-to-peer network to timestamp transactions through an ongoing chain of hash-based proof-of-work.",
+      "text": "To prevent double-spending without a central authority, the network publicly timestamps transactions into an ongoing proof-of-work chain.",
       "quotes": [
         {
           "id": "S3",
@@ -40,11 +40,16 @@
           "id": "S19",
           "section": "§1 Introduction",
           "text": "In this paper, we propose a solution to the double-spending problem using a peer-to-peer distributed timestamp server to generate computational proof of the chronological order of transactions."
+        },
+        {
+          "id": "S32",
+          "section": "§2 Transactions",
+          "text": "To accomplish this without a trusted party, transactions must be publicly announced, and we need a system for participants to agree on a single history of the order in which they were received."
         }
       ]
     },
     {
-      "text": "The network remains secure as long as honest nodes control more CPU power than any cooperating group of attacker nodes.",
+      "text": "As long as honest participants control a majority of CPU power, their chain grows fastest and outpaces attackers trying to alter transaction history.",
       "quotes": [
         {
           "id": "S5",
@@ -60,13 +65,18 @@
           "id": "S20",
           "section": "§1 Introduction",
           "text": "The system is secure as long as honest nodes collectively control more CPU power than any cooperating group of attacker nodes."
+        },
+        {
+          "id": "S48",
+          "section": "§4 Proof-of-Work",
+          "text": "If a majority of CPU power is controlled by honest nodes, the honest chain will grow the fastest and outpace any competing chains."
         }
       ]
     }
   ],
   "whyItMatters": [
     {
-      "text": "Traditional financial institutions incur mediation costs that raise transaction fees, which prevents small casual payments and adds unnecessary overhead.",
+      "text": "Traditional online payments depend on trusted intermediaries, which increases transaction costs through dispute mediation and limits small transactions.",
       "quotes": [
         {
           "id": "S9",
@@ -74,9 +84,9 @@
           "text": "Commerce on the Internet has come to rely almost exclusively on financial institutions serving as trusted third parties to process electronic payments."
         },
         {
-          "id": "S10",
+          "id": "S11",
           "section": "§1 Introduction",
-          "text": "While the system works well enough for most transactions, it still suffers from the inherent weaknesses of the trust based model."
+          "text": "Completely non-reversible transactions are not really possible, since financial institutions cannot avoid mediating disputes."
         },
         {
           "id": "S12",
@@ -86,46 +96,47 @@
       ]
     },
     {
-      "text": "Reversible payments force merchants to demand excessive personal information and tolerate fraud, whereas cryptographic proof enables non-reversible payments that protect sellers.",
+      "text": "Relying on central mints exposes the entire payment system to failure at the central company, while cryptographic proof lets participants transact securely without trust.",
       "quotes": [
-        {
-          "id": "S11",
-          "section": "§1 Introduction",
-          "text": "Completely non-reversible transactions are not really possible, since financial institutions cannot avoid mediating disputes."
-        },
-        {
-          "id": "S14",
-          "section": "§1 Introduction",
-          "text": "Merchants must be wary of their customers, hassling them for more information than they would otherwise need."
-        },
-        {
-          "id": "S15",
-          "section": "§1 Introduction",
-          "text": "A certain percentage of fraud is accepted as unavoidable."
-        },
         {
           "id": "S17",
           "section": "§1 Introduction",
           "text": "What is needed is an electronic payment system based on cryptographic proof instead of trust, allowing any two willing parties to transact directly with each other without the need for a trusted third party."
         },
         {
-          "id": "S18",
-          "section": "§1 Introduction",
-          "text": "Transactions that are computationally impractical to reverse would protect sellers from fraud, and routine escrow mechanisms could easily be implemented to protect buyers."
+          "id": "S27",
+          "section": "§2 Transactions",
+          "text": "The problem with this solution is that the fate of the entire money system depends on the company running the mint, with every transaction having to go through them, just like a bank."
         }
       ]
     }
   ],
   "steps": [
     {
-      "title": "Transaction Broadcast",
-      "text": "An owner signs a hash of the previous transaction and the public key of the next owner, then broadcasts the new transaction to all nodes.",
+      "title": "Broadcast transactions",
+      "text": "New transactions are announced across the peer-to-peer network to reach nodes.",
       "quotes": [
         {
-          "id": "S22",
-          "section": "§2 Transactions",
-          "text": "Each owner transfers the coin to the next by digitally signing a hash of the previous transaction and the public key of the next owner and adding these to the end of the coin."
+          "id": "S54",
+          "section": "§5 Network",
+          "text": "1) New transactions are broadcast to all nodes. 2) Each node collects new transactions into a block. 3) Each node works on finding a difficult proof-of-work for its block. 4) When a node finds a proof-of-work, it broadcasts the block to all nodes. 5) Nodes accept the block only if all transactions in it are valid and not already spent. 6) Nodes express their acceptance of the block by working on creating the next block in the chain, using the hash of the accepted block as the previous hash."
         },
+        {
+          "id": "S59",
+          "section": "§5 Network",
+          "text": "New transaction broadcasts do not necessarily need to reach all nodes."
+        },
+        {
+          "id": "S60",
+          "section": "§5 Network",
+          "text": "As long as they reach many nodes, they will get into a block before long."
+        }
+      ]
+    },
+    {
+      "title": "Collect into blocks",
+      "text": "Each node collects newly announced transactions into a candidate block.",
+      "quotes": [
         {
           "id": "S54",
           "section": "§5 Network",
@@ -134,25 +145,9 @@
       ]
     },
     {
-      "title": "Block Collection",
-      "text": "Each receiving node gathers new incoming transactions and groups them into a single block.",
+      "title": "Find proof-of-work",
+      "text": "Nodes increment a nonce in their block until they discover a hash satisfying the required proof-of-work difficulty.",
       "quotes": [
-        {
-          "id": "S54",
-          "section": "§5 Network",
-          "text": "1) New transactions are broadcast to all nodes. 2) Each node collects new transactions into a block. 3) Each node works on finding a difficult proof-of-work for its block. 4) When a node finds a proof-of-work, it broadcasts the block to all nodes. 5) Nodes accept the block only if all transactions in it are valid and not already spent. 6) Nodes express their acceptance of the block by working on creating the next block in the chain, using the hash of the accepted block as the previous hash."
-        }
-      ]
-    },
-    {
-      "title": "Proof-of-Work Computation",
-      "text": "Each node works to find a nonce that gives its block's hash a required number of leading zero bits.",
-      "quotes": [
-        {
-          "id": "S39",
-          "section": "§4 Proof-of-Work",
-          "text": "The proof-of-work involves scanning for a value that when hashed, such as with SHA-256, the hash begins with a number of zero bits."
-        },
         {
           "id": "S41",
           "section": "§4 Proof-of-Work",
@@ -166,8 +161,8 @@
       ]
     },
     {
-      "title": "Block Propagation",
-      "text": "When a node discovers a valid proof-of-work, it immediately broadcasts the completed block to the rest of the network.",
+      "title": "Broadcast solved block",
+      "text": "When a node discovers a valid proof-of-work, it broadcasts the solved block to the rest of the network.",
       "quotes": [
         {
           "id": "S54",
@@ -177,8 +172,19 @@
       ]
     },
     {
-      "title": "Block Acceptance and Chain Extension",
-      "text": "Nodes accept the block if all transactions inside it are valid and unspent, expressing acceptance by creating the next block using the accepted block's hash.",
+      "title": "Validate transactions",
+      "text": "Receiving nodes check that all transactions within the block are valid and have not been spent previously.",
+      "quotes": [
+        {
+          "id": "S54",
+          "section": "§5 Network",
+          "text": "1) New transactions are broadcast to all nodes. 2) Each node collects new transactions into a block. 3) Each node works on finding a difficult proof-of-work for its block. 4) When a node finds a proof-of-work, it broadcasts the block to all nodes. 5) Nodes accept the block only if all transactions in it are valid and not already spent. 6) Nodes express their acceptance of the block by working on creating the next block in the chain, using the hash of the accepted block as the previous hash."
+        }
+      ]
+    },
+    {
+      "title": "Extend the chain",
+      "text": "Nodes confirm acceptance by mining the next block using the accepted block's hash as its previous hash.",
       "quotes": [
         {
           "id": "S54",
@@ -196,22 +202,17 @@
   "algorithms": [
     {
       "name": "Listing 1",
-      "text": "Calculates the probability that an attacker can catch up to the honest chain from a deficit of z blocks using a Poisson distribution model.",
+      "text": "Calculates the probability that an attacker lagging behind can catch up to the honest chain. It models potential attacker progress using a Poisson distribution and sums the probabilities across progress values to determine when catch-up becomes negligible.",
       "quotes": [
-        {
-          "id": "ALG1",
-          "section": "Listing 1",
-          "text": "Listing 1: Code in §11. Calculations\n#include <math.h>\ndouble AttackerSuccessProbability(double q, int z)\n{\ndouble p = 1.0 - q;\ndouble lambda = z * (q / p);\ndouble sum = 1.0;\nint i, k;\nfor(k = 0; k <= z; k++)\n{\ndouble poisson = exp(-lambda);\nfor(i = 1; i <= k; i++)\npoisson *= lambda / i;\nsum -= poisson * (1 - pow(q / p, z - k));\n}\nreturn sum;\n}"
-        },
-        {
-          "id": "S106",
-          "section": "§11 Calculations",
-          "text": "The probability of an attacker catching up from a given deficit is analogous to a Gambler's Ruin problem."
-        },
         {
           "id": "S108",
           "section": "§11 Calculations",
           "text": "We can calculate the probability he ever reaches breakeven, or that an attacker ever catches up with the honest chain, as follows:"
+        },
+        {
+          "id": "S109",
+          "section": "§11 Calculations",
+          "text": "p = probability an honest node finds the next block q = probability the attacker finds the next block qz = probability the attacker will ever catch up from z blocks behind"
         },
         {
           "id": "S119",
@@ -222,6 +223,11 @@
           "id": "S120",
           "section": "§11 Calculations",
           "text": "To get the probability the attacker could still catch up now, we multiply the Poisson density for each amount of progress he could have made by the probability he could catch up from that point:"
+        },
+        {
+          "id": "ALG1",
+          "section": "Listing 1",
+          "text": "Listing 1: Code in §11. Calculations\n#include <math.h>\ndouble AttackerSuccessProbability(double q, int z)\n{\ndouble p = 1.0 - q;\ndouble lambda = z * (q / p);\ndouble sum = 1.0;\nint i, k;\nfor(k = 0; k <= z; k++)\n{\ndouble poisson = exp(-lambda);\nfor(i = 1; i <= k; i++)\npoisson *= lambda / i;\nsum -= poisson * (1 - pow(q / p, z - k));\n}\nreturn sum;\n}"
         }
       ]
     }
@@ -229,13 +235,8 @@
   "figures": [
     {
       "label": "Diagram 1",
-      "text": "Shows how coins are passed through a chain of digital signatures signed by consecutive owners.",
+      "text": "Shows an electronic coin defined as a chain of digital signatures, where owners sign the previous transaction hash and the next owner's public key.",
       "quotes": [
-        {
-          "id": "FIG-Diagram1",
-          "section": "Diagram 1",
-          "text": "Diagram 1: Uncaptioned diagram in §2. Transactions\nLabels drawn in it: Transaction, Owner, 1's, Public, Key, 0's, Signature, Hash, 2's, Verify, 3's, Private, Sign"
-        },
         {
           "id": "S21",
           "section": "§2 Transactions",
@@ -245,18 +246,18 @@
           "id": "S22",
           "section": "§2 Transactions",
           "text": "Each owner transfers the coin to the next by digitally signing a hash of the previous transaction and the public key of the next owner and adding these to the end of the coin."
+        },
+        {
+          "id": "FIG-Diagram1",
+          "section": "Diagram 1",
+          "text": "Diagram 1: Uncaptioned diagram in §2. Transactions\nLabels drawn in it: Transaction, Owner, 1's, Public, Key, 0's, Signature, Hash, 2's, Verify, 3's, Private, Sign"
         }
       ]
     },
     {
       "label": "Diagram 2",
-      "text": "Illustrates how a timestamp server hashes a block of items along with the previous timestamp to create an unbroken chain.",
+      "text": "Depicts a timestamp server that hashes a block of items along with the previous timestamp to create a continuous chain.",
       "quotes": [
-        {
-          "id": "FIG-Diagram2",
-          "section": "Diagram 2",
-          "text": "Diagram 2: Uncaptioned diagram in §3. Timestamp Server\nLabels drawn in it: Block, Item, Hash"
-        },
         {
           "id": "S35",
           "section": "§3 Timestamp Server",
@@ -266,39 +267,34 @@
           "id": "S37",
           "section": "§3 Timestamp Server",
           "text": "Each timestamp includes the previous timestamp in its hash, forming a chain, with each additional timestamp reinforcing the ones before it."
+        },
+        {
+          "id": "FIG-Diagram2",
+          "section": "Diagram 2",
+          "text": "Diagram 2: Uncaptioned diagram in §3. Timestamp Server\nLabels drawn in it: Block, Item, Hash"
         }
       ]
     },
     {
       "label": "Diagram 3",
-      "text": "Depicts transactions organized into a Merkle Tree with only the root hash included in the block header.",
+      "text": "Illustrates transactions hashed into a Merkle tree in a block, leaving only the root hash in the block header.",
       "quotes": [
-        {
-          "id": "FIG-Diagram3",
-          "section": "Diagram 3",
-          "text": "Diagram 3: Uncaptioned diagram in §7. Reclaiming Disk Space\nLabels drawn in it: Block, Header, Hash, Prev, Nonce, Hash01, Hash0, Hash1, Hash2, Hash3, Hash23, Root, Tx0, Tx1, Tx2, Tx3"
-        },
         {
           "id": "S74",
           "section": "§7 Reclaiming Disk Space",
           "text": "To facilitate this without breaking the block's hash, transactions are hashed in a Merkle Tree, with only the root included in the block's hash."
+        },
+        {
+          "id": "FIG-Diagram3",
+          "section": "Diagram 3",
+          "text": "Diagram 3: Uncaptioned diagram in §7. Reclaiming Disk Space\nLabels drawn in it: Block, Header, Hash, Prev, Nonce, Hash01, Hash0, Hash1, Hash2, Hash3, Hash23, Root, Tx0, Tx1, Tx2, Tx3"
         }
       ]
     },
     {
       "label": "Diagram 4",
-      "text": "Shows how old transactions can be stubbed off from a Merkle Tree to reclaim disk space while keeping the root hash intact.",
+      "text": "Shows how disk space is reclaimed by pruning spent transactions and stubbing Merkle tree branches without breaking the block header hash.",
       "quotes": [
-        {
-          "id": "FIG-Diagram4",
-          "section": "Diagram 4",
-          "text": "Diagram 4: Uncaptioned diagram in §7. Reclaiming Disk Space\nLabels drawn in it: Block, Hash01, Hash2, Tx3, Hash23, Header, Hash, Root, Prev, Nonce, Hash3"
-        },
-        {
-          "id": "S73",
-          "section": "§7 Reclaiming Disk Space",
-          "text": "Once the latest transaction in a coin is buried under enough blocks, the spent transactions before it can be discarded to save disk space."
-        },
         {
           "id": "S74",
           "section": "§7 Reclaiming Disk Space",
@@ -308,34 +304,39 @@
           "id": "S75",
           "section": "§7 Reclaiming Disk Space",
           "text": "Old blocks can then be compacted by stubbing off branches of the tree."
+        },
+        {
+          "id": "S76",
+          "section": "§7 Reclaiming Disk Space",
+          "text": "The interior hashes do not need to be stored."
+        },
+        {
+          "id": "FIG-Diagram4",
+          "section": "Diagram 4",
+          "text": "Diagram 4: Uncaptioned diagram in §7. Reclaiming Disk Space\nLabels drawn in it: Block, Hash01, Hash2, Tx3, Hash23, Header, Hash, Root, Prev, Nonce, Hash3"
         }
       ]
     },
     {
       "label": "Diagram 5",
-      "text": "Demonstrates simplified payment verification using block headers and a Merkle branch to link a transaction to the longest chain.",
+      "text": "Illustrates simplified payment verification, where a user only holds block headers from the longest chain and a Merkle branch to verify a payment.",
       "quotes": [
-        {
-          "id": "FIG-Diagram5",
-          "section": "Diagram 5",
-          "text": "Diagram 5: Uncaptioned diagram in §8. Simplified Payment Verification\nLabels drawn in it: Hash01, Hash2, Hash3, Hash23, Block, Header, Merkle, Root, Prev, Hash, Nonce, Branch, for, Tx3, Longest, Proof-of-Work, Chain"
-        },
         {
           "id": "S82",
           "section": "§8 Simplified Payment Verification",
           "text": "A user only needs to keep a copy of the block headers of the longest proof-of-work chain, which he can get by querying network nodes until he's convinced he has the longest chain, and obtain the Merkle branch linking the transaction to the block it's timestamped in."
+        },
+        {
+          "id": "FIG-Diagram5",
+          "section": "Diagram 5",
+          "text": "Diagram 5: Uncaptioned diagram in §8. Simplified Payment Verification\nLabels drawn in it: Hash01, Hash2, Hash3, Hash23, Block, Header, Merkle, Root, Prev, Hash, Nonce, Branch, for, Tx3, Longest, Proof-of-Work, Chain"
         }
       ]
     },
     {
       "label": "Diagram 6",
-      "text": "Illustrates how transactions contain multiple inputs and outputs to allow splitting and combining of values.",
+      "text": "Demonstrates combining and splitting coin values by allowing transactions to have multiple inputs and multiple outputs.",
       "quotes": [
-        {
-          "id": "FIG-Diagram6",
-          "section": "Diagram 6",
-          "text": "Diagram 6: Uncaptioned diagram in §9. Combining and Splitting Value\nLabels drawn in it: Transaction, In, Out"
-        },
         {
           "id": "S89",
           "section": "§9 Combining and Splitting Value",
@@ -345,6 +346,11 @@
           "id": "S90",
           "section": "§9 Combining and Splitting Value",
           "text": "Normally there will be either a single input from a larger previous transaction or multiple inputs combining smaller amounts, and at most two outputs: one for the payment, and one returning the change, if any, back to the sender."
+        },
+        {
+          "id": "FIG-Diagram6",
+          "section": "Diagram 6",
+          "text": "Diagram 6: Uncaptioned diagram in §9. Combining and Splitting Value\nLabels drawn in it: Transaction, In, Out"
         }
       ]
     }

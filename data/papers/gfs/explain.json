@@ -1,15 +1,15 @@
 {
   "explainVersion": 1,
   "digestVersion": 2,
-  "model": "gemini-3.6-flash",
+  "model": "gemini-3.8-flash",
   "checks": {
-    "kept": 20,
+    "kept": 19,
     "dropped": 0,
     "reasons": {}
   },
   "summary": [
     {
-      "text": "The Google File System is a scalable distributed file system built from inexpensive commodity hardware to handle large data-intensive applications.",
+      "text": "The Google File System is a scalable distributed file system designed for data-intensive applications running on large clusters of inexpensive commodity hardware where component failures are routine.",
       "quotes": [
         {
           "id": "S1",
@@ -22,6 +22,11 @@
           "text": "It provides fault tolerance while running on inexpensive commodity hardware, and it delivers high aggregate performance to a large number of clients."
         },
         {
+          "id": "S13",
+          "section": "§1 Introduction",
+          "text": "First, component failures are the norm rather than the exception."
+        },
+        {
           "id": "S14",
           "section": "§1 Introduction",
           "text": "The file system consists of hundreds or even thousands of storage machines built from inexpensive commodity parts and is accessed by a comparable number of client machines."
@@ -29,7 +34,7 @@
       ]
     },
     {
-      "text": "It uses a single master machine to manage file system metadata while client applications stream data directly to and from multiple chunkservers.",
+      "text": "The architecture separates control from data transfer by utilizing a single master that manages in-memory metadata and assigns 64 MB chunks to multiple chunkservers, allowing clients to stream file data directly to and from chunkservers.",
       "quotes": [
         {
           "id": "S71",
@@ -37,71 +42,51 @@
           "text": "A GFS cluster consists of a single master and multiple chunkservers and is accessed by multiple clients, as shown in Figure 1."
         },
         {
-          "id": "S79",
-          "section": "§2.3 Architecture",
-          "text": "The master maintains all file system metadata."
-        },
-        {
           "id": "S84",
           "section": "§2.3 Architecture",
           "text": "Clients interact with the master for metadata operations, but all data-bearing communication goes directly to the chunkservers."
-        }
-      ]
-    },
-    {
-      "text": "Files are partitioned into 64 MB chunks and replicated across servers to remain tolerant to constant component failures.",
-      "quotes": [
-        {
-          "id": "S13",
-          "section": "§1 Introduction",
-          "text": "First, component failures are the norm rather than the exception."
-        },
-        {
-          "id": "S74",
-          "section": "§2.3 Architecture",
-          "text": "Files are divided into fixed-size chunks."
-        },
-        {
-          "id": "S77",
-          "section": "§2.3 Architecture",
-          "text": "For reliability, each chunk is replicated on multiple chunkservers."
         },
         {
           "id": "S112",
           "section": "§2.5 Chunk Size",
           "text": "We have chosen 64 MB, which is much larger than typical file system block sizes."
+        },
+        {
+          "id": "S132",
+          "section": "§2.6 Metadata",
+          "text": "All metadata is kept in the master's memory."
+        }
+      ]
+    },
+    {
+      "text": "Rather than overwriting data, systems predominantly append to files, supported by an atomic record append operation that permits concurrent multi-client appends without distributed locks.",
+      "quotes": [
+        {
+          "id": "S23",
+          "section": "§1 Introduction",
+          "text": "Third, most files are mutated by appending new data rather than overwriting existing data."
+        },
+        {
+          "id": "S34",
+          "section": "§1 Introduction",
+          "text": "We have also introduced an atomic append operation so that multiple clients can append concurrently to a file without extra synchronization between them."
+        },
+        {
+          "id": "S67",
+          "section": "§2.2 Interface",
+          "text": "Record append allows multiple clients to append data to the same file concurrently while guaranteeing the atomicity of each individual client's append."
+        },
+        {
+          "id": "S302",
+          "section": "§3.3 Atomic Record Appends",
+          "text": "Clients would need additional complicated and expensive synchronization, for example through a distributed lock manager, if they do so with traditional writes."
         }
       ]
     }
   ],
   "whyItMatters": [
     {
-      "text": "It replaces the overhead of managing billions of tiny files by optimizing storage for massive multi-GB files that are mostly appended to.",
-      "quotes": [
-        {
-          "id": "S18",
-          "section": "§1 Introduction",
-          "text": "Second, files are huge by traditional standards."
-        },
-        {
-          "id": "S19",
-          "section": "§1 Introduction",
-          "text": "Multi-GB files are common."
-        },
-        {
-          "id": "S21",
-          "section": "§1 Introduction",
-          "text": "When we are regularly working with fast growing data sets of many TBs comprising billions of objects, it is unwieldy to manage billions of approximately KB-sized files even when the file system could support it."
-        },
-        {
-          "id": "S23",
-          "section": "§1 Introduction",
-          "text": "Third, most files are mutated by appending new data rather than overwriting existing data."
-        }
-      ]
-    },
-    {
-      "text": "It prevents the central master from becoming a bottleneck by separating control signaling from heavy data transfers.",
+      "text": "It removes the bottleneck and synchronization overhead of traditional distributed file systems by eliminating distributed locking for concurrent appends and decoupling the master from high-volume data paths.",
       "quotes": [
         {
           "id": "S84",
@@ -114,69 +99,84 @@
           "text": "However, we must minimize its involvement in reads and writes so that it does not become a bottleneck."
         },
         {
-          "id": "S98",
-          "section": "§2.4 Single Master",
-          "text": "Clients never read and write file data through the master."
+          "id": "S302",
+          "section": "§3.3 Atomic Record Appends",
+          "text": "Clients would need additional complicated and expensive synchronization, for example through a distributed lock manager, if they do so with traditional writes."
         },
         {
-          "id": "S277",
-          "section": "§3.2 Data Flow",
-          "text": "We decouple the flow of data from the flow of control to use the network efficiently."
+          "id": "S687",
+          "section": "§9 Conclusions",
+          "text": "We achieve this by separating file system control, which passes through the master, from data transfer, which passes directly between chunkservers and clients."
         }
       ]
     },
     {
-      "text": "It lets hundreds of clients append data concurrently to the same file without needing complex distributed locking mechanisms.",
+      "text": "It allows cost-effective commodity clusters to sustain continuous operation through automatic error detection, fast recovery, chunk replication across racks, and background data repair.",
       "quotes": [
         {
-          "id": "S34",
-          "section": "§1 Introduction",
-          "text": "We have also introduced an atomic append operation so that multiple clients can append concurrently to a file without extra synchronization between them."
+          "id": "S2",
+          "section": "Abstract",
+          "text": "It provides fault tolerance while running on inexpensive commodity hardware, and it delivers high aggregate performance to a large number of clients."
         },
         {
-          "id": "S57",
-          "section": "§2.1 Assumptions",
-          "text": "Hundreds of producers, running one per machine, will concurrently append to a file."
+          "id": "S367",
+          "section": "§4.2 Replica Placement",
+          "text": "We must also spread chunk replicas across racks."
         },
         {
-          "id": "S301",
-          "section": "§3.3 Atomic Record Appends",
-          "text": "Record append is heavily used by our distributed applications in which many clients on different machines append to the same file concurrently."
+          "id": "S443",
+          "section": "§5.1 High Availability",
+          "text": "We keep the overall system highly available with two simple yet effective strategies: fast recovery and replication."
         },
         {
-          "id": "S302",
-          "section": "§3.3 Atomic Record Appends",
-          "text": "Clients would need additional complicated and expensive synchronization, for example through a distributed lock manager, if they do so with traditional writes."
+          "id": "S682",
+          "section": "§9 Conclusions",
+          "text": "Our system provides fault tolerance by constant monitoring, replicating crucial data, and fast and automatic recovery."
+        },
+        {
+          "id": "S684",
+          "section": "§9 Conclusions",
+          "text": "The frequency of these failures motivated a novel online repair mechanism that regularly and transparently repairs the damage and compensates for lost replicas as soon as possible."
         }
       ]
     }
   ],
   "steps": [
     {
-      "title": "Query Chunk Metadata",
-      "text": "The client sends the file name and chunk index to the master to get the chunk handle and replica locations.",
+      "title": "Query Chunk Location and Lease Holder",
+      "text": "The client queries the master for the replica locations of a chunk and asks which chunkserver holds the 60-second lease, prompting the master to select and grant a lease to a primary replica if none exists.",
       "quotes": [
         {
-          "id": "S99",
-          "section": "§2.4 Single Master",
-          "text": "Instead, a client asks the master which chunkservers it should contact."
+          "id": "S241",
+          "section": "§3.1 Leases and Mutation Order",
+          "text": "A lease has an initial timeout of 60 seconds."
         },
         {
-          "id": "S103",
-          "section": "§2.4 Single Master",
-          "text": "Then, it sends the master a request containing the file name and chunk index."
+          "id": "S247",
+          "section": "§3.1 Leases and Mutation Order",
+          "text": "The client asks the master which chunkserver holds the current lease for the chunk and the locations of the other replicas."
         },
         {
-          "id": "S104",
-          "section": "§2.4 Single Master",
-          "text": "The master replies with the corresponding chunk handle and locations of the replicas."
+          "id": "S248",
+          "section": "§3.1 Leases and Mutation Order",
+          "text": "If no one has a lease, the master grants one to a replica it chooses (not shown). 2."
+        },
+        {
+          "id": "S249",
+          "section": "§3.1 Leases and Mutation Order",
+          "text": "The master replies with the identity of the primary and the locations of the other (secondary) replicas."
         }
       ]
     },
     {
-      "title": "Pipeline Data to Replicas",
-      "text": "The client pushes write data linearly along a chain of replica chunkservers, which buffer the incoming bytes locally.",
+      "title": "Pipeline Data Transfer Across Replicas",
+      "text": "The client caches replica locations and pushes file data linearly along a chained sequence of chunkservers, where each node stores the data in an internal buffer cache.",
       "quotes": [
+        {
+          "id": "S250",
+          "section": "§3.1 Leases and Mutation Order",
+          "text": "The client caches this data for future mutations."
+        },
         {
           "id": "S254",
           "section": "§3.1 Leases and Mutation Order",
@@ -195,25 +195,14 @@
       ]
     },
     {
-      "title": "Issue Write Request to Primary",
-      "text": "Once all replicas acknowledge receiving the data, the client sends a write request to the primary chunkserver.",
+      "title": "Order and Apply Write at Primary",
+      "text": "Once all replicas acknowledge receiving the data, the client sends a write request to the primary, which assigns consecutive serial numbers to sequence mutations and updates its local disk state.",
       "quotes": [
         {
           "id": "S259",
           "section": "§3.1 Leases and Mutation Order",
           "text": "Once all the replicas have acknowledged receiving the data, the client sends a write request to the primary."
         },
-        {
-          "id": "S260",
-          "section": "§3.1 Leases and Mutation Order",
-          "text": "The request identifies the data pushed earlier to all of the replicas."
-        }
-      ]
-    },
-    {
-      "title": "Serialize and Forward Mutations",
-      "text": "The primary assigns consecutive serial numbers to sequence mutations, executes them locally, and forwards the ordered request to secondaries.",
-      "quotes": [
         {
           "id": "S261",
           "section": "§3.1 Leases and Mutation Order",
@@ -223,7 +212,13 @@
           "id": "S262",
           "section": "§3.1 Leases and Mutation Order",
           "text": "It applies the mutation to its own local state in serial number order. 5."
-        },
+        }
+      ]
+    },
+    {
+      "title": "Forward and Execute on Secondaries",
+      "text": "The primary forwards the write instruction to all secondary replicas, which apply the mutation locally in the exact serial number order assigned by the primary.",
+      "quotes": [
         {
           "id": "S263",
           "section": "§3.1 Leases and Mutation Order",
@@ -237,14 +232,9 @@
       ]
     },
     {
-      "title": "Acknowledge and Report",
-      "text": "Secondary replicas apply the changes in serial order, report completion to the primary, and the primary replies back to the client.",
+      "title": "Acknowledge and Handle Retries",
+      "text": "The secondary chunkservers confirm completion to the primary, which reports success or any encountered errors to the client, allowing the client code to retry the mutation upon failure.",
       "quotes": [
-        {
-          "id": "S264",
-          "section": "§3.1 Leases and Mutation Order",
-          "text": "Each secondary replica applies mutations in the same serial number order assigned by the primary. 6."
-        },
         {
           "id": "S265",
           "section": "§3.1 Leases and Mutation Order",
@@ -254,6 +244,16 @@
           "id": "S266",
           "section": "§3.1 Leases and Mutation Order",
           "text": "The primary replies to the client."
+        },
+        {
+          "id": "S267",
+          "section": "§3.1 Leases and Mutation Order",
+          "text": "Any errors encountered at any of the replicas are reported to the client."
+        },
+        {
+          "id": "S271",
+          "section": "§3.1 Leases and Mutation Order",
+          "text": "Our client code handles such errors by retrying the failed mutation."
         }
       ]
     }
@@ -262,18 +262,8 @@
   "figures": [
     {
       "label": "Figure 1",
-      "text": "Illustrates how GFS splits master control flow from direct data communication between clients and chunkservers.",
+      "text": "Depicts the overall system architecture, showing that client applications obtain metadata and chunk replica addresses from a single master but exchange file data directly with chunkservers.",
       "quotes": [
-        {
-          "id": "FIG-Figure1",
-          "section": "Figure 1",
-          "text": "Figure 1: GFS Architecture\nLabels drawn in it: Leg, GFS, master, File, namespace, /foo/bar, Instructions, to, chunkserver, Chunkserver, state, chunk, 2ef0, Linux, file, system"
-        },
-        {
-          "id": "FIG-Figure1-M1",
-          "section": "Architecture",
-          "text": "A GFS cluster consists of a single master and multiple chunkservers and is accessed by multiple clients, as shown in Figure 1."
-        },
         {
           "id": "S71",
           "section": "§2.3 Architecture",
@@ -283,13 +273,43 @@
           "id": "S84",
           "section": "§2.3 Architecture",
           "text": "Clients interact with the master for metadata operations, but all data-bearing communication goes directly to the chunkservers."
+        },
+        {
+          "id": "FIG-Figure1",
+          "section": "Figure 1",
+          "text": "Figure 1: GFS Architecture\nLabels drawn in it: Leg, GFS, master, File, namespace, /foo/bar, Instructions, to, chunkserver, Chunkserver, state, chunk, 2ef0, Linux, file, system"
+        },
+        {
+          "id": "FIG-Figure1-M1",
+          "section": "Architecture",
+          "text": "A GFS cluster consists of a single master and multiple chunkservers and is accessed by multiple clients, as shown in Figure 1."
         }
       ]
     },
     {
       "label": "Table 1",
-      "text": "Outlines the consistency state of a file region following regular write and record append operations.",
+      "text": "Outlines the consistency state of file regions after data mutations, contrasting defined states produced by isolated successes with consistent or inconsistent states produced by concurrent writes or failures.",
       "quotes": [
+        {
+          "id": "S184",
+          "section": "§2.7.1 Guarantees by GFS",
+          "text": "Table 1 summarizes the result."
+        },
+        {
+          "id": "S187",
+          "section": "§2.7.1 Guarantees by GFS",
+          "text": "When a mutation succeeds without interference from concurrent writers, the affected region is defined (and by implication consistent): all clients will always see what the mutation has written."
+        },
+        {
+          "id": "S188",
+          "section": "§2.7.1 Guarantees by GFS",
+          "text": "Concurrent successful mutations leave the region undefined but consistent: all clients see the same data, but it may not reflect what any one mutation has written."
+        },
+        {
+          "id": "S190",
+          "section": "§2.7.1 Guarantees by GFS",
+          "text": "A failed mutation makes the region inconsistent (hence also undefined): different clients may see different data at different times."
+        },
         {
           "id": "FIG-Table1",
           "section": "Table 1",
@@ -299,18 +319,28 @@
           "id": "FIG-Table1-M1",
           "section": "Guarantees by GFS",
           "text": "Table 1 summarizes the result."
-        },
-        {
-          "id": "S184",
-          "section": "§2.7.1 Guarantees by GFS",
-          "text": "Table 1 summarizes the result."
         }
       ]
     },
     {
       "label": "Figure 2",
-      "text": "Traces the numerical steps of control flow and data flow during a standard write operation across replicas.",
+      "text": "Illustrates the control and data paths during a write, showing how data is pipelined linearly across replicas before the primary sequences and directs the secondaries to commit the write.",
       "quotes": [
+        {
+          "id": "S246",
+          "section": "§3.1 Leases and Mutation Order",
+          "text": "In Figure 2, we illustrate this process by following the control flow of a write through these numbered steps."
+        },
+        {
+          "id": "S257",
+          "section": "§3.1 Leases and Mutation Order",
+          "text": "By decoupling the data flow from the control flow, we can improve performance by scheduling the expensive data flow based on the network topology regardless of which chunkserver is the primary."
+        },
+        {
+          "id": "S278",
+          "section": "§3.2 Data Flow",
+          "text": "While control flows from the client to the primary and then to all secondaries, data is pushed linearly along a carefully picked chain of chunkservers in a pipelined fashion."
+        },
         {
           "id": "FIG-Figure2",
           "section": "Figure 2",
@@ -320,34 +350,54 @@
           "id": "FIG-Figure2-M1",
           "section": "Leases and Mutation Order",
           "text": "In Figure 2, we illustrate this process by following the control flow of a write through these numbered steps."
-        },
-        {
-          "id": "S246",
-          "section": "§3.1 Leases and Mutation Order",
-          "text": "In Figure 2, we illustrate this process by following the control flow of a write through these numbered steps."
         }
       ]
     },
     {
       "label": "Table 2",
-      "text": "Summarizes cluster parameters from production environments, showing storage usage and metadata sizes across hundreds of servers.",
+      "text": "Presents operational parameters of two Google clusters, showing hundreds of chunkservers managing 72 TB to 180 TB of space with master metadata taking only tens of megabytes in memory.",
       "quotes": [
-        {
-          "id": "FIG-Table2",
-          "section": "Table 2",
-          "text": "Table 2: Characteristics of two GFS clusters"
-        },
         {
           "id": "S550",
           "section": "§6.2 Real World Clusters",
           "text": "Cluster A B Chunkservers 342 227 Available disk space 72 TB 180 TB Used disk space 55 TB 155 TB Number of Files 735 k 737 k Number of Dead files 22 k 232 k Number of Chunks 992 k 1550 k Metadata at chunkservers 13 GB 21 GB Metadata at master 48 MB 60 MB"
+        },
+        {
+          "id": "S561",
+          "section": "§6.2.2 Metadata",
+          "text": "The metadata kept at the master is much smaller, only tens of MBs, or about 100 bytes per file on average."
+        },
+        {
+          "id": "FIG-Table2",
+          "section": "Table 2",
+          "text": "Table 2: Characteristics of two GFS clusters"
         }
       ]
     },
     {
       "label": "Figure 3",
-      "text": "Compares measured throughput against theoretical network limits for 16 concurrent clients reading, writing, and appending.",
+      "text": "Plots aggregate read, write, and record append rates versus theoretical limits, showing aggregate reads scaling up to 94 MB/s while writes reach about half of the theoretical limit due to network stack delays.",
       "quotes": [
+        {
+          "id": "S522",
+          "section": "§6.1.1 Reads",
+          "text": "The aggregate read rate reaches 94 MB/s, about 75% of the 125 MB/s link limit, for 16 readers, or 6 MB/s per client."
+        },
+        {
+          "id": "S529",
+          "section": "§6.1.2 Writes",
+          "text": "The main culprit for this is our network stack."
+        },
+        {
+          "id": "S531",
+          "section": "§6.1.2 Writes",
+          "text": "Delays in propagating data from one replica to another reduce the overall write rate."
+        },
+        {
+          "id": "S532",
+          "section": "§6.1.2 Writes",
+          "text": "Aggregate write rate reaches 35 MB/s for 16 clients (or 2.2 MB/s per client), about half the theoretical limit."
+        },
         {
           "id": "FIG-Figure3",
           "section": "Figure 3",
@@ -367,28 +417,23 @@
           "id": "FIG-Figure3-M3",
           "section": "Record Appends",
           "text": "Figure 3(c) shows record append performance."
-        },
-        {
-          "id": "S508",
-          "section": "§6.1 Micro-benchmarks",
-          "text": "We measured performance on a GFS cluster consisting of one master, two master replicas, 16 chunkservers, and 16 clients."
-        },
-        {
-          "id": "S522",
-          "section": "§6.1.1 Reads",
-          "text": "The aggregate read rate reaches 94 MB/s, about 75% of the 125 MB/s link limit, for 16 readers, or 6 MB/s per client."
-        },
-        {
-          "id": "S532",
-          "section": "§6.1.2 Writes",
-          "text": "Aggregate write rate reaches 35 MB/s for 16 clients (or 2.2 MB/s per client), about half the theoretical limit."
         }
       ]
     },
     {
       "label": "Table 3",
-      "text": "Provides measured read rates, write rates, and master operation rates for two active clusters over different time intervals.",
+      "text": "Reports real-world workload rates, documenting sustained read throughputs up to 589 MB/s while master operation rates remain between 200 and 533 operations per second.",
       "quotes": [
+        {
+          "id": "S578",
+          "section": "§6.2.3 Read and Write Rates",
+          "text": "Cluster A B Read rate (last minute) 583 MB/s 380 MB/s Read rate (last hour) 562 MB/s 384 MB/s Read rate (since restart) 589 MB/s 49 MB/s Write rate (last minute) 1 MB/s 101 MB/s Write rate (last hour) 2 MB/s 117 MB/s Write rate (since restart) 25 MB/s 13 MB/s Master ops (last minute) 325 Ops/s 533 Ops/s Master ops (last hour) 381 Ops/s 518 Ops/s Master ops (since restart) 202 Ops/s 347 Ops/s"
+        },
+        {
+          "id": "S585",
+          "section": "§6.2.4 Master Load",
+          "text": "Table 3 also shows that the rate of operations sent to the master was around 200 to 500 operations per second."
+        },
         {
           "id": "FIG-Table3",
           "section": "Table 3",
@@ -403,18 +448,33 @@
           "id": "FIG-Table3-M2",
           "section": "Master Load",
           "text": "Table 3 also shows that the rate of operations sent to the master was around 200 to 500 operations per second."
-        },
-        {
-          "id": "S578",
-          "section": "§6.2.3 Read and Write Rates",
-          "text": "Cluster A B Read rate (last minute) 583 MB/s 380 MB/s Read rate (last hour) 562 MB/s 384 MB/s Read rate (since restart) 589 MB/s 49 MB/s Write rate (last minute) 1 MB/s 101 MB/s Write rate (last hour) 2 MB/s 117 MB/s Write rate (since restart) 25 MB/s 13 MB/s Master ops (last minute) 325 Ops/s 533 Ops/s Master ops (last hour) 381 Ops/s 518 Ops/s Master ops (since restart) 202 Ops/s 347 Ops/s"
         }
       ]
     },
     {
       "label": "Table 4",
-      "text": "Breaks down client request percentages by operation size, revealing bimodal distributions for reads and writes.",
+      "text": "Displays the distribution of operation sizes, highlighting a bimodal workload dominated by small lookups under 64 KB and large streaming reads over 512 KB.",
       "quotes": [
+        {
+          "id": "S615",
+          "section": "§6.3.2 Chunkserver Workload",
+          "text": "Table 4 shows the distribution of operations by size."
+        },
+        {
+          "id": "S616",
+          "section": "§6.3.2 Chunkserver Workload",
+          "text": "Read sizes exhibit a bimodal distribution."
+        },
+        {
+          "id": "S617",
+          "section": "§6.3.2 Chunkserver Workload",
+          "text": "The small reads (under 64 KB) come from seek-intensive clients that look up small pieces of data within huge files."
+        },
+        {
+          "id": "S618",
+          "section": "§6.3.2 Chunkserver Workload",
+          "text": "The large reads (over 512 KB) come from long sequential reads through entire files."
+        },
         {
           "id": "FIG-Table4",
           "section": "Table 4",
@@ -424,28 +484,23 @@
           "id": "FIG-Table4-M1",
           "section": "Chunkserver Workload",
           "text": "Table 4 shows the distribution of operations by size."
-        },
-        {
-          "id": "S612",
-          "section": "§6.3.1 Methodology and Caveats",
-          "text": "Such mutual influence may also exist between general applications Operation Read Write Record Append Cluster X Y X Y X Y 0K 0.4 2.6 0 0 0 0 1B..1K 0.1 4.1 6.6 4.9 0.2 9.2 1K..8K 65.2 38.5 0.4 1.0 18.9 15.2 8K..64K 29.9 45.1 17.8 43.0 78.0 2.8 64K..128K 0.1 0.7 2.3 1.9 <.1 4.3 128K..256K 0.2 0.3 31.6 0.4 <.1 10.6 256K..512K 0.1 0.1 4.2 7.7 <.1 31.2 512K..1M 3.9 6.9 35.5 28.7 2.2 25.5 1M..inf 0.1 1.8 1.5 12.3 0.7 2.2"
-        },
-        {
-          "id": "S616",
-          "section": "§6.3.2 Chunkserver Workload",
-          "text": "Read sizes exhibit a bimodal distribution."
-        },
-        {
-          "id": "S624",
-          "section": "§6.3.2 Chunkserver Workload",
-          "text": "Write sizes also exhibit a bimodal distribution."
         }
       ]
     },
     {
       "label": "Table 5",
-      "text": "Shows that operations larger than 256 KB account for most of the overall bytes transferred across the system.",
+      "text": "Shows the breakdown of data transferred by operation size, confirming that large operations exceeding 256 KB account for most of the overall transferred bytes.",
       "quotes": [
+        {
+          "id": "S628",
+          "section": "§6.3.2 Chunkserver Workload",
+          "text": "Table 5 shows the total amount of data transferred in operations of various sizes."
+        },
+        {
+          "id": "S629",
+          "section": "§6.3.2 Chunkserver Workload",
+          "text": "For all kinds of operations, the larger operations (over 256 KB) generally account for most of the bytes transferred."
+        },
         {
           "id": "FIG-Table5",
           "section": "Table 5",
@@ -455,23 +510,23 @@
           "id": "FIG-Table5-M1",
           "section": "Chunkserver Workload",
           "text": "Table 5 shows the total amount of data transferred in operations of various sizes."
-        },
-        {
-          "id": "S629",
-          "section": "§6.3.2 Chunkserver Workload",
-          "text": "For all kinds of operations, the larger operations (over 256 KB) generally account for most of the bytes transferred."
-        },
-        {
-          "id": "S638",
-          "section": "§6.3.3 Appends versus Writes",
-          "text": "Operation Read Write Record Append Cluster X Y X Y X Y 1B..1K <.1 <.1 <.1 <.1 <.1 <.1 1K..8K 13.8 3.9 <.1 <.1 <.1 0.1 8K..64K 11.4 9.3 2.4 5.9 2.3 0.3 64K..128K 0.3 0.7 0.3 0.3 22.7 1.2 128K..256K 0.8 0.6 16.5 0.2 <.1 5.8 256K..512K 1.4 0.3 3.4 7.7 <.1 38.4 512K..1M 65.9 55.1 74.1 58.0.1 46.8 1M..inf 6.4 30.1 3.3 28.0 53.9 7.4"
         }
       ]
     },
     {
       "label": "Table 6",
-      "text": "Shows the breakdown of request types to the master, dominated by lookups for chunk locations and lease information.",
+      "text": "Details the types of requests received by the master, demonstrating that queries for chunk replica locations and lease holders constitute the vast majority of traffic.",
       "quotes": [
+        {
+          "id": "S648",
+          "section": "§6.3.4 Master Workload",
+          "text": "Table 6 shows the breakdown by type of requests to the master."
+        },
+        {
+          "id": "S649",
+          "section": "§6.3.4 Master Workload",
+          "text": "Most requests ask for chunk locations (FindLocation) for reads and lease holder information (FindLease- Locker) for data mutations."
+        },
         {
           "id": "FIG-Table6",
           "section": "Table 6",
@@ -481,16 +536,6 @@
           "id": "FIG-Table6-M1",
           "section": "Master Workload",
           "text": "Table 6 shows the breakdown by type of requests to the master."
-        },
-        {
-          "id": "S641",
-          "section": "§6.3.3 Appends versus Writes",
-          "text": "Cluster X Y Open 26.1 16.3 Delete 0.7 1.5 FindLocation 64.3 65.8 FindLeaseHolder 7.8 13.4 FindMatchingFiles 0.6 2.2 All other combined 0.5 0.8"
-        },
-        {
-          "id": "S649",
-          "section": "§6.3.4 Master Workload",
-          "text": "Most requests ask for chunk locations (FindLocation) for reads and lease holder information (FindLease- Locker) for data mutations."
         }
       ]
     }

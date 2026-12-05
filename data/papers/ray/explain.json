@@ -1,16 +1,21 @@
 {
   "explainVersion": 1,
   "digestVersion": 2,
-  "model": "gemini-3.6-flash",
+  "model": "gemini-3.7-flash",
   "checks": {
-    "kept": 32,
+    "kept": 34,
     "dropped": 0,
     "reasons": {}
   },
   "summary": [
     {
-      "text": "Ray is a distributed system that unifies task-parallel and actor-based computations on top of a single dynamic task execution engine. It provides integrated support for training, simulation, and serving workloads in reinforcement learning applications.",
+      "text": "Ray is a distributed cluster-computing framework designed to unify the training, serving, and simulation workloads required by reinforcement learning applications into a single dynamic execution engine.",
       "quotes": [
+        {
+          "id": "S3",
+          "section": "Abstract",
+          "text": "In this paper, we consider these requirements and present Ray—a distributed system to address them."
+        },
         {
           "id": "S4",
           "section": "Abstract",
@@ -22,16 +27,6 @@
           "text": "In this paper, we propose Ray, a general-purpose cluster-computing framework that enables simulation, training, and serving for RL applications."
         },
         {
-          "id": "S41",
-          "section": "§1 Introduction",
-          "text": "To satisfy these requirements, Ray implements a unified interface that can express both task-parallel and actorbased computations."
-        },
-        {
-          "id": "S44",
-          "section": "§1 Introduction",
-          "text": "Ray implements the actor and the task abstractions on top of a single dynamic execution engine that is highly scalable and fault tolerant."
-        },
-        {
           "id": "S54",
           "section": "§1 Introduction",
           "text": "• We design and build the first distributed framework that unifies training, simulation, and serving— necessary components of emerging RL applications."
@@ -39,7 +34,32 @@
       ]
     },
     {
-      "text": "To maintain high performance and low latencies, Ray decouples system state by storing control metadata in a sharded Global Control Store while using a bottom-up distributed scheduler.",
+      "text": "It provides a unified programming model that expresses both stateless, fine-grained tasks and stateful, long-running actors on an evolving dynamic computation graph.",
+      "quotes": [
+        {
+          "id": "S4",
+          "section": "Abstract",
+          "text": "Ray implements a unified interface that can express both task-parallel and actor-based computations, supported by a single dynamic execution engine."
+        },
+        {
+          "id": "S41",
+          "section": "§1 Introduction",
+          "text": "To satisfy these requirements, Ray implements a unified interface that can express both task-parallel and actorbased computations."
+        },
+        {
+          "id": "S105",
+          "section": "§3 Programming and Computation Model",
+          "text": "Ray implements a dynamic task graph computation model, i.e., it models an application as a graph of dependent tasks that evolves during execution."
+        },
+        {
+          "id": "S106",
+          "section": "§3 Programming and Computation Model",
+          "text": "On top of this model, Ray provides both an actor and a task-parallel programming abstraction."
+        }
+      ]
+    },
+    {
+      "text": "To achieve low latency and handle millions of tasks per second, Ray separates control state into a sharded Global Control Store (GCS) and employs a hierarchical, bottom-up distributed scheduling system.",
       "quotes": [
         {
           "id": "S5",
@@ -50,11 +70,6 @@
           "id": "S45",
           "section": "§1 Introduction",
           "text": "To meet the performance requirements, Ray distributes two components that are typically centralized in existing frameworks: (1) the task scheduler and (2) a"
-        },
-        {
-          "id": "S47",
-          "section": "§1 Introduction",
-          "text": "metadata store which maintains the computation lineage and a directory for data objects."
         },
         {
           "id": "S48",
@@ -72,36 +87,21 @@
           "text": "• To achieve scalability, we propose a bottom-up distributed scheduling strategy."
         },
         {
-          "id": "S176",
-          "section": "§4.2.1 Global Control Store (GCS)",
-          "text": "The global control store (GCS) maintains the entire control state of the system, and it is a unique feature of our design."
-        },
-        {
-          "id": "S188",
-          "section": "§4.2.1 Global Control Store (GCS)",
-          "text": "Therefore, we store the object metadata in the GCS rather than in the scheduler, fully decoupling task dispatch from task scheduling."
+          "id": "S196",
+          "section": "§4.2.2 Bottom-Up Distributed Scheduler",
+          "text": "To satisfy the above requirements, we design a twolevel hierarchical scheduler consisting of a global scheduler and per-node local schedulers."
         }
       ]
     }
   ],
   "whyItMatters": [
     {
-      "text": "Reinforcement learning applications tightly couple fine-grained simulation, model serving, and distributed training, which existing batch or specialized frameworks cannot natively support together.",
+      "text": "Reinforcement learning applications tightly couple simulation, distributed training, and model serving, making it impractical to stitch together existing separate distributed systems due to excessive data movement and latency overheads.",
       "quotes": [
         {
-          "id": "S28",
+          "id": "S36",
           "section": "§1 Introduction",
-          "text": "These characteristics drive new systems requirements: a system for RL must support fine-grained computations (e.g., rendering actions in milliseconds when interacting with the real world, and performing vast numbers of simulations), must support heterogeneity both in time (e.g., a simulation may take milliseconds or hours) and in resource usage (e.g., GPUs for training and CPUs for simulations), and must support dynamic execution, as results of simulations or interactions with the environment can change future computations."
-        },
-        {
-          "id": "S30",
-          "section": "§1 Introduction",
-          "text": "Existing frameworks that have been developed for Big Data workloads or for supervised learning workloads fall short of satisfying these new requirements for RL."
-        },
-        {
-          "id": "S34",
-          "section": "§1 Introduction",
-          "text": "Distributed deep-learning frameworks such as TensorFlow and MXNet do not naturally support simulation and serving."
+          "text": "While in principle one could develop an end-to-end solution by stitching together several existing systems (e.g., Horovod for distributed training, Clipper for serving, and CIEL for simulation), in practice this approach is untenable due to the tight coupling of these components within applications."
         },
         {
           "id": "S83",
@@ -109,14 +109,34 @@
           "text": "In contrast with supervised learning, in which training and serving can be handled separately by different systems, in RL all three of these workloads are tightly coupled in a single application, with stringent latency requirements between them."
         },
         {
-          "id": "S84",
+          "id": "S85",
           "section": "§2 Motivation and Requirements",
-          "text": "Currently, no framework supports this coupling of workloads."
+          "text": "In theory, multiple specialized frameworks could be stitched together to provide the overall capabilities, but in practice, the resulting data movement and latency between systems is prohibitive in the context of RL."
         }
       ]
     },
     {
-      "text": "Ray avoids the engineering burden of building custom one-off systems by scaling beyond 1.8 million tasks per second and offering lineage-based fault tolerance.",
+      "text": "Developers typically have to build specialized, one-off systems that manually handle distributed scheduling, fault tolerance, and data movement; Ray removes this engineering burden with a general-purpose platform.",
+      "quotes": [
+        {
+          "id": "S37",
+          "section": "§1 Introduction",
+          "text": "As a result, researchers and practitioners today build one-off systems for specialized RL applications."
+        },
+        {
+          "id": "S38",
+          "section": "§1 Introduction",
+          "text": "This approach imposes a massive systems engineering burden on the development of distributed applications by essentially pushing standard systems challenges like scheduling, fault tolerance, and data movement onto each application."
+        },
+        {
+          "id": "S383",
+          "section": "§5.3 RL Applications",
+          "text": "Without a system that can tightly couple the training, simulation, and serving steps, reinforcement learning algorithms today are implemented as one-off solutions that make it difficult to incorporate optimizations that, for example, require a different computation structure or that utilize different architectures."
+        }
+      ]
+    },
+    {
+      "text": "Ray's architecture achieves linear scalability beyond 1.8 million tasks per second while maintaining millisecond-level scheduling latencies and providing transparent lineage-based fault tolerance.",
       "quotes": [
         {
           "id": "S6",
@@ -124,9 +144,9 @@
           "text": "In our experiments, we demonstrate scaling beyond 1.8 million tasks per second and better performance than existing specialized systems for several challenging reinforcement learning applications."
         },
         {
-          "id": "S38",
+          "id": "S48",
           "section": "§1 Introduction",
-          "text": "This approach imposes a massive systems engineering burden on the development of distributed applications by essentially pushing standard systems challenges like scheduling, fault tolerance, and data movement onto each application."
+          "text": "This allows Ray to schedule millions of tasks per second with millisecond-level latencies."
         },
         {
           "id": "S49",
@@ -143,13 +163,13 @@
   ],
   "steps": [
     {
-      "title": "Local Task Submission",
-      "text": "A driver or worker submits a task or remote function call directly to its local node scheduler.",
+      "title": "Submitting a remote task",
+      "text": "A driver or worker process invokes a remote function call, which immediately returns a future, and submits the task to its local scheduler.",
       "quotes": [
         {
-          "id": "S165",
-          "section": "§4.1 Application Layer",
-          "text": "• Worker: A stateless process that executes tasks (remote functions) invoked by a driver or another"
+          "id": "S109",
+          "section": "§3.1 Programming Model",
+          "text": "When a remote function is invoked, a future representing the result of the task is returned immediately."
         },
         {
           "id": "S197",
@@ -157,21 +177,16 @@
           "text": "To avoid overloading the global scheduler, the tasks created at a node are submitted first to the node's local scheduler."
         },
         {
-          "id": "S236",
+          "id": "S237",
           "section": "§4.3 Putting Everything Together",
-          "text": "Figure 7a shows the step-by-step operations triggered by a driver invoking add.remote(a,b), where a and b are stored on nodes N1 and N2, respectively."
+          "text": "The driver submits add(a, b) to the local scheduler (step 1), which forwards it to a global scheduler (step 2).‡ Next, the global scheduler looks up the locations of add(a, b)'s arguments in the GCS (step 3) and decides to schedule the task on node N2, which stores argument b (step 4)."
         }
       ]
     },
     {
-      "title": "Bottom-Up Scheduling Decision",
-      "text": "The local scheduler attempts to execute the task locally unless the node is overloaded or lacks required hardware like GPUs, in which case it forwards the task to the global scheduler.",
+      "title": "Bottom-up scheduling resolution",
+      "text": "The local scheduler attempts to run the task locally; if the node is overloaded or lacks required resources (such as GPUs), it forwards the task to a global scheduler, which queries object locations from the GCS and assigns the task to the node offering the lowest estimated wait time.",
       "quotes": [
-        {
-          "id": "S197",
-          "section": "§4.2.2 Bottom-Up Distributed Scheduler",
-          "text": "To avoid overloading the global scheduler, the tasks created at a node are submitted first to the node's local scheduler."
-        },
         {
           "id": "S198",
           "section": "§4.2.2 Bottom-Up Distributed Scheduler",
@@ -181,22 +196,6 @@
           "id": "S199",
           "section": "§4.2.2 Bottom-Up Distributed Scheduler",
           "text": "If a local scheduler decides not to schedule a task locally, it forwards it to the global scheduler."
-        },
-        {
-          "id": "S200",
-          "section": "§4.2.2 Bottom-Up Distributed Scheduler",
-          "text": "Since this scheduler attempts to schedule tasks locally first (i.e., at the leaves of the scheduling hierarchy), we call it a bottomup scheduler."
-        }
-      ]
-    },
-    {
-      "title": "Global Task Placement",
-      "text": "The global scheduler looks up argument locations in the Global Control Store and assigns the task to a node that minimizes estimated task waiting time.",
-      "quotes": [
-        {
-          "id": "S203",
-          "section": "§4.2.2 Bottom-Up Distributed Scheduler",
-          "text": "The global scheduler considers each node's load and task's constraints to make scheduling decisions."
         },
         {
           "id": "S204",
@@ -216,14 +215,9 @@
       ]
     },
     {
-      "title": "In-Memory Object Retrieval",
-      "text": "The node assigned to run the task checks its local object store for arguments and fetches missing remote inputs from other node object stores.",
+      "title": "Resolving input data dependencies",
+      "text": "The assigned node's local scheduler checks its shared-memory object store for task inputs and, if any are missing, queries their locations from the GCS and replicates them to the local node.",
       "quotes": [
-        {
-          "id": "S211",
-          "section": "§4.2.3 In-Memory Distributed Object Store",
-          "text": "On each node, we implement the object store via shared memory."
-        },
         {
           "id": "S214",
           "section": "§4.2.3 In-Memory Distributed Object Store",
@@ -247,13 +241,18 @@
       ]
     },
     {
-      "title": "Task Execution and Metadata Update",
-      "text": "The task executes on a local worker using shared memory for local inputs, writes output data to the local object store, and updates object metadata in the Global Control Store.",
+      "title": "Executing the task via shared memory",
+      "text": "Once all input dependencies are present locally, the local scheduler dispatches the task to a local worker, which reads inputs with zero-copy shared memory and writes resulting outputs to its local object store.",
       "quotes": [
         {
-          "id": "S170",
-          "section": "§4.1 Application Layer",
-          "text": "A worker executes tasks serially, with no local state maintained across tasks."
+          "id": "S211",
+          "section": "§4.2.3 In-Memory Distributed Object Store",
+          "text": "On each node, we implement the object store via shared memory."
+        },
+        {
+          "id": "S212",
+          "section": "§4.2.3 In-Memory Distributed Object Store",
+          "text": "This allows zero-copy data sharing between tasks running on the same node."
         },
         {
           "id": "S215",
@@ -264,11 +263,27 @@
           "id": "S248",
           "section": "§4.3 Putting Everything Together",
           "text": "As all arguments of add() are now stored locally, the local scheduler invokes add() at a local worker (step 8), which accesses the arguments via shared memory (step 9)."
-        },
+        }
+      ]
+    },
+    {
+      "title": "Recording outputs and completing futures",
+      "text": "The worker registers metadata about the newly created output objects in the GCS, which triggers notifications to waiting nodes so callers executing ray.get() can retrieve or replicate the results.",
+      "quotes": [
         {
           "id": "S254",
           "section": "§4.3 Putting Everything Together",
           "text": "Meanwhile, at N2, add() completes its execution, stores the result c in the local object store (step 3), which in turn adds c's entry to the GCS (step 4)."
+        },
+        {
+          "id": "S255",
+          "section": "§4.3 Putting Everything Together",
+          "text": "As a result, the GCS triggers a callback to N1's object store with c's entry (step 5)."
+        },
+        {
+          "id": "S256",
+          "section": "§4.3 Putting Everything Together",
+          "text": "Next, N1 replicates c from N2 (step 6), and returns c to ray.get() (step 7), which finally completes the task."
         }
       ]
     }
@@ -276,13 +291,151 @@
   "algorithms": [
     {
       "name": "Figure 2",
-      "text": "Outlines the core reinforcement learning loop where rollout simulations generate trajectories to evaluate a policy, which are then used to update and improve the policy iteratively.",
+      "text": "Defines the core reinforcement learning loop, iteratively running rollout simulations to generate state-action trajectories, evaluating policies, and applying distributed optimization like SGD to update the policy until convergence.",
       "quotes": [
+        {
+          "id": "S66",
+          "section": "§2 Motivation and Requirements",
+          "text": "To learn a policy, an agent typically employs a two-step process: (1) policy evaluation and (2) policy improvement."
+        },
+        {
+          "id": "S67",
+          "section": "§2 Motivation and Requirements",
+          "text": "To evaluate the policy, the agent interacts with the environment (e.g., with a simulation of the environment) to generate trajectories, where a trajectory consists of a sequence of (state, reward) tuples produced by the current policy."
+        },
+        {
+          "id": "S68",
+          "section": "§2 Motivation and Requirements",
+          "text": "Then, the agent uses these trajectories to improve the policy; i.e., to update the policy in the direction of the gradient that maximizes the reward."
+        },
+        {
+          "id": "S70",
+          "section": "§2 Motivation and Requirements",
+          "text": "This pseudocode evaluates the policy by invoking rollout(environment, policy) to generate trajectories. train policy() then uses these trajectories to improve the current policy via policy.update(trajectories)."
+        },
         {
           "id": "ALG1",
           "section": "Figure 2",
           "text": "Figure 2: Typical RL pseudocode for learning a policy.\nrollout(policy, environment):\n  trajectory = []\n  state = environment.initial_state()\n  while(not environment.has_terminated()):\n      action = policy.compute(state) // Serving\n      state, reward = environment.step(action) // Simulation\n      trajectory.append(state, reward)\n  return trajectory\n// improve policy iteratively until it converges\ntrain_policy(environment):\n  policy = initial_policy()\n  while(policy has not converged):\n      trajectories = []\n      for i from 1 to k:\n        // evaluate policy by generating k rollouts\n        "
+        }
+      ]
+    },
+    {
+      "name": "Listing 1",
+      "text": "Declares an actor class for simulation annotated with Ray's remote decorator and resource requests, initializing an environment to prepare for stateful execution across rollout steps.",
+      "quotes": [
+        {
+          "id": "S127",
+          "section": "§3.1 Programming Model",
+          "text": "Second, to handle resource-heterogeneous tasks, we enable developers to specify resource requirements so that the Ray scheduler can efficiently manage resources."
         },
+        {
+          "id": "S141",
+          "section": "§3.2 Computation Model",
+          "text": "Each actor has an environment object self.env shared between all of its methods."
+        },
+        {
+          "id": "ALG2",
+          "section": "Listing 1",
+          "text": "Listing 1: Code in §3.2 Computation Model\n  return policy\n@ray.remote(num_gpus=1)\nclass Simulator(object):\n  def __init__(self):"
+        }
+      ]
+    },
+    {
+      "name": "Listing 2",
+      "text": "Implements an actor's rollout method that sequentially advances the internal environment using actions computed by a policy, collecting observations before passing them to a multi-GPU policy update task.",
+      "quotes": [
+        {
+          "id": "S116",
+          "section": "§3.1 Programming Model",
+          "text": "Each actor exposes methods that can be invoked remotely and are executed serially."
+        },
+        {
+          "id": "S117",
+          "section": "§3.1 Programming Model",
+          "text": "A method execution is similar to a task, in that it executes remotely and returns a future, but differs in that it executes on a stateful worker."
+        },
+        {
+          "id": "ALG3",
+          "section": "Listing 2",
+          "text": "Listing 2: Code in §3.2 Computation Model\n    self.env = Environment()\n  def rollout(self, policy, num_steps):\n    observations = []\n    observation = self.env.current_state()\n    for _ in range(num_steps):\n      action = policy(observation)\n      observation = self.env.step(action)\n      observations.append(observation)\n    return observations\n@ray.remote(num_gpus=2)\ndef update_policy(policy, *rollouts):"
+        }
+      ]
+    },
+    {
+      "name": "Listing 3",
+      "text": "Defines the driver function as a remote task that iteratively orchestrates policy evaluation and policy improvement.",
+      "quotes": [
+        {
+          "id": "S150",
+          "section": "§3.2 Computation Model",
+          "text": "train policy.remote() in Figure 3."
+        },
+        {
+          "id": "ALG4",
+          "section": "Listing 3",
+          "text": "Listing 3: Code in §3.2 Computation Model\n  return policy\n@ray.remote\ndef train_policy():"
+        }
+      ]
+    },
+    {
+      "name": "Figure 3",
+      "text": "Executes the iterative training loop in Python by dispatching asynchronous tasks and actor methods using remote handles, passing futures directly to express task dependencies without blocking until final retrieval.",
+      "quotes": [
+        {
+          "id": "S101",
+          "section": "§2 Motivation and Requirements",
+          "text": "Name Description futures = f.remote(args) Execute function f remotely. f.remote() can take objects or futures as inputs and returns one or more futures."
+        },
+        {
+          "id": "S110",
+          "section": "§3.1 Programming Model",
+          "text": "Futures can be retrieved using ray.get() and passed as arguments into other remote functions without waiting for their result."
+        },
+        {
+          "id": "S140",
+          "section": "§3.2 Computation Model",
+          "text": "Invocations of remote functions and actor methods return futures, which can be passed to subsequent remote functions or actor methods to encode task dependencies."
+        },
+        {
+          "id": "ALG5",
+          "section": "Figure 3",
+          "text": "Figure 3: Python code implementing the example in Figure 2\n  policy_id =\n      update_policy.remote(policy_id, *rollout_ids)\nreturn ray.get(policy_id)"
+        },
+        {
+          "id": "FIG-Figure3",
+          "section": "Figure 3",
+          "text": "Figure 3: Python code implementing the example in Figure 2 in Ray. Note that @ray.remote indicates remote functions and actors. Invocations of remote functions and actor methods return futures, which can be passed to subsequent remote functions or actor methods to encode task dependencies. Each actor has an environment object self.env shared between all of its methods.\nLabels drawn in it: @ray.remote, def, create_policy, Initialize, the, policy, randomly, return, @ray.remote(num_gpus=1, class, Simulator(object, __init__(self, environment, self.env, Environment, rollout(self, num_steps, observa"
+        }
+      ]
+    }
+  ],
+  "figures": [
+    {
+      "label": "Figure 1",
+      "text": "Illustrates the closed-loop agent-environment interaction in reinforcement learning, highlighting the tight integration needed among simulation, policy serving, and distributed training.",
+      "quotes": [
+        {
+          "id": "S59",
+          "section": "§2 Motivation and Requirements",
+          "text": "As shown in Figure 1, in an RL setting, an agent interacts repeatedly with the environment."
+        },
+        {
+          "id": "S72",
+          "section": "§2 Motivation and Requirements",
+          "text": "Thus, a framework for RL applications must provide efficient support for training, serving, and simulation (Figure 1)."
+        },
+        {
+          "id": "FIG-Figure1",
+          "section": "Figure 1",
+          "text": "Figure 1: Example of an RL system.\nLabels drawn in it: state, si+1, observation, reward, ri+1, action, ai, Policy, improvement, e.g, SGD, trajectory, s0, s1, r1, sn, rn, policy, Training, Serving, Simulation, evaluation, Environment, Agent"
+        }
+      ]
+    },
+    {
+      "label": "Figure 2",
+      "text": "Shows standard reinforcement learning pseudocode combining trajectory generation through rollout simulation, action generation via serving, and policy improvement via training.",
+      "quotes": [
         {
           "id": "S62",
           "section": "§2 Motivation and Requirements",
@@ -294,139 +447,21 @@
           "text": "// improve policy iteratively until it converges train_policy(environment): policy = initial_policy() while (policy has not converged): trajectories = [] for i from 1 to k: // evaluate policy by generating k rollouts trajectories.append(rollout(policy, environment)) // improve policy policy = policy.update(trajectories) // Training return policy"
         },
         {
-          "id": "S70",
+          "id": "S69",
           "section": "§2 Motivation and Requirements",
-          "text": "This pseudocode evaluates the policy by invoking rollout(environment, policy) to generate trajectories. train policy() then uses these trajectories to improve the current policy via policy.update(trajectories)."
-        }
-      ]
-    },
-    {
-      "name": "Listing 1",
-      "text": "Demonstrates declaring a remote Simulator class as a Ray actor while specifying custom GPU hardware requirements.",
-      "quotes": [
-        {
-          "id": "ALG2",
-          "section": "Listing 1",
-          "text": "Listing 1: Code in §3.2 Computation Model\n  return policy\n@ray.remote(num_gpus=1)\nclass Simulator(object):\n  def __init__(self):"
+          "text": "Figure 2 shows an example of the pseudocode used by an agent to learn a policy."
         },
-        {
-          "id": "FIG-Figure3",
-          "section": "Figure 3",
-          "text": "Figure 3: Python code implementing the example in Figure 2 in Ray. Note that @ray.remote indicates remote functions and actors. Invocations of remote functions and actor methods return futures, which can be passed to subsequent remote functions or actor methods to encode task dependencies. Each actor has an environment object self.env shared between all of its methods.\nLabels drawn in it: @ray.remote, def, create_policy, Initialize, the, policy, randomly, return, @ray.remote(num_gpus=1, class, Simulator(object, __init__(self, environment, self.env, Environment, rollout(self, num_steps, observa"
-        }
-      ]
-    },
-    {
-      "name": "Listing 2",
-      "text": "Shows rollout steps executed on an actor environment and defines policy updating as a remote function requiring GPU resources.",
-      "quotes": [
-        {
-          "id": "ALG3",
-          "section": "Listing 2",
-          "text": "Listing 2: Code in §3.2 Computation Model\n    self.env = Environment()\n  def rollout(self, policy, num_steps):\n    observations = []\n    observation = self.env.current_state()\n    for _ in range(num_steps):\n      action = policy(observation)\n      observation = self.env.step(action)\n      observations.append(observation)\n    return observations\n@ray.remote(num_gpus=2)\ndef update_policy(policy, *rollouts):"
-        },
-        {
-          "id": "FIG-Figure3",
-          "section": "Figure 3",
-          "text": "Figure 3: Python code implementing the example in Figure 2 in Ray. Note that @ray.remote indicates remote functions and actors. Invocations of remote functions and actor methods return futures, which can be passed to subsequent remote functions or actor methods to encode task dependencies. Each actor has an environment object self.env shared between all of its methods.\nLabels drawn in it: @ray.remote, def, create_policy, Initialize, the, policy, randomly, return, @ray.remote(num_gpus=1, class, Simulator(object, __init__(self, environment, self.env, Environment, rollout(self, num_steps, observa"
-        }
-      ]
-    },
-    {
-      "name": "Listing 3",
-      "text": "Defines the main training function that coordinates policy generation and updates as remote task invocations.",
-      "quotes": [
-        {
-          "id": "ALG4",
-          "section": "Listing 3",
-          "text": "Listing 3: Code in §3.2 Computation Model\n  return policy\n@ray.remote\ndef train_policy():"
-        },
-        {
-          "id": "FIG-Figure3",
-          "section": "Figure 3",
-          "text": "Figure 3: Python code implementing the example in Figure 2 in Ray. Note that @ray.remote indicates remote functions and actors. Invocations of remote functions and actor methods return futures, which can be passed to subsequent remote functions or actor methods to encode task dependencies. Each actor has an environment object self.env shared between all of its methods.\nLabels drawn in it: @ray.remote, def, create_policy, Initialize, the, policy, randomly, return, @ray.remote(num_gpus=1, class, Simulator(object, __init__(self, environment, self.env, Environment, rollout(self, num_steps, observa"
-        }
-      ]
-    },
-    {
-      "name": "Figure 3",
-      "text": "Implements reinforcement learning pseudocode in Python using Ray decorators and futures to handle dependencies across actors and tasks.",
-      "quotes": [
-        {
-          "id": "ALG5",
-          "section": "Figure 3",
-          "text": "Figure 3: Python code implementing the example in Figure 2\n  policy_id =\n      update_policy.remote(policy_id, *rollout_ids)\nreturn ray.get(policy_id)"
-        },
-        {
-          "id": "FIG-Figure3",
-          "section": "Figure 3",
-          "text": "Figure 3: Python code implementing the example in Figure 2 in Ray. Note that @ray.remote indicates remote functions and actors. Invocations of remote functions and actor methods return futures, which can be passed to subsequent remote functions or actor methods to encode task dependencies. Each actor has an environment object self.env shared between all of its methods.\nLabels drawn in it: @ray.remote, def, create_policy, Initialize, the, policy, randomly, return, @ray.remote(num_gpus=1, class, Simulator(object, __init__(self, environment, self.env, Environment, rollout(self, num_steps, observa"
-        },
-        {
-          "id": "FIG-Figure3-M1",
-          "section": "Computation Model",
-          "text": "In this section, we describe how the computation graph (Figure 4) is constructed from a user program (Figure 3)."
-        }
-      ]
-    }
-  ],
-  "figures": [
-    {
-      "label": "Figure 1",
-      "text": "Illustrates how an agent interacts with an environment in reinforcement learning through closed loops connecting training, serving, and simulation.",
-      "quotes": [
-        {
-          "id": "FIG-Figure1",
-          "section": "Figure 1",
-          "text": "Figure 1: Example of an RL system.\nLabels drawn in it: state, si+1, observation, reward, ri+1, action, ai, Policy, improvement, e.g, SGD, trajectory, s0, s1, r1, sn, rn, policy, Training, Serving, Simulation, evaluation, Environment, Agent"
-        },
-        {
-          "id": "FIG-Figure1-M1",
-          "section": "Motivation and Requirements",
-          "text": "As shown in Figure 1, in an RL setting, an agent interacts repeatedly with the environment."
-        },
-        {
-          "id": "FIG-Figure1-M2",
-          "section": "Motivation and Requirements",
-          "text": "Thus, a framework for RL applications must provide efficient support for training, serving, and simulation (Figure 1)."
-        }
-      ]
-    },
-    {
-      "label": "Figure 2",
-      "text": "Shows the basic structure of reinforcement learning code that repeatedly executes rollouts and policy updates.",
-      "quotes": [
         {
           "id": "FIG-Figure2",
           "section": "Figure 2",
           "text": "Figure 2: Typical RL pseudocode for learning a policy."
-        },
-        {
-          "id": "FIG-Figure2-M1",
-          "section": "Motivation and Requirements",
-          "text": "Figure 2 shows an example of the pseudocode used by an agent to learn a policy."
-        },
-        {
-          "id": "ALG1",
-          "section": "Figure 2",
-          "text": "Figure 2: Typical RL pseudocode for learning a policy.\nrollout(policy, environment):\n  trajectory = []\n  state = environment.initial_state()\n  while(not environment.has_terminated()):\n      action = policy.compute(state) // Serving\n      state, reward = environment.step(action) // Simulation\n      trajectory.append(state, reward)\n  return trajectory\n// improve policy iteratively until it converges\ntrain_policy(environment):\n  policy = initial_policy()\n  while(policy has not converged):\n      trajectories = []\n      for i from 1 to k:\n        // evaluate policy by generating k rollouts\n        "
         }
       ]
     },
     {
       "label": "Table 1",
-      "text": "Lists the core functions in Ray API for task execution, object retrieval, synchronization, and actor management.",
+      "text": "Presents Ray's core API primitives, including ray.remote, ray.get, ray.wait, and actor instantiations and method invocations.",
       "quotes": [
-        {
-          "id": "FIG-Table1",
-          "section": "Table 1",
-          "text": "Table 1: Ray API"
-        },
-        {
-          "id": "FIG-Table1-M1",
-          "section": "Programming Model",
-          "text": "Table 1 shows Ray's API."
-        },
         {
           "id": "S101",
           "section": "§2 Motivation and Requirements",
@@ -441,71 +476,121 @@
           "id": "S103",
           "section": "§2 Motivation and Requirements",
           "text": "This is blocking. ready futures = ray.wait(futures,k,timeout) Return the futures whose corresponding tasks have completed as soon as either k have completed or the timeout expires. actor = Class.remote(args) Instantiate class Class as a remote actor, and return a handle to it."
+        },
+        {
+          "id": "S104",
+          "section": "§2 Motivation and Requirements",
+          "text": "Call a method futures = actor.method.remote(args) on the remote actor and return one or more futures."
+        },
+        {
+          "id": "FIG-Table1",
+          "section": "Table 1",
+          "text": "Table 1: Ray API"
         }
       ]
     },
     {
       "label": "Table 2",
-      "text": "Summarizes architectural tradeoffs between stateless tasks and stateful actors regarding load balancing, locality, update overhead, and failure handling.",
+      "text": "Summarizes the trade-offs between tasks and actors: tasks offer fine-grained load balancing, input locality, and low recovery overhead, whereas actors excel at low-overhead stateful updates on mutable internal state.",
       "quotes": [
-        {
-          "id": "FIG-Table2",
-          "section": "Table 2",
-          "text": "Table 2: Tasks vs. actors tradeoffs."
-        },
-        {
-          "id": "FIG-Table2-M1",
-          "section": "Programming Model",
-          "text": "Table 2 summarizes the properties of tasks and actors."
-        },
         {
           "id": "S120",
           "section": "§3.1 Programming Model",
           "text": "Table 2 summarizes the properties of tasks and actors."
+        },
+        {
+          "id": "S121",
+          "section": "§3.1 Programming Model",
+          "text": "Tasks enable fine-grained load balancing through leveraging load-aware scheduling at task granularity, input data locality, as each task can be scheduled on the node storing its inputs, and low recovery overhead, as there is no need to checkpoint and recover intermediate state."
+        },
+        {
+          "id": "S122",
+          "section": "§3.1 Programming Model",
+          "text": "In contrast, actors provide much more efficient fine-grained updates, as these updates are performed on internal rather than external state, which typically requires serialization and deserialization."
+        },
+        {
+          "id": "FIG-Table2",
+          "section": "Table 2",
+          "text": "Table 2: Tasks vs. actors tradeoffs."
         }
       ]
     },
     {
       "label": "Figure 3",
-      "text": "Provides a Ray Python code example showing function annotations, resource requests, and actor definitions.",
+      "text": "Provides concrete Ray Python code showing how the @ray.remote decorator, actor instances, and future passing implement the training loop.",
       "quotes": [
+        {
+          "id": "S139",
+          "section": "§3.2 Computation Model",
+          "text": "Note that @ray.remote indicates remote functions and actors."
+        },
+        {
+          "id": "S140",
+          "section": "§3.2 Computation Model",
+          "text": "Invocations of remote functions and actor methods return futures, which can be passed to subsequent remote functions or actor methods to encode task dependencies."
+        },
         {
           "id": "FIG-Figure3",
           "section": "Figure 3",
           "text": "Figure 3: Python code implementing the example in Figure 2 in Ray. Note that @ray.remote indicates remote functions and actors. Invocations of remote functions and actor methods return futures, which can be passed to subsequent remote functions or actor methods to encode task dependencies. Each actor has an environment object self.env shared between all of its methods.\nLabels drawn in it: @ray.remote, def, create_policy, Initialize, the, policy, randomly, return, @ray.remote(num_gpus=1, class, Simulator(object, __init__(self, environment, self.env, Environment, rollout(self, num_steps, observa"
-        },
-        {
-          "id": "FIG-Figure3-M1",
-          "section": "Computation Model",
-          "text": "In this section, we describe how the computation graph (Figure 4) is constructed from a user program (Figure 3)."
         }
       ]
     },
     {
       "label": "Figure 4",
-      "text": "Displays a dynamic computation graph consisting of data edges, control edges, and stateful actor execution edges.",
+      "text": "Depicts Ray's dynamic computation graph, showing how tasks and actor invocations are linked together using data edges, control edges, and stateful edges that serialize sequential actor method executions.",
       "quotes": [
+        {
+          "id": "S133",
+          "section": "§3.2 Computation Model",
+          "text": "Ignoring actors first, there are two types of nodes in a computation graph: data objects and remote function invocations, or tasks."
+        },
+        {
+          "id": "S134",
+          "section": "§3.2 Computation Model",
+          "text": "There are also two types of edges: data edges and control edges."
+        },
+        {
+          "id": "S148",
+          "section": "§3.2 Computation Model",
+          "text": "To capture the state dependency across subsequent method invocations on the same actor, we add a third type of edge: a stateful edge."
+        },
+        {
+          "id": "S153",
+          "section": "§3.2 Computation Model",
+          "text": "The method invocations for each actor (the tasks labeled A1i and A2i) have stateful edges between them indicating that they share the mutable actor state."
+        },
+        {
+          "id": "S156",
+          "section": "§3.2 Computation Model",
+          "text": "methods invoked on the same actor object form a chain that is connected by stateful edges (Figure 4)."
+        },
         {
           "id": "FIG-Figure4",
           "section": "Figure 4",
           "text": "Figure 4: The task graph corresponding to an invocation of train policy.remote() in Figure 3. Remote function calls and the actor method calls correspond to tasks in the task graph. The figure shows two actors. The method invocations for each actor (the tasks labeled A1i and A2i) have stateful edges between them indicating that they share the mutable actor state. There are control edges from train policy to the tasks that it invokes. To train multiple policies in parallel, we could call train policy.remote() multiple times.\nLabels drawn in it: policy1, T1, create_policy, T2, update_policy, A11"
-        },
-        {
-          "id": "FIG-Figure4-M1",
-          "section": "Computation Model",
-          "text": "In this section, we describe how the computation graph (Figure 4) is constructed from a user program (Figure 3)."
-        },
-        {
-          "id": "FIG-Figure4-M2",
-          "section": "Computation Model",
-          "text": "methods invoked on the same actor object form a chain that is connected by stateful edges (Figure 4)."
         }
       ]
     },
     {
       "label": "Figure 5",
-      "text": "Diagrams Ray high-level architecture split into an application layer and a system layer.",
+      "text": "Shows the high-level architecture separating the stateless application layer (drivers, workers, actors) from the system layer (GCS, distributed scheduler, and object store).",
       "quotes": [
+        {
+          "id": "S162",
+          "section": "§4 Architecture",
+          "text": "Ray's architecture comprises (1) an application layer implementing the API, and (2) a system layer providing high scalability and fault tolerance."
+        },
+        {
+          "id": "S167",
+          "section": "§4.1 Application Layer",
+          "text": "The application layer implements the API and the computation model described in Section 3, the system layer implements task scheduling and data management to satisfy the performance and fault-tolerance requirements."
+        },
+        {
+          "id": "S174",
+          "section": "§4.2 System Layer",
+          "text": "The system layer consists of three major components: a global control store, a distributed scheduler, and a distributed object store."
+        },
         {
           "id": "FIG-Figure5",
           "section": "Figure 5",
@@ -515,8 +600,23 @@
     },
     {
       "label": "Figure 6",
-      "text": "Illustrates the bottom-up routing of task scheduling requests from workers to local schedulers and the global scheduler.",
+      "text": "Illustrates the bottom-up distributed scheduling design, where tasks are processed locally first and only escalated to the global scheduler when nodes are overloaded or resource-constrained.",
       "quotes": [
+        {
+          "id": "S196",
+          "section": "§4.2.2 Bottom-Up Distributed Scheduler",
+          "text": "To satisfy the above requirements, we design a twolevel hierarchical scheduler consisting of a global scheduler and per-node local schedulers."
+        },
+        {
+          "id": "S198",
+          "section": "§4.2.2 Bottom-Up Distributed Scheduler",
+          "text": "A local scheduler schedules tasks locally unless the node is overloaded (i.e., its local task queue exceeds a predefined threshold), or it cannot satisfy a task's requirements (e.g., lacks a GPU)."
+        },
+        {
+          "id": "S199",
+          "section": "§4.2.2 Bottom-Up Distributed Scheduler",
+          "text": "If a local scheduler decides not to schedule a task locally, it forwards it to the global scheduler."
+        },
         {
           "id": "FIG-Figure6",
           "section": "Figure 6",
@@ -526,85 +626,100 @@
     },
     {
       "label": "Figure 7",
-      "text": "Triggers end-to-end task execution and object retrieval steps across driver, schedulers, object stores, and Global Control Store.",
+      "text": "Walks step-by-step through an end-to-end task execution and result retrieval flow, tracking control RPCs to the GCS and schedulers alongside data replication across distributed shared-memory stores.",
       "quotes": [
+        {
+          "id": "S234",
+          "section": "§4.3 Putting Everything Together",
+          "text": "Figure 7 illustrates how Ray works end-to-end with a simple example that adds two objects a and b, which could be scalars or matrices, and returns result c."
+        },
+        {
+          "id": "S237",
+          "section": "§4.3 Putting Everything Together",
+          "text": "The driver submits add(a, b) to the local scheduler (step 1), which forwards it to a global scheduler (step 2).‡ Next, the global scheduler looks up the locations of add(a, b)'s arguments in the GCS (step 3) and decides to schedule the task on node N2, which stores argument b (step 4)."
+        },
+        {
+          "id": "S247",
+          "section": "§4.3 Putting Everything Together",
+          "text": "Learning that a is stored at N1, N2's object store replicates it locally (step 7)."
+        },
+        {
+          "id": "S250",
+          "section": "§4.3 Putting Everything Together",
+          "text": "Upon ray.get(idc)'s invocation, the driver checks the local object store for the value c, using the future idc returned by add() (step 1)."
+        },
+        {
+          "id": "S256",
+          "section": "§4.3 Putting Everything Together",
+          "text": "Next, N1 replicates c from N2 (step 6), and returns c to ray.get() (step 7), which finally completes the task."
+        },
         {
           "id": "FIG-Figure7",
           "section": "Figure 7",
           "text": "Figure 7: An end-to-end example that adds a and b and returns c. Solid lines are data plane operations and dotted lines are control plane operations. (a) The function add() is registered with the GCS by node 1 (N1), invoked on N1, and executed on N2. (b) N1 gets add()'s result using ray.get(). The Object Table entry for c is created in step 4 and updated in step 6 after c is copied to N1."
-        },
-        {
-          "id": "FIG-Figure7-M1",
-          "section": "Putting Everything Together",
-          "text": "Figure 7 illustrates how Ray works end-to-end with a simple example that adds two objects a and b, which could be scalars or matrices, and returns result c."
         }
       ]
     },
     {
       "label": "Figure 8",
-      "text": "Demonstrates that task latency remains low with locality scheduling and shows throughput reaching 1 million tasks per second at 60 nodes.",
+      "text": "Demonstrates that locality-aware task scheduling prevents 1-2 orders of magnitude latency increases on large objects and shows linear cluster scalability reaching beyond 1.8 million tasks per second across 100 nodes.",
       "quotes": [
         {
-          "id": "FIG-Figure8",
-          "section": "Figure 8",
-          "text": "Figure 8: (a) Tasks leverage locality-aware placement. 1000 tasks with a random object dependency are scheduled onto one of two nodes. With locality-aware policy, task latency remains independent of the size of task inputs instead of growing by 1-2 orders of magnitude. (b) Near-linear scalability leveraging the GCS and bottom-up distributed scheduler. Ray reaches 1 million tasks per second throughput with 60 nodes. x ∈{70,80,90} omitted due to cost."
+          "id": "S261",
+          "section": "§4.3 Putting Everything Together",
+          "text": "With locality-aware policy, task latency remains independent of the size of task inputs instead of growing by 1-2 orders of magnitude."
         },
         {
-          "id": "FIG-Figure8-M1",
-          "section": "Microbenchmarks",
+          "id": "S263",
+          "section": "§4.3 Putting Everything Together",
+          "text": "Ray reaches 1 million tasks per second throughput with 60 nodes. x ∈{70,80,90} omitted due to cost."
+        },
+        {
+          "id": "S274",
+          "section": "§5.1 Microbenchmarks",
           "text": "In Figure 8a, tasks placed without data locality awareness (as is the case for actor methods), suffer 1-2 orders of magnitude latency increase at 10-100MB input data sizes."
-        },
-        {
-          "id": "FIG-Figure8-M2",
-          "section": "Microbenchmarks",
-          "text": "In Figure 8b, we evaluate this ability on an embarrassingly parallel workload of empty tasks, increasing the cluster size on the x-axis."
         },
         {
           "id": "S284",
           "section": "§5.1 Microbenchmarks",
           "text": "Ray exceeds 1 million tasks per second throughput at 60 nodes and continues to scale linearly beyond 1.8 million tasks per second at 100 nodes."
+        },
+        {
+          "id": "FIG-Figure8",
+          "section": "Figure 8",
+          "text": "Figure 8: (a) Tasks leverage locality-aware placement. 1000 tasks with a random object dependency are scheduled onto one of two nodes. With locality-aware policy, task latency remains independent of the size of task inputs instead of growing by 1-2 orders of magnitude. (b) Near-linear scalability leveraging the GCS and bottom-up distributed scheduler. Ray reaches 1 million tasks per second throughput with 60 nodes. x ∈{70,80,90} omitted due to cost."
         }
       ]
     },
     {
       "label": "Figure 9",
-      "text": "Measures object store write throughput exceeding 15GB/s for large objects and 18K IOPS for small objects on a single client.",
+      "text": "Shows local object store throughput exceeding 15GB/s write bandwidth for large inputs and achieving 18K IOPS for small objects on a 16-core machine.",
       "quotes": [
         {
-          "id": "FIG-Figure9",
-          "section": "Figure 9",
-          "text": "Figure 9: Object store write throughput and IOPS. From a single client, throughput exceeds 15GB/s (red) for large objects and 18K IOPS (cyan) for small objects on a 16 core instance (m4.4xlarge). It uses 8 threads to copy objects larger than 0.5MB and 1 thread for small objects. Bar plots report throughput with 1, 2, 4, 8, 16 threads. Results are averaged over 5 runs."
-        },
-        {
-          "id": "FIG-Figure9-M1",
-          "section": "Microbenchmarks",
-          "text": "In Figure 9, the write throughput from a single client exceeds 15GB/s as object size increases."
+          "id": "S277",
+          "section": "§5.1 Microbenchmarks",
+          "text": "single client, throughput exceeds 15GB/s (red) for large objects and 18K IOPS (cyan) for small objects on a 16 core instance (m4.4xlarge)."
         },
         {
           "id": "S289",
           "section": "§5.1 Microbenchmarks",
           "text": "In Figure 9, the write throughput from a single client exceeds 15GB/s as object size increases."
+        },
+        {
+          "id": "FIG-Figure9",
+          "section": "Figure 9",
+          "text": "Figure 9: Object store write throughput and IOPS. From a single client, throughput exceeds 15GB/s (red) for large objects and 18K IOPS (cyan) for small objects on a 16 core instance (m4.4xlarge). It uses 8 threads to copy objects larger than 0.5MB and 1 thread for small objects. Bar plots report throughput with 1, 2, 4, 8, 16 threads. Results are averaged over 5 runs."
         }
       ]
     },
     {
       "label": "Figure 10",
-      "text": "Measures Global Control Store read and write latencies during node failure reconfigurations and demonstrates memory capping with periodic flushing.",
+      "text": "Demonstrates fault tolerance in the GCS where chain-replication reconfiguration keeps client-observed delay under 30ms, while periodic flushing bounds memory usage under tens of millions of tasks.",
       "quotes": [
         {
-          "id": "FIG-Figure10",
-          "section": "Figure 10",
-          "text": "Figure 10: Ray GCS fault tolerance and flushing.\nLabels drawn in it: Time, since, start, Latency, μs, write, read, node, dead, timeline, for, GCS, and, latencies, as, viewed, from, client, submitting, tasks, The, chain, starts, with, replicas, We, manually, trigger, reconfiguration, follows"
-        },
-        {
-          "id": "FIG-Figure10-M1",
-          "section": "Microbenchmarks",
-          "text": "Figure 10a simulates recording Ray tasks to and reading tasks from the GCS, where keys are 25 bytes and values are 512 bytes."
-        },
-        {
-          "id": "FIG-Figure10-M2",
-          "section": "Microbenchmarks",
-          "text": "In Figure 10b we submit 50 million empty tasks sequentially and monitor GCS memory consumption."
+          "id": "S301",
+          "section": "§5.1 Microbenchmarks",
+          "text": "At t ≈ 4.2s, a chain member is killed; immediately after, a new chain member joins, initiates state transfer, and restores the chain to 2-way replication."
         },
         {
           "id": "S302",
@@ -612,99 +727,119 @@
           "text": "The maximum client-observed latency is under 30ms despite reconfigurations."
         },
         {
+          "id": "S307",
+          "section": "§5.1 Microbenchmarks",
+          "text": "Overall, reconfigurations caused a maximum client-observed delay of under 30ms (this includes both failure detection and recovery delays)."
+        },
+        {
+          "id": "S309",
+          "section": "§5.1 Microbenchmarks",
+          "text": "In Figure 10b we submit 50 million empty tasks sequentially and monitor GCS memory consumption."
+        },
+        {
+          "id": "S312",
+          "section": "§5.1 Microbenchmarks",
+          "text": "With periodic GCS flushing, we achieve two goals."
+        },
+        {
           "id": "S313",
           "section": "§5.1 Microbenchmarks",
           "text": "First, the memory footprint is capped at a user-configurable level (in the microbenchmark we employ an aggressive strategy where consumed memory is kept as low as possible)."
+        },
+        {
+          "id": "FIG-Figure10",
+          "section": "Figure 10",
+          "text": "Figure 10: Ray GCS fault tolerance and flushing.\nLabels drawn in it: Time, since, start, Latency, μs, write, read, node, dead, timeline, for, GCS, and, latencies, as, viewed, from, client, submitting, tasks, The, chain, starts, with, replicas, We, manually, trigger, reconfiguration, follows"
         }
       ]
     },
     {
       "label": "Figure 11",
-      "text": "Shows automatic task recovery when nodes fail and actor reconstruction bounded by state checkpoints.",
+      "text": "Demonstrates lineage-based fault recovery, showing transparent reconstruction of tasks upon node failures and fast actor recovery from periodic checkpoints reducing method replays from 10k down to 500.",
       "quotes": [
+        {
+          "id": "S322",
+          "section": "§5.1 Microbenchmarks",
+          "text": "demonstrate Ray's ability to transparently recover from worker node failures and elastically scale, using the durable GCS lineage storage."
+        },
+        {
+          "id": "S324",
+          "section": "§5.1 Microbenchmarks",
+          "text": "As nodes are removed (at 25s, 50s, 100s), the local schedulers reconstruct previous results in the chain in order to continue execution."
+        },
+        {
+          "id": "S327",
+          "section": "§5.1 Microbenchmarks",
+          "text": "By encoding actor method calls as stateful edges directly in the dependency graph, we can reuse the same object reconstruction mechanism as in Figure 11a to provide transparent fault tolerance for stateful computation."
+        },
+        {
+          "id": "S328",
+          "section": "§5.1 Microbenchmarks",
+          "text": "Ray additionally leverages user-defined checkpoint functions to bound the reconstruction time for actors (Figure 11b)."
+        },
+        {
+          "id": "S329",
+          "section": "§5.1 Microbenchmarks",
+          "text": "With minimal overhead, checkpointing enables only 500 methods to be re-executed, versus 10k re-executions without checkpointing."
+        },
         {
           "id": "FIG-Figure11",
           "section": "Figure 11",
           "text": "Figure 11: Ray fault-tolerance. (a) Ray reconstructs lost task dependencies as nodes are removed (dotted line), and recovers to original throughput when nodes are added back. Each task is 100ms and depends on an object generated by a previously submitted task. (b) Actors are reconstructed from their last checkpoint. At t = 200s, we kill 2 of the 10 nodes, causing 400 of the 2000 actors in the cluster to be recovered on the remaining nodes (t = 200–270s)."
-        },
-        {
-          "id": "FIG-Figure11-M1",
-          "section": "Microbenchmarks",
-          "text": "In Figure 11a, we Time since start (s) Throughput (tasks/s)"
-        },
-        {
-          "id": "FIG-Figure11-M2",
-          "section": "Microbenchmarks",
-          "text": "By encoding actor method calls as stateful edges directly in the dependency graph, we can reuse the same object reconstruction mechanism as in Figure 11a to provide transparent fault tolerance for stateful computation."
-        },
-        {
-          "id": "FIG-Figure11-M3",
-          "section": "Microbenchmarks",
-          "text": "Ray additionally leverages user-defined checkpoint functions to bound the reconstruction time for actors (Figure 11b)."
         }
       ]
     },
     {
       "label": "Figure 12",
-      "text": "Compares Ray ring allreduce execution times against OpenMPI and illustrates how scheduler delay degrades reduce throughput.",
+      "text": "Shows Ray outperforming OpenMPI by 1.5x to 2x for large ring-allreduce transfers due to multi-threaded transfers, while confirming that introducing a few milliseconds of scheduler delay degrades performance by nearly 2x.",
       "quotes": [
+        {
+          "id": "S339",
+          "section": "§5.1 Microbenchmarks",
+          "text": "We find that Ray completes allreduce across 16 nodes on 100MB in ∼200ms and 1GB in ∼1200ms, surprisingly outperforming OpenMPI (v1.10), a popular MPI implementation, by 1.5× and 2× respectively (Figure 12a)."
+        },
+        {
+          "id": "S340",
+          "section": "§5.1 Microbenchmarks",
+          "text": "We attribute Ray's performance to its use of multiple threads for network transfers, taking full advantage of the 25Gbps connection between nodes on AWS, whereas OpenMPI sequentially sends and receives data on a single thread."
+        },
+        {
+          "id": "S343",
+          "section": "§5.1 Microbenchmarks",
+          "text": "In Figure 12b, we inject artificial task execution delays and show that performance drops nearly 2× with just a few ms of extra latency."
+        },
         {
           "id": "FIG-Figure12",
           "section": "Figure 12",
           "text": "Figure 12: (a) Mean execution time of allreduce on 16 m4.16xl nodes. Each worker runs on a distinct node. Ray* restricts Ray to 1 thread for sending and 1 thread for receiving. (b) Ray's lowlatency scheduling is critical for allreduce."
-        },
-        {
-          "id": "FIG-Figure12-M1",
-          "section": "Microbenchmarks",
-          "text": "We find that Ray completes allreduce across 16 nodes on 100MB in ∼200ms and 1GB in ∼1200ms, surprisingly outperforming OpenMPI (v1.10), a popular MPI implementation, by 1.5× and 2× respectively (Figure 12a)."
-        },
-        {
-          "id": "FIG-Figure12-M2",
-          "section": "Microbenchmarks",
-          "text": "In Figure 12b, we inject artificial task execution delays and show that performance drops nearly 2× with just a few ms of extra latency."
         }
       ]
     },
     {
       "label": "Figure 13",
-      "text": "Shows Ray matching Horovod throughput when distributing ResNet-101 TensorFlow model training across GPU instances.",
+      "text": "Compares distributed training throughput on ResNet-101, showing Ray's parameter-server implementation matches Horovod and stays within 10% of distributed TensorFlow by pipelining computation and transfers.",
       "quotes": [
+        {
+          "id": "S358",
+          "section": "§5.2.1 Distributed Training",
+          "text": "Figure 13 shows that Ray matches the performance of Horovod and is within 10% of distributed TensorFlow (in distributed replicated mode)."
+        },
+        {
+          "id": "S360",
+          "section": "§5.2.1 Distributed Training",
+          "text": "A key optimization is the pipelining of gradient computation, transfer, and summation within a single iteration."
+        },
         {
           "id": "FIG-Figure13",
           "section": "Figure 13",
           "text": "Figure 13: Images per second reached when distributing the training of a ResNet-101 TensorFlow model (from the official TF benchmark). All experiments were run on p3.16xl instances connected by 25Gbps Ethernet, and workers allocated 4 GPUs per node as done in Horovod [53]. We note some measurement deviations from previously reported, likely due to hardware differences and recent TensorFlow performance improvements. We used OpenMPI 3.0, TF 1.8, and NCCL2 for all runs."
-        },
-        {
-          "id": "FIG-Figure13-M1",
-          "section": "Distributed Training",
-          "text": "In Figure 13, we evaluate the performance of the Ray (synchronous) parameter-server SGD implementation against state-of-the-art implementations, using the same TensorFlow model and synthetic data generator for each experiment."
-        },
-        {
-          "id": "FIG-Figure13-M2",
-          "section": "Distributed Training",
-          "text": "Figure 13 shows that Ray matches the performance of Horovod and is within 10% of distributed TensorFlow (in distributed replicated mode)."
-        },
-        {
-          "id": "S349",
-          "section": "§5.2 Building blocks",
-          "text": "training of a ResNet-101 TensorFlow model (from the official TF benchmark)."
         }
       ]
     },
     {
       "label": "Table 3",
-      "text": "Compares model serving throughput between Ray actors and Clipper across small and larger input sizes.",
+      "text": "Compares embedded policy serving throughput, showing Ray outperforms Clipper by over an order of magnitude on larger inputs by using shared memory and low-overhead local serialization.",
       "quotes": [
-        {
-          "id": "FIG-Table3",
-          "section": "Table 3",
-          "text": "Table 3: Throughput comparisons for Clipper [19], a dedicated serving system, and Ray for two embedded serving workloads. We use a residual network and a small fully connected network, taking 10ms and 5ms to evaluate, respectively. The server is queried by clients that each send states of size 4KB and 100KB respectively in batches of 64."
-        },
-        {
-          "id": "FIG-Table3-M1",
-          "section": "Serving",
-          "text": "To show this, in Table 3 we compare the"
-        },
         {
           "id": "S367",
           "section": "§5.2.2 Serving",
@@ -714,28 +849,23 @@
           "id": "S371",
           "section": "§5.2.2 Serving",
           "text": "server throughput achieved using a Ray actor to serve a policy versus using the open source Clipper system over REST."
+        },
+        {
+          "id": "S374",
+          "section": "§5.2.2 Serving",
+          "text": "Due to its low-overhead serialization and shared memory abstractions, Ray achieves an order of magnitude higher throughput for a small fully connected policy model that takes in a large input and is also faster on a more expensive residual network policy model, similar to one used in AlphaGo Zero, that takes smaller input."
+        },
+        {
+          "id": "FIG-Table3",
+          "section": "Table 3",
+          "text": "Table 3: Throughput comparisons for Clipper [19], a dedicated serving system, and Ray for two embedded serving workloads. We use a residual network and a small fully connected network, taking 10ms and 5ms to evaluate, respectively. The server is queried by clients that each send states of size 4KB and 100KB respectively in batches of 64."
         }
       ]
     },
     {
       "label": "Table 4",
-      "text": "Shows simulator throughput scaling for bulk synchronous MPI versus Ray asynchronous tasks up to 256 CPUs.",
+      "text": "Compares simulation timesteps per second on OpenAI Gym's Pendulum-v0, showing Ray's asynchronous execution beats bulk-synchronous MPI by up to 1.8x on 256 CPUs by removing barrier synchronizations.",
       "quotes": [
-        {
-          "id": "FIG-Table4",
-          "section": "Table 4",
-          "text": "Table 4: Timesteps per second for the Pendulum-v0 simulator in OpenAI Gym [13]. Ray allows for better utilization when running heterogeneous simulations at scale."
-        },
-        {
-          "id": "FIG-Table4-M1",
-          "section": "Simulation",
-          "text": "Table 4 shows that both systems scale well, yet Ray achieves up to 1.8× throughput."
-        },
-        {
-          "id": "S377",
-          "section": "§5.2.3 Simulation",
-          "text": "To demonstrate, we compare (1) an MPI implementation that submits 3n parallel simulation runs on n cores in 3 rounds, with a global barrier between rounds§, to (2) a Ray program that issues the same 3n tasks while concurrently gathering simulation results back to the driver."
-        },
         {
           "id": "S378",
           "section": "§5.2.3 Simulation",
@@ -745,37 +875,47 @@
           "id": "S380",
           "section": "§5.2.3 Simulation",
           "text": "System, programming model 1 CPU 16 CPUs 256 CPUs MPI, bulk synchronous 22.6K 208K 2.16M Ray, asynchronous tasks 22.3K 290K 4.03M"
+        },
+        {
+          "id": "FIG-Table4",
+          "section": "Table 4",
+          "text": "Table 4: Timesteps per second for the Pendulum-v0 simulator in OpenAI Gym [13]. Ray allows for better utilization when running heterogeneous simulations at scale."
         }
       ]
     },
     {
       "label": "Figure 14",
-      "text": "Demonstrates Ray scaling Evolution Strategies to 8192 cores and executing Proximal Policy Optimization with high efficiency and lower cost.",
+      "text": "Evaluates end-to-end RL algorithms on the Humanoid-v1 task, showing Ray scales Evolution Strategies to 8192 cores (over twice as fast as published baselines) and runs PPO with fewer GPUs at up to 18x cost reduction.",
       "quotes": [
-        {
-          "id": "FIG-Figure14",
-          "section": "Figure 14",
-          "text": "Figure 14: Time to reach a score of 6000 in the Humanoidv1 task [13]. (a) The Ray ES implementation scales well to 8192 cores and achieves a median time of 3.7 minutes, over twice as fast as the best published result. The special-purpose system failed to run beyond 1024 cores. ES is faster than PPO on this benchmark, but shows greater runtime variance. (b) The Ray PPO implementation outperforms a specialized MPI implementation [5] with fewer GPUs, at a fraction of the cost. The MPI implementation required 1 GPU for every 8 CPUs, whereas the Ray version required at most 8 GPUs (and never"
-        },
-        {
-          "id": "FIG-Figure14-M1",
-          "section": "Evolution Strategies",
-          "text": "As shown in Figure 14a, an implementation on Ray scales to 8192 cores."
-        },
-        {
-          "id": "FIG-Figure14-M2",
-          "section": "Proximal Policy Optimization",
-          "text": "As shown in Figure 14b, the Ray implementation outperforms the optimized MPI implementation in all experiments, while using a fraction of the GPUs."
-        },
         {
           "id": "S388",
           "section": "§5.3.1 Evolution Strategies",
           "text": "As shown in Figure 14a, an implementation on Ray scales to 8192 cores."
         },
         {
-          "id": "S407",
+          "id": "S391",
+          "section": "§5.3.1 Evolution Strategies",
+          "text": "To avoid this issue, the Ray implementation uses an aggregation tree of actors, reaching a median time of 3.7 minutes, more than twice as fast as the best published result (10 minutes)."
+        },
+        {
+          "id": "S397",
           "section": "§5.3.2 Proximal Policy Optimization",
-          "text": "As shown in Figure 14b, the Ray implementation outperforms the optimized MPI implementation in all experiments, while using a fraction of the GPUs."
+          "text": "(a) The Ray ES implementation scales well to 8192 cores and achieves a median time of 3.7 minutes, over twice as fast as the best published result."
+        },
+        {
+          "id": "S401",
+          "section": "§5.3.2 Proximal Policy Optimization",
+          "text": "The MPI implementation required 1 GPU for every 8 CPUs, whereas the Ray version required at most 8 GPUs (and never more than 1 GPU per 8 CPUs)."
+        },
+        {
+          "id": "S416",
+          "section": "§5.3.2 Proximal Policy Optimization",
+          "text": "Assuming 4× cheaper spot instances, Ray's fault tolerance and resource-aware scheduling together cut costs by 18×."
+        },
+        {
+          "id": "FIG-Figure14",
+          "section": "Figure 14",
+          "text": "Figure 14: Time to reach a score of 6000 in the Humanoidv1 task [13]. (a) The Ray ES implementation scales well to 8192 cores and achieves a median time of 3.7 minutes, over twice as fast as the best published result. The special-purpose system failed to run beyond 1024 cores. ES is faster than PPO on this benchmark, but shows greater runtime variance. (b) The Ray PPO implementation outperforms a specialized MPI implementation [5] with fewer GPUs, at a fraction of the cost. The MPI implementation required 1 GPU for every 8 CPUs, whereas the Ray version required at most 8 GPUs (and never"
         }
       ]
     }

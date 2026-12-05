@@ -1,15 +1,15 @@
 {
   "explainVersion": 1,
   "digestVersion": 2,
-  "model": "gemini-3.6-flash",
+  "model": "gemini-3.8-flash",
   "checks": {
-    "kept": 18,
+    "kept": 19,
     "dropped": 0,
     "reasons": {}
   },
   "summary": [
     {
-      "text": "Multi-decree Paxos is a protocol for state machine replication in an asynchronous environment that admits crash failures.",
+      "text": "Paxos is a protocol for state machine replication in an asynchronous environment that tolerates crash failures by ensuring that all non-faulty replicas execute the same sequence of operations.",
       "quotes": [
         {
           "id": "S5",
@@ -17,19 +17,44 @@
           "text": "Paxos is a protocol for state machine replication in an asynchronous environment that admits crash failures."
         },
         {
-          "id": "S36",
+          "id": "S20",
           "section": "§1 Introduction",
-          "text": "This paper gives an operational description of the multi-decree Paxos protocol, sometimes called multi- Paxos."
+          "text": "The replicas are then provided with the same sequence of operations, so they end up in the same state and produce the same sequence of outputs."
+        },
+        {
+          "id": "S31",
+          "section": "§1 Introduction",
+          "text": "A protocol like Paxos ensures that this cannot happen: the replicated state machine behaves logically identical to a single remote state machine that never crashes."
         }
       ]
     },
     {
-      "text": "Replicas manage a sequence of slots filled with operations, using leaders, scouts, commanders, and acceptors to achieve consensus on decisions for each slot.",
+      "text": "The paper provides an operational specification of Multi-Paxos by decomposing it into five types of processes: replicas, leaders, acceptors, scouts, and commanders.",
       "quotes": [
         {
-          "id": "S41",
+          "id": "S2",
+          "section": "Abstract",
+          "text": "This paper provides imperative pseudo-code for the full Paxos (or Multi-Paxos) protocol without shying away from discussing various implementation details."
+        },
+        {
+          "id": "S36",
+          "section": "§1 Introduction",
+          "text": "This paper gives an operational description of the multi-decree Paxos protocol, sometimes called multi- Paxos."
+        },
+        {
+          "id": "S369",
+          "section": "§6 Conclusion",
+          "text": "In this paper we presented Paxos as a collection of five kinds of processes, each with a simple operational specification."
+        }
+      ]
+    },
+    {
+      "text": "The Synod consensus protocol uses totally ordered ballots and majorities of acceptors to guarantee that at most one command is decided per slot.",
+      "quotes": [
+        {
+          "id": "S96",
           "section": "§2 How and Why Paxos Works",
-          "text": "The replicas can be thought of as having a sequence of slots that need to be filled with commands."
+          "text": "For each slot, the Paxos protocol chooses a command from among a collection of commands proposed by clients."
         },
         {
           "id": "S97",
@@ -37,32 +62,42 @@
           "text": "This is called consensus, and in Paxos the subprotocol that implements consensus is called the multi-decree Synod protocol."
         },
         {
-          "id": "S110",
+          "id": "S105",
           "section": "§2 How and Why Paxos Works",
-          "text": "Besides replicas and leaders, there is a fixed collection of acceptors, deterministic state machines themselves (although not replicas of one another, because they get different sequences of input)."
+          "text": "A ballot has a unique identifier as well, called its ballot number."
         },
         {
-          "id": "S156",
+          "id": "S106",
           "section": "§2 How and Why Paxos Works",
-          "text": "When, in ballot b, its leader tries to get a proposal p for slot number s chosen, it spawns a local commander thread for ⟨b, s, p⟩."
+          "text": "Ballot numbers are totally ordered, that is, for any two different ballot numbers, one is before or after the other."
         },
         {
-          "id": "S191",
+          "id": "S114",
           "section": "§2 How and Why Paxos Works",
-          "text": "In order to enforce Invariant C2, the leader of a ballot runs what is often called a view change protocol before spawning commanders for that ballot.3 The leader spawns a scout thread to run the view change protocol for some ballot b."
+          "text": "Thus, in order to tolerate f crash failures, Paxos needs at least 2f + 1 acceptors."
+        },
+        {
+          "id": "S160",
+          "section": "§2 How and Why Paxos Works",
+          "text": "C2: Suppose that for each α among a majority of acceptors ⟨b, s, p⟩∈ α.accepted."
+        },
+        {
+          "id": "S161",
+          "section": "§2 How and Why Paxos Works",
+          "text": "If b′ > b and a commander is spawned for ⟨b′, s, p′⟩, then p = p′."
+        },
+        {
+          "id": "S171",
+          "section": "§2 How and Why Paxos Works",
+          "text": "This is a consequence of Invariant A5: if a majority of acceptors accept ⟨b, s, p⟩, then for any later ballot b′ and the same slot number s, acceptors can only accept ⟨b′, s, p⟩."
         }
       ]
     }
   ],
   "whyItMatters": [
     {
-      "text": "Concurrent client commands arriving in different orders can cause replicas to diverge. Paxos ensures replicas execute operations in an identical order, behaving logically like a single fault-tolerant server.",
+      "text": "Without coordination, concurrent commands from multiple clients could arrive at replicas in different orders, leading to inconsistent application states and divergent outputs.",
       "quotes": [
-        {
-          "id": "S20",
-          "section": "§1 Introduction",
-          "text": "The replicas are then provided with the same sequence of operations, so they end up in the same state and produce the same sequence of outputs."
-        },
         {
           "id": "S30",
           "section": "§1 Introduction",
@@ -76,30 +111,25 @@
       ]
     },
     {
-      "text": "The paper provides pragmatic design choices like state reduction, co-location, and garbage collection needed to build real-world systems like Chubby and ZooKeeper.",
+      "text": "Multi-decree Paxos provides the foundation used in industrial-strength systems such as Chubby and ZooKeeper to achieve high availability across server crashes.",
       "quotes": [
+        {
+          "id": "S28",
+          "section": "§1 Introduction",
+          "text": "In SMR replication, that stub routine is replaced with another to provide the illusion of a single remote server that is highly available."
+        },
         {
           "id": "S38",
           "section": "§1 Introduction",
           "text": "But the multi-decree Paxos protocol is the one that is used (or some variant thereof) within industrialstrength systems like Chubby and ZooKeeper."
-        },
-        {
-          "id": "S310",
-          "section": "§4 Paxos Made Pragmatic",
-          "text": "This section is a list of various optimizations and design decisions."
-        },
-        {
-          "id": "S320",
-          "section": "§4.1 State Reduction",
-          "text": "Leaders can learn this from their co-located commanders, or alternatively from replicas in case leaders and replicas are co-located (see Section 4.3)."
         }
       ]
     }
   ],
   "steps": [
     {
-      "title": "Client Request and Replica Proposal",
-      "text": "A client broadcasts a command request to replicas. A replica assigns the command to its lowest unused slot number and sends a proposal message to all leaders.",
+      "title": "Client Request and Slot Assignment",
+      "text": "A client sends a command to the replicas, and an receiving replica assigns the command to its lowest unused slot and sends a propose message to the leaders.",
       "quotes": [
         {
           "id": "S40",
@@ -112,6 +142,16 @@
           "text": "A replica, on receipt of a ⟨request, p⟩ message, proposes command p for the lowest unused slot."
         },
         {
+          "id": "S71",
+          "section": "§2 How and Why Paxos Works",
+          "text": "When it receives a request for command p from a client, the replica invokes propose(p)."
+        },
+        {
+          "id": "S74",
+          "section": "§2 How and Why Paxos Works",
+          "text": "If not, the replica determines the lowest unused slot number s′, and adds ⟨s′, p⟩ to its set of proposals."
+        },
+        {
           "id": "S75",
           "section": "§2 How and Why Paxos Works",
           "text": "It then sends a ⟨propose, s′, p⟩ message to all leaders."
@@ -119,13 +159,23 @@
       ]
     },
     {
-      "title": "Leader Activation",
-      "text": "A leader spawns a scout thread for its ballot number. The scout collects phase 1b responses from a majority of acceptors and notifies the leader to become active.",
+      "title": "Adopting a Ballot (Phase 1)",
+      "text": "A leader initiates a ballot by spawning a scout thread, which sends phase 1a messages to all acceptors; if a majority of acceptors adopt the ballot number, they reply with phase 1b messages containing all previously accepted pvalues, making the leader active.",
       "quotes": [
         {
-          "id": "S178",
+          "id": "S145",
           "section": "§2 How and Why Paxos Works",
-          "text": "∀α ∈ acceptors: send(α, ⟨p1a, self(), b⟩);"
+          "text": "• ⟨p1a, λ, b⟩: Upon receiving a \"phase 1a\" request message from a leader with identifier λ, for a ballot number b, an acceptor makes the following transition."
+        },
+        {
+          "id": "S146",
+          "section": "§2 How and Why Paxos Works",
+          "text": "First, the acceptor adopts b if and only if it exceeds its current ballot number."
+        },
+        {
+          "id": "S147",
+          "section": "§2 How and Why Paxos Works",
+          "text": "Then it returns to λ a \"phase 1b\" response message containing all pvalues accepted thus far by the acceptor."
         },
         {
           "id": "S191",
@@ -138,6 +188,16 @@
           "text": "A scout completes successfully when it has collected ⟨p1b, α, b, rα⟩ messages from all acceptors in a majority (again, guaranteed to complete eventually), and returns an ⟨adopted, b,�rα⟩ message to its leader λ."
         },
         {
+          "id": "S205",
+          "section": "§2 How and Why Paxos Works",
+          "text": "The leader starts by spawning a scout for its initial ballot number, and then enters into a loop awaiting messages."
+        },
+        {
+          "id": "S214",
+          "section": "§2 How and Why Paxos Works",
+          "text": "When passive, the leader is waiting for an ⟨adopted, ballot num, pvals⟩ message from the last scout that it spawned."
+        },
+        {
           "id": "S215",
           "section": "§2 How and Why Paxos Works",
           "text": "When this message arrives, the leader becomes active and spawns commanders for each of the slots for which it has a proposal, but must select proposals that satisfy Invariant C2."
@@ -145,8 +205,8 @@
       ]
     },
     {
-      "title": "Proposal Update and Commander Spawning",
-      "text": "An active leader updates its proposals using maximum ballot pvalues from the scout to satisfy safety invariants. It then spawns a commander thread for each slot proposal.",
+      "title": "Reconciling Proposals",
+      "text": "Upon becoming active, the leader updates its proposals by picking the proposal with the highest ballot number for each slot from the gathered pvalues (via pmax), satisfying Invariant C2.",
       "quotes": [
         {
           "id": "S215",
@@ -164,6 +224,21 @@
           "text": "case ⟨adopted, ballot num, pvals⟩: proposals:= proposals ⊕ pmax(pvals); ∀⟨s, p⟩∈ proposals: spawn(Commander(self(), acceptors, replicas, ⟨ballot num, s, p⟩); active:= true;"
         },
         {
+          "id": "S240",
+          "section": "§2 How and Why Paxos Works",
+          "text": "pmax(pvals) ≡{⟨s, p⟩| ∃b: ⟨b, s, p⟩∈ pvals ∧ ∀b′, p′: ⟨b′, s, p′⟩∈ pvals ⇒ b′ ≤ b }"
+        },
+        {
+          "id": "S241",
+          "section": "§2 How and Why Paxos Works",
+          "text": "The update operator ⊕ applies to two maps of slot numbers to proposals (sets of ⟨slot number, proposal ⟩ pairs). x ⊕ y returns the elements of y as well as the elements of x that are not in y."
+        },
+        {
+          "id": "S243",
+          "section": "§2 How and Why Paxos Works",
+          "text": "Thus the line proposals:= proposals⊕pmax(pvals); updates the map of slot numbers to proposals, replacing for each slot number the proposal corresponding to the maximum pvalues in pvals."
+        },
+        {
           "id": "S244",
           "section": "§2 How and Why Paxos Works",
           "text": "Now the leader can start commanders for each proposal while satisfying Invariant C2."
@@ -171,8 +246,184 @@
       ]
     },
     {
-      "title": "Phase 2 Acceptance and Decision",
-      "text": "The commander sends phase 2a request messages to acceptors. Once a majority of acceptors respond with matching ballot numbers, the commander sends decision messages to replicas and exits.",
+      "title": "Accepting Proposals (Phase 2)",
+      "text": "For each proposal, the active leader spawns a commander that sends phase 2a messages to all acceptors, which accept the pvalue if their current ballot has not been superseded.",
+      "quotes": [
+        {
+          "id": "S148",
+          "section": "§2 How and Why Paxos Works",
+          "text": "• ⟨p2a, λ, ⟨b, s, p⟩⟩: Upon receiving a \"phase 2a\" request message from leader λ with pvalue ⟨b, s, p⟩, an acceptor makes the following transition."
+        },
+        {
+          "id": "S149",
+          "section": "§2 How and Why Paxos Works",
+          "text": "If b exceeds the current ballot number, then the acceptor first adopts b."
+        },
+        {
+          "id": "S150",
+          "section": "§2 How and Why Paxos Works",
+          "text": "If the current ballot number equals b, then the acceptor accepts ⟨b, s, p⟩."
+        },
+        {
+          "id": "S156",
+          "section": "§2 How and Why Paxos Works",
+          "text": "When, in ballot b, its leader tries to get a proposal p for slot number s chosen, it spawns a local commander thread for ⟨b, s, p⟩."
+        },
+        {
+          "id": "S165",
+          "section": "§2 How and Why Paxos Works",
+          "text": "A commander sends a ⟨p2a, λ, ⟨b, s, p⟩⟩ message to all acceptors, and waits for responses of the form ⟨p2b, α, b′⟩."
+        },
+        {
+          "id": "S236",
+          "section": "§2 How and Why Paxos Works",
+          "text": "switch receive() case ⟨propose, s, p⟩: if̸ ∃p′: ⟨s, p′⟩∈ proposals then proposals:= proposals ∪{⟨s, p⟩}; if active then spawn(Commander(self(), acceptors, replicas, ⟨ballot num, s, p⟩);"
+        },
+        {
+          "id": "S237",
+          "section": "§2 How and Why Paxos Works",
+          "text": "case ⟨adopted, ballot num, pvals⟩: proposals:= proposals ⊕ pmax(pvals); ∀⟨s, p⟩∈ proposals: spawn(Commander(self(), acceptors, replicas, ⟨ballot num, s, p⟩); active:= true;"
+        }
+      ]
+    },
+    {
+      "title": "Reaching Decision and Execution",
+      "text": "Once a majority of acceptors return matching phase 2b responses, the commander informs all replicas of the decision, and replicas execute commands in sequential slot order on their state machine.",
+      "quotes": [
+        {
+          "id": "S54",
+          "section": "§2 How and Why Paxos Works",
+          "text": "However, replicas apply operations to the application state in the same order."
+        },
+        {
+          "id": "S65",
+          "section": "§2 How and Why Paxos Works",
+          "text": "R3: For all replicas ρ, ρ.state is the result of applying the operations in ⟨s, ps⟩∈ ρ.decisions for all s such that 1 ≤ s < slot num, in order of slot number, to initial state."
+        },
+        {
+          "id": "S67",
+          "section": "§2 How and Why Paxos Works",
+          "text": "From Invariants R1-3, it is clear that all replicas apply operations to the application state in the same order, and thus replicas with the same slot number have the same state."
+        },
+        {
+          "id": "S168",
+          "section": "§2 How and Why Paxos Works",
+          "text": "If a commander receives ⟨p2b, α, b⟩ from all acceptors in a majority of acceptors, then the commander learns that proposal p has been chosen for slot s."
+        },
+        {
+          "id": "S169",
+          "section": "§2 How and Why Paxos Works",
+          "text": "In this case the commander notifies the replicas and exits."
+        },
+        {
+          "id": "S175",
+          "section": "§2 How and Why Paxos Works",
+          "text": "switch receive() case ⟨p2b, α, b′⟩: if b′ = b then waitfor:= waitfor -{α}; if |waitfor| < |acceptors|/2 then ∀ρ ∈ replicas: send(ρ, ⟨decision, s, p⟩); exit();"
+        },
+        {
+          "id": "ALG1",
+          "section": "Figure 1",
+          "text": "Figure 1: Pseudo code for a replica.\nprocess Replica(leaders, initial state)\n  var state:= initial state, slot num:= 1;\n  var proposals:= ∅, decisions:= ∅;\n  function propose(p)\n      if̸ ∃s: ⟨s, p⟩∈ decisions then\n        s′:= min{s | s ∈ N+ ∧̸\n              ∃p′: ⟨s, p′⟩∈ proposals ∪ decisions};\n        proposals:= proposals ∪{⟨s′, p⟩};\n        ∀λ ∈ leaders: send(λ, ⟨propose, s′, p⟩);\n      end if\n  end function\n  function perform(⟨κ, cid, op⟩)\n      if ∃s: s < slot num ∧\n                ⟨s, ⟨κ, cid, op⟩⟩∈ decisions then\n        slot num:= slot num + 1;\n      else\n        ⟨next, result⟩:= op("
+        }
+      ]
+    }
+  ],
+  "algorithms": [
+    {
+      "name": "Figure 1",
+      "text": "Replicas manage application state and sequential execution; they propose uncommitted commands to leaders and, upon receiving decision messages, re-propose any displaced proposals before advancing their slot number and applying transitions.",
+      "quotes": [
+        {
+          "id": "S47",
+          "section": "§2 How and Why Paxos Works",
+          "text": "switch receive() case ⟨request, p⟩: propose(p); case ⟨decision, s, p⟩: decisions:= decisions ∪{⟨s, p⟩}; while ∃p′: ⟨slot num, p′⟩∈ decisions do if ∃p′′: ⟨slot num, p′′⟩∈ proposals ∧ p′′̸ = p′ then propose(p′′);"
+        },
+        {
+          "id": "S71",
+          "section": "§2 How and Why Paxos Works",
+          "text": "When it receives a request for command p from a client, the replica invokes propose(p)."
+        },
+        {
+          "id": "S74",
+          "section": "§2 How and Why Paxos Works",
+          "text": "If not, the replica determines the lowest unused slot number s′, and adds ⟨s′, p⟩ to its set of proposals."
+        },
+        {
+          "id": "S75",
+          "section": "§2 How and Why Paxos Works",
+          "text": "It then sends a ⟨propose, s′, p⟩ message to all leaders."
+        },
+        {
+          "id": "S78",
+          "section": "§2 How and Why Paxos Works",
+          "text": "For each decision message, the replica adds the decision to the set of decisions."
+        },
+        {
+          "id": "S80",
+          "section": "§2 How and Why Paxos Works",
+          "text": "If there is a decision p′ corresponding to the current slot num, the replica first checks to see if it has proposed a different command p′′."
+        },
+        {
+          "id": "S81",
+          "section": "§2 How and Why Paxos Works",
+          "text": "If so, it re-proposes p′′, which will be assigned a new slot number."
+        },
+        {
+          "id": "S82",
+          "section": "§2 How and Why Paxos Works",
+          "text": "Next, it invokes perform(p′)."
+        },
+        {
+          "id": "ALG1",
+          "section": "Figure 1",
+          "text": "Figure 1: Pseudo code for a replica.\nprocess Replica(leaders, initial state)\n  var state:= initial state, slot num:= 1;\n  var proposals:= ∅, decisions:= ∅;\n  function propose(p)\n      if̸ ∃s: ⟨s, p⟩∈ decisions then\n        s′:= min{s | s ∈ N+ ∧̸\n              ∃p′: ⟨s, p′⟩∈ proposals ∪ decisions};\n        proposals:= proposals ∪{⟨s′, p⟩};\n        ∀λ ∈ leaders: send(λ, ⟨propose, s′, p⟩);\n      end if\n  end function\n  function perform(⟨κ, cid, op⟩)\n      if ∃s: s < slot num ∧\n                ⟨s, ⟨κ, cid, op⟩⟩∈ decisions then\n        slot num:= slot num + 1;\n      else\n        ⟨next, result⟩:= op("
+        }
+      ]
+    },
+    {
+      "name": "Figure 2",
+      "text": "Acceptors act as the passive memory of the protocol, adopting strictly increasing ballot numbers in Phase 1 and accepting proposals in Phase 2 only when the request's ballot number is at least as large as the adopted ballot.",
+      "quotes": [
+        {
+          "id": "S112",
+          "section": "§2 How and Why Paxos Works",
+          "text": "As we shall see, acceptors are the memory of Paxos, preventing conflicting decision from being made."
+        },
+        {
+          "id": "S116",
+          "section": "§2 How and Why Paxos Works",
+          "text": "An acceptor is quite simple, as it is passive and only sends messages in response to requests."
+        },
+        {
+          "id": "S129",
+          "section": "§2 How and Why Paxos Works",
+          "text": "A1: an acceptor can only adopt strictly increasing ballot numbers;"
+        },
+        {
+          "id": "S130",
+          "section": "§2 How and Why Paxos Works",
+          "text": "A2: an acceptor α can only add ⟨b, s, p⟩ to α.accepted (i.e., accept ⟨b, s, p⟩) if b = ballot num;"
+        },
+        {
+          "id": "S141",
+          "section": "§2 How and Why Paxos Works",
+          "text": "switch receive() case ⟨p1a, λ, b⟩: if b > ballot num then ballot num:= b;"
+        },
+        {
+          "id": "S143",
+          "section": "§2 How and Why Paxos Works",
+          "text": "case ⟨p2a, λ, ⟨b, s, p⟩⟩: if b ≥ ballot num then ballot num:= b; accepted:= accepted ∪{⟨b, s, p⟩};"
+        },
+        {
+          "id": "ALG2",
+          "section": "Figure 2",
+          "text": "Figure 2: Pseudo code for an acceptor.\nprocess Acceptor()\n  var ballot num:= ⊥, accepted:= ∅;\n  for ever\n    switch receive()\n      case ⟨p1a, λ, b⟩:\n        if b > ballot num then\n          ballot num:= b;\n        end if;\n        send(λ, ⟨p1b, self(), ballot num, accepted⟩);\n      end case\n      case ⟨p2a, λ, ⟨b, s, p⟩⟩:\n        if b ≥ ballot num then\n          ballot num:= b;\n          accepted:= accepted ∪{⟨b, s, p⟩};\n        end if\n        send(λ, ⟨p2b, self(), ballot num⟩);\n      end case\n    end switch\n  end for\nend process"
+        }
+      ]
+    },
+    {
+      "name": "Figure 3",
+      "text": "This figure specifies leader sub-threads: scouts gather Phase 1b promises from a majority of acceptors to adopt a ballot, while commanders collect Phase 2b acceptances from a majority to commit a decision, each exiting and signaling preemption if a higher ballot is discovered.",
       "quotes": [
         {
           "id": "S165",
@@ -188,112 +439,36 @@
           "id": "S169",
           "section": "§2 How and Why Paxos Works",
           "text": "In this case the commander notifies the replicas and exits."
-        }
-      ]
-    },
-    {
-      "title": "Replica State Execution",
-      "text": "Replicas receive decision messages and apply commands sequentially by slot number to their application state. The replica then sends a response message back to the client.",
-      "quotes": [
-        {
-          "id": "S46",
-          "section": "§2 How and Why Paxos Works",
-          "text": "send(κ, ⟨response, cid, result⟩);"
         },
         {
-          "id": "S51",
+          "id": "S175",
           "section": "§2 How and Why Paxos Works",
-          "text": "In order to avoid inconsistency, a replica awaits a decision for a slot before actually updating its state and computing a response to send back to the client."
+          "text": "switch receive() case ⟨p2b, α, b′⟩: if b′ = b then waitfor:= waitfor -{α}; if |waitfor| < |acceptors|/2 then ∀ρ ∈ replicas: send(ρ, ⟨decision, s, p⟩); exit();"
         },
         {
-          "id": "S65",
+          "id": "S176",
           "section": "§2 How and Why Paxos Works",
-          "text": "R3: For all replicas ρ, ρ.state is the result of applying the operations in ⟨s, ps⟩∈ ρ.decisions for all s such that 1 ≤ s < slot num, in order of slot number, to initial state."
-        },
-        {
-          "id": "S78",
-          "section": "§2 How and Why Paxos Works",
-          "text": "For each decision message, the replica adds the decision to the set of decisions."
-        }
-      ]
-    }
-  ],
-  "algorithms": [
-    {
-      "name": "Figure 1",
-      "text": "This algorithm defines replica processing for client requests and decision messages. Replicas track proposals and decisions, executing commands in order of slot number to update application state.",
-      "quotes": [
-        {
-          "id": "S55",
-          "section": "§2 How and Why Paxos Works",
-          "text": "Figure 1 shows pseudo-code for a replica."
-        },
-        {
-          "id": "S56",
-          "section": "§2 How and Why Paxos Works",
-          "text": "Each replica ρ maintains four variables:"
-        },
-        {
-          "id": "S71",
-          "section": "§2 How and Why Paxos Works",
-          "text": "When it receives a request for command p from a client, the replica invokes propose(p)."
-        },
-        {
-          "id": "S78",
-          "section": "§2 How and Why Paxos Works",
-          "text": "For each decision message, the replica adds the decision to the set of decisions."
-        },
-        {
-          "id": "ALG1",
-          "section": "Figure 1",
-          "text": "Figure 1: Pseudo code for a replica.\nprocess Replica(leaders, initial state)\n  var state:= initial state, slot num:= 1;\n  var proposals:= ∅, decisions:= ∅;\n  function propose(p)\n      if̸ ∃s: ⟨s, p⟩∈ decisions then\n        s′:= min{s | s ∈ N+ ∧̸\n              ∃p′: ⟨s, p′⟩∈ proposals ∪ decisions};\n        proposals:= proposals ∪{⟨s′, p⟩};\n        ∀λ ∈ leaders: send(λ, ⟨propose, s′, p⟩);\n      end if\n  end function\n  function perform(⟨κ, cid, op⟩)\n      if ∃s: s < slot num ∧\n                ⟨s, ⟨κ, cid, op⟩⟩∈ decisions then\n        slot num:= slot num + 1;\n      else\n        ⟨next, result⟩:= op("
-        }
-      ]
-    },
-    {
-      "name": "Figure 2",
-      "text": "This algorithm defines acceptor transitions for phase 1a and phase 2a requests. Acceptors adopt higher ballot numbers and store accepted pvalues without initiating requests themselves.",
-      "quotes": [
-        {
-          "id": "S116",
-          "section": "§2 How and Why Paxos Works",
-          "text": "An acceptor is quite simple, as it is passive and only sends messages in response to requests."
-        },
-        {
-          "id": "S145",
-          "section": "§2 How and Why Paxos Works",
-          "text": "• ⟨p1a, λ, b⟩: Upon receiving a \"phase 1a\" request message from a leader with identifier λ, for a ballot number b, an acceptor makes the following transition."
-        },
-        {
-          "id": "S148",
-          "section": "§2 How and Why Paxos Works",
-          "text": "• ⟨p2a, λ, ⟨b, s, p⟩⟩: Upon receiving a \"phase 2a\" request message from leader λ with pvalue ⟨b, s, p⟩, an acceptor makes the following transition."
-        },
-        {
-          "id": "ALG2",
-          "section": "Figure 2",
-          "text": "Figure 2: Pseudo code for an acceptor.\nprocess Acceptor()\n  var ballot num:= ⊥, accepted:= ∅;\n  for ever\n    switch receive()\n      case ⟨p1a, λ, b⟩:\n        if b > ballot num then\n          ballot num:= b;\n        end if;\n        send(λ, ⟨p1b, self(), ballot num, accepted⟩);\n      end case\n      case ⟨p2a, λ, ⟨b, s, p⟩⟩:\n        if b ≥ ballot num then\n          ballot num:= b;\n          accepted:= accepted ∪{⟨b, s, p⟩};\n        end if\n        send(λ, ⟨p2b, self(), ballot num⟩);\n      end case\n    end switch\n  end for\nend process"
-        }
-      ]
-    },
-    {
-      "name": "Figure 3",
-      "text": "This algorithm describes scout and commander threads created by a leader. Scouts handle ballot adoption across acceptors, while commanders handle command acceptance and decision notification.",
-      "quotes": [
-        {
-          "id": "S165",
-          "section": "§2 How and Why Paxos Works",
-          "text": "A commander sends a ⟨p2a, λ, ⟨b, s, p⟩⟩ message to all acceptors, and waits for responses of the form ⟨p2b, α, b′⟩."
-        },
-        {
-          "id": "S169",
-          "section": "§2 How and Why Paxos Works",
-          "text": "In this case the commander notifies the replicas and exits."
+          "text": "send(λ, ⟨preempted, b′⟩); exit();"
         },
         {
           "id": "S178",
           "section": "§2 How and Why Paxos Works",
           "text": "∀α ∈ acceptors: send(α, ⟨p1a, self(), b⟩);"
+        },
+        {
+          "id": "S179",
+          "section": "§2 How and Why Paxos Works",
+          "text": "switch receive() case ⟨p1b, α, b′, r⟩: if b′ = b then pvalues:= pvalues ∪ r; waitfor:= waitfor -{α}; if |waitfor| < |acceptors|/2 then send(λ, ⟨adopted, b, pvalues⟩); exit();"
+        },
+        {
+          "id": "S180",
+          "section": "§2 How and Why Paxos Works",
+          "text": "send(λ, ⟨preempted, b′⟩); exit();"
+        },
+        {
+          "id": "S186",
+          "section": "§2 How and Why Paxos Works",
+          "text": "In this case, the commander notifies its leader about the existence of b′, and exits."
         },
         {
           "id": "S197",
@@ -309,12 +484,12 @@
     },
     {
       "name": "Figure 4",
-      "text": "This algorithm presents leader state management across ballot changes. Leaders use scouts to become active, merge pvalues using pmax, and spawn commanders for each proposal.",
+      "text": "The leader process coordinates consensus across slots by transitioning between passive and active states, spawning scouts for ballot adoption, updating proposals via pmax, and spawning commanders for open slots.",
       "quotes": [
         {
-          "id": "S200",
+          "id": "S205",
           "section": "§2 How and Why Paxos Works",
-          "text": "Leader λ maintains three state variables:"
+          "text": "The leader starts by spawning a scout for its initial ballot number, and then enters into a loop awaiting messages."
         },
         {
           "id": "S213",
@@ -322,14 +497,34 @@
           "text": "A leader goes between passive and active modes."
         },
         {
+          "id": "S214",
+          "section": "§2 How and Why Paxos Works",
+          "text": "When passive, the leader is waiting for an ⟨adopted, ballot num, pvals⟩ message from the last scout that it spawned."
+        },
+        {
+          "id": "S215",
+          "section": "§2 How and Why Paxos Works",
+          "text": "When this message arrives, the leader becomes active and spawns commanders for each of the slots for which it has a proposal, but must select proposals that satisfy Invariant C2."
+        },
+        {
           "id": "S232",
           "section": "§2 How and Why Paxos Works",
           "text": "Back to the code, after the leader receives ⟨adopted, ballot num, pvals⟩, it determines for each slot the proposal corresponding to the maximum ballot number in pvals by invoking the function pmax."
         },
         {
+          "id": "S236",
+          "section": "§2 How and Why Paxos Works",
+          "text": "switch receive() case ⟨propose, s, p⟩: if̸ ∃p′: ⟨s, p′⟩∈ proposals then proposals:= proposals ∪{⟨s, p⟩}; if active then spawn(Commander(self(), acceptors, replicas, ⟨ballot num, s, p⟩);"
+        },
+        {
           "id": "S237",
           "section": "§2 How and Why Paxos Works",
           "text": "case ⟨adopted, ballot num, pvals⟩: proposals:= proposals ⊕ pmax(pvals); ∀⟨s, p⟩∈ proposals: spawn(Commander(self(), acceptors, replicas, ⟨ballot num, s, p⟩); active:= true;"
+        },
+        {
+          "id": "S238",
+          "section": "§2 How and Why Paxos Works",
+          "text": "case ⟨preempted, ⟨r′, λ′⟩⟩: if (r′, λ′) > ballot num then active:= false; ballot num:= (r′ + 1, self()); spawn(Scout(self(), acceptors, ballot num));"
         },
         {
           "id": "ALG4",
@@ -342,38 +537,53 @@
   "figures": [
     {
       "label": "Figure 1",
-      "text": "Replicas run an infinite loop receiving requests and decisions. If a decision resolves a slot with a different command than proposed, the replica re-proposes its command for a new slot.",
+      "text": "Presents the replica process loop, showing how proposals are generated for the lowest unused slot, decisions are received, and operations are performed sequentially on the local state.",
       "quotes": [
+        {
+          "id": "S43",
+          "section": "§2 How and Why Paxos Works",
+          "text": "function propose(p) if̸ ∃s: ⟨s, p⟩∈ decisions then s′:= min{s | s ∈ N+ ∧̸ ∃p′: ⟨s, p′⟩∈ proposals ∪ decisions}; proposals:= proposals ∪{⟨s′, p⟩}; ∀λ ∈ leaders: send(λ, ⟨propose, s′, p⟩);"
+        },
+        {
+          "id": "S44",
+          "section": "§2 How and Why Paxos Works",
+          "text": "function perform(⟨κ, cid, op⟩) if ∃s: s < slot num ∧ ⟨s, ⟨κ, cid, op⟩⟩∈ decisions then slot num:= slot num + 1;"
+        },
         {
           "id": "S47",
           "section": "§2 How and Why Paxos Works",
           "text": "switch receive() case ⟨request, p⟩: propose(p); case ⟨decision, s, p⟩: decisions:= decisions ∪{⟨s, p⟩}; while ∃p′: ⟨slot num, p′⟩∈ decisions do if ∃p′′: ⟨slot num, p′′⟩∈ proposals ∧ p′′̸ = p′ then propose(p′′);"
         },
         {
-          "id": "S80",
+          "id": "S55",
           "section": "§2 How and Why Paxos Works",
-          "text": "If there is a decision p′ corresponding to the current slot num, the replica first checks to see if it has proposed a different command p′′."
-        },
-        {
-          "id": "S81",
-          "section": "§2 How and Why Paxos Works",
-          "text": "If so, it re-proposes p′′, which will be assigned a new slot number."
-        },
-        {
-          "id": "FIG-Figure1-M1",
-          "section": "How and Why Paxos Works",
           "text": "Figure 1 shows pseudo-code for a replica."
+        },
+        {
+          "id": "ALG1",
+          "section": "Figure 1",
+          "text": "Figure 1: Pseudo code for a replica.\nprocess Replica(leaders, initial state)\n  var state:= initial state, slot num:= 1;\n  var proposals:= ∅, decisions:= ∅;\n  function propose(p)\n      if̸ ∃s: ⟨s, p⟩∈ decisions then\n        s′:= min{s | s ∈ N+ ∧̸\n              ∃p′: ⟨s, p′⟩∈ proposals ∪ decisions};\n        proposals:= proposals ∪{⟨s′, p⟩};\n        ∀λ ∈ leaders: send(λ, ⟨propose, s′, p⟩);\n      end if\n  end function\n  function perform(⟨κ, cid, op⟩)\n      if ∃s: s < slot num ∧\n                ⟨s, ⟨κ, cid, op⟩⟩∈ decisions then\n        slot num:= slot num + 1;\n      else\n        ⟨next, result⟩:= op("
+        },
+        {
+          "id": "FIG-Figure1",
+          "section": "Figure 1",
+          "text": "Figure 1: Pseudo code for a replica."
         }
       ]
     },
     {
       "label": "Figure 2",
-      "text": "Acceptors run passively in a loop, adopting new ballot numbers and recording accepted pvalues when phase 1a or phase 2a requests arrive.",
+      "text": "Shows the acceptor process logic for updating ballot numbers, accumulating accepted pvalues, and sending phase 1b and 2b replies.",
       "quotes": [
         {
-          "id": "S116",
+          "id": "S138",
           "section": "§2 How and Why Paxos Works",
-          "text": "An acceptor is quite simple, as it is passive and only sends messages in response to requests."
+          "text": "Figure 2 shows pseudo-code for an acceptor."
+        },
+        {
+          "id": "S140",
+          "section": "§2 How and Why Paxos Works",
+          "text": "4 process Acceptor() var ballot num:= ⊥, accepted:= ∅;"
         },
         {
           "id": "S141",
@@ -381,30 +591,55 @@
           "text": "switch receive() case ⟨p1a, λ, b⟩: if b > ballot num then ballot num:= b;"
         },
         {
+          "id": "S142",
+          "section": "§2 How and Why Paxos Works",
+          "text": "send(λ, ⟨p1b, self(), ballot num, accepted⟩);"
+        },
+        {
           "id": "S143",
           "section": "§2 How and Why Paxos Works",
           "text": "case ⟨p2a, λ, ⟨b, s, p⟩⟩: if b ≥ ballot num then ballot num:= b; accepted:= accepted ∪{⟨b, s, p⟩};"
         },
         {
-          "id": "FIG-Figure2-M1",
-          "section": "How and Why Paxos Works",
-          "text": "Figure 2 shows pseudo-code for an acceptor."
+          "id": "S144",
+          "section": "§2 How and Why Paxos Works",
+          "text": "send(λ, ⟨p2b, self(), ballot num⟩);"
+        },
+        {
+          "id": "ALG2",
+          "section": "Figure 2",
+          "text": "Figure 2: Pseudo code for an acceptor.\nprocess Acceptor()\n  var ballot num:= ⊥, accepted:= ∅;\n  for ever\n    switch receive()\n      case ⟨p1a, λ, b⟩:\n        if b > ballot num then\n          ballot num:= b;\n        end if;\n        send(λ, ⟨p1b, self(), ballot num, accepted⟩);\n      end case\n      case ⟨p2a, λ, ⟨b, s, p⟩⟩:\n        if b ≥ ballot num then\n          ballot num:= b;\n          accepted:= accepted ∪{⟨b, s, p⟩};\n        end if\n        send(λ, ⟨p2b, self(), ballot num⟩);\n      end case\n    end switch\n  end for\nend process"
+        },
+        {
+          "id": "FIG-Figure2",
+          "section": "Figure 2",
+          "text": "Figure 2: Pseudo code for an acceptor."
         }
       ]
     },
     {
       "label": "Figure 3",
-      "text": "Scouts and commanders wait for responses from acceptors until a majority threshold is met or a preemption signal with a higher ballot number is received.",
+      "text": "Illustrates the parallel sub-protocols for leader instances: commanders achieving agreement for specific slot-value pairs and scouts collecting prior accepted values across a majority of acceptors.",
       "quotes": [
+        {
+          "id": "S164",
+          "section": "§2 How and Why Paxos Works",
+          "text": "Figure 3(a) shows the pseudo-code for a commander."
+        },
+        {
+          "id": "S173",
+          "section": "§2 How and Why Paxos Works",
+          "text": "5 process Commander(λ, acceptors, replicas, ⟨b, s, p⟩) var waitfor:= acceptors;"
+        },
         {
           "id": "S175",
           "section": "§2 How and Why Paxos Works",
           "text": "switch receive() case ⟨p2b, α, b′⟩: if b′ = b then waitfor:= waitfor -{α}; if |waitfor| < |acceptors|/2 then ∀ρ ∈ replicas: send(ρ, ⟨decision, s, p⟩); exit();"
         },
         {
-          "id": "S176",
+          "id": "S177",
           "section": "§2 How and Why Paxos Works",
-          "text": "send(λ, ⟨preempted, b′⟩); exit();"
+          "text": "process Scout(λ, acceptors, b) var waitfor:= acceptors, pvalues:= ∅;"
         },
         {
           "id": "S179",
@@ -412,26 +647,46 @@
           "text": "switch receive() case ⟨p1b, α, b′, r⟩: if b′ = b then pvalues:= pvalues ∪ r; waitfor:= waitfor -{α}; if |waitfor| < |acceptors|/2 then send(λ, ⟨adopted, b, pvalues⟩); exit();"
         },
         {
-          "id": "S180",
+          "id": "S193",
           "section": "§2 How and Why Paxos Works",
-          "text": "send(λ, ⟨preempted, b′⟩); exit();"
-        },
-        {
-          "id": "FIG-Figure3-M1",
-          "section": "How and Why Paxos Works",
-          "text": "Figure 3(a) shows the pseudo-code for a commander."
-        },
-        {
-          "id": "FIG-Figure3-M2",
-          "section": "How and Why Paxos Works",
           "text": "Figure 3(b) shows the pseudo-code for a scout."
+        },
+        {
+          "id": "ALG3",
+          "section": "Figure 3",
+          "text": "Figure 3: (a) Pseudo code for a commander. Here λ is the identifier of its leader, acceptors the set of acceptor identifiers, replicas the set of replicas, and ⟨b, s, p⟩ the pvalue the commander is responsible for. (b) Pseudo code for a scout. Here λ is the identifier of its leader, acceptors the identifiers of the acceptors, and b the desired ballot number.\n  for ever\n                for ever\n    switch receive()\n                switch receive()\n      case ⟨p2b, α, b′⟩:\n                case ⟨p1b, α, b′, r⟩:\n        if b′ = b then\n                if b′ = b then\n          waitfor:= waitfor -{α}"
+        },
+        {
+          "id": "FIG-Figure3",
+          "section": "Figure 3",
+          "text": "Figure 3: (a) Pseudo code for a commander. Here λ is the identifier of its leader, acceptors the set of acceptor identifiers, replicas the set of replicas, and ⟨b, s, p⟩ the pvalue the commander is responsible for. (b) Pseudo code for a scout. Here λ is the identifier of its leader, acceptors the identifiers of the acceptors, and b the desired ballot number."
         }
       ]
     },
     {
       "label": "Figure 4",
-      "text": "Leaders spawn scouts to reach active status, react to client proposals by spawning commanders, and revert to passive mode if preempted by a higher ballot.",
+      "text": "Provides the event handling skeleton for a leader, covering proposal registration, ballot preemption handling, and transitioning to active mode by combining proposals with pmax.",
       "quotes": [
+        {
+          "id": "S199",
+          "section": "§2 How and Why Paxos Works",
+          "text": "Figure 4 shows the main code of a leader."
+        },
+        {
+          "id": "S200",
+          "section": "§2 How and Why Paxos Works",
+          "text": "Leader λ maintains three state variables:"
+        },
+        {
+          "id": "S206",
+          "section": "§2 How and Why Paxos Works",
+          "text": "There are three types of messages that cause transitions:"
+        },
+        {
+          "id": "S234",
+          "section": "§2 How and Why Paxos Works",
+          "text": "7 process Leader(acceptors, replicas) var ballot num = (0, self()), active = false, proposals = ∅;"
+        },
         {
           "id": "S236",
           "section": "§2 How and Why Paxos Works",
@@ -443,21 +698,51 @@
           "text": "case ⟨adopted, ballot num, pvals⟩: proposals:= proposals ⊕ pmax(pvals); ∀⟨s, p⟩∈ proposals: spawn(Commander(self(), acceptors, replicas, ⟨ballot num, s, p⟩); active:= true;"
         },
         {
-          "id": "S248",
+          "id": "S238",
           "section": "§2 How and Why Paxos Works",
-          "text": "The leader becomes passive and spawns a new scout with a ballot number that is higher than b."
+          "text": "case ⟨preempted, ⟨r′, λ′⟩⟩: if (r′, λ′) > ballot num then active:= false; ballot num:= (r′ + 1, self()); spawn(Scout(self(), acceptors, ballot num));"
         },
         {
-          "id": "FIG-Figure4-M1",
-          "section": "How and Why Paxos Works",
-          "text": "Figure 4 shows the main code of a leader."
+          "id": "ALG4",
+          "section": "Figure 4",
+          "text": "Figure 4: Pseudo code skeleton for a leader. Here acceptors is the set of acceptor identifiers, and replicas the set of replica identifiers.\nprocess Leader(acceptors, replicas)\n  var ballot num = (0, self()), active = false, proposals = ∅;\n  spawn(Scout(self(), acceptors, ballot num));\n  for ever\n    switch receive()\n      case ⟨propose, s, p⟩:\n        if̸ ∃p′: ⟨s, p′⟩∈ proposals then\n          proposals:= proposals ∪{⟨s, p⟩};\n          if active then\n            spawn(Commander(self(), acceptors, replicas, ⟨ballot num, s, p⟩);\n          end if\n        end if\n      end case\n      case ⟨adopted"
+        },
+        {
+          "id": "FIG-Figure4",
+          "section": "Figure 4",
+          "text": "Figure 4: Pseudo code skeleton for a leader. Here acceptors is the set of acceptor identifiers, and replicas the set of replica identifiers."
         }
       ]
     },
     {
       "label": "Figure 5",
-      "text": "The time sequence diagram shows interactions between a client, two replicas, a leader with scout and commander threads, and three acceptors.",
+      "text": "Displays an end-to-end time diagram tracing messages between a client, two replicas, a leader with its scout and commander, and three acceptors.",
       "quotes": [
+        {
+          "id": "S249",
+          "section": "§2 How and Why Paxos Works",
+          "text": "Figure 5 shows an example of a leader spawning a scout to become active, and a client sending a request to a replica, which in turns sends a proposal to an active leader."
+        },
+        {
+          "id": "S285",
+          "section": "§3 When Paxos Works",
+          "text": "three acceptors, with time progressing downward."
+        },
+        {
+          "id": "S286",
+          "section": "§3 When Paxos Works",
+          "text": "Dashed arrows are messages that end up being ignored."
+        },
+        {
+          "id": "S287",
+          "section": "§3 When Paxos Works",
+          "text": "The leader first runs a scout to become active."
+        },
+        {
+          "id": "S288",
+          "section": "§3 When Paxos Works",
+          "text": "Later, when a replica proposes a command (in response to a client's request), the leader runs a commander, which notifies the replicas upon learning a decision."
+        },
         {
           "id": "FIG-Figure5",
           "section": "Figure 5",

@@ -1,15 +1,17 @@
 {
   "explainVersion": 1,
   "digestVersion": 2,
-  "model": "gemini-3.6-flash",
+  "model": "gemini-3.8-flash",
   "checks": {
-    "kept": 20,
-    "dropped": 0,
-    "reasons": {}
+    "kept": 21,
+    "dropped": 1,
+    "reasons": {
+      "number not in cited sources": 1
+    }
   },
   "summary": [
     {
-      "text": "Dynamo is a highly available distributed key-value storage system built to manage state for services with high reliability requirements. It provides a simple primary-key interface and intentionally trades consistency under failure scenarios to maintain high write availability.",
+      "text": "Dynamo is a decentralized, highly available, and scalable distributed key-value store developed to manage state for core services at Amazon.",
       "quotes": [
         {
           "id": "S4",
@@ -17,24 +19,44 @@
           "text": "This paper presents the design and implementation of Dynamo, a highly available key-value storage system that some of Amazon's core services use to provide an \"always-on\" experience."
         },
         {
+          "id": "S19",
+          "section": "§1 Introduction",
+          "text": "This paper presents the design and implementation of Dynamo, another highly available and scalable distributed data store built for Amazon's platform."
+        },
+        {
+          "id": "S33",
+          "section": "§1 Introduction",
+          "text": "Dynamo is a completely decentralized system with minimal need for manual administration."
+        }
+      ]
+    },
+    {
+      "text": "To provide an always-writeable service that tolerates network partitions and server failures, Dynamo trades strong consistency for eventual consistency.",
+      "quotes": [
+        {
           "id": "S5",
           "section": "Abstract",
           "text": "To achieve this level of availability, Dynamo sacrifices consistency under certain failure scenarios."
         },
         {
-          "id": "S20",
-          "section": "§1 Introduction",
-          "text": "Dynamo is used to manage the state of services that have very high reliability requirements and need tight control over the tradeoffs between availability, consistency, cost-effectiveness and performance."
+          "id": "S114",
+          "section": "§2.3 Design Considerations",
+          "text": "Dynamo is designed to be an eventually consistent data store; that is all updates reach all replicas eventually."
         },
         {
-          "id": "S25",
-          "section": "§1 Introduction",
-          "text": "Dynamo provides a simple primary-key only interface to meet the requirements of these applications."
+          "id": "S118",
+          "section": "§2.3 Design Considerations",
+          "text": "On the other hand, Dynamo targets the design space of an \"always writeable\" data store (i.e., a data store that is highly available for writes)."
+        },
+        {
+          "id": "S139",
+          "section": "§3.3 Discussion",
+          "text": "First, Dynamo is targeted mainly at applications that need an \"always writeable\" data store where no updates are rejected due to failures or concurrent writes."
         }
       ]
     },
     {
-      "text": "To achieve high availability and scalability without centralized control, Dynamo combines consistent hashing for partitioning, vector clocks for versioning, sloppy quorums for update operations, and gossip protocols for cluster membership.",
+      "text": "The design combines consistent hashing for partitioning, sloppy quorums with hinted handoff for availability, vector clocks for versioning, and background anti-entropy via Merkle trees.",
       "quotes": [
         {
           "id": "S30",
@@ -47,36 +69,26 @@
           "text": "The consistency among replicas during updates is maintained by a quorum-like technique and a decentralized replica synchronization protocol."
         },
         {
-          "id": "S32",
-          "section": "§1 Introduction",
-          "text": "Dynamo employs a gossip based distributed failure detection and membership protocol."
+          "id": "S169",
+          "section": "§4.2 Partitioning Algorithm",
+          "text": "Sloppy Quorum and hinted handoff"
         },
         {
-          "id": "S33",
-          "section": "§1 Introduction",
-          "text": "Dynamo is a completely decentralized system with minimal need for manual administration."
+          "id": "S172",
+          "section": "§4.2 Partitioning Algorithm",
+          "text": "Anti-entropy using Merkle trees"
         }
       ]
     }
   ],
   "whyItMatters": [
     {
-      "text": "Traditional relational databases favor consistency over availability and rely on complex querying functionality, which creates scaling bottlenecks and operational overhead for primary-key workloads.",
+      "text": "Traditional relational databases enforce synchronous coordination and ACID guarantees, which can limit scalability and cause service unavailability when nodes or networks fail.",
       "quotes": [
         {
-          "id": "S52",
-          "section": "§2 Background",
-          "text": "For many of the more common usage patterns of state persistence, however, a relational database is a solution that is far from ideal."
-        },
-        {
-          "id": "S53",
-          "section": "§2 Background",
-          "text": "Most of these services only store and retrieve data by primary key and do not require the complex querying and management functionality offered by an RDBMS."
-        },
-        {
-          "id": "S54",
-          "section": "§2 Background",
-          "text": "This excess functionality requires expensive hardware and highly skilled personnel for its operation, making it a very inefficient solution."
+          "id": "S24",
+          "section": "§1 Introduction",
+          "text": "For many services, such as those that provide best seller lists, shopping carts, customer preferences, session management, sales rank, and product catalog, the common pattern of using a relational database would lead to inefficiencies and limit scale and availability."
         },
         {
           "id": "S55",
@@ -84,47 +96,87 @@
           "text": "In addition, the available replication technologies are limited and typically choose consistency over availability."
         },
         {
-          "id": "S56",
-          "section": "§2 Background",
-          "text": "Although many advances have been made in the recent years, it is still not easy to scale-out databases or use smart partitioning schemes for load balancing."
+          "id": "S68",
+          "section": "§2.1 System Assumptions and Requirements",
+          "text": "Experience at Amazon has shown that data stores that provide ACID guarantees tend to have poor availability."
+        },
+        {
+          "id": "S106",
+          "section": "§2.3 Design Considerations",
+          "text": "Data replication algorithms used in commercial systems traditionally perform synchronous replica coordination in order to provide a strongly consistent data access interface."
+        },
+        {
+          "id": "S107",
+          "section": "§2.3 Design Considerations",
+          "text": "To achieve this level of consistency, these algorithms are forced to tradeoff the availability of the data under certain failure scenarios."
         }
       ]
     },
     {
-      "text": "Rejecting customer updates during server or network failures creates a poor user experience, so Dynamo defers conflict resolution to read operations to ensure writes are always accepted.",
+      "text": "Dynamo ensures critical business operations such as adding items to a shopping cart are never rejected, achieving 99.9995% request success without data loss across years of production.",
       "quotes": [
         {
-          "id": "S117",
-          "section": "§2.3 Design Considerations",
-          "text": "In such systems, writes may be rejected if the data store cannot reach all (or a majority of) the replicas at a given time."
+          "id": "S14",
+          "section": "§1 Introduction",
+          "text": "For example, customers should be able to view and add items to their shopping cart even if disks are failing, network routes are flapping, or data centers are being destroyed by tornados."
         },
         {
-          "id": "S118",
+          "id": "S120",
           "section": "§2.3 Design Considerations",
-          "text": "On the other hand, Dynamo targets the design space of an \"always writeable\" data store (i.e., a data store that is highly available for writes)."
-        },
-        {
-          "id": "S119",
-          "section": "§2.3 Design Considerations",
-          "text": "For a number of Amazon services, rejecting customer updates could result in a poor customer experience."
+          "text": "For instance, the shopping cart service must allow customers to add and remove items from their shopping cart even amidst network and server failures."
         },
         {
           "id": "S121",
           "section": "§2.3 Design Considerations",
           "text": "This requirement forces us to push the complexity of conflict resolution to the reads in order to ensure that writes are never rejected."
+        },
+        {
+          "id": "S591",
+          "section": "§6.6 Discussion",
+          "text": "In particular, applications have received successful responses (without timing out) for 99.9995% of its requests and no data loss event has occurred to date."
+        }
+      ]
+    },
+    {
+      "text": "It provides configurable parameters (N, R, W) so individual services can tune tradeoffs between latency, availability, durability, and consistency to satisfy strict 99.9th percentile SLAs.",
+      "quotes": [
+        {
+          "id": "S20",
+          "section": "§1 Introduction",
+          "text": "Dynamo is used to manage the state of services that have very high reliability requirements and need tight control over the tradeoffs between availability, consistency, cost-effectiveness and performance."
+        },
+        {
+          "id": "S73",
+          "section": "§2.1 System Assumptions and Requirements",
+          "text": "In Amazon's platform, services have stringent latency requirements which are in general measured at the 99.9th percentile of the distribution."
+        },
+        {
+          "id": "S96",
+          "section": "§2.2 Service Level Agreements (SLA)",
+          "text": "To address this issue, at Amazon, SLAs are expressed and measured at the 99.9th percentile of the distribution."
+        },
+        {
+          "id": "S414",
+          "section": "§6 Experiences & Lessons Learned",
+          "text": "The main advantage of Dynamo is that its client applications can tune the values of N, R and W to achieve their desired levels of performance, availability and durability."
+        },
+        {
+          "id": "S611",
+          "section": "§7 Conclusions",
+          "text": "Dynamo allows service owners to customize their storage system to meet their desired performance, durability and consistency SLAs by allowing them to tune the parameters N, R, and W."
         }
       ]
     }
   ],
   "steps": [
     {
-      "title": "Partitioning Keys with Consistent Hashing",
-      "text": "Keys are assigned to a circular ring space by hashing, and physical storage hosts are assigned multiple virtual nodes across the ring to balance load across heterogeneous hardware.",
+      "title": "Partitioning and Placement",
+      "text": "Dynamo applies an MD5 hash to a key to produce a 128-bit identifier on a consistent hashing ring, mapping the key to the first coordinator node encountered moving clockwise.",
       "quotes": [
         {
-          "id": "S160",
-          "section": "§4.2 Partitioning Algorithm",
-          "text": "Dynamo's partitioning scheme relies on consistent hashing to distribute the load across multiple storage hosts."
+          "id": "S157",
+          "section": "§4.1 System Interface",
+          "text": "It applies a MD5 hash on the key to generate a 128-bit identifier, which is used to determine the storage nodes that are responsible for serving the key."
         },
         {
           "id": "S161",
@@ -132,36 +184,21 @@
           "text": "In consistent hashing, the output range of a hash function is treated as a fixed circular space or \"ring\" (i.e. the largest hash value wraps around to the smallest hash value)."
         },
         {
-          "id": "S182",
+          "id": "S163",
           "section": "§4.2 Partitioning Algorithm",
-          "text": "To address these issues, Dynamo uses a variant of consistent hashing (similar to the one used in): instead of mapping a node to a single point in the circle, each node gets assigned to multiple points in the ring."
+          "text": "Each data item identified by a key is assigned to a node by hashing the data item's key to yield its position on the ring, and then walking the ring clockwise to find the first node with a position larger than the item's position."
         },
-        {
-          "id": "S183",
-          "section": "§4.2 Partitioning Algorithm",
-          "text": "To this end, Dynamo uses the concept of \"virtual nodes\"."
-        },
-        {
-          "id": "S190",
-          "section": "§4.2 Partitioning Algorithm",
-          "text": "• The number of virtual nodes that a node is responsible can decided based on its capacity, accounting for heterogeneity in the physical infrastructure."
-        }
-      ]
-    },
-    {
-      "title": "Replicating Data Across Preference Lists",
-      "text": "A coordinator node receives a key and replicates it to the next N-1 distinct physical nodes clockwise on the ring, which forms the key's preference list.",
-      "quotes": [
         {
           "id": "S193",
           "section": "§4.3 Replication",
           "text": "Each key, k, is assigned to a coordinator node (described in the previous section)."
-        },
-        {
-          "id": "S194",
-          "section": "§4.3 Replication",
-          "text": "The coordinator is in charge of the replication of the data items that fall within its range."
-        },
+        }
+      ]
+    },
+    {
+      "title": "Replicating Across Preference Lists",
+      "text": "The coordinator replicates the key locally and forwards updates to the next N-1 distinct physical successor nodes along the ring, spanning multiple data centers.",
+      "quotes": [
         {
           "id": "S195",
           "section": "§4.3 Replication",
@@ -171,64 +208,27 @@
           "id": "S203",
           "section": "§4.3 Replication",
           "text": "To address this, the preference list for a key is constructed by skipping positions in the ring to ensure that the list contains only distinct physical nodes."
+        },
+        {
+          "id": "S306",
+          "section": "§4.6 Handling Failures: Hinted Handoff",
+          "text": "Dynamo is configured such that each object is replicated across multiple data centers."
+        },
+        {
+          "id": "S307",
+          "section": "§4.6 Handling Failures: Hinted Handoff",
+          "text": "In essence, the preference list of a key is constructed such that the storage nodes are spread across multiple data centers."
         }
       ]
     },
     {
-      "title": "Writing Objects with Vector Clocks",
-      "text": "The write coordinator attaches a vector clock to the object to track update causality, writes the object locally, and sends the updated object to the top N reachable nodes.",
+      "title": "Sloppy Quorum Processing",
+      "text": "Reads and writes require confirmation from R and W healthy nodes respectively; if preferred nodes are down, temporary healthy successor nodes accept the writes with hints.",
       "quotes": [
         {
-          "id": "S226",
-          "section": "§4.4 Data Versioning",
-          "text": "Dynamo uses vector clocks in order to capture causality between different versions of the same object."
-        },
-        {
-          "id": "S284",
+          "id": "S278",
           "section": "§4.5 Execution of get () and put () operations",
-          "text": "Upon receiving a put() request for a key, the coordinator generates the vector clock for the new version and writes the new version locally."
-        },
-        {
-          "id": "S285",
-          "section": "§4.5 Execution of get () and put () operations",
-          "text": "The coordinator then sends the new version (along with the new vector clock) to the N highest-ranked reachable nodes."
-        }
-      ]
-    },
-    {
-      "title": "Handling Failures with Hinted Handoff",
-      "text": "If a designated replica node is unreachable, a sloppy quorum writes the item to an alternate node with metadata hints, which delivers the item back once the primary node recovers.",
-      "quotes": [
-        {
-          "id": "S291",
-          "section": "§4.6 Handling Failures: Hinted Handoff",
-          "text": "To remedy this it does not enforce strict quorum membership and instead it uses a \"sloppy quorum\"; all read and write operations are performed on the first N healthy nodes from the preference list, which may not always be the first N nodes encountered while walking the consistent hashing ring."
-        },
-        {
-          "id": "S293",
-          "section": "§4.6 Handling Failures: Hinted Handoff",
-          "text": "In this example, if node A is temporarily down or unreachable during a write operation then a replica that would normally have lived on A will now be sent to node D."
-        },
-        {
-          "id": "S295",
-          "section": "§4.6 Handling Failures: Hinted Handoff",
-          "text": "The replica sent to D will have a hint in its metadata that suggests which node was the intended recipient of the replica (in this case A)."
-        },
-        {
-          "id": "S297",
-          "section": "§4.6 Handling Failures: Hinted Handoff",
-          "text": "Upon detecting that A has recovered, D will attempt to deliver the replica to A."
-        }
-      ]
-    },
-    {
-      "title": "Executing Reads and Resolving Version Conflicts",
-      "text": "A read coordinator collects object versions from R reachable nodes and returns all causally unrelated versions so the application or system can reconcile conflicting branches.",
-      "quotes": [
-        {
-          "id": "S234",
-          "section": "§4.4 Data Versioning",
-          "text": "Upon processing a read request, if Dynamo has access to multiple branches that cannot be syntactically reconciled, it will return all the objects at the leaves, with the corresponding version information in the context."
+          "text": "This protocol has two key configurable values: R and W."
         },
         {
           "id": "S279",
@@ -236,20 +236,77 @@
           "text": "R is the minimum number of nodes that must participate in a successful read operation."
         },
         {
-          "id": "S287",
+          "id": "S280",
           "section": "§4.5 Execution of get () and put () operations",
-          "text": "Similarly, for a get() request, the coordinator requests all existing versions of data for that key from the N highest-ranked reachable nodes in the preference list for that key, and then waits for R responses before returning the result to the client."
+          "text": "W is the minimum number of nodes that must participate in a successful write operation."
         },
         {
-          "id": "S288",
-          "section": "§4.5 Execution of get () and put () operations",
-          "text": "If the coordinator ends up gathering multiple versions of the data, it returns all the versions it deems to be causally unrelated."
+          "id": "S291",
+          "section": "§4.6 Handling Failures: Hinted Handoff",
+          "text": "To remedy this it does not enforce strict quorum membership and instead it uses a \"sloppy quorum\"; all read and write operations are performed on the first N healthy nodes from the preference list, which may not always be the first N nodes encountered while walking the consistent hashing ring."
+        },
+        {
+          "id": "S295",
+          "section": "§4.6 Handling Failures: Hinted Handoff",
+          "text": "The replica sent to D will have a hint in its metadata that suggests which node was the intended recipient of the replica (in this case A)."
         }
       ]
     },
     {
-      "title": "Synchronizing Replicas with Merkle Trees",
-      "text": "Storage nodes execute a background anti-entropy protocol using Merkle trees to detect replica differences across key ranges and synchronize out-of-sync data with minimal data transfer.",
+      "title": "Vector Clock Version Tracking",
+      "text": "Every update is tagged with a vector clock consisting of node and counter pairs to capture causal relationships among data versions.",
+      "quotes": [
+        {
+          "id": "S226",
+          "section": "§4.4 Data Versioning",
+          "text": "Dynamo uses vector clocks in order to capture causality between different versions of the same object."
+        },
+        {
+          "id": "S227",
+          "section": "§4.4 Data Versioning",
+          "text": "A vector clock is effectively a list of (node, counter) pairs."
+        },
+        {
+          "id": "S228",
+          "section": "§4.4 Data Versioning",
+          "text": "One vector clock is associated with every version of every object."
+        }
+      ]
+    },
+    {
+      "title": "Read Repair and Conflict Reconciliation",
+      "text": "Upon a read, the coordinator reconciles descendant versions or returns divergent branches to the client to merge, pushing update fixes to stale replicas via read repair.",
+      "quotes": [
+        {
+          "id": "S219",
+          "section": "§4.4 Data Versioning",
+          "text": "In these cases, the system cannot reconcile the multiple versions of the same object and the client must perform the reconciliation in order to collapse multiple branches of data evolution back into one (semantic reconciliation)."
+        },
+        {
+          "id": "S234",
+          "section": "§4.4 Data Versioning",
+          "text": "Upon processing a read request, if Dynamo has access to multiple branches that cannot be syntactically reconciled, it will return all the objects at the leaves, with the corresponding version information in the context."
+        },
+        {
+          "id": "S384",
+          "section": "§5 Implementation",
+          "text": "For instance, a read operation implements the following state machine: (i) send read requests to the nodes, (ii) wait for minimum number of required responses, (iii) if too few replies were received within a given time bound, fail the request, (iv) otherwise gather all the data versions and determine the ones to be returned and (v) if versioning is enabled, perform syntactic reconciliation and generate an opaque write context that contains the vector clock that subsumes all the remaining versions."
+        },
+        {
+          "id": "S388",
+          "section": "§5 Implementation",
+          "text": "If stale versions were returned in any of the responses, the coordinator updates those nodes with the latest version."
+        },
+        {
+          "id": "S389",
+          "section": "§5 Implementation",
+          "text": "This process is called read repair because it repairs replicas that have missed a recent update at an opportunistic time and relieves the anti-entropy protocol from having to do it."
+        }
+      ]
+    },
+    {
+      "title": "Background Anti-Entropy with Merkle Trees",
+      "text": "Storage nodes continuously synchronize divergent key ranges out-of-band by comparing the roots and branches of range-specific Merkle trees to detect and exchange out-of-sync keys.",
       "quotes": [
         {
           "id": "S313",
@@ -260,6 +317,11 @@
           "id": "S314",
           "section": "§4.7 Handling permanent failures: Replica",
           "text": "To detect the inconsistencies between replicas faster and to minimize the amount of transferred data, Dynamo uses Merkle trees."
+        },
+        {
+          "id": "S321",
+          "section": "§4.7 Handling permanent failures: Replica",
+          "text": "In such cases, the nodes may exchange the hash values of children and the process continues until it reaches the leaves of the trees, at which point the hosts can identify the keys that are \"out of sync\"."
         },
         {
           "id": "S323",
@@ -283,45 +345,90 @@
   "figures": [
     {
       "label": "Figure 1",
-      "text": "Shows Amazon's service-oriented platform architecture, where page rendering components build dynamic web content by issuing requests to multiple stateless and stateful services.",
+      "text": "Illustrates Amazon's service-oriented architecture, showing how stateless page rendering components and aggregators query multiple downstream stateful services managing independent data stores.",
       "quotes": [
-        {
-          "id": "FIG-Figure1-M1",
-          "section": "Service Level Agreements (SLA)",
-          "text": "Figure 1 shows an abstract view of the architecture of Amazon's platform, where dynamic web content is generated by page rendering components which in turn query many other services."
-        },
-        {
-          "id": "S85",
-          "section": "§2.2 Service Level Agreements (SLA)",
-          "text": "For example a page request to one of the e-commerce sites typically requires the rendering engine to construct its response by sending requests to over 150 services."
-        },
         {
           "id": "S88",
           "section": "§2.2 Service Level Agreements (SLA)",
+          "text": "Figure 1 shows an abstract view of the architecture of Amazon's platform, where dynamic web content is generated by page rendering components which in turn query many other services."
+        },
+        {
+          "id": "S89",
+          "section": "§2.2 Service Level Agreements (SLA)",
+          "text": "A service can use different data stores to manage its state and these data stores are only accessible within its service boundaries."
+        },
+        {
+          "id": "S90",
+          "section": "§2.2 Service Level Agreements (SLA)",
+          "text": "Some services act as aggregators by using several other services to produce a composite response."
+        },
+        {
+          "id": "FIG-Figure1-M1",
+          "section": "Service Level Agreements (SLA)",
           "text": "Figure 1 shows an abstract view of the architecture of Amazon's platform, where dynamic web content is generated by page rendering components which in turn query many other services."
         }
       ]
     },
     {
       "label": "Table 1",
-      "text": "Summarizes the key distributed systems techniques implemented in Dynamo, such as consistent hashing, vector clocks, sloppy quorums, and Merkle trees, along with their main advantages.",
+      "text": "Summarizes Dynamo's core techniques—such as consistent hashing, vector clocks, sloppy quorums, Merkle trees, and gossip protocols—along with their respective architectural benefits.",
       "quotes": [
+        {
+          "id": "S150",
+          "section": "§4 System Architecture",
+          "text": "Table 1 presents a summary of the list of techniques Dynamo uses and their respective advantages."
+        },
         {
           "id": "FIG-Table1-M1",
           "section": "System Architecture",
           "text": "Table 1 presents a summary of the list of techniques Dynamo uses and their respective advantages."
         },
         {
-          "id": "S150",
-          "section": "§4 System Architecture",
-          "text": "Table 1 presents a summary of the list of techniques Dynamo uses and their respective advantages."
+          "id": "S165",
+          "section": "§4.2 Partitioning Algorithm",
+          "text": "Partitioning Consistent Hashing Incremental Scalability"
+        },
+        {
+          "id": "S167",
+          "section": "§4.2 Partitioning Algorithm",
+          "text": "Vector clocks with reconciliation during reads"
+        },
+        {
+          "id": "S169",
+          "section": "§4.2 Partitioning Algorithm",
+          "text": "Sloppy Quorum and hinted handoff"
+        },
+        {
+          "id": "S172",
+          "section": "§4.2 Partitioning Algorithm",
+          "text": "Anti-entropy using Merkle trees"
+        },
+        {
+          "id": "S175",
+          "section": "§4.2 Partitioning Algorithm",
+          "text": "Gossip-based membership protocol and failure detection."
         }
       ]
     },
     {
       "label": "Figure 2",
-      "text": "Demonstrates key partitioning and replication across the ring, showing how node B stores a key locally and replicates it to nodes C and D when N is 3.",
+      "text": "Shows data partitioning and replication around the consistent hashing ring, where coordinator B writes key k to successor nodes C and D when N=3.",
       "quotes": [
+        {
+          "id": "S197",
+          "section": "§4.3 Replication",
+          "text": "In Figure 2, node B replicates the key k at nodes C and D in addition to storing it locally."
+        },
+        {
+          "id": "S198",
+          "section": "§4.3 Replication",
+          "text": "Node D will store the keys that fall in the ranges (A, B], (B, C], and (C, D]."
+        },
+        {
+          "id": "FIG-Figure2",
+          "section": "Figure 2",
+          "text": "Figure 2: Partitioning and replication of keys in Dynamo ring."
+        },
         {
           "id": "FIG-Figure2-M1",
           "section": "Replication",
@@ -331,28 +438,13 @@
           "id": "FIG-Figure2-M2",
           "section": "Handling Failures: Hinted Handoff",
           "text": "Consider the example of Dynamo configuration given in Figure 2 with N=3."
-        },
-        {
-          "id": "S197",
-          "section": "§4.3 Replication",
-          "text": "In Figure 2, node B replicates the key k at nodes C and D in addition to storing it locally."
-        },
-        {
-          "id": "S292",
-          "section": "§4.6 Handling Failures: Hinted Handoff",
-          "text": "Consider the example of Dynamo configuration given in Figure 2 with N=3."
         }
       ]
     },
     {
       "label": "Figure 3",
-      "text": "Illustrates how object version branches evolve over time using vector clocks when different nodes process concurrent write operations.",
+      "text": "Depicts an object's version evolution using vector clocks, demonstrating how concurrent writes create divergent branches (D3 and D4) that later get reconciled into D5.",
       "quotes": [
-        {
-          "id": "FIG-Figure3-M1",
-          "section": "Data Versioning",
-          "text": "To illustrate the use of vector clocks, let us consider the example shown in Figure 3."
-        },
         {
           "id": "S236",
           "section": "§4.4 Data Versioning",
@@ -372,18 +464,23 @@
           "id": "S251",
           "section": "§4.4 Data Versioning",
           "text": "Both versions of the data must be kept and presented to a client (upon a read) for semantic reconciliation."
+        },
+        {
+          "id": "S255",
+          "section": "§4.4 Data Versioning",
+          "text": "The new data D5 will have the following clock: [(Sx, 3), (Sy, 1), (Sz, 1)]."
+        },
+        {
+          "id": "FIG-Figure3",
+          "section": "Figure 3",
+          "text": "Figure 3: Version evolution of an object over time."
         }
       ]
     },
     {
       "label": "Figure 4",
-      "text": "Presents read and write request latencies over a 30 day period, demonstrating that 99.9th percentile latencies follow a diurnal pattern and are an order of magnitude higher than average latencies.",
+      "text": "Shows 30 days of read and write latency data, demonstrating that latencies follow diurnal traffic patterns and that 99.9th percentile latencies are an order of magnitude higher than averages.",
       "quotes": [
-        {
-          "id": "FIG-Figure4-M1",
-          "section": "Balancing Performance and Durability",
-          "text": "Figure 4 shows the average and 99.9th percentile latencies of Dynamo's read and write operations during a period of 30 days."
-        },
         {
           "id": "S442",
           "section": "§6.1 Balancing Performance and Durability",
@@ -398,60 +495,49 @@
           "id": "S446",
           "section": "§6.1 Balancing Performance and Durability",
           "text": "Also, the 99.9th percentile latencies are around 200 ms and are an order of magnitude higher than the averages."
-        }
-      ]
-    },
-    {
-      "label": "Figure 5",
-      "text": "Compares performance between buffered and non-buffered writes, showing that an in-memory object buffer lowers 99.9th percentile write latency by a factor of 5 during peak traffic.",
-      "quotes": [
-        {
-          "id": "FIG-Figure5-M1",
-          "section": "Balancing Performance and Durability",
-          "text": "This optimization has resulted in lowering the 99.9th percentile latency by a factor of 5 during peak traffic even for a very small buffer of a thousand objects (see Figure 5)."
         },
         {
-          "id": "S456",
-          "section": "§6.1 Balancing Performance and Durability",
-          "text": "This optimization has resulted in lowering the 99.9th percentile latency by a factor of 5 during peak traffic even for a very small buffer of a thousand objects (see Figure 5)."
+          "id": "FIG-Figure4",
+          "section": "Figure 4",
+          "text": "Figure 4: Average and 99.9 percentiles of latencies for read and write requests during our peak request season of December 2006. The intervals between consecutive ticks in the x-axis correspond to 12 hours. Latencies follow a diurnal pattern similar to the request rate and 99.9 percentile latencies are an order of magnitude higher than averages"
         }
       ]
     },
     {
       "label": "Figure 6",
-      "text": "Plots the node imbalance ratio over a 24 hour period, demonstrating that the fraction of out-of-balance nodes drops from 20% during low request loads to close to 10% during high peak loads.",
+      "text": "Plots the ratio of out-of-balance nodes over 24 hours against request load, demonstrating that load imbalance drops from 20% at low loads to near 10% during peak request volume.",
       "quotes": [
-        {
-          "id": "FIG-Figure6-M1",
-          "section": "Ensuring Uniform Load distribution",
-          "text": "Figure 6 presents the fraction of nodes that are \"out-of-balance\" (henceforth, \"imbalance ratio\") during this time period."
-        },
         {
           "id": "S466",
           "section": "§6.2 Ensuring Uniform Load distribution",
           "text": "To study the load imbalance and its correlation with request load, the total number of requests received by each node was measured for a period of 24 hours - broken down into intervals of 30 minutes."
         },
         {
-          "id": "S471",
+          "id": "S469",
           "section": "§6.2 Ensuring Uniform Load distribution",
-          "text": "As seen in the figure, the imbalance ratio decreases with increasing load."
+          "text": "Figure 6 presents the fraction of nodes that are \"out-of-balance\" (henceforth, \"imbalance ratio\") during this time period."
+        },
+        {
+          "id": "S470",
+          "section": "§6.2 Ensuring Uniform Load distribution",
+          "text": "For reference, the corresponding request load received by the entire system during this time period is also plotted."
         },
         {
           "id": "S472",
           "section": "§6.2 Ensuring Uniform Load distribution",
           "text": "For instance, during low loads the imbalance ratio is as high as 20% and during high loads it is close to 10%."
+        },
+        {
+          "id": "FIG-Figure6",
+          "section": "Figure 6",
+          "text": "Figure 6: Fraction of nodes that are out-of-balance (i.e., nodes whose request load is above a certain threshold from the average system load) and their corresponding request load. The interval between ticks in x-axis corresponds to a time period of 30 minutes."
         }
       ]
     },
     {
       "label": "Figure 7",
-      "text": "Illustrates partitioning the hash space into equal-sized partitions and placing each partition on the first N unique nodes encountered clockwise on the ring.",
+      "text": "Illustrates Strategy 2's partitioning scheme with N=3, showing key space divided into Q equal partitions while placing partition ranges on the next unique nodes clockwise along the ring.",
       "quotes": [
-        {
-          "id": "FIG-Figure7-M1",
-          "section": "Ensuring Uniform Load distribution",
-          "text": "Figure 7 illustrates this strategy for N=3."
-        },
         {
           "id": "S501",
           "section": "§6.2 Ensuring Uniform Load distribution",
@@ -461,39 +547,59 @@
           "id": "S504",
           "section": "§6.2 Ensuring Uniform Load distribution",
           "text": "A partition is placed on the first N unique nodes that are encountered while walking the consistent hashing ring clockwise from the end of the partition."
+        },
+        {
+          "id": "S505",
+          "section": "§6.2 Ensuring Uniform Load distribution",
+          "text": "Figure 7 illustrates this strategy for N=3."
+        },
+        {
+          "id": "FIG-Figure7",
+          "section": "Figure 7",
+          "text": "Figure 7: Partitioning and placement of keys in the three strategies. A, B, and C depict the three unique nodes that form the preference list for the key k1 on the consistent hashing ring (N=3). The shaded area indicates the key range for which nodes A, B, and C form the preference list. Dark arrows indicate the token locations for various nodes."
         }
       ]
     },
     {
       "label": "Figure 8",
-      "text": "Compares load balancing efficiency across three partitioning strategies for a system with 30 nodes and N set to 3, showing Strategy 3 achieves the highest efficiency.",
+      "text": "Evaluates load balancing efficiency across three partitioning schemes for 30 nodes and N=3, confirming that Strategy 3 achieves the highest efficiency with three orders of magnitude less metadata than Strategy 1.",
       "quotes": [
-        {
-          "id": "FIG-Figure8-M1",
-          "section": "Ensuring Uniform Load distribution",
-          "text": "The results are given in Figure 8."
-        },
         {
           "id": "S512",
           "section": "§6.2 Ensuring Uniform Load distribution",
           "text": "The efficiency of these three strategies is evaluated for a system with S=30 and N=3."
         },
         {
+          "id": "S518",
+          "section": "§6.2 Ensuring Uniform Load distribution",
+          "text": "The load balancing efficiency of each strategy was measured for different sizes of membership information that needs to be maintained at each node, where Load balancing efficiency is defined as the ratio of average number of requests served by each node to the maximum number of requests served by the hottest node."
+        },
+        {
+          "id": "S519",
+          "section": "§6.2 Ensuring Uniform Load distribution",
+          "text": "The results are given in Figure 8."
+        },
+        {
           "id": "S520",
           "section": "§6.2 Ensuring Uniform Load distribution",
           "text": "As seen in the figure, strategy 3 achieves the best load balancing efficiency and strategy 2 has the worst load balancing efficiency."
+        },
+        {
+          "id": "S522",
+          "section": "§6.2 Ensuring Uniform Load distribution",
+          "text": "Compared to Strategy 1, Strategy 3 achieves better efficiency and reduces the size of membership information maintained at each node by three orders of magnitude."
+        },
+        {
+          "id": "FIG-Figure8",
+          "section": "Figure 8",
+          "text": "Figure 8: Comparison of the load distribution efficiency of different strategies for system with 30 nodes and N=3 with equal amount of metadata maintained at each node. The values of the system size and number of replicas are based on the typical configuration deployed for majority of our services."
         }
       ]
     },
     {
       "label": "Table 2",
-      "text": "Compares request coordination approaches, showing that client-driven coordination reduces 99.9th percentile read latencies by at least 30 milliseconds compared to server-driven coordination.",
+      "text": "Compares server-driven versus client-driven request coordination, demonstrating that client coordination avoids load balancer hops and cuts 99.9th percentile latencies by over 30 milliseconds.",
       "quotes": [
-        {
-          "id": "FIG-Table2-M1",
-          "section": "Client-driven or Server-driven",
-          "text": "Table 2 shows the latency improvements at the 99.9th percentile and averages that were observed for a period of 24 hours using client-driven coordination compared to the server-driven approach."
-        },
         {
           "id": "S568",
           "section": "§6.4 Client-driven or Server-driven",
@@ -503,6 +609,21 @@
           "id": "S569",
           "section": "§6.4 Client-driven or Server-driven",
           "text": "As seen in the table, the client-driven coordination approach reduces the latencies by at least 30 milliseconds for 99.9th percentile latencies and decreases the average by 3 to 4 milliseconds."
+        },
+        {
+          "id": "S570",
+          "section": "§6.4 Client-driven or Server-driven",
+          "text": "The latency improvement is because the clientdriven approach eliminates the overhead of the load balancer and the extra network hop that may be incurred when a request is assigned to a random node."
+        },
+        {
+          "id": "S610",
+          "section": "§7 Conclusions",
+          "text": "Average write latency (ms) Serverdriven 68.9 68.5 3.9 4.02 Clientdriven 30.4 30.4 1.55 1.9 request load."
+        },
+        {
+          "id": "FIG-Table2",
+          "section": "Table 2",
+          "text": "Table 2: Performance of client-driven and server-driven coordination approaches. 99.9th percentile read latency (ms)"
         }
       ]
     }

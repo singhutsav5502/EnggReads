@@ -1,67 +1,65 @@
 {
   "explainVersion": 1,
   "digestVersion": 2,
-  "model": "gemini-3.5-flash-lite",
+  "model": "gemini-3.5-flash",
   "checks": {
-    "kept": 16,
+    "kept": 17,
     "dropped": 0,
     "reasons": {}
   },
   "summary": [
     {
-      "text": "Diffusion probabilistic models are parameterized Markov chains trained using variational inference to generate data samples starting from a simple normal prior distribution.",
+      "text": "The paper generates high-quality images using diffusion probabilistic models, which are parameterized Markov chains trained via variational inference to reverse a process that gradually adds noise to data.",
       "quotes": [
+        {
+          "id": "S1",
+          "section": "Abstract",
+          "text": "We present high quality image synthesis results using diffusion probabilistic models, a class of latent variable models inspired by considerations from nonequilibrium thermodynamics."
+        },
         {
           "id": "S11",
           "section": "§1 Introduction",
           "text": "A diffusion probabilistic model (which we will call a \"diffusion model\" for brevity) is a parameterized Markov chain trained using variational inference to produce samples matching the data after finite time."
-        }
-      ]
-    },
-    {
-      "text": "The forward process gradually destroys data by adding small amounts of Gaussian noise over a series of timesteps, while the learned reverse process learns to undo this corruption.",
-      "quotes": [
+        },
         {
           "id": "S12",
           "section": "§1 Introduction",
           "text": "Transitions of this chain are learned to reverse a diffusion process, which is a Markov chain that gradually adds noise to the data in the opposite direction of sampling until signal is destroyed."
-        },
-        {
-          "id": "S13",
-          "section": "§1 Introduction",
-          "text": "When the diffusion consists of small amounts of Gaussian noise, it is sufficient to set the sampling chain transitions to conditional Gaussians too, allowing for a particularly simple neural network parameterization."
-        },
-        {
-          "id": "S25",
-          "section": "§2 Background",
-          "text": "What distinguishes diffusion models from other types of latent variable models is that the approximate posterior q(x1:T |x0), called the forward process or diffusion process, is fixed to a Markov chain that gradually adds Gaussian noise to the data according to a variance schedule β1,..., βT:"
-        }
-      ]
-    }
-  ],
-  "whyItMatters": [
-    {
-      "text": "The models generate high quality image samples that match or exceed the performance of other deep generative models like GANs.",
-      "quotes": [
-        {
-          "id": "S3",
-          "section": "Abstract",
-          "text": "On the unconditional CIFAR10 dataset, we obtain an Inception score of 9.46 and a state-of-the-art FID score of 3.17."
-        },
-        {
-          "id": "S4",
-          "section": "Abstract",
-          "text": "On 256x256 LSUN, we obtain sample quality similar to ProgressiveGAN."
-        },
-        {
-          "id": "S15",
-          "section": "§1 Introduction",
-          "text": "We show that diffusion models actually are capable of generating high quality samples, sometimes better than the published results on other types of generative models (Section 4)."
         }
       ]
     },
     {
-      "text": "A specific neural network parameterization connects the training objective directly to denoising score matching and sampling to Langevin dynamics.",
+      "text": "Instead of using the standard variational bound, the authors reparameterize the model to predict the noise vector added to the image and train it with a simplified unweighted mean squared error objective.",
+      "quotes": [
+        {
+          "id": "S81",
+          "section": "§3.1 Forward process and LT",
+          "text": "where εθ is a function approximator intended to predict ε from xt."
+        },
+        {
+          "id": "S91",
+          "section": "§3.1 Forward process and LT",
+          "text": "To summarize, we can train the reverse process mean function approximator μθ to predict ̃μt, or by modifying its parameterization, we can train it to predict ε."
+        },
+        {
+          "id": "S113",
+          "section": "§3.4 Simplified training objective",
+          "text": "However, we found it beneficial to sample quality (and simpler to implement) to train on the following variant of the variational bound:"
+        },
+        {
+          "id": "S115",
+          "section": "§3.4 Simplified training objective",
+          "text": "1 - ̄αtε, t) ��2� (14)"
+        },
+        {
+          "id": "S118",
+          "section": "§3.4 Simplified training objective",
+          "text": "The t > 1 cases correspond to an unweighted version of Eq. (12), analogous to the loss weighting used by the NCSN denoising score matching model."
+        }
+      ]
+    },
+    {
+      "text": "This setup establishes a core equivalence between diffusion model training and denoising score matching across noise scales, as well as between sampling and annealed Langevin dynamics.",
       "quotes": [
         {
           "id": "S16",
@@ -77,14 +75,61 @@
           "id": "S89",
           "section": "§3.1 Forward process and LT",
           "text": "which resembles denoising score matching over multiple noise scales indexed by t."
+        },
+        {
+          "id": "S90",
+          "section": "§3.1 Forward process and LT",
+          "text": "As Eq. (12) is equal to (one term of) the variational bound for the Langevin-like reverse process (11), we see that optimizing an objective resembling denoising score matching is equivalent to using variational inference to fit the finite-time marginal of a sampling chain resembling Langevin dynamics."
+        }
+      ]
+    }
+  ],
+  "whyItMatters": [
+    {
+      "text": "It demonstrates that diffusion models can generate top-tier image samples, achieving an Inception score of 9.46 and an FID score of 3.17 on CIFAR10.",
+      "quotes": [
+        {
+          "id": "S3",
+          "section": "Abstract",
+          "text": "On the unconditional CIFAR10 dataset, we obtain an Inception score of 9.46 and a state-of-the-art FID score of 3.17."
+        },
+        {
+          "id": "S15",
+          "section": "§1 Introduction",
+          "text": "We show that diffusion models actually are capable of generating high quality samples, sometimes better than the published results on other types of generative models (Section 4)."
+        },
+        {
+          "id": "S133",
+          "section": "§4.1 Sample quality",
+          "text": "With our FID score of 3.17, our unconditional model achieves better sample quality than most models in the literature, including class conditional models."
+        }
+      ]
+    },
+    {
+      "text": "The sampling process acts as a progressive lossy decoder where primary large-scale image features appear first and fine details are added last.",
+      "quotes": [
+        {
+          "id": "S20",
+          "section": "§1 Introduction",
+          "text": "We present a more refined analysis of this phenomenon in the language of lossy compression, and we show that the sampling procedure of diffusion models is a type of progressive decoding that resembles autoregressive decoding along a bit ordering that vastly generalizes what is normally possible with autoregressive models."
+        },
+        {
+          "id": "S167",
+          "section": "§4.3 Progressive coding",
+          "text": "Progressive generation We also run a progressive unconditional generation process given by progressive decompression from random bits."
+        },
+        {
+          "id": "S170",
+          "section": "§4.3 Progressive coding",
+          "text": "Large scale image features appear first and details appear last."
         }
       ]
     }
   ],
   "steps": [
     {
-      "title": "Forward Diffusion",
-      "text": "A fixed Markov chain progressively corrupts the input data with Gaussian noise across T timesteps based on a variance schedule.",
+      "title": "Forward noise addition",
+      "text": "A fixed forward Markov chain continuously adds small amounts of Gaussian noise to input data over 1000 timesteps using a linear variance schedule ranging from 10-4 to 0.02.",
       "quotes": [
         {
           "id": "S25",
@@ -92,32 +137,26 @@
           "text": "What distinguishes diffusion models from other types of latent variable models is that the approximate posterior q(x1:T |x0), called the forward process or diffusion process, is fixed to a Markov chain that gradually adds Gaussian noise to the data according to a variance schedule β1,..., βT:"
         },
         {
-          "id": "S26",
-          "section": "§2 Background",
-          "text": "� 1 - βtxt-1, βtI) (2)"
-        }
-      ]
-    },
-    {
-      "title": "Closed-Form Corrupted Sampling",
-      "text": "Any arbitrary timestep's noisy latent can be sampled directly in closed form from the original data without iterating through every intermediate step.",
-      "quotes": [
-        {
-          "id": "S33",
-          "section": "§2 Background",
-          "text": "A notable property of the forward process is that it admits sampling xt at an arbitrary timestep t in closed form: using the notation αt:= 1 - βt and ̄αt:= �t s=1 αs, we have q(xt|x0) = N(xt;√ ̄αtx0, (1 - ̄αt)I) (4) Efficient training is therefore possible by optimizing random terms of L with stochastic gradient descent."
-        }
-      ]
-    },
-    {
-      "title": "Simplified Objective Training",
-      "text": "A neural network is trained using stochastic gradient descent on a simplified mean squared error objective to predict the noise injected at a randomly sampled timestep.",
-      "quotes": [
-        {
-          "id": "S33",
-          "section": "§2 Background",
-          "text": "A notable property of the forward process is that it admits sampling xt at an arbitrary timestep t in closed form: using the notation αt:= 1 - βt and ̄αt:= �t s=1 αs, we have q(xt|x0) = N(xt;√ ̄αtx0, (1 - ̄αt)I) (4) Efficient training is therefore possible by optimizing random terms of L with stochastic gradient descent."
+          "id": "S50",
+          "section": "§3.1 Forward process and LT",
+          "text": "We ignore the fact that the forward process variances βt are learnable by reparameterization and instead fix them to constants (see Section 4 for details)."
         },
+        {
+          "id": "S125",
+          "section": "§4 Experiments",
+          "text": "We set T = 1000 for all experiments so that the number of neural network evaluations needed during sampling matches previous work."
+        },
+        {
+          "id": "S126",
+          "section": "§4 Experiments",
+          "text": "We set the forward process variances to constants increasing linearly from β1 = 10-4 to βT = 0.02."
+        }
+      ]
+    },
+    {
+      "title": "Noise prediction training",
+      "text": "A U-Net backbone receives the noisy image and a time step embedding, and it is optimized using a simplified mean squared error loss between the added Gaussian noise and predicted noise.",
+      "quotes": [
         {
           "id": "S70",
           "section": "§3.1 Forward process and LT",
@@ -137,12 +176,22 @@
           "id": "S115",
           "section": "§3.4 Simplified training objective",
           "text": "1 - ̄αtε, t) ��2� (14)"
+        },
+        {
+          "id": "S128",
+          "section": "§4 Experiments",
+          "text": "To represent the reverse process, we use a U-Net backbone similar to an unmasked PixelCNN++ with group normalization throughout."
+        },
+        {
+          "id": "S129",
+          "section": "§4 Experiments",
+          "text": "Parameters are shared across time, which is specified to the network using the Transformer sinusoidal position embedding."
         }
       ]
     },
     {
-      "title": "Reverse Sampling Process",
-      "text": "Starting from random Gaussian noise at the final timestep, the trained model iteratively denoises the latent variables step by step down to the final generated image.",
+      "title": "Reverse sampling process",
+      "text": "Starting from standard normal noise at timestep 1000, the model iteratively predicts the noise component down to timestep 1, subtracting it to compute the mean and adding scaled Gaussian noise at each step.",
       "quotes": [
         {
           "id": "S23",
@@ -160,14 +209,50 @@
           "text": "� + σtz 5: end for 6: return x0"
         },
         {
+          "id": "S78",
+          "section": "§3.1 Forward process and LT",
+          "text": "1 - ̄αtεθ(xt)) � = 1 √αt"
+        },
+        {
+          "id": "S80",
+          "section": "§3.1 Forward process and LT",
+          "text": "εθ(xt, t) � (11)"
+        },
+        {
           "id": "S82",
           "section": "§3.1 Forward process and LT",
           "text": "To sample xt-1 ∼ pθ(xt-1|xt) is to compute xt-1 ="
         },
         {
-          "id": "S83",
+          "id": "S125",
+          "section": "§4 Experiments",
+          "text": "We set T = 1000 for all experiments so that the number of neural network evaluations needed during sampling matches previous work."
+        }
+      ]
+    },
+    {
+      "title": "Discrete pixel decoding",
+      "text": "At the end of sampling, an independent discrete decoder evaluates the final continuous Gaussian distribution to output discrete integer pixel values.",
+      "quotes": [
+        {
+          "id": "S96",
           "section": "§3.1 Forward process and LT",
-          "text": "� +σtz, where z ∼N(0, I)."
+          "text": "We assume that image data consists of integers in {0, 1,..., 255} scaled linearly to [-1, 1]."
+        },
+        {
+          "id": "S98",
+          "section": "§3.1 Forward process and LT",
+          "text": "To obtain discrete log likelihoods, we set the last term of the reverse process to an independent discrete decoder derived from the Gaussian N(x0; μθ(x1, 1), σ2 1I):"
+        },
+        {
+          "id": "S104",
+          "section": "§3.1 Forward process and LT",
+          "text": "Similar to the discretized continuous distributions used in VAE decoders and autoregressive models, our choice here ensures that the variational bound is a lossless codelength of discrete data, without need of adding noise to the data or incorporating the Jacobian of the scaling operation into the log likelihood."
+        },
+        {
+          "id": "S105",
+          "section": "§3.1 Forward process and LT",
+          "text": "At the end of sampling, we display μθ(x1, 1) noiselessly."
         }
       ]
     }
@@ -176,18 +261,23 @@
   "figures": [
     {
       "label": "Figure 1",
-      "text": "Displays generated image samples on CelebA-HQ 256x256 and unconditional CIFAR10 datasets.",
+      "text": "Demonstrates high visual sample quality produced by the model on unconditional CIFAR10 and 256x256 CelebA-HQ datasets.",
       "quotes": [
         {
           "id": "FIG-Figure1",
           "section": "Figure 1",
           "text": "Figure 1: Generated samples on CelebA-HQ 256 × 256 (left) and unconditional CIFAR10 (right)"
+        },
+        {
+          "id": "FIG-Figure1-M1",
+          "section": "Sample quality",
+          "text": "See Fig. 1 for CIFAR10 and CelebA-HQ 256 × 256 samples, Fig. 3 and Fig. 4 for LSUN 256 × 256 samples, and Appendix D for more."
         }
       ]
     },
     {
       "label": "Figure 2",
-      "text": "Shows the directed graphical model structure linking latents and data across the diffusion and reverse chains.",
+      "text": "Illustrates the directed graphical model structure of both the reverse process pθ from xT to x0 and the forward process q from x0 to xT.",
       "quotes": [
         {
           "id": "FIG-Figure2",
@@ -198,7 +288,7 @@
     },
     {
       "label": "Table 2",
-      "text": "Provides an ablation study comparing the sample quality effects of various reverse process parameterizations and training objectives.",
+      "text": "Shows an ablation study on CIFAR10 confirming that predicting noise with fixed reverse process variances under the simplified objective yields the best sample quality.",
       "quotes": [
         {
           "id": "FIG-Table2",
@@ -209,45 +299,85 @@
           "id": "FIG-Table2-M1",
           "section": "Reverse process parameterization and training objective ablation",
           "text": "In Table 2, we show the sample quality effects of reverse process parameterizations and training objectives (Section 3.2)."
+        },
+        {
+          "id": "S140",
+          "section": "§4.2 Reverse process parameterization and training objective ablation",
+          "text": "In Table 2, we show the sample quality effects of reverse process parameterizations and training objectives (Section 3.2)."
+        },
+        {
+          "id": "S143",
+          "section": "§4.2 Reverse process parameterization and training objective ablation",
+          "text": "Predicting ε, as we proposed, performs approximately as well as predicting ̃μ when trained on the variational bound with fixed variances, but much better when trained with our simplified objective."
         }
       ]
     },
     {
       "label": "Figure 3",
-      "text": "Shows sample outputs and image quality metrics for LSUN Church and Bedroom datasets.",
+      "text": "Displays sample quality on the LSUN Church dataset, reaching an FID score of 7.89.",
       "quotes": [
         {
           "id": "FIG-Figure3",
           "section": "Figure 3",
           "text": "Figure 3: LSUN Church samples. FID=7.89 Figure 4: LSUN Bedroom samples. FID=4.90"
+        },
+        {
+          "id": "FIG-Figure3-M1",
+          "section": "Sample quality",
+          "text": "See Fig. 1 for CIFAR10 and CelebA-HQ 256 × 256 samples, Fig. 3 and Fig. 4 for LSUN 256 × 256 samples, and Appendix D for more."
         }
       ]
     },
     {
       "label": "Figure 5",
-      "text": "Plots test set rate-distortion over time where distortion is measured in root mean squared error on a 0 to 255 scale.",
+      "text": "Shows the rate-distortion tradeoff over time on CIFAR10, revealing that distortion drops rapidly early in the reverse process.",
       "quotes": [
         {
           "id": "FIG-Figure5",
           "section": "Figure 5",
           "text": "Figure 5: Unconditional CIFAR10 test set rate-distortion vs. time. Distortion is measured in root mean squared error on a [0, 255] scale. See Table 4 for details."
+        },
+        {
+          "id": "FIG-Figure5-M1",
+          "section": "Progressive coding",
+          "text": "Figure 5 shows the resulting ratedistortion plot on the CIFAR10 test set."
+        },
+        {
+          "id": "S157",
+          "section": "§4.3 Progressive coding",
+          "text": "Figure 5 shows the resulting ratedistortion plot on the CIFAR10 test set."
+        },
+        {
+          "id": "S160",
+          "section": "§4.3 Progressive coding",
+          "text": "The distortion decreases steeply in the low-rate region of the rate-distortion plot, indicating that the majority of the bits are indeed allocated to imperceptible distortions."
         }
       ]
     },
     {
       "label": "Figure 6",
-      "text": "Illustrates progressive unconditional image generation over time, demonstrating that large-scale features emerge early and fine details appear last.",
+      "text": "Visualizes progressive generation on CIFAR10, showing how global features form first and fine details emerge in later steps.",
       "quotes": [
         {
           "id": "FIG-Figure6",
           "section": "Figure 6",
           "text": "Figure 6: Unconditional CIFAR10 progressive generation (ˆx0 over time, from left to right). Extended samples and sample quality metrics over time in the appendix (Figs. 10 and 14)."
+        },
+        {
+          "id": "S168",
+          "section": "§4.3 Progressive coding",
+          "text": "In other words, we predict the result of the reverse process, ˆx0, while sampling from the reverse process using Algorithm 2."
+        },
+        {
+          "id": "S170",
+          "section": "§4.3 Progressive coding",
+          "text": "Large scale image features appear first and details appear last."
         }
       ]
     },
     {
       "label": "Figure 7",
-      "text": "Demonstrates stochastic predictions conditioned on the same frozen latent at various timesteps to show shared high-level attributes.",
+      "text": "Shows that conditioning stochastic predictions on a fixed latent preserves high-level image attributes at large t and fine details at small t.",
       "quotes": [
         {
           "id": "FIG-Figure7",
@@ -258,12 +388,22 @@
           "id": "FIG-Figure7-M1",
           "section": "Progressive coding",
           "text": "Figure 7 shows stochastic predictions x0 ∼ pθ(x0|xt) with xt frozen for various t."
+        },
+        {
+          "id": "S171",
+          "section": "§4.3 Progressive coding",
+          "text": "Figure 7 shows stochastic predictions x0 ∼ pθ(x0|xt) with xt frozen for various t."
+        },
+        {
+          "id": "S172",
+          "section": "§4.3 Progressive coding",
+          "text": "When t is small, all but fine details are preserved, and when t is large, only large scale features are preserved."
         }
       ]
     },
     {
       "label": "Figure 8",
-      "text": "Depicts latent space interpolations and reconstructions of CelebA-HQ images using the reverse process after 500 timesteps of diffusion.",
+      "text": "Demonstrates latent space interpolation at 500 timesteps of diffusion, showing smooth transitions across attributes like pose, skin tone, and background.",
       "quotes": [
         {
           "id": "FIG-Figure8",
@@ -279,6 +419,16 @@
           "id": "FIG-Figure8-M2",
           "section": "Interpolation",
           "text": "Fig. 8 (right) shows interpolations and reconstructions of original CelebA-HQ 256 × 256 images (t = 500)."
+        },
+        {
+          "id": "S190",
+          "section": "§4.4 Interpolation",
+          "text": "Fig. 8 (right) shows interpolations and reconstructions of original CelebA-HQ 256 × 256 images (t = 500)."
+        },
+        {
+          "id": "S191",
+          "section": "§4.4 Interpolation",
+          "text": "The reverse process produces high-quality reconstructions, and plausible interpolations that smoothly vary attributes such as pose, skin tone, hairstyle, expression and background, but not eyewear."
         }
       ]
     }
