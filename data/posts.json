@@ -1,9 +1,112 @@
 {
-  "generatedAt": "2026-12-07T08:21:15.443885+00:00",
+  "generatedAt": "2026-12-08T02:07:09.168604+00:00",
   "feedCount": 37,
   "fetchedOk": 37,
   "postCount": 379,
   "posts": [
+    {
+      "id": "zendesk:https://zendesk.engineering/using-the-open-service-directory-cli-to-test-a-support-connection-aece74830a09?source=rss----a88376ea904a---4",
+      "sourceId": "zendesk",
+      "title": "Using the Open Service Directory CLI to test a support connection",
+      "url": "https://zendesk.engineering/using-the-open-service-directory-cli-to-test-a-support-connection-aece74830a09?source=rss----a88376ea904a---4",
+      "publishedAt": "2026-12-07T22:01:42+00:00",
+      "excerpt": "Part 3 of 3: For platform engineers checking a support integration and developers adding OSD to an AI assistant. If you operate a registry or expose a brand\u2019s support service, you need to see what an AI assistant receives: can it find the i",
+      "tags": [
+        "engineering",
+        "internal",
+        "backend",
+        "frontend"
+      ]
+    },
+    {
+      "id": "pinterest:https://medium.com/pinterest-engineering/how-pinterest-scales-safety-measurement-across-thousands-of-a-b-experiments-1d588b772f1e?source=rss----4c5a5f6279b6---4",
+      "sourceId": "pinterest",
+      "title": "How Pinterest Scales Safety Measurement Across Thousands of A/B Experiments",
+      "url": "https://medium.com/pinterest-engineering/how-pinterest-scales-safety-measurement-across-thousands-of-a-b-experiments-1d588b772f1e?source=rss----4c5a5f6279b6---4",
+      "publishedAt": "2026-12-07T20:01:01+00:00",
+      "excerpt": "Zehao Xu | Sr Data Scientist; Kevin O\u2019Sullivan | Staff Data Scientist; Attila Dobi | Sr. Staff Data Scientist; Aravindh Manickavasagam | Staff Technical Program Manager; Tony Paek | Manager II; Data Scientist By calibrating once with labels",
+      "tags": [
+        "engineering",
+        "internal",
+        "data",
+        "ai"
+      ]
+    },
+    {
+      "id": "meta:https://engineering.fb.com/2026/12/07/open-source/meta-is-contributing-velox-to-the-linux-foundation/",
+      "sourceId": "meta",
+      "title": "Meta Is Contributing Velox to the Linux Foundation",
+      "url": "https://engineering.fb.com/2026/12/07/open-source/meta-is-contributing-velox-to-the-linux-foundation/",
+      "publishedAt": "2026-12-07T17:06:43+00:00",
+      "excerpt": "Today, we\u2019re announcing that Velox, Meta\u2019s open-source unified execution engine, is being released to the Linux Foundation. Under the Linux Foundation, Velox will have the resources and neutrality required to continue fostering its open sou",
+      "tags": [
+        "recommended",
+        "engineering",
+        "internal",
+        "ai",
+        "infrastructure"
+      ]
+    },
+    {
+      "id": "netflix:https://netflixtechblog.com/to-catch-an-uplift-measuring-the-impact-of-ads-on-netflix-b5f3e838b56d?source=rss----2615bd06b42e---4",
+      "sourceId": "netflix",
+      "title": "To Catch an Uplift: Measuring the Impact of Ads on Netflix",
+      "url": "https://netflixtechblog.com/to-catch-an-uplift-measuring-the-impact-of-ads-on-netflix-b5f3e838b56d?source=rss----2615bd06b42e---4",
+      "publishedAt": "2026-12-07T17:01:02+00:00",
+      "excerpt": "By Colin Gray , Qianwei Shen , Yan Yang Opening Scene The Netflix Ads tier is a large and growing platform for advertisers, reaching over 250 million monthly active viewers worldwide as of mid-2026. Advertisers know that Netflix provides a ",
+      "tags": [
+        "recommended",
+        "engineering",
+        "internal",
+        "infrastructure",
+        "data",
+        "security"
+      ]
+    },
+    {
+      "id": "meta:https://engineering.fb.com/2026/12/07/ml-applications/from-domain-expertise-to-ai-agents-scaling-ads-inference-fleet-optimization-at-meta/",
+      "sourceId": "meta",
+      "title": "From Domain Expertise to AI Agents: Scaling Ads Inference Fleet Optimization at Meta",
+      "url": "https://engineering.fb.com/2026/12/07/ml-applications/from-domain-expertise-to-ai-agents-scaling-ads-inference-fleet-optimization-at-meta/",
+      "publishedAt": "2026-12-07T17:00:57+00:00",
+      "excerpt": "We\u2019re introducing the Ads Serving Efficiency Agent (ASEA), a top-level orchestration agent that coordinates capacity optimization in Meta\u2019s ads inference fleet. ASEA empowers engineers to scale inference optimization faster and more efficie",
+      "tags": [
+        "recommended",
+        "engineering",
+        "internal",
+        "ai",
+        "infrastructure"
+      ]
+    },
+    {
+      "id": "github:https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/",
+      "sourceId": "github",
+      "title": "Copilot Fusion: #1 among coding agents, at one-third the cost",
+      "url": "https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/",
+      "publishedAt": "2026-12-07T16:54:29+00:00",
+      "excerpt": "Copilot Fusion chooses the models, workflow, and reasoning effort for every turn of an agentic coding task. Here's how we built it, and how it ranked first on the Artificial Analysis Coding Agent Index. The post Copilot Fusion: #1 among cod",
+      "tags": [
+        "recommended",
+        "engineering",
+        "internal",
+        "infrastructure",
+        "devops"
+      ]
+    },
+    {
+      "id": "sentry:https://blog.sentry.io/app-hang-detection-games/",
+      "sourceId": "sentry",
+      "title": "Worse than crashed? Frozen. Catching unresponsive games, with a stack trace",
+      "url": "https://blog.sentry.io/app-hang-detection-games/",
+      "publishedAt": "2026-12-07T09:00:00+00:00",
+      "excerpt": "Frozen games don't crash, so crash reporters miss them. Sentry now catches app hangs in Unity, Unreal, and custom engines, with main thread stack traces.",
+      "tags": [
+        "engineering",
+        "internal",
+        "reliability",
+        "frontend"
+      ]
+    },
     {
       "id": "grab:https://engineering.grab.com/art-of-sending-less",
       "sourceId": "grab",
@@ -608,6 +711,21 @@
       ]
     },
     {
+      "id": "deliveroo:https://deliveroo.engineering/2026/11/23/the-life-of-an-undercover-academic-at-deliveroo.html",
+      "sourceId": "deliveroo",
+      "title": "The life of an undercover academic at Deliveroo: what moving from research to data science actually looks like",
+      "url": "https://deliveroo.engineering/2026/11/23/the-life-of-an-undercover-academic-at-deliveroo.html",
+      "publishedAt": "2026-11-23T00:00:00+00:00",
+      "excerpt": "We are Miguel and Giorgia. Miguel joined Deliveroo as a Senior Data Scientist in early 2026, working on rider pricing, logistics and delivery speed, and Giorgia joined at the end of 2025, working on Dispatcher, the model that matches riders",
+      "tags": [
+        "engineering",
+        "internal",
+        "data",
+        "ai",
+        "devops"
+      ]
+    },
+    {
       "id": "planetscale:https://planetscale.com/blog/why-you-shouldnt-do-app-level-sharding",
       "sourceId": "planetscale",
       "title": "Why you shouldn't do application-level sharding",
@@ -621,21 +739,6 @@
         "infrastructure",
         "reliability",
         "data",
-        "devops"
-      ]
-    },
-    {
-      "id": "deliveroo:https://deliveroo.engineering/2026/11/23/the-life-of-an-undercover-academic-at-deliveroo.html",
-      "sourceId": "deliveroo",
-      "title": "The life of an undercover academic at Deliveroo: what moving from research to data science actually looks like",
-      "url": "https://deliveroo.engineering/2026/11/23/the-life-of-an-undercover-academic-at-deliveroo.html",
-      "publishedAt": "2026-11-23T00:00:00+00:00",
-      "excerpt": "We are Miguel and Giorgia. Miguel joined Deliveroo as a Senior Data Scientist in early 2026, working on rider pricing, logistics and delivery speed, and Giorgia joined at the end of 2025, working on Dispatcher, the model that matches riders",
-      "tags": [
-        "engineering",
-        "internal",
-        "data",
-        "ai",
         "devops"
       ]
     },
@@ -1180,21 +1283,6 @@
       ]
     },
     {
-      "id": "github:https://blog.github.com/news-insights/company-news/github-availability-report-october-2026/",
-      "sourceId": "github",
-      "title": "GitHub availability report: October 2026",
-      "url": "https://blog.github.com/news-insights/company-news/github-availability-report-october-2026/",
-      "publishedAt": "2026-11-13T00:20:16+00:00",
-      "excerpt": "In October, we experienced eight incidents that resulted in degraded performance across GitHub services. The post GitHub availability report: October 2026 appeared first on The GitHub Blog .",
-      "tags": [
-        "recommended",
-        "engineering",
-        "internal",
-        "infrastructure",
-        "devops"
-      ]
-    },
-    {
       "id": "fly:https://fly.io/blog/throwing-out-the-phonebook/",
       "sourceId": "fly",
       "title": "Throwing Out The Phonebook",
@@ -1315,21 +1403,6 @@
       ]
     },
     {
-      "id": "meta:https://engineering.fb.com/2026/11/10/open-source/tlx-a-hardware-native-gpu-compiler-for-production-ml/",
-      "sourceId": "meta",
-      "title": "How We Built TLX: A Hardware-Native GPU Compiler for Production ML at Scale",
-      "url": "https://engineering.fb.com/2026/11/10/open-source/tlx-a-hardware-native-gpu-compiler-for-production-ml/",
-      "publishedAt": "2026-11-10T16:59:31+00:00",
-      "excerpt": "Triton Low-Level Extensions (TLX), is an extension to Triton that helps engineers optimize GPU performance while preserving Triton\u2019s productive programming model. TLX introduces explicit warp-group and cluster-level orchestration, letting d",
-      "tags": [
-        "recommended",
-        "engineering",
-        "internal",
-        "ai",
-        "infrastructure"
-      ]
-    },
-    {
       "id": "mercari:https://engineering.mercari.com/en/blog/entry/20261110-ai-native-catalog-integration-at-mercari-with-llms-and-a-prompt-generation-agent/",
       "sourceId": "mercari",
       "title": "AI-Native Catalog Integration at Mercari with LLMs and a Prompt Generation Agent",
@@ -1354,21 +1427,6 @@
         "internal",
         "reliability",
         "frontend"
-      ]
-    },
-    {
-      "id": "sentry:https://blog.sentry.io/monitor-ci-performance-sentry/",
-      "sourceId": "sentry",
-      "title": "Monitor your CI performance using Sentry",
-      "url": "https://blog.sentry.io/monitor-ci-performance-sentry/",
-      "publishedAt": "2026-11-10T09:00:00+00:00",
-      "excerpt": "We turned GitHub Actions workflows into Sentry traces to find slow CI steps and cut run time. Here's how to set it up for your own workflows.",
-      "tags": [
-        "engineering",
-        "internal",
-        "reliability",
-        "frontend",
-        "devops"
       ]
     },
     {
@@ -1415,21 +1473,6 @@
         "ai",
         "reliability",
         "security"
-      ]
-    },
-    {
-      "id": "meta:https://engineering.fb.com/2026/11/09/developer-tools/extending-lldb-to-debug-applications-that-span-cpus-and-gpus/",
-      "sourceId": "meta",
-      "title": "Extending LLDB to Debug Applications That Span CPUs and GPUs",
-      "url": "https://engineering.fb.com/2026/11/09/developer-tools/extending-lldb-to-debug-applications-that-span-cpus-and-gpus/",
-      "publishedAt": "2026-11-09T17:00:12+00:00",
-      "excerpt": "We built a vendor-neutral accelerator plugin architecture in lldb-server for debugging applications that span CPUs and GPUs. It separates shared debugger infrastructure from hardware-specific device control. The design represents the CPU an",
-      "tags": [
-        "recommended",
-        "engineering",
-        "internal",
-        "ai",
-        "infrastructure"
       ]
     },
     {
@@ -1956,22 +1999,6 @@
         "infrastructure",
         "data",
         "ai"
-      ]
-    },
-    {
-      "id": "netflix:https://netflixtechblog.com/datajunction-as-netflixs-answer-to-the-missing-piece-of-the-modern-data-stack-92af926b40a5?source=rss----2615bd06b42e---4",
-      "sourceId": "netflix",
-      "title": "DataJunction as Netflix\u2019s answer to the missing piece of the modern data stack",
-      "url": "https://netflixtechblog.com/datajunction-as-netflixs-answer-to-the-missing-piece-of-the-modern-data-stack-92af926b40a5?source=rss----2615bd06b42e---4",
-      "publishedAt": "2026-10-14T19:59:08+00:00",
-      "excerpt": "by Olek Gorajek , Samuel Redai , Yian Shang Intro Our Netflix journey from data to dashboards, particularly within the space of the experimentation platform, always presented a unique set of challenges. This blog post aims to illuminate the",
-      "tags": [
-        "recommended",
-        "engineering",
-        "internal",
-        "infrastructure",
-        "data",
-        "frontend"
       ]
     },
     {
@@ -2512,21 +2539,6 @@
         "infrastructure",
         "ai",
         "frontend"
-      ]
-    },
-    {
-      "id": "pinterest:https://medium.com/pinterest-engineering/beyond-two-towers-launching-the-3-tower-engagement-co-train-model-part-2-0b96167d2c14?source=rss----4c5a5f6279b6---4",
-      "sourceId": "pinterest",
-      "title": "Beyond Two Towers: Launching the 3-Tower Engagement Co-Train Model (Part 2)",
-      "url": "https://medium.com/pinterest-engineering/beyond-two-towers-launching-the-3-tower-engagement-co-train-model-part-2-0b96167d2c14?source=rss----4c5a5f6279b6---4",
-      "publishedAt": "2026-09-17T15:01:05+00:00",
-      "excerpt": "Authors: Longyu Zhao (Staff Machine Learning Engineer), Gwendolyn Zhao (Staff Machine Learning Engineer), Peng Yan (Senior Machine Learning Engineer), Yuanlu Bai (Senior Machine Learning Engineer), Yuan Wang (Senior Machine Learning Enginee",
-      "tags": [
-        "engineering",
-        "internal",
-        "data",
-        "ai",
-        "devops"
       ]
     },
     {
@@ -4837,21 +4849,6 @@
         "engineering",
         "internal",
         "data"
-      ]
-    },
-    {
-      "id": "zendesk:https://zendesk.engineering/less-is-more-improving-job-execution-by-ditching-the-job-executor-d00eff680de4?source=rss----a88376ea904a---4",
-      "sourceId": "zendesk",
-      "title": "Less is More: Improving job execution by ditching the job executor",
-      "url": "https://zendesk.engineering/less-is-more-improving-job-execution-by-ditching-the-job-executor-d00eff680de4?source=rss----a88376ea904a---4",
-      "publishedAt": "2025-03-14T02:16:53+00:00",
-      "excerpt": "A brutally simple and effective implementation for long-running account move jobs at Zendesk. This article outlines some architectural changes we\u2019ve been able to make to radically simplify the execution model of long-running jobs. By levera",
-      "tags": [
-        "engineering",
-        "internal",
-        "backend",
-        "infrastructure",
-        "databases"
       ]
     },
     {
