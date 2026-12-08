@@ -1,15 +1,35 @@
 {
   "explainVersion": 1,
   "digestVersion": 2,
-  "model": "gemini-3.7-flash",
+  "model": "gemini-3.8-flash",
   "checks": {
-    "kept": 16,
+    "kept": 18,
     "dropped": 0,
     "reasons": {}
   },
   "summary": [
     {
-      "text": "Adam is a first-order optimization method for stochastic objective functions that calculates individual adaptive learning rates from estimates of first and second moments of the gradients.",
+      "text": "Adam is a first-order optimization algorithm designed for noisy objective functions with high-dimensional parameter spaces.",
+      "quotes": [
+        {
+          "id": "S1",
+          "section": "Abstract",
+          "text": "We introduce Adam, an algorithm for first-order gradient-based optimization of stochastic objective functions, based on adaptive estimates of lower-order moments."
+        },
+        {
+          "id": "S17",
+          "section": "§1 Introduction",
+          "text": "The focus of this paper is on the optimization of stochastic objectives with high-dimensional parameters spaces."
+        },
+        {
+          "id": "S19",
+          "section": "§1 Introduction",
+          "text": "We propose Adam, a method for efficient stochastic optimization that only requires first-order gradients with little memory requirement."
+        }
+      ]
+    },
+    {
+      "text": "It computes per-parameter adaptive learning rates by tracking running exponential moving averages of both the gradient and its square.",
       "quotes": [
         {
           "id": "S1",
@@ -20,132 +40,6 @@
           "id": "S20",
           "section": "§1 Introduction",
           "text": "The method computes individual adaptive learning rates for different parameters from estimates of first and second moments of the gradients; the name Adam is derived from adaptive moment estimation."
-        }
-      ]
-    },
-    {
-      "text": "The algorithm is designed to combine the advantages of AdaGrad, which handles sparse gradients well, and RMSProp, which functions well in online and non-stationary settings.",
-      "quotes": [
-        {
-          "id": "S21",
-          "section": "§1 Introduction",
-          "text": "Our method is designed to combine the advantages of two recently popular methods: AdaGrad (Duchi et al., 2011), which works well with sparse gradients, and RMSProp (Tieleman & Hinton, 2012), which works well in on-line and non-stationary settings; important connections to these and other stochastic optimization methods are clarified in section 5."
-        }
-      ]
-    },
-    {
-      "text": "The method requires little memory, is computationally efficient, and produces parameter updates whose magnitudes are invariant to rescaling of the gradients.",
-      "quotes": [
-        {
-          "id": "S2",
-          "section": "Abstract",
-          "text": "The method is straightforward to implement, is computationally efficient, has little memory requirements, is invariant to diagonal rescaling of the gradients, and is well suited for problems that are large in terms of data and/or parameters."
-        },
-        {
-          "id": "S19",
-          "section": "§1 Introduction",
-          "text": "We propose Adam, a method for efficient stochastic optimization that only requires first-order gradients with little memory requirement."
-        },
-        {
-          "id": "S22",
-          "section": "§1 Introduction",
-          "text": "Some of Adam's advantages are that the magnitudes of parameter updates are invariant to rescaling of the gradient, its stepsizes are approximately bounded by the stepsize hyperparameter, it does not require a stationary objective, it works with sparse gradients, and it naturally performs a form of step size annealing."
-        }
-      ]
-    }
-  ],
-  "whyItMatters": [
-    {
-      "text": "High-dimensional parameter spaces make higher-order optimization methods unsuitable, creating a need for efficient first-order stochastic methods.",
-      "quotes": [
-        {
-          "id": "S17",
-          "section": "§1 Introduction",
-          "text": "The focus of this paper is on the optimization of stochastic objectives with high-dimensional parameters spaces."
-        },
-        {
-          "id": "S18",
-          "section": "§1 Introduction",
-          "text": "In these cases, higher-order optimization methods are ill-suited, and discussion in this paper will be restricted to first-order methods."
-        },
-        {
-          "id": "S19",
-          "section": "§1 Introduction",
-          "text": "We propose Adam, a method for efficient stochastic optimization that only requires first-order gradients with little memory requirement."
-        }
-      ]
-    },
-    {
-      "text": "Parameter update steps are approximately bounded by the stepsize hyperparameter, establishing a trust region that makes selecting the right scale of stepsize easier in advance.",
-      "quotes": [
-        {
-          "id": "S55",
-          "section": "§2 Algorithm",
-          "text": "The effective magnitude of the steps taken in parameter space at each timestep are approximately bounded by the stepsize setting α, i.e., |∆t| ⪅ α."
-        },
-        {
-          "id": "S56",
-          "section": "§2 Algorithm",
-          "text": "This can be understood as establishing a trust region around the current parameter value, beyond which the current gradient estimate does not provide sufficient information."
-        },
-        {
-          "id": "S57",
-          "section": "§2 Algorithm",
-          "text": "This typically makes it relatively easy to know the right scale of α in advance."
-        }
-      ]
-    },
-    {
-      "text": "Because running averages are initialized to zero, moment estimates are biased toward zero early on; Adam includes bias-correction terms to fix this initialization discrepancy.",
-      "quotes": [
-        {
-          "id": "S42",
-          "section": "§2 Algorithm",
-          "text": "However, these moving averages are initialized as (vectors of) 0's, leading to moment estimates that are biased towards zero, especially during the initial timesteps, and especially when the decay rates are small (i.e. the βs are close to 1)."
-        },
-        {
-          "id": "S43",
-          "section": "§2 Algorithm",
-          "text": "The good news is that this initialization bias can be easily counteracted, resulting in bias-corrected estimates �mt and �vt."
-        },
-        {
-          "id": "S79",
-          "section": "§3 Initialization Bias Correction",
-          "text": "What is left is the term (1 - βt 2) which is caused by initializing the running average with zeros."
-        },
-        {
-          "id": "S80",
-          "section": "§3 Initialization Bias Correction",
-          "text": "In algorithm 1 we therefore divide by this term to correct the initialization bias."
-        }
-      ]
-    }
-  ],
-  "steps": [
-    {
-      "title": "Compute gradient",
-      "text": "Obtain the gradient of the stochastic objective function with respect to the parameters at the current timestep.",
-      "quotes": [
-        {
-          "id": "S29",
-          "section": "§1 Introduction",
-          "text": "Require: α: Stepsize Require: β1, β2 ∈ [0, 1): Exponential decay rates for the moment estimates Require: f(θ): Stochastic objective function with parameters θ Require: θ0: Initial parameter vector m0 ← 0 (Initialize 1st moment vector) v0 ← 0 (Initialize 2nd moment vector) t ← 0 (Initialize timestep) while θt not converged do t ← t + 1 gt ←∇θft(θt-1) (Get gradients w.r.t. stochastic objective at timestep t) mt ← β1 · mt-1 + (1 - β1) · gt (Update biased first moment estimate) vt ← β2 · vt-1 + (1 - β2) · g2 t (Update biased second raw moment estimate) �mt ← mt/(1 - βt 1) (Compute bias-corrected f"
-        },
-        {
-          "id": "S39",
-          "section": "§2 Algorithm",
-          "text": "With gt = ∇θft(θ) we denote the gradient, i.e. the vector of partial derivatives of ft, w.r.t θ evaluated at timestep t."
-        }
-      ]
-    },
-    {
-      "title": "Update biased moment estimates",
-      "text": "Update the exponential moving average of the gradient for the first moment and the squared gradient for the second raw moment using decay rates beta1 and beta2.",
-      "quotes": [
-        {
-          "id": "S29",
-          "section": "§1 Introduction",
-          "text": "Require: α: Stepsize Require: β1, β2 ∈ [0, 1): Exponential decay rates for the moment estimates Require: f(θ): Stochastic objective function with parameters θ Require: θ0: Initial parameter vector m0 ← 0 (Initialize 1st moment vector) v0 ← 0 (Initialize 2nd moment vector) t ← 0 (Initialize timestep) while θt not converged do t ← t + 1 gt ←∇θft(θt-1) (Get gradients w.r.t. stochastic objective at timestep t) mt ← β1 · mt-1 + (1 - β1) · gt (Update biased first moment estimate) vt ← β2 · vt-1 + (1 - β2) · g2 t (Update biased second raw moment estimate) �mt ← mt/(1 - βt 1) (Compute bias-corrected f"
         },
         {
           "id": "S40",
@@ -160,8 +54,145 @@
       ]
     },
     {
-      "title": "Compute bias-corrected moments",
-      "text": "Divide the first moment estimate by one minus beta1 to the power t, and the second moment estimate by one minus beta2 to the power t.",
+      "text": "The algorithm applies analytical corrections to counteract the zero-initialization bias in these moving averages.",
+      "quotes": [
+        {
+          "id": "S42",
+          "section": "§2 Algorithm",
+          "text": "However, these moving averages are initialized as (vectors of) 0's, leading to moment estimates that are biased towards zero, especially during the initial timesteps, and especially when the decay rates are small (i.e. the βs are close to 1)."
+        },
+        {
+          "id": "S43",
+          "section": "§2 Algorithm",
+          "text": "The good news is that this initialization bias can be easily counteracted, resulting in bias-corrected estimates �mt and �vt."
+        },
+        {
+          "id": "S66",
+          "section": "§3 Initialization Bias Correction",
+          "text": "As explained in section 2, Adam utilizes initialization bias correction terms."
+        }
+      ]
+    }
+  ],
+  "whyItMatters": [
+    {
+      "text": "Adam merges the benefits of AdaGrad on sparse gradients with the ability of RMSProp to handle non-stationary and online objectives.",
+      "quotes": [
+        {
+          "id": "S21",
+          "section": "§1 Introduction",
+          "text": "Our method is designed to combine the advantages of two recently popular methods: AdaGrad (Duchi et al., 2011), which works well with sparse gradients, and RMSProp (Tieleman & Hinton, 2012), which works well in on-line and non-stationary settings; important connections to these and other stochastic optimization methods are clarified in section 5."
+        },
+        {
+          "id": "S220",
+          "section": "§8 Conclusion",
+          "text": "The method combines the advantages of two recently popular optimization methods: the ability of AdaGrad to deal with sparse gradients, and the ability of RMSProp to deal with non-stationary objectives."
+        }
+      ]
+    },
+    {
+      "text": "Parameter step sizes are approximately bounded by the hyperparameter alpha and remain invariant to diagonal rescaling of the gradient.",
+      "quotes": [
+        {
+          "id": "S2",
+          "section": "Abstract",
+          "text": "The method is straightforward to implement, is computationally efficient, has little memory requirements, is invariant to diagonal rescaling of the gradients, and is well suited for problems that are large in terms of data and/or parameters."
+        },
+        {
+          "id": "S22",
+          "section": "§1 Introduction",
+          "text": "Some of Adam's advantages are that the magnitudes of parameter updates are invariant to rescaling of the gradient, its stepsizes are approximately bounded by the stepsize hyperparameter, it does not require a stationary objective, it works with sparse gradients, and it naturally performs a form of step size annealing."
+        },
+        {
+          "id": "S55",
+          "section": "§2 Algorithm",
+          "text": "The effective magnitude of the steps taken in parameter space at each timestep are approximately bounded by the stepsize setting α, i.e., |∆t| ⪅ α."
+        },
+        {
+          "id": "S64",
+          "section": "§2 Algorithm",
+          "text": "The effective stepsize ∆t is also invariant to the scale of the gradients; rescaling the gradients g with factor c will scale �mt with a factor c and �vt with a factor c2, which cancel out: (c · �mt)/(√"
+        }
+      ]
+    },
+    {
+      "text": "The method is computationally efficient and requires little memory while scaling effectively to large-scale datasets and models.",
+      "quotes": [
+        {
+          "id": "S2",
+          "section": "Abstract",
+          "text": "The method is straightforward to implement, is computationally efficient, has little memory requirements, is invariant to diagonal rescaling of the gradients, and is well suited for problems that are large in terms of data and/or parameters."
+        },
+        {
+          "id": "S19",
+          "section": "§1 Introduction",
+          "text": "We propose Adam, a method for efficient stochastic optimization that only requires first-order gradients with little memory requirement."
+        },
+        {
+          "id": "S33",
+          "section": "§1 Introduction",
+          "text": "Overall, we show that Adam is a versatile algorithm that scales to large-scale high-dimensional machine learning problems."
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "title": "Evaluate Stochastic Gradient",
+      "text": "Compute the gradient vector gt of the stochastic objective function with respect to the current parameters at timestep t.",
+      "quotes": [
+        {
+          "id": "S29",
+          "section": "§1 Introduction",
+          "text": "Require: α: Stepsize Require: β1, β2 ∈ [0, 1): Exponential decay rates for the moment estimates Require: f(θ): Stochastic objective function with parameters θ Require: θ0: Initial parameter vector m0 ← 0 (Initialize 1st moment vector) v0 ← 0 (Initialize 2nd moment vector) t ← 0 (Initialize timestep) while θt not converged do t ← t + 1 gt ←∇θft(θt-1) (Get gradients w.r.t. stochastic objective at timestep t) mt ← β1 · mt-1 + (1 - β1) · gt (Update biased first moment estimate) vt ← β2 · vt-1 + (1 - β2) · g2 t (Update biased second raw moment estimate) �mt ← mt/(1 - βt 1) (Compute bias-corrected f"
+        },
+        {
+          "id": "S39",
+          "section": "§2 Algorithm",
+          "text": "With gt = ∇θft(θ) we denote the gradient, i.e. the vector of partial derivatives of ft, w.r.t θ evaluated at timestep t."
+        }
+      ]
+    },
+    {
+      "title": "Update First Moment",
+      "text": "Update the biased first moment running average mt using an exponential decay factor beta1 and the new gradient gt.",
+      "quotes": [
+        {
+          "id": "S29",
+          "section": "§1 Introduction",
+          "text": "Require: α: Stepsize Require: β1, β2 ∈ [0, 1): Exponential decay rates for the moment estimates Require: f(θ): Stochastic objective function with parameters θ Require: θ0: Initial parameter vector m0 ← 0 (Initialize 1st moment vector) v0 ← 0 (Initialize 2nd moment vector) t ← 0 (Initialize timestep) while θt not converged do t ← t + 1 gt ←∇θft(θt-1) (Get gradients w.r.t. stochastic objective at timestep t) mt ← β1 · mt-1 + (1 - β1) · gt (Update biased first moment estimate) vt ← β2 · vt-1 + (1 - β2) · g2 t (Update biased second raw moment estimate) �mt ← mt/(1 - βt 1) (Compute bias-corrected f"
+        },
+        {
+          "id": "S40",
+          "section": "§2 Algorithm",
+          "text": "The algorithm updates exponential moving averages of the gradient (mt) and the squared gradient (vt) where the hyper-parameters β1, β2 ∈ [0, 1) control the exponential decay rates of these moving averages."
+        }
+      ]
+    },
+    {
+      "title": "Update Second Raw Moment",
+      "text": "Update the biased second moment running average vt using an exponential decay factor beta2 and the elementwise squared gradient.",
+      "quotes": [
+        {
+          "id": "S25",
+          "section": "§1 Introduction",
+          "text": "and for a slightly more efficient (but less clear) order of computation. g2 t indicates the elementwise square gt ⊙ gt."
+        },
+        {
+          "id": "S29",
+          "section": "§1 Introduction",
+          "text": "Require: α: Stepsize Require: β1, β2 ∈ [0, 1): Exponential decay rates for the moment estimates Require: f(θ): Stochastic objective function with parameters θ Require: θ0: Initial parameter vector m0 ← 0 (Initialize 1st moment vector) v0 ← 0 (Initialize 2nd moment vector) t ← 0 (Initialize timestep) while θt not converged do t ← t + 1 gt ←∇θft(θt-1) (Get gradients w.r.t. stochastic objective at timestep t) mt ← β1 · mt-1 + (1 - β1) · gt (Update biased first moment estimate) vt ← β2 · vt-1 + (1 - β2) · g2 t (Update biased second raw moment estimate) �mt ← mt/(1 - βt 1) (Compute bias-corrected f"
+        },
+        {
+          "id": "S40",
+          "section": "§2 Algorithm",
+          "text": "The algorithm updates exponential moving averages of the gradient (mt) and the squared gradient (vt) where the hyper-parameters β1, β2 ∈ [0, 1) control the exponential decay rates of these moving averages."
+        }
+      ]
+    },
+    {
+      "title": "Correct First Moment Bias",
+      "text": "Compute the unbiased first moment estimate by dividing mt by 1 minus beta1 raised to the power t.",
       "quotes": [
         {
           "id": "S28",
@@ -181,8 +212,29 @@
       ]
     },
     {
-      "title": "Update parameters",
-      "text": "Update the parameters by subtracting the stepsize multiplied by the bias-corrected first moment divided by the square root of the bias-corrected second moment plus epsilon.",
+      "title": "Correct Second Moment Bias",
+      "text": "Compute the unbiased second raw moment estimate by dividing vt by 1 minus beta2 raised to the power t.",
+      "quotes": [
+        {
+          "id": "S28",
+          "section": "§1 Introduction",
+          "text": "With βt 1 and βt we denote β1 and β2 to the power t."
+        },
+        {
+          "id": "S29",
+          "section": "§1 Introduction",
+          "text": "Require: α: Stepsize Require: β1, β2 ∈ [0, 1): Exponential decay rates for the moment estimates Require: f(θ): Stochastic objective function with parameters θ Require: θ0: Initial parameter vector m0 ← 0 (Initialize 1st moment vector) v0 ← 0 (Initialize 2nd moment vector) t ← 0 (Initialize timestep) while θt not converged do t ← t + 1 gt ←∇θft(θt-1) (Get gradients w.r.t. stochastic objective at timestep t) mt ← β1 · mt-1 + (1 - β1) · gt (Update biased first moment estimate) vt ← β2 · vt-1 + (1 - β2) · g2 t (Update biased second raw moment estimate) �mt ← mt/(1 - βt 1) (Compute bias-corrected f"
+        },
+        {
+          "id": "S43",
+          "section": "§2 Algorithm",
+          "text": "The good news is that this initialization bias can be easily counteracted, resulting in bias-corrected estimates �mt and �vt."
+        }
+      ]
+    },
+    {
+      "title": "Apply Parameter Step",
+      "text": "Update the parameter vector by subtracting alpha times the bias-corrected first moment divided by the square root of the bias-corrected second moment plus epsilon.",
       "quotes": [
         {
           "id": "S29",
@@ -195,17 +247,27 @@
   "algorithms": [
     {
       "name": "Algorithm 1",
-      "text": "Adam calculates adaptive parameter updates by tracking exponential moving averages of both gradients and squared gradients, correcting their zero-initialization bias at each timestep. Default settings tested on machine learning problems are alpha = 0.001, beta1 = 0.9, beta2 = 0.999, and epsilon = 10-8.",
+      "text": "Implements the Adam optimizer by combining momentum via first moment tracking with per-parameter scaling via second raw moment tracking, adjusting both for zero-initialization bias.",
       "quotes": [
-        {
-          "id": "S26",
-          "section": "§1 Introduction",
-          "text": "Good default settings for the tested machine learning problems are α = 0.001, β1 = 0.9, β2 = 0.999 and ε = 10-8."
-        },
         {
           "id": "S29",
           "section": "§1 Introduction",
           "text": "Require: α: Stepsize Require: β1, β2 ∈ [0, 1): Exponential decay rates for the moment estimates Require: f(θ): Stochastic objective function with parameters θ Require: θ0: Initial parameter vector m0 ← 0 (Initialize 1st moment vector) v0 ← 0 (Initialize 2nd moment vector) t ← 0 (Initialize timestep) while θt not converged do t ← t + 1 gt ←∇θft(θt-1) (Get gradients w.r.t. stochastic objective at timestep t) mt ← β1 · mt-1 + (1 - β1) · gt (Update biased first moment estimate) vt ← β2 · vt-1 + (1 - β2) · g2 t (Update biased second raw moment estimate) �mt ← mt/(1 - βt 1) (Compute bias-corrected f"
+        },
+        {
+          "id": "S41",
+          "section": "§2 Algorithm",
+          "text": "The moving averages themselves are estimates of the 1st moment (the mean) and the 2nd raw moment (the uncentered variance) of the gradient."
+        },
+        {
+          "id": "S42",
+          "section": "§2 Algorithm",
+          "text": "However, these moving averages are initialized as (vectors of) 0's, leading to moment estimates that are biased towards zero, especially during the initial timesteps, and especially when the decay rates are small (i.e. the βs are close to 1)."
+        },
+        {
+          "id": "S43",
+          "section": "§2 Algorithm",
+          "text": "The good news is that this initialization bias can be easily counteracted, resulting in bias-corrected estimates �mt and �vt."
         },
         {
           "id": "ALG1",
@@ -216,17 +278,12 @@
     },
     {
       "name": "Algorithm 2",
-      "text": "AdaMax extends the moment-based update rule to the infinity norm, tracking the maximum scaled gradient recursively in ut without requiring bias correction on that term. Good default settings are alpha = 0.002, beta1 = 0.9, and beta2 = 0.999.",
+      "text": "Implements AdaMax, an infinity-norm extension of Adam that scales steps using a simple recursive maximum of historical gradients without requiring second-moment bias correction.",
       "quotes": [
         {
           "id": "S191",
           "section": "§7 Extensions",
           "text": "However, in the special case where we let p →∞, a surprisingly simple and stable algorithm emerges; see algorithm 2."
-        },
-        {
-          "id": "S197",
-          "section": "§7 Extensions",
-          "text": "Good default settings for the tested machine learning problems are α = 0.002, β1 = 0.9 and β2 = 0.999."
         },
         {
           "id": "S201",
@@ -237,6 +294,11 @@
           "id": "S206",
           "section": "§7 Extensions",
           "text": "Which corresponds to the remarkably simple recursive formula:"
+        },
+        {
+          "id": "S207",
+          "section": "§7 Extensions",
+          "text": "ut = max(β2 · ut-1, |gt|) (12)"
         },
         {
           "id": "S209",
@@ -254,8 +316,13 @@
   "figures": [
     {
       "label": "Figure 1",
-      "text": "On MNIST logistic regression, Adam converges similarly to SGD with momentum and faster than Adagrad; on IMDB sparse text classification with 10,000 bag-of-words features, Adam matches Adagrad, which converges faster than SGD with momentum.",
+      "text": "Compares training progress on logistic regression across MNIST and sparse IMDB features, where Adam matches the speed of SGD with momentum on MNIST and matches AdaGrad on sparse text.",
       "quotes": [
+        {
+          "id": "S124",
+          "section": "§6 Experiments",
+          "text": "The logistic regression classifies the class label directly on the 784 dimension image vectors."
+        },
         {
           "id": "S126",
           "section": "§6 Experiments",
@@ -267,19 +334,9 @@
           "text": "We pre-process the IMDB movie reviews into bag-of-words (BoW) feature vectors including the first 10,000 most frequent words."
         },
         {
-          "id": "S138",
-          "section": "§6 Experiments",
-          "text": "In figure 1, Adagrad outperforms SGD with Nesterov momentum by a large margin both with and without dropout noise."
-        },
-        {
           "id": "S139",
           "section": "§6 Experiments",
           "text": "Adam converges as fast as Adagrad."
-        },
-        {
-          "id": "S141",
-          "section": "§6 Experiments",
-          "text": "Similar to Adagrad, Adam can take advantage of sparse features and obtain faster convergence rate than normal SGD with momentum."
         },
         {
           "id": "FIG-Figure1",
@@ -290,22 +347,22 @@
           "id": "FIG-Figure1-M1",
           "section": "Experiments",
           "text": "According to Figure 1, we found that the Adam yields similar convergence as SGD with momentum and both converge faster than Adagrad."
-        },
-        {
-          "id": "FIG-Figure1-M2",
-          "section": "Experiments",
-          "text": "In figure 1, Adagrad outperforms SGD with Nesterov momentum by a large margin both with and without dropout noise."
         }
       ]
     },
     {
       "label": "Figure 2",
-      "text": "Adam achieves faster progress and better convergence than competing methods when training multilayer neural networks on MNIST under both deterministic objectives and stochastic dropout regularization.",
+      "text": "Demonstrates multilayer neural network optimization on MNIST, showing Adam achieves faster progress and better convergence than alternatives like SFO in both deterministic and dropout settings.",
       "quotes": [
         {
           "id": "S148",
           "section": "§6 Experiments",
           "text": "Figure 2 shows that Adam makes faster progress in terms of both the number of iterations and wall-clock time."
+        },
+        {
+          "id": "S151",
+          "section": "§6 Experiments",
+          "text": "SFO assumes deterministic subfunctions, and indeed failed to converge on cost functions with stochastic regularization."
         },
         {
           "id": "S153",
@@ -331,13 +388,8 @@
     },
     {
       "label": "Figure 3",
-      "text": "For convolutional neural networks on CIFAR-10, Adam and Adagrad lower cost rapidly at first, but over 45 epochs Adam and SGD converge considerably faster than Adagrad.",
+      "text": "Shows CNN training on CIFAR-10 over 45 epochs, illustrating that while AdaGrad stalls due to vanishing second moment estimates, Adam converges much faster.",
       "quotes": [
-        {
-          "id": "S166",
-          "section": "§6 Experiments",
-          "text": "(right) Training cost over 45 epochs."
-        },
         {
           "id": "S167",
           "section": "§6 Experiments",
@@ -347,6 +399,16 @@
           "id": "S170",
           "section": "§6 Experiments",
           "text": "Interestingly, although both Adam and Adagrad make rapid progress lowering the cost in the initial stage of the training, shown in Figure 3 (left), Adam and SGD eventually converge considerably faster than Adagrad for CNNs shown in Figure 3 (right)."
+        },
+        {
+          "id": "S171",
+          "section": "§6 Experiments",
+          "text": "We notice the second moment estimate �vt vanishes to zeros after a few epochs and is dominated by the ε in algorithm 1."
+        },
+        {
+          "id": "S174",
+          "section": "§6 Experiments",
+          "text": "As a result, Adagrad converges much slower than others in this particular experiment."
         },
         {
           "id": "FIG-Figure3",
@@ -362,7 +424,7 @@
     },
     {
       "label": "Figure 4",
-      "text": "When training a Variational Auto-Encoder with beta2 close to 1, omitting the bias correction terms leads to unstable training during the first few epochs.",
+      "text": "Evaluates training a Variational Auto-Encoder across different hyperparameters, showing that values of beta2 close to 1 cause training instability if initialization bias correction is omitted.",
       "quotes": [
         {
           "id": "S179",
@@ -370,9 +432,9 @@
           "text": "after 10 epochs (left) and 100 epochs (right) on the loss (y-axes) when learning a Variational Auto- Encoder (VAE) (Kingma & Welling, 2013), for different settings of stepsize α (x-axes) and hyperparameters β1 and β2."
         },
         {
-          "id": "S184",
+          "id": "S182",
           "section": "§6 Experiments",
-          "text": "Values of β2 close to 1, required for robustness to sparse gradients, results in larger initialization bias; therefore we expect the bias correction term is important in such cases of slow decay, preventing an adverse effect on optimization."
+          "text": "We vary the β1 and β2 when training a variational autoencoder (VAE) with the same architecture as in (Kingma & Welling, 2013) with a single hidden layer with 500 hidden units with softplus nonlinearities and a 50-dimensional spherical Gaussian latent variable."
         },
         {
           "id": "S185",
