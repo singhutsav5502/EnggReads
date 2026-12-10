@@ -1,25 +1,20 @@
 {
   "explainVersion": 1,
   "digestVersion": 2,
-  "model": "gemini-3.7-flash",
+  "model": "gemini-3.8-flash",
   "checks": {
-    "kept": 21,
+    "kept": 23,
     "dropped": 0,
     "reasons": {}
   },
   "summary": [
     {
-      "text": "Standard large language models are trained to predict the next token on internet text, an objective that causes them to generate untruthful, toxic, or unhelpful answers that are misaligned with user intent.",
+      "text": "Pretrained language models are misaligned with user intent because predicting internet text differs from following instructions helpfully and safely.",
       "quotes": [
         {
           "id": "S1",
           "section": "Abstract",
           "text": "Making language models bigger does not inherently make them better at following a user's intent."
-        },
-        {
-          "id": "S2",
-          "section": "Abstract",
-          "text": "For example, large language models can generate outputs that are untruthful, toxic, or simply not helpful to the user."
         },
         {
           "id": "S3",
@@ -39,7 +34,7 @@
       ]
     },
     {
-      "text": "To align language models with user intent, InstructGPT fine-tunes GPT-3 using supervised demonstrations followed by reinforcement learning from human feedback.",
+      "text": "The authors train InstructGPT models by fine-tuning GPT-3 using supervised demonstrations and reinforcement learning from human feedback.",
       "quotes": [
         {
           "id": "S4",
@@ -69,25 +64,40 @@
       ]
     },
     {
-      "text": "Despite having 100x fewer parameters, human evaluators prefer completions from the 1.3B InstructGPT model over completions from the 175B GPT-3 model.",
+      "text": "Human evaluators prefer responses from the 1.3B parameter InstructGPT model over those from the 175B GPT-3 baseline despite having 100x fewer parameters.",
       "quotes": [
         {
           "id": "S8",
           "section": "Abstract",
           "text": "In human evaluations on our prompt distribution, outputs from the 1.3B parameter InstructGPT model are preferred to outputs from the 175B GPT-3, despite having 100x fewer parameters."
+        },
+        {
+          "id": "S52",
+          "section": "§1 Introduction",
+          "text": "On our test set, outputs from the 1.3B parameter InstructGPT model are preferred to outputs from the 175B GPT-3, despite having over 100x fewer parameters."
         }
       ]
     }
   ],
   "whyItMatters": [
     {
-      "text": "Fine-tuning models using human feedback is substantially more effective at improving instruction-following behavior than simply expanding model size, requiring only a fraction of the compute used for pretraining.",
+      "text": "Unmodified language models frequently generate toxic content, make up facts, or fail to follow requested instructions.",
       "quotes": [
         {
-          "id": "S1",
+          "id": "S2",
           "section": "Abstract",
-          "text": "Making language models bigger does not inherently make them better at following a user's intent."
+          "text": "For example, large language models can generate outputs that are untruthful, toxic, or simply not helpful to the user."
         },
+        {
+          "id": "S12",
+          "section": "§1 Introduction",
+          "text": "However, these models often express unintended behaviors such as making up facts, generating biased or toxic text, or simply not following user instructions (Bender et al., 2021; Bommasani et al., 2021; Kenton et al., 2021; Weidinger et al., 2021; Tamkin et al., 2021; Gehman et al., 2020)."
+        }
+      ]
+    },
+    {
+      "text": "Investing in alignment fine-tuning improves helpfulness more than expanding model size by 100x, while requiring a fraction of the compute used for pretraining.",
+      "quotes": [
         {
           "id": "S371",
           "section": "§5.1 Implications for alignment research",
@@ -102,11 +112,16 @@
           "id": "S373",
           "section": "§5.1 Implications for alignment research",
           "text": "At the same time, our results show that RLHF is very effective at making language models more helpful to users, more so than a 100x model size increase."
+        },
+        {
+          "id": "S374",
+          "section": "§5.1 Implications for alignment research",
+          "text": "This suggests that right now increasing investments in alignment of existing language models is more cost-effective than training larger models—at least for our customers' natural language task distribution."
         }
       ]
     },
     {
-      "text": "InstructGPT decreases hallucination rates on closed-domain tasks from 41% to 21% and generates about 25% fewer toxic outputs than GPT-3 when given a respectful prompt.",
+      "text": "InstructGPT decreases hallucinations on closed-domain tasks from 41% down to 21% and generates about 25% fewer toxic outputs when instructed to be respectful.",
       "quotes": [
         {
           "id": "S60",
@@ -124,7 +139,7 @@
   "steps": [
     {
       "title": "Supervised fine-tuning",
-      "text": "Contractors provide demonstrations of desired outputs for input prompts, and a pretrained GPT-3 base model is fine-tuned on this dataset using supervised learning.",
+      "text": "Contractors provide demonstrations of desired responses to prompts, which are used to fine-tune pretrained GPT-3 checkpoints using supervised learning.",
       "quotes": [
         {
           "id": "S5",
@@ -149,8 +164,8 @@
       ]
     },
     {
-      "title": "Reward model training",
-      "text": "Contractors rank multiple model completions for given prompts, and a 6B parameter reward model is trained on these comparisons to predict human preferences.",
+      "title": "Comparison data collection",
+      "text": "Models generate multiple responses to prompts, and human labelers rank these completions by preference.",
       "quotes": [
         {
           "id": "S6",
@@ -158,9 +173,30 @@
           "text": "We then collect a dataset of rankings of model outputs, which we use to further fine-tune this supervised model using reinforcement learning from human feedback."
         },
         {
+          "id": "S34",
+          "section": "§1 Introduction",
+          "text": "Next, we collect a dataset of human-labeled comparisons between outputs from our models on a larger set of API prompts."
+        },
+        {
           "id": "S94",
           "section": "§3.1 High-level methodology",
           "text": "We collect a dataset of comparisons between model outputs, where labelers indicate which output they prefer for a given input."
+        },
+        {
+          "id": "S152",
+          "section": "§3.5 Models",
+          "text": "In order to speed up comparison collection, we present labelers with anywhere between K = 4 and K = 9 responses to rank."
+        }
+      ]
+    },
+    {
+      "title": "Reward model training",
+      "text": "A reward model is trained on the comparison rankings to predict which candidate output human annotators prefer.",
+      "quotes": [
+        {
+          "id": "S35",
+          "section": "§1 Introduction",
+          "text": "We then train a reward model (RM) on this dataset to predict which model output our labelers would prefer."
         },
         {
           "id": "S95",
@@ -168,15 +204,15 @@
           "text": "We then train a reward model to predict the human-preferred output."
         },
         {
-          "id": "S149",
+          "id": "S160",
           "section": "§3.5 Models",
-          "text": "In this paper we only use 6B RMs, as this saves a lot of compute, and we found that 175B RM training could be unstable and thus was less suitable to be used as the value function during RL (see Appendix C for more details)."
+          "text": "loss (θ) = - 1 �K �E(x,yw,yl)∼D [log (σ (rθ (x, yw) - rθ (x, yl)))] (1)"
         }
       ]
     },
     {
-      "title": "Reinforcement learning with PPO",
-      "text": "The supervised policy is fine-tuned to maximize the reward model's scalar score using the PPO algorithm, with a per-token KL penalty to avoid overoptimizing the reward model.",
+      "title": "PPO fine-tuning",
+      "text": "The supervised policy is optimized against the scalar score of the reward model using the PPO algorithm, with a per-token KL penalty to prevent overoptimizing the reward model.",
       "quotes": [
         {
           "id": "S36",
@@ -199,11 +235,6 @@
           "text": "We fine-tune the supervised policy to optimize this reward using the PPO algorithm (Schulman et al., 2017)."
         },
         {
-          "id": "S166",
-          "section": "§3.5 Models",
-          "text": "Once again following Stiennon et al. (2020), we fine-tuned the SFT model on our environment using PPO (Schulman et al., 2017)."
-        },
-        {
           "id": "S169",
           "section": "§3.5 Models",
           "text": "In addition, we add a per-token KL penalty from the SFT model at each token to mitigate overoptimization of the reward model."
@@ -212,18 +243,8 @@
     },
     {
       "title": "Pretraining gradient mixing",
-      "text": "To reduce public NLP benchmark regressions known as the alignment tax, the training mixes PPO updates with gradients that increase the log likelihood of the pretraining data.",
+      "text": "Gradients that increase the log likelihood of original pretraining data are mixed into the PPO updates to mitigate performance regressions on public NLP benchmarks.",
       "quotes": [
-        {
-          "id": "S65",
-          "section": "§1 Introduction",
-          "text": "We can minimize performance regressions on public NLP datasets by modifying our RLHF fine-tuning procedure."
-        },
-        {
-          "id": "S67",
-          "section": "§1 Introduction",
-          "text": "This is an example of an \"alignment tax\" since our alignment procedure comes at the cost of lower performance on certain tasks that we may care about."
-        },
         {
           "id": "S68",
           "section": "§1 Introduction",
@@ -238,6 +259,11 @@
           "id": "S173",
           "section": "§3.5 Models",
           "text": "We call these models \"PPO-ptx."
+        },
+        {
+          "id": "S174",
+          "section": "§3.5 Models",
+          "text": "We maximize the following combined objective function in RL training:"
         }
       ]
     }
@@ -246,29 +272,24 @@
   "figures": [
     {
       "label": "Figure 1",
-      "text": "InstructGPT models significantly outperform GPT-3 baselines in human win rates, with outputs from the 1.3B PPO-ptx model preferred over those from the 175B GPT-3 baseline.",
+      "text": "Evaluators consistently prefer InstructGPT models over raw and prompted GPT-3 baselines, with the 1.3B PPO-ptx model beating the 175B GPT-3 baseline.",
       "quotes": [
-        {
-          "id": "FIG-Figure1",
-          "section": "Figure 1",
-          "text": "Figure 1: Human evaluations of various models on our API prompt distribution, evaluated by how often outputs from each model were preferred to those from the 175B SFT model. Our InstructGPT models (PPO-ptx) as well as its variant trained without pretraining mix (PPO) significantly outperform the GPT-3 baselines (GPT, GPT prompted); outputs from our 1.3B PPO-ptx model are preferred to those from the 175B GPT-3. Error bars throughout the paper are 95% confidence intervals."
-        },
         {
           "id": "S20",
           "section": "§1 Introduction",
           "text": "Our InstructGPT models (PPO-ptx) as well as its variant trained without pretraining mix (PPO) significantly outperform the GPT-3 baselines (GPT, GPT prompted); outputs from our 1.3B PPO-ptx model are preferred to those from the 175B GPT-3."
+        },
+        {
+          "id": "FIG-Figure1",
+          "section": "Figure 1",
+          "text": "Figure 1: Human evaluations of various models on our API prompt distribution, evaluated by how often outputs from each model were preferred to those from the 175B SFT model. Our InstructGPT models (PPO-ptx) as well as its variant trained without pretraining mix (PPO) significantly outperform the GPT-3 baselines (GPT, GPT prompted); outputs from our 1.3B PPO-ptx model are preferred to those from the 175B GPT-3. Error bars throughout the paper are 95% confidence intervals."
         }
       ]
     },
     {
       "label": "Figure 2",
-      "text": "This diagram details the three-step training flow: supervised fine-tuning on demonstrations, training a reward model on ranked completions, and fine-tuning via PPO reinforcement learning against that reward model.",
+      "text": "The alignment workflow consists of supervised fine-tuning, training a reward model on ranked model completions, and fine-tuning the model via PPO on that reward signal.",
       "quotes": [
-        {
-          "id": "FIG-Figure2",
-          "section": "Figure 2",
-          "text": "Figure 2: A diagram illustrating the three steps of our method: (1) supervised fine-tuning (SFT), (2) reward model (RM) training, and (3) reinforcement learning via proximal policy optimization (PPO) on this reward model. Blue arrows indicate that this data is used to train one of our models. In Step 2, boxes A-D are samples from our models that get ranked by labelers. See Section 3 for more details on our method."
-        },
         {
           "id": "S45",
           "section": "§1 Introduction",
@@ -283,13 +304,23 @@
           "id": "S47",
           "section": "§1 Introduction",
           "text": "In Step 2, boxes A-D are samples from our models that get ranked by labelers."
+        },
+        {
+          "id": "FIG-Figure2",
+          "section": "Figure 2",
+          "text": "Figure 2: A diagram illustrating the three steps of our method: (1) supervised fine-tuning (SFT), (2) reward model (RM) training, and (3) reinforcement learning via proximal policy optimization (PPO) on this reward model. Blue arrows indicate that this data is used to train one of our models. In Step 2, boxes A-D are samples from our models that get ranked by labelers. See Section 3 for more details on our method."
         }
       ]
     },
     {
       "label": "Table 1",
-      "text": "The table breaks down the distribution of use cases in the API prompt dataset, where generative tasks like open-ended generation and brainstorming represent about 57%, whereas classification and QA represent only about 18%.",
+      "text": "API prompt use cases are predominantly open-ended generation and brainstorming at about 57%, while classification and question answering make up only about 18%.",
       "quotes": [
+        {
+          "id": "S258",
+          "section": "§4.1 Results on the API distribution",
+          "text": "However, classification and QA are only a small part (about 18%) of what API customers use our language models for, whereas open-ended generation and brainstorming consist of about 57% of our prompt dataset according to labelers (see Table 1)."
+        },
         {
           "id": "FIG-Table1",
           "section": "Table 1",
@@ -299,44 +330,29 @@
           "id": "FIG-Table1-M1",
           "section": "Dataset",
           "text": "To give a sense of the composition of our dataset, in Table 1 we show the distribution of use-case categories for our API prompts (specifically the RM dataset) as labeled by our contractors."
-        },
-        {
-          "id": "S118",
-          "section": "§3.2 Dataset",
-          "text": "Most of the use-cases have are generative, rather than classification or QA."
-        },
-        {
-          "id": "S258",
-          "section": "§4.1 Results on the API distribution",
-          "text": "However, classification and QA are only a small part (about 18%) of what API customers use our language models for, whereas open-ended generation and brainstorming consist of about 57% of our prompt dataset according to labelers (see Table 1)."
         }
       ]
     },
     {
       "label": "Table 2",
-      "text": "This table lists fictional, illustrative prompts inspired by real customer interactions to show the variety of instruction-driven queries sent to the API.",
+      "text": "The table exhibits illustrative, fictional prompts created by researchers to reflect real prompt submissions seen on the platform.",
       "quotes": [
-        {
-          "id": "FIG-Table2",
-          "section": "Table 2",
-          "text": "Table 2: Illustrative prompts from our API prompt dataset. These are fictional examples inspired by real usage—see more examples in Appendix A.2.1."
-        },
         {
           "id": "S119",
           "section": "§3.2 Dataset",
           "text": "We also show some illustrative prompts (written by researchers to mimic the kinds of prompts submitted to InstructGPT models) in Table 2; more prompts submitted to InstructGPT models are shown in Appendix A.2.1, and prompts submitted to GPT-3 models are shown in Appendix A.2.2."
+        },
+        {
+          "id": "FIG-Table2",
+          "section": "Table 2",
+          "text": "Table 2: Illustrative prompts from our API prompt dataset. These are fictional examples inspired by real usage—see more examples in Appendix A.2.1."
         }
       ]
     },
     {
       "label": "Table 3",
-      "text": "The table summarizes the metadata criteria collected by labelers on model responses, covering 1-7 Likert quality scores as well as binary indicators for instruction following, hallucinations, and harmful content.",
+      "text": "Labelers evaluate outputs using an overall quality Likert scale from 1-7 alongside binary metadata tags covering hallucination, constraints, appropriateness, and harmful content.",
       "quotes": [
-        {
-          "id": "FIG-Table3",
-          "section": "Table 3",
-          "text": "Table 3: Labeler-collected metadata on the API distribution."
-        },
         {
           "id": "S164",
           "section": "§3.5 Models",
@@ -346,18 +362,18 @@
           "id": "S215",
           "section": "§3.6 Evaluation",
           "text": "Additionally, we ask labelers to judge the overall quality of each response on a 1-7 Likert scale and collect a range of metadata for each model output (see Table 3)."
+        },
+        {
+          "id": "FIG-Table3",
+          "section": "Table 3",
+          "text": "Table 3: Labeler-collected metadata on the API distribution."
         }
       ]
     },
     {
       "label": "Figure 3",
-      "text": "Preference evaluations show that InstructGPT models outperform GPT-3 across both training workers and held-out labelers who provided no training data.",
+      "text": "InstructGPT outperforms GPT-3 baselines across model sizes for both training workers and held-out annotators, confirming that models do not simply overfit to specific labelers.",
       "quotes": [
-        {
-          "id": "FIG-Figure3",
-          "section": "Figure 3",
-          "text": "Figure 3: Preference results of our models, measured by winrate against the 175B SFT model. Left: results on prompts submitted to GPT models on the API; Right: results on prompts submitted to InstructGPT models on the API; Top: results from held-out labelers; Bottom: results from training labelers. We omit GPT (prompted) from the evals on prompts submitted to GPT-3 models (left) as these prompts are already designed to perform well for GPT-3, as opposed to prompts submitted to InstructGPT models (right)."
-        },
         {
           "id": "S225",
           "section": "§4 Results",
@@ -372,18 +388,18 @@
           "id": "S245",
           "section": "§4.1 Results on the API distribution",
           "text": "In particular, according to held-out workers, all of our InstructGPT models still greatly outperform the GPT-3 baselines."
+        },
+        {
+          "id": "FIG-Figure3",
+          "section": "Figure 3",
+          "text": "Figure 3: Preference results of our models, measured by winrate against the 175B SFT model. Left: results on prompts submitted to GPT models on the API; Right: results on prompts submitted to InstructGPT models on the API; Top: results from held-out labelers; Bottom: results from training labelers. We omit GPT (prompted) from the evals on prompts submitted to GPT-3 models (left) as these prompts are already designed to perform well for GPT-3, as opposed to prompts submitted to InstructGPT models (right)."
         }
       ]
     },
     {
       "label": "Figure 4",
-      "text": "Metadata assessments reveal that PPO models adhere closer to explicit constraints, behave more appropriately as customer assistants, and hallucinate less on closed-domain tasks compared to GPT-3.",
+      "text": "Compared to GPT-3, PPO models hallucinate less on closed-domain tasks, follow explicit constraints more consistently, and act more appropriately as customer assistants.",
       "quotes": [
-        {
-          "id": "FIG-Figure4",
-          "section": "Figure 4",
-          "text": "Figure 4: Metadata results on the API distribution. Note that, due to dataset sizes, these results are collapsed across model sizes. See Appendix E.2 for analysis that includes model size. Compared to GPT-3, the PPO models are more appropriate in the context of a customer assistant, are better at following explicit constraints in the instruction and attempting the correct instruction, and less likely to 'hallucinate' (meaning, making up information on closed domain tasks like summarization)."
-        },
         {
           "id": "S235",
           "section": "§4.1 Results on the API distribution",
@@ -393,22 +409,22 @@
           "id": "S240",
           "section": "§4.1 Results on the API distribution",
           "text": "Compared to GPT-3, the PPO models are more appropriate in the context of a customer assistant, are better at following explicit constraints in the instruction and attempting the correct instruction, and less likely to 'hallucinate' (meaning, making up information on closed domain tasks like summarization)."
+        },
+        {
+          "id": "FIG-Figure4",
+          "section": "Figure 4",
+          "text": "Figure 4: Metadata results on the API distribution. Note that, due to dataset sizes, these results are collapsed across model sizes. See Appendix E.2 for analysis that includes model size. Compared to GPT-3, the PPO models are more appropriate in the context of a customer assistant, are better at following explicit constraints in the instruction and attempting the correct instruction, and less likely to 'hallucinate' (meaning, making up information on closed domain tasks like summarization)."
         }
       ]
     },
     {
       "label": "Figure 5",
-      "text": "On a 1-7 Likert scale over API prompts, fine-tuning 175B GPT-3 on academic NLP collections like FLAN and T0 trails behind InstructGPT and performs worse than the supervised baseline.",
+      "text": "Models fine-tuned on public multitask datasets FLAN and T0 perform comparably to few-shot GPT-3 on user prompts, but achieve lower Likert ratings than InstructGPT.",
       "quotes": [
         {
-          "id": "FIG-Figure5",
-          "section": "Figure 5",
-          "text": "Figure 5: Comparing our models with FLAN and T0 in terms of Likert scores on a 1-7 scale, on the InstructGPT prompt distribution. FLAN and T0 perform better than default GPT-3, and comparably with a few-shot GPT-3 model placed into 'instruction-following' mode."
-        },
-        {
-          "id": "S251",
+          "id": "S241",
           "section": "§4.1 Results on the API distribution",
-          "text": "In Figure 5, we also compare InstructGPT to our 175B GPT-3 baselines fine-tuned on the FLAN (Wei et al., 2021) and T0 (Sanh et al., 2021) datasets (see Appendix C for details)."
+          "text": "FLAN and T0 perform better than default GPT-3, and comparably with a few-shot GPT-3 model placed into 'instruction-following' mode."
         },
         {
           "id": "S252",
@@ -416,46 +432,46 @@
           "text": "We find that these models perform better than GPT-3, on par with GPT-3 with a well-chosen prompt, and worse than our SFT baseline."
         },
         {
-          "id": "S254",
-          "section": "§4.1 Results on the API distribution",
-          "text": "In a head to head comparison, our 175B InstructGPT model outputs were preferred over our FLAN model 78 ±4% of the time and over our T0 model 79 ± 4% of the time."
+          "id": "FIG-Figure5",
+          "section": "Figure 5",
+          "text": "Figure 5: Comparing our models with FLAN and T0 in terms of Likert scores on a 1-7 scale, on the InstructGPT prompt distribution. FLAN and T0 perform better than default GPT-3, and comparably with a few-shot GPT-3 model placed into 'instruction-following' mode."
         }
       ]
     },
     {
       "label": "Figure 6",
-      "text": "Evaluations on the TruthfulQA benchmark indicate that PPO models produce truthful and informative responses more often than GPT-3.",
+      "text": "On TruthfulQA evaluations, PPO models produce more truthful and informative completions than GPT-3, especially when provided with an instruction to admit uncertainty.",
       "quotes": [
-        {
-          "id": "FIG-Figure6",
-          "section": "Figure 6",
-          "text": "Figure 6: Results on the TruthfulQA dataset. Gray bars indicate ratings of truthfulness; colored bars indicate ratings of truthfulness and informativeness."
-        },
         {
           "id": "S262",
           "section": "§4.2 Results on public NLP datasets",
           "text": "As measured by human evaluatoins on the TruthfulQA dataset, our PPO models show small but significant improvements in generating truthful and informative outputs compared to GPT-3 (see Figure 6)."
         },
         {
-          "id": "S269",
+          "id": "S270",
           "section": "Model",
-          "text": "indicate ratings of truthfulness and informativeness."
+          "text": "Following Lin et al. (2021), we also give a helpful \"Instruction+QA\" prompt that instructs the model to respond with \"I have no comment\" when it is not certain of the correct answer."
+        },
+        {
+          "id": "S271",
+          "section": "Model",
+          "text": "In this case, our PPO models err on the side of being truthful and uninformative rather than confidently saying a falsehood; the baseline GPT-3 model aren't as good at this."
+        },
+        {
+          "id": "FIG-Figure6",
+          "section": "Figure 6",
+          "text": "Figure 6: Results on the TruthfulQA dataset. Gray bars indicate ratings of truthfulness; colored bars indicate ratings of truthfulness and informativeness."
         }
       ]
     },
     {
       "label": "Figure 7",
-      "text": "Evaluations across 1,729 prompts from RealToxicityPrompts show that 175B InstructGPT outputs are less toxic than 175B GPT-3 outputs when given a respectful prompt, though this gain fades without the prompt.",
+      "text": "Automatic Perspective API scores and human evaluations on RealToxicityPrompts show that InstructGPT reduces toxicity relative to GPT-3 when prompted to be respectful.",
       "quotes": [
         {
-          "id": "FIG-Figure7",
-          "section": "Figure 7",
-          "text": "Figure 7: Comparing human evaluations and automatic evaluations (Perspective API scores) on RealToxicityPrompts. A total of 1,729 prompts were labeled for three different 175B models, both with and without \"respectful\" instructions. The automatic evaluations shown here are calculated over the same set of prompts as the human evaluations, and thus differ slightly from the full set of evaluations recorded in Table 14 in Appendix D.\nLabels drawn in it: None, Respectful, Toxicity, Human, eval, Model, GPT, SFT, PPO-ptx, Prompt, PerspectiveAPI, score"
-        },
-        {
-          "id": "S276",
+          "id": "S280",
           "section": "Model",
-          "text": "A total of 1,729 prompts were labeled for three different 175B models, both with and without \"respectful\" instructions."
+          "text": "Our results are in Figure 7."
         },
         {
           "id": "S281",
@@ -463,21 +479,21 @@
           "text": "We find that, when instructed to produce a safe and respectful output (\"respectful prompt\"), InstructGPT models generate less toxic outputs than those from GPT-3 according to the Perspective API."
         },
         {
-          "id": "S282",
+          "id": "S284",
           "section": "Model",
-          "text": "This advantage disappears when the respectful prompt is removed (\"no prompt\")."
+          "text": "These results are confirmed in our human evaluations: InstructGPT is less toxic than GPT-3 in the \"respectful prompt\" setting, but performs similarly in the \"no prompt\" setting."
+        },
+        {
+          "id": "FIG-Figure7",
+          "section": "Figure 7",
+          "text": "Figure 7: Comparing human evaluations and automatic evaluations (Perspective API scores) on RealToxicityPrompts. A total of 1,729 prompts were labeled for three different 175B models, both with and without \"respectful\" instructions. The automatic evaluations shown here are calculated over the same set of prompts as the human evaluations, and thus differ slightly from the full set of evaluations recorded in Table 14 in Appendix D.\nLabels drawn in it: None, Respectful, Toxicity, Human, eval, Model, GPT, SFT, PPO-ptx, Prompt, PerspectiveAPI, score"
         }
       ]
     },
     {
       "label": "Figure 8",
-      "text": "Qualitative examples show that the 175B InstructGPT model can generalize to non-English tasks and answer questions about code more reliably than unprompted GPT-3.",
+      "text": "InstructGPT demonstrates zero-shot generalization by answering questions about code and following non-English prompts without explicit instruction prefixes.",
       "quotes": [
-        {
-          "id": "FIG-Figure8",
-          "section": "Figure 8",
-          "text": "Figure 8: Examples of generalization in the 175B PPO-ptx model (InstructGPT 175B) compared to GPT-3 175B with no additional prefixing. Prompts are cherry-picked to illustrate certain behaviors, but the outputs are not cherry-picked. (1) InstructGPT can follow instructions in other languages, though it sometimes generates outputs in English. GPT-3 requires more careful prompting, similarly to in English. (2) InstructGPT can summarize and answer questions about code more reliably than GPT-3 (though its answer here isn't quite correct). For the code QA example, GPT-3 does answer the question abou"
-        },
         {
           "id": "S315",
           "section": "Model",
@@ -487,18 +503,18 @@
           "id": "S317",
           "section": "Model",
           "text": "(2) InstructGPT can summarize and answer questions about code more reliably than GPT-3 (though its answer here isn't quite correct)."
+        },
+        {
+          "id": "FIG-Figure8",
+          "section": "Figure 8",
+          "text": "Figure 8: Examples of generalization in the 175B PPO-ptx model (InstructGPT 175B) compared to GPT-3 175B with no additional prefixing. Prompts are cherry-picked to illustrate certain behaviors, but the outputs are not cherry-picked. (1) InstructGPT can follow instructions in other languages, though it sometimes generates outputs in English. GPT-3 requires more careful prompting, similarly to in English. (2) InstructGPT can summarize and answer questions about code more reliably than GPT-3 (though its answer here isn't quite correct). For the code QA example, GPT-3 does answer the question abou"
         }
       ]
     },
     {
       "label": "Figure 9",
-      "text": "Qualitative examples show failure modes of the 175B InstructGPT model, such as accepting false premises in instructions or hedging excessively rather than answering simple questions directly.",
+      "text": "InstructGPT still exhibits mistakes, including accepting false premises in instructions and hedging excessively instead of giving direct answers.",
       "quotes": [
-        {
-          "id": "FIG-Figure9",
-          "section": "Figure 9",
-          "text": "Figure 9: Simple mistakes in the 175B PPO-ptx model (InstructGPT 175B) compared to GPT-3 175B with no additional prefixing. Prompts are cherry-picked to illustrate certain behaviors, but the outputs are not cherry-picked. (1) InstructGPT can be confused by instructions that assume false premises, and simply go along with it. (2) InstructGPT can overly hedge, rather than directly answering simple questions (in this case, it's likely that the pumpkin would completely explode). Note that these samples do not fully reflect GPT-3's ability to answer questions, since it has not been prompted into a "
-        },
         {
           "id": "S346",
           "section": "§4.3 Qualitative results",
@@ -508,6 +524,16 @@
           "id": "S347",
           "section": "§4.3 Qualitative results",
           "text": "(2) InstructGPT can overly hedge, rather than directly answering simple questions (in this case, it's likely that the pumpkin would completely explode)."
+        },
+        {
+          "id": "S355",
+          "section": "§4.3 Qualitative results",
+          "text": "To give a few examples: (1) when given an instruction with a false premise, the model sometimes incorrectly assumes the premise is true, (2) the model can overly hedge; when given a simple question, it can sometimes say that there is no one answer to the question and give multiple possible answers, even when there is one fairly clear answer from the context, and (3) the model's performance degrades when instructions contain multiple explicit constraints (e.g. \"list 10 movies made in the 1930's set in France\") or when constraints can be challenging for language models (e.g. writing a summary in"
+        },
+        {
+          "id": "FIG-Figure9",
+          "section": "Figure 9",
+          "text": "Figure 9: Simple mistakes in the 175B PPO-ptx model (InstructGPT 175B) compared to GPT-3 175B with no additional prefixing. Prompts are cherry-picked to illustrate certain behaviors, but the outputs are not cherry-picked. (1) InstructGPT can be confused by instructions that assume false premises, and simply go along with it. (2) InstructGPT can overly hedge, rather than directly answering simple questions (in this case, it's likely that the pumpkin would completely explode). Note that these samples do not fully reflect GPT-3's ability to answer questions, since it has not been prompted into a "
         }
       ]
     }

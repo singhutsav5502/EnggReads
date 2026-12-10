@@ -1,17 +1,18 @@
 {
   "explainVersion": 1,
   "digestVersion": 2,
-  "model": "gemini-3.6-flash",
+  "model": "gemini-3.8-flash",
   "checks": {
-    "kept": 31,
-    "dropped": 1,
+    "kept": 29,
+    "dropped": 2,
     "reasons": {
+      "term not in paper": 1,
       "number not in cited sources": 1
     }
   },
   "summary": [
     {
-      "text": "Activation-aware Weight Quantization (AWQ) is a hardware-friendly low-bit weight-only quantization method for large language models. It works by identifying and protecting the 1% most salient weight channels.",
+      "text": "Activation-aware Weight Quantization (AWQ) is a hardware-friendly weight-only quantization method for large language models based on the insight that not all weights are equally critical.",
       "quotes": [
         {
           "id": "S4",
@@ -24,11 +25,6 @@
           "text": "AWQ finds that not all weights in an LLM are equally important."
         },
         {
-          "id": "S6",
-          "section": "Abstract",
-          "text": "Protecting only 1% salient weights can greatly reduce quantization error."
-        },
-        {
           "id": "S33",
           "section": "§1 Introduction",
           "text": "In this paper, we propose Activation-aware Weight Quantization (AWQ), a hardware-friendly low-bit weight-only quantization method for LLMs. Our method is based on the observation that weights are not equally important for LLMs' performance."
@@ -36,8 +32,13 @@
       ]
     },
     {
-      "text": "Rather than relying on hardware-inefficient mixed-precision data types, AWQ scales up salient weight channels based on offline activation statistics to reduce relative quantization errors.",
+      "text": "Instead of inspecting weights directly, AWQ identifies salient weight channels using input activation magnitudes and protects them by scaling those channels up through an mathematically equivalent transformation.",
       "quotes": [
+        {
+          "id": "S7",
+          "section": "Abstract",
+          "text": "To identify salient weight channels, we should refer to the activation distribution, not weights."
+        },
         {
           "id": "S8",
           "section": "Abstract",
@@ -49,25 +50,20 @@
           "text": "AWQ employs an equivalent transformation to scale the salient weight channels to protect them."
         },
         {
-          "id": "S10",
-          "section": "Abstract",
-          "text": "The scale is determined by collecting the activation statistics offline."
-        },
-        {
-          "id": "S36",
+          "id": "S35",
           "section": "§1 Introduction",
-          "text": "To avoid the hardware-inefficient mixed-precision implementation, we analyze the error from weight quantization and derive that scaling up the salient channels can reduce their relative quantization error (Equation 2)."
-        },
-        {
-          "id": "S65",
-          "section": "§3.2 Protecting Salient Weights by Activation-aware",
-          "text": "We propose an alternative method to reduce the quantization error of the salient weight by per-channel scaling, which does not suffer from the hardware inefficiency issue."
+          "text": "To find the salient weight channels, the insight is that we should refer to the activation distribution instead of the weight distribution, despite we are doing weightonly quantization: weight channels corresponding to larger activation magnitudes are more salient since they process more important features."
         }
       ]
     },
     {
-      "text": "Because AWQ avoids backpropagation and target reconstruction, it preserves general performance across different domains and modalities without overfitting the calibration dataset.",
+      "text": "Because AWQ relies solely on offline activation statistics rather than backpropagation or reconstruction regression, it avoids overfitting the calibration set and generalizes cleanly across diverse domains and modalities.",
       "quotes": [
+        {
+          "id": "S10",
+          "section": "Abstract",
+          "text": "The scale is determined by collecting the activation statistics offline."
+        },
         {
           "id": "S11",
           "section": "Abstract",
@@ -77,49 +73,24 @@
           "id": "S38",
           "section": "§1 Introduction",
           "text": "AWQ does not rely on any backpropagation or reconstruction, so it can well preserve LLMs' generalization ability on various domains and modalities without overfitting to the calibration set."
-        },
-        {
-          "id": "S354",
-          "section": "§6 Conclusion",
-          "text": "AWQ does not over-fit the calibration set and preserves the generalist abilities of LLMs in various domains and modalities."
         }
       ]
     }
   ],
   "whyItMatters": [
     {
-      "text": "Running language models directly on edge devices eliminates cloud processing latency, lowers centralized server costs, and protects user data privacy.",
+      "text": "Large models normally incur immense serving costs and memory footprints that exceed edge device capacities, but naive low-bit post-training quantization suffers heavy accuracy degradation.",
       "quotes": [
         {
-          "id": "S2",
+          "id": "S3",
           "section": "Abstract",
-          "text": "On-device LLM is becoming increasingly important: running LLMs locally on edge devices can reduce the cloud computing cost and protect users' privacy."
+          "text": "However, the astronomical model size and the limited hardware resource pose significant deployment challenges."
         },
         {
-          "id": "S15",
+          "id": "S27",
           "section": "§1 Introduction",
-          "text": "Deploying large language models (LLMs) directly on edge devices is crucial."
+          "text": "However, the large model size leads to the high serving costs."
         },
-        {
-          "id": "S16",
-          "section": "§1 Introduction",
-          "text": "On-device usage eliminates delays caused by sending data to a cloud server and enables LLMs to operate offline, which is beneficial for real-time applications like virtual assistants, chatbots, and autonomous vehicles."
-        },
-        {
-          "id": "S17",
-          "section": "§1 Introduction",
-          "text": "The operational costs associated with maintaining and scaling centralized cloud infrastructure can also be reduced."
-        },
-        {
-          "id": "S18",
-          "section": "§1 Introduction",
-          "text": "On-device LLM also enhances data security by keeping sensitive information local, reducing the chance of data breaches."
-        }
-      ]
-    },
-    {
-      "text": "AWQ provides significant memory footprint savings without the high training overhead of quantization-aware training or the accuracy loss of post-training quantization.",
-      "quotes": [
         {
           "id": "S29",
           "section": "§1 Introduction",
@@ -129,6 +100,26 @@
           "id": "S30",
           "section": "§1 Introduction",
           "text": "Quantization-aware training (QAT) is not efficient due to the high training cost, while post-training quantization (PTQ) suffers from large accuracy degradation under a low-bit setting."
+        }
+      ]
+    },
+    {
+      "text": "Standard mixed-precision implementations that preserve salient weights in FP16 are hardware-inefficient, whereas AWQ protects those channels under full-weight quantization without mixed-precision execution overhead.",
+      "quotes": [
+        {
+          "id": "S8",
+          "section": "Abstract",
+          "text": "To avoid the hardware-inefficient mix-precision quantization, we mathematically derive that scaling up the salient channels can reduce the quantization error."
+        },
+        {
+          "id": "S36",
+          "section": "§1 Introduction",
+          "text": "To avoid the hardware-inefficient mixed-precision implementation, we analyze the error from weight quantization and derive that scaling up the salient channels can reduce their relative quantization error (Equation 2)."
+        },
+        {
+          "id": "S63",
+          "section": "§3 Awq: Activation-aware Weight",
+          "text": "Limitations: Despite keeping 0.1% of weights in FP16 can improve the quantized performance without a noticeable increase in model size (measured in total bits), such a mixedprecision data type will make the system implementation difficult."
         },
         {
           "id": "S65",
@@ -138,8 +129,13 @@
       ]
     },
     {
-      "text": "Paired with the TinyChat framework, AWQ provides 3.2-3.3x average speedups over standard FP16 implementations on desktop and mobile GPUs, enabling deployment of large models such as Llama-2-70B on edge platforms.",
+      "text": "Coupled with the TinyChat runtime, 4-bit AWQ provides over 3× speedup over Huggingface FP16 implementations on desktop and mobile GPUs, enabling models like Llama-2-70B to run on mobile hardware.",
       "quotes": [
+        {
+          "id": "S13",
+          "section": "Abstract",
+          "text": "Thanks to better generalization, it achieves excellent quantization performance for instruction-tuned LMs and, for the first time, multi-modal LMs. Alongside AWQ, we implement TinyChat, an efficient and flexible inference framework tailored for 4-bit on-device LLM/VLMs. With kernel fusion and platform-aware weight packing, TinyChat offers more than 3× speedup over the Huggingface FP16 implementation on both desktop and mobile GPUs."
+        },
         {
           "id": "S14",
           "section": "Abstract",
@@ -149,11 +145,6 @@
           "id": "S45",
           "section": "§1 Introduction",
           "text": "On desktop, laptop and mobile GPUs, we consistently observe a 3.2-3.3× average speedup compared to the FP16 implementation by Huggingface across a diverse spectrum of LLMs. Furthermore, it facilitates effortless deployment of the Llama-2-70B model on a single NVIDIA Jetson Orin with 64GB of memory."
-        },
-        {
-          "id": "S355",
-          "section": "§6 Conclusion",
-          "text": "It outperforms existing work on language modeling and is applicable to instruction-tuned LMs and multi-modal LMs. Our TinyChat system further translates the theoretical memory savings achieved by AWQ into 3.2-3.3× measured speedups over the FP16 implementations from Huggingface on desktop and mobile GPUs, democratizing LLM deployment on the edge."
         }
       ]
     }
@@ -161,7 +152,7 @@
   "steps": [
     {
       "title": "Collect activation statistics",
-      "text": "Gather per-channel activation statistics offline using a small calibration set from pre-training data to observe activation magnitudes.",
+      "text": "A small calibration dataset sampled from pre-training data is run offline to calculate the average activation magnitude per input channel.",
       "quotes": [
         {
           "id": "S10",
@@ -174,51 +165,51 @@
           "text": "Here Q means the weight quantization function (e.g., INT3/INT4 quantization with group size 128), W is the original weights in FP16, and X is the input features cached from a small calibration set (we take a small calibration set from he pre-training dataset in order not to overfit to a specific task). s is a per-(input) channel scaling factor; for s-1 · X, it can usually be fused into the previous operator (Wei et al., 2022b; Xiao et al., 2022)."
         },
         {
+          "id": "S131",
+          "section": "§3.2 Protecting Salient Weights by Activation-aware",
+          "text": "sX is the average magnitude of activation (per-channel), and we use a single hyper-parameter α to balance between the protection of salient and non-salient channels."
+        },
+        {
+          "id": "S136",
+          "section": "§3.2 Protecting Salient Weights by Activation-aware",
+          "text": "It has minimal reliance on the calibration set since we only measure the average magnitude per channel, thus preventing over-fitting (Figure 8)."
+        }
+      ]
+    },
+    {
+      "title": "Define search space for per-channel scaling",
+      "text": "To protect salient channels while controlling error amplification on non-salient channels, a search space for scaling factor s is set as the average channel activation magnitude raised to power alpha.",
+      "quotes": [
+        {
+          "id": "S110",
+          "section": "§3.2 Protecting Salient Weights by Activation-aware",
+          "text": "Therefore, we need to also consider the error from non-salient channels when protecting salient ones."
+        },
+        {
           "id": "S128",
           "section": "§3.2 Protecting Salient Weights by Activation-aware",
           "text": "As shown in the last section, the saliency of weight channels is actually determined by the activation scale (thus \"activation-awareness\")."
-        }
-      ]
-    },
-    {
-      "title": "Identify salient channels",
-      "text": "Select the small 0.1%-1% fraction of salient weight channels based on larger activation magnitudes rather than weight magnitudes.",
-      "quotes": [
-        {
-          "id": "S7",
-          "section": "Abstract",
-          "text": "To identify salient weight channels, we should refer to the activation distribution, not weights."
-        },
-        {
-          "id": "S34",
-          "section": "§1 Introduction",
-          "text": "There is a small fraction (0.1%-1%) of salient weights; skipping the quantization of these salient weights will significantly reduce the quantization loss (Table 1)."
-        },
-        {
-          "id": "S35",
-          "section": "§1 Introduction",
-          "text": "To find the salient weight channels, the insight is that we should refer to the activation distribution instead of the weight distribution, despite we are doing weightonly quantization: weight channels corresponding to larger activation magnitudes are more salient since they process more important features."
-        },
-        {
-          "id": "S60",
-          "section": "§3 Awq: Activation-aware Weight",
-          "text": "Interestingly, selecting weights based on activation magnitude can significantly improve the performance despite keeping only 0.1%-1% of channels in FP16."
-        }
-      ]
-    },
-    {
-      "title": "Search for scaling parameters",
-      "text": "Perform a grid search over hyperparameter alpha to balance protection between salient and non-salient channels and find the optimal channel scaling factor.",
-      "quotes": [
-        {
-          "id": "S37",
-          "section": "§1 Introduction",
-          "text": "Following the intuition, we designed a per-channel scaling method to automatically search for the optimal scaling that minimizes the quantization error under full-weight quantization."
         },
         {
           "id": "S131",
           "section": "§3.2 Protecting Salient Weights by Activation-aware",
           "text": "sX is the average magnitude of activation (per-channel), and we use a single hyper-parameter α to balance between the protection of salient and non-salient channels."
+        }
+      ]
+    },
+    {
+      "title": "Grid search optimal balancing parameter",
+      "text": "A fast grid search over 20 points selects the optimal alpha that minimizes the layer output difference between quantized and original floating-point operations.",
+      "quotes": [
+        {
+          "id": "S122",
+          "section": "§3.2 Protecting Salient Weights by Activation-aware",
+          "text": "s∗ = arg min"
+        },
+        {
+          "id": "S123",
+          "section": "§3.2 Protecting Salient Weights by Activation-aware",
+          "text": "L(s) = ∥Q(W · diag(s))(diag(s)-1 · X) - WX∥"
         },
         {
           "id": "S132",
@@ -233,18 +224,18 @@
       ]
     },
     {
-      "title": "Scale weights and balance activations",
-      "text": "Scale up the salient weight channels while applying inverse scaling to activation inputs, and use weight clipping to minimize mean squared quantization error.",
+      "title": "Apply equivalent scaling and weight clipping",
+      "text": "The weights are scaled by the chosen factor and the inverse scale is absorbed into the preceding operator, followed by weight clipping to minimize quantization mean squared error.",
       "quotes": [
-        {
-          "id": "S9",
-          "section": "Abstract",
-          "text": "AWQ employs an equivalent transformation to scale the salient weight channels to protect them."
-        },
         {
           "id": "S86",
           "section": "§3.2 Protecting Salient Weights by Activation-aware",
           "text": "Now consider a weight element w ∈ w, if we multiply w with s > 1 and the inversely scale x, we will have Q(w · s)(x/s), which is:"
+        },
+        {
+          "id": "S123",
+          "section": "§3.2 Protecting Salient Weights by Activation-aware",
+          "text": "L(s) = ∥Q(W · diag(s))(diag(s)-1 · X) - WX∥"
         },
         {
           "id": "S124",
@@ -259,34 +250,8 @@
       ]
     },
     {
-      "title": "Quantize weights to low-bit integers",
-      "text": "Convert all weights in each layer to low-bit integer formats like INT3 or INT4 using grouped quantization.",
-      "quotes": [
-        {
-          "id": "S68",
-          "section": "§3.2 Protecting Salient Weights by Activation-aware",
-          "text": "Consider a group/block of weight w; the linear operation can be written as y = wx, and the quantized counterpart is y = Q(w)x."
-        },
-        {
-          "id": "S124",
-          "section": "§3.2 Protecting Salient Weights by Activation-aware",
-          "text": "Here Q means the weight quantization function (e.g., INT3/INT4 quantization with group size 128), W is the original weights in FP16, and X is the input features cached from a small calibration set (we take a small calibration set from he pre-training dataset in order not to overfit to a specific task). s is a per-(input) channel scaling factor; for s-1 · X, it can usually be fused into the previous operator (Wei et al., 2022b; Xiao et al., 2022)."
-        },
-        {
-          "id": "S203",
-          "section": "§5.1 Settings",
-          "text": "We focus on weight-only grouped quantization in this work."
-        },
-        {
-          "id": "S206",
-          "section": "§5.1 Settings",
-          "text": "We focus on INT4/INT3 quantization since they are able to mostly preserve the LLMs' performance (Dettmers & Zettlemoyer, 2022)."
-        }
-      ]
-    },
-    {
-      "title": "Deploy with fused inference kernels",
-      "text": "Run the quantized model via TinyChat using on-the-fly weight dequantization, platform-specific weight packing, and fused operations to reduce memory transfers and launch overhead.",
+      "title": "Dequantize on-the-fly and pack weights in TinyChat",
+      "text": "During execution, TinyChat keeps activations in 16-bit, unpacks 4-bit weights using SIMD-aligned bitwise operations, and fuses on-the-fly dequantization directly inside compute kernels.",
       "quotes": [
         {
           "id": "S40",
@@ -294,9 +259,14 @@
           "text": "Our framework significantly speeds up linear layers through on-the-fly dequantization."
         },
         {
-          "id": "S41",
-          "section": "§1 Introduction",
-          "text": "We also take advantage of efficient 4-bit weight packing and kernel fusion to minimize the inference overhead (e.g., intermediate DRAM access and kernel launch overhead), such that we can better realize the speed up from quantizing the weights to 4-bit, despite the computer is byte-aligned."
+          "id": "S142",
+          "section": "§4 Tinychat: Mapping Awq Onto Edge",
+          "text": "On the other hand, W4A16 quantization employs different data types for memory access and computation."
+        },
+        {
+          "id": "S143",
+          "section": "§4 Tinychat: Mapping Awq Onto Edge",
+          "text": "As a result, its dequantization must be incorporated into the primary computation loop for optimal performance, posing implementation challenges."
         },
         {
           "id": "S176",
@@ -309,9 +279,9 @@
           "text": "To mitigate this, we suggest platform-specific weight packing tailored to the bitwidth of a device's SIMD units."
         },
         {
-          "id": "S187",
+          "id": "S184",
           "section": "§4.2 Deploy AWQ with TinyChat",
-          "text": "We also extensively apply kernel fusion to optimize on-device LLM inference."
+          "text": "This approach requires just three SIMD instructions to unpack all 32 weights, as opposed to 3 scalar instructions per weight in a conventional packing (w0, w1,..., w31)."
         }
       ]
     }
@@ -320,7 +290,7 @@
   "figures": [
     {
       "label": "Figure 1",
-      "text": "AWQ enables 4-bit quantized LLMs to run on edge platforms via TinyChat, achieving 3-4x speed improvements over FP16 baselines.",
+      "text": "Presents an overview of AWQ deployed via TinyChat, demonstrating a 3-4× boost over FP16 and highlighting a physical TinyChat computer powered by an NVIDIA Jetson Orin Nano with 8GB memory and 15W power consumption.",
       "quotes": [
         {
           "id": "FIG-Figure1",
@@ -331,7 +301,7 @@
     },
     {
       "label": "Figure 2",
-      "text": "Selecting 1% salient weights based on activation distributions improves OPT-6.7B perplexity from 43.2 to 13.0, and AWQ achieves this advantage through per-channel scaling without mixed-precision overhead.",
+      "text": "Shows that keeping 1% of salient weights in FP16 improves INT3 perplexity on OPT-6.7B from 43.2 to 13.0, and illustrates how AWQ replaces mixed-precision with hardware-friendly per-channel scaling.",
       "quotes": [
         {
           "id": "FIG-Figure2",
@@ -342,8 +312,18 @@
     },
     {
       "label": "Table 1",
-      "text": "Keeping 0.1%-1% of weights in FP16 improves quantized model perplexity only when channels are selected using activation magnitudes rather than weight magnitudes or random selection.",
+      "text": "Demonstrates that preserving 0.1% to 1% of channels in FP16 restores perplexity only when selecting channels by activation magnitude, whereas selecting by weight norm behaves similarly to random channel selection.",
       "quotes": [
+        {
+          "id": "S59",
+          "section": "§3 Awq: Activation-aware Weight",
+          "text": "But we find skipping the weight channels with large norm (i.e., FP16% (based on W)) does not significantly improve the quantized performance, leading to a similar marginal improvement as random selection."
+        },
+        {
+          "id": "S60",
+          "section": "§3 Awq: Activation-aware Weight",
+          "text": "Interestingly, selecting weights based on activation magnitude can significantly improve the performance despite keeping only 0.1%-1% of channels in FP16."
+        },
         {
           "id": "FIG-Table1",
           "section": "Table 1",
@@ -353,8 +333,28 @@
     },
     {
       "label": "Table 2",
-      "text": "Scaling salient channels by s = 2 improves perplexity from 23.54 (when s = 1) down to 11.92, whereas larger scaling factors increase quantization error on non-salient channels.",
+      "text": "Evaluates scaling 1% salient channels by factor s, showing perplexity improves from 23.54 at s = 1 down to 11.92 at s = 2, while larger values like s = 4 degrade accuracy by amplifying non-salient channel errors.",
       "quotes": [
+        {
+          "id": "S80",
+          "section": "§3.2 Protecting Salient Weights by Activation-aware",
+          "text": "Scaling up the salient channels significantly improves the perplexity (23.54 to 11.92)."
+        },
+        {
+          "id": "S82",
+          "section": "§3.2 Protecting Salient Weights by Activation-aware",
+          "text": "However, the best perplexity is achieved at s = 2, since further increasing s will increase the quantization error for non-salient channels."
+        },
+        {
+          "id": "S106",
+          "section": "§3.2 Protecting Salient Weights by Activation-aware",
+          "text": "We find that scaling up the salient channels is quite effective: the perplexity improves from 23.54 for s = 1 (simply RTN) to 11.92 for s = 2."
+        },
+        {
+          "id": "S109",
+          "section": "§3.2 Protecting Salient Weights by Activation-aware",
+          "text": "This is because if we use a very large s, it will increase the relative error for the nonsalient channels when ∆ increases (the error of non-salient channels will be amplified by ∆ ∆, and the ratio is larger than 1 for 21.2% of the channels under s = 4), which can damage the model's overall accuracy."
+        },
         {
           "id": "FIG-Table2",
           "section": "Table 2",
@@ -363,19 +363,8 @@
       ]
     },
     {
-      "label": "Table 3",
-      "text": "AWQ scaling outperforms RTN baseline methods and matches the performance of 1% FP16 mixed-precision models across 3-bit OPT variants.",
-      "quotes": [
-        {
-          "id": "FIG-Table3",
-          "section": "Table 3",
-          "text": "Table 3: AWQ protects salient weights and reduces quantization error by using a scaling-based method. It consistently outperforms Round-to-nearest quantization (RTN) and achieves comparable performance as mixed-precision (1% FP16) while being more hardware-friendly. We use 3-bit quantization with group size 128."
-        }
-      ]
-    },
-    {
       "label": "Figure 3",
-      "text": "On an RTX 4090 GPU, standard FP16 text generation has an arithmetic intensity of roughly 1 FLOP/Byte; 4-bit weight quantization raises arithmetic intensity to 4 FLOPs/Byte to overcome memory bandwidth limits.",
+      "text": "Profiles Llama-2-7B latency and memory traffic, showing generation is memory bound with an arithmetic intensity of roughly 1 in FP16, and that 4-bit weight quantization boosts arithmetic intensity to 4 FLOPs/Byte.",
       "quotes": [
         {
           "id": "FIG-Figure3",
@@ -383,53 +372,52 @@
           "text": "Figure 3: Bottleneck analysis for Llama-2-7B on NVIDIA RTX 4090. Left: In on-device LLM applications, generation stage is much slower than the context stage. Middle: The generation stage is memory bound and has low arithmetic intensity. W4A16 quantization can effectively improve the arithmetic intensity by 4×. Right: The amount of weight access is orders of magnitude larger than the amount of activation access. Thus, weight-only quantization is more effective for on-device LLMs.\nLabels drawn in it: ms, Context, tokens, Generation, stage, is, slower, Peak, TFLOPS, Arithmetic, Intensity, FLOPs/B"
         },
         {
-          "id": "S160",
-          "section": "§4.1 Why AWQ Helps Accelerate On-Device LLMs",
-          "text": "Notably, when executed in FP16, the generation stage for on-device LLMs has arithmetic intensity≈1."
-        },
-        {
-          "id": "S166",
-          "section": "§4.1 Why AWQ Helps Accelerate On-Device LLMs",
+          "id": "FIG-Figure3-M4",
+          "section": "Why AWQ Helps Accelerate On-Device LLMs",
           "text": "Clearly, weight access dominates the memory traffic for on-device LLMs. Quantizing the model weights to 4 bit integers will approximately increase the arithmetic intensity to 4 FLOPs/Byte, leading to a 4TFLOPS peak performance in Figure 3(b)."
         }
       ]
     },
     {
       "label": "Figure 4",
-      "text": "Reordering and packing 4-bit weights to match 128-bit SIMD registers on ARM NEON CPUs enables runtime unpacking with bitwise operations, delivering up to 1.2x speedup.",
+      "text": "Illustrates SIMD-aware weight packing for 128-bit ARM NEON units, interleaving 32 4-bit weights so runtime unpacking requires only 3 SIMD instructions with a 128-bit mask instead of per-weight scalar instructions.",
       "quotes": [
+        {
+          "id": "S183",
+          "section": "§4.2 Deploy AWQ with TinyChat",
+          "text": "Here, each register holds 32 4-bit weights, sequenced as w0, w16, w1, w17,..., w15, w31."
+        },
+        {
+          "id": "S184",
+          "section": "§4.2 Deploy AWQ with TinyChat",
+          "text": "This approach requires just three SIMD instructions to unpack all 32 weights, as opposed to 3 scalar instructions per weight in a conventional packing (w0, w1,..., w31)."
+        },
         {
           "id": "FIG-Figure4",
           "section": "Figure 4",
           "text": "Figure 4: SIMD-aware weight packing for ARM NEON with 128-bit SIMD units. Original weights are reordered and packed to align with the bit width so that the weights can be unpacked into bytes at runtime using AND and shift bitwise operations with a 128-bit mask."
-        },
-        {
-          "id": "FIG-Figure4-M1",
-          "section": "Deploy AWQ with TinyChat",
-          "text": "Figure 4 demonstrates our strategy for ARM CPUs with 128-bit SIMD registers offering up to 1.2× speedup."
-        }
-      ]
-    },
-    {
-      "label": "Table 4",
-      "text": "AWQ consistently achieves lower perplexity than RTN and GPTQ (with or without reordering) across LLaMA and Llama-2 models ranging from 7B to 70B parameters.",
-      "quotes": [
-        {
-          "id": "FIG-Table4",
-          "section": "Table 4",
-          "text": "Table 4: AWQ improves over round-to-nearest quantization (RTN) for different model sizes and different bit-precisions. It consistently achieves better perplexity than GPTQ (w/ and w/o reordering) on LLaMA & Llama-2 models."
-        },
-        {
-          "id": "S235",
-          "section": "§5.2 Evaluation",
-          "text": "AWQ consistently outperforms round-to-nearest (RTN) and GPTQ (Frantar et al., 2022) (w/ and w/o reordering) across different model scales (7B-70B) and generations."
         }
       ]
     },
     {
       "label": "Table 5",
-      "text": "AWQ achieves superior quantization perplexity on varied architectures, including Mistral-7B-Instruct-v0.2 with GQA and Mixtral-8x7B-Instruct-v0.1 with Mixture-of-Experts.",
+      "text": "Provides INT3 and INT4 perplexity results on Mistral-7B-Instruct-v0.2 and Mixtral-8x7B-Instruct-v0.1, confirming AWQ works effectively on grouped-query attention and Mixture-of-Experts architectures.",
       "quotes": [
+        {
+          "id": "S200",
+          "section": "§4.2 Deploy AWQ with TinyChat",
+          "text": "INT4-g128 6.05 4.30 INT3-g128 6.52 4.83"
+        },
+        {
+          "id": "S201",
+          "section": "§4.2 Deploy AWQ with TinyChat",
+          "text": "v0.2(Jiang et al., 2023) and Mixtral-8x7B-Instruct-v0.1 model (Jiang et al., 2024)."
+        },
+        {
+          "id": "S202",
+          "section": "§4.2 Deploy AWQ with TinyChat",
+          "text": "The PPL result on wikitext shows that AWQ can achieve superior quantization performance on different model architectures including LLMs with GQA and Mixture-of-Experts (MoE) models."
+        },
         {
           "id": "FIG-Table5",
           "section": "Table 5",
@@ -439,8 +427,23 @@
     },
     {
       "label": "Figure 5",
-      "text": "Under GPT-4 evaluation protocol, AWQ yields higher win rates over standard FP16 models than RTN or GPTQ when evaluating instruction-tuned Vicuna models.",
+      "text": "Compares INT3-g128 quantized Vicuna models against FP16 baselines under a GPT-4 evaluation protocol across 160 trials, showing AWQ yields more winning cases than RTN and GPTQ.",
       "quotes": [
+        {
+          "id": "S244",
+          "section": "§5.2 Evaluation",
+          "text": "We used the GPT-4 score to evaluate the quantized models' performance against the FP16 counterpart on 80 sample questions (Chiang et al., 2023)."
+        },
+        {
+          "id": "S254",
+          "section": "§5.2 Evaluation",
+          "text": "effect (we found GPT-4 tends to increase the rating of the first input), leading to 160 trials."
+        },
+        {
+          "id": "S255",
+          "section": "§5.2 Evaluation",
+          "text": "AWQ consistently improves the INT3-g128 quantized Vicuna models over RTN and GPTQ under both scales (7B and 13B), demonstrating the generability to instruction-tuned models."
+        },
         {
           "id": "FIG-Figure5",
           "section": "Figure 5",
@@ -450,8 +453,23 @@
     },
     {
       "label": "Table 6",
-      "text": "For OpenFlamingo-9B on COCO captioning, AWQ INT4-g128 reduces 32-shot quantization performance drop from 4.57 to 1.17 while reducing model size by 4x.",
+      "text": "Displays OpenFlamingo-9B zero-shot and few-shot captioning CIDEr scores on COCO, showing INT4-g128 AWQ drops only 1.17 points in 32-shot compared to a 4.57 point degradation with RTN.",
       "quotes": [
+        {
+          "id": "S223",
+          "section": "§5.2 Evaluation",
+          "text": "FP16 - 63.73 72.18 76.95 79.74 81.70 -"
+        },
+        {
+          "id": "S224",
+          "section": "§5.2 Evaluation",
+          "text": "RTN 60.24 68.07 72.46 74.09 77.13 -4.57 GPTQ 59.72 67.68 72.53 74.98 74.98 -6.72 AWQ 62.57 71.02 74.75 78.23 80.53 -1.17"
+        },
+        {
+          "id": "S227",
+          "section": "§5.2 Evaluation",
+          "text": "Activation-aware Weight Quantization reduces the quantization degradation (32-shot) from 4.57 to 1.17 under INT4-g128, providing 4× model size reduction with negligible performance loss."
+        },
         {
           "id": "FIG-Table6",
           "section": "Table 6",
@@ -461,8 +479,23 @@
     },
     {
       "label": "Table 7",
-      "text": "AWQ maintains lossless INT4-g128 quantization performance across 11 visual-language benchmarks on VILA-7B and VILA-13B models.",
+      "text": "Reports INT4-g128 AWQ results on VILA-7B and VILA-13B across 11 visual-language benchmarks, demonstrating virtually lossless accuracy relative to FP16.",
       "quotes": [
+        {
+          "id": "S228",
+          "section": "§5.2 Evaluation",
+          "text": "Model (Accuracy↑) VQAv2 GQA VizWiz SQA-I VQA-T POPE MME MMB SEED llava-bench MM-Vet"
+        },
+        {
+          "id": "S229",
+          "section": "§5.2 Evaluation",
+          "text": "VILA-7B 80.3 63.1 59.6 68.0 62.6 86.3 1489.4 69.8 61.7 75.2 35.1 VILA-7B-AWQ 80.1 63.0 57.8 68.0 61.9 85.3 1486.3 68.8 61.3 75.8 35.9 VILA-13B 80.5 63.6 63.1 70.5 64.0 86.3 1553.6 73.8 62.8 78.3 42.6 VILA-13B-AWQ 80.4 63.6 63.0 71.2 63.5 87.0 1552.9 73.6 62.2 77.6 42.0"
+        },
+        {
+          "id": "S230",
+          "section": "§5.2 Evaluation",
+          "text": "shows lossless performance on all benchmarks."
+        },
         {
           "id": "FIG-Table7",
           "section": "Table 7",
@@ -472,12 +505,22 @@
     },
     {
       "label": "Table 8",
-      "text": "AWQ under INT4-g128 matches original FP16 model performance and outperforms RTN and GPTQ on CodeLlama-7b-Instruct-hf (MBPP) and Llama-2 models (GSM8K).",
+      "text": "Highlights CodeLlama-7b on MBPP and Llama-2 on GSM8K under INT4-g128, where AWQ outperforms RTN and GPTQ and matches FP16 performance on math and coding problems.",
       "quotes": [
         {
-          "id": "FIG-Table8",
-          "section": "Table 8",
-          "text": "Table 8: INT4-g128 quantization results of CodeLlama-7b- Instruct-hf on MBPP dataset and Llama-2 (7B/13B/70B) on GSM8K dataset. AWQ outperforms existing methods on programming and math datasets, demonstrating the generability to different scenarios and evaluation settings. Notably, AWQ under the INT4- g128 configuration demonstrates comparable performance to the original FP16 model across both datasets."
+          "id": "S247",
+          "section": "§5.2 Evaluation",
+          "text": "RTN 37.51 48.49 GPTQ 31.97 44.75 AWQ 40.64 49.25"
+        },
+        {
+          "id": "S249",
+          "section": "§5.2 Evaluation",
+          "text": "FP16 13.87 26.16 56.41"
+        },
+        {
+          "id": "S250",
+          "section": "§5.2 Evaluation",
+          "text": "RTN 11.07 21.23 53.98 GPTQ 12.13 24.26 56.03 AWQ 13.57 25.25 56.40"
         },
         {
           "id": "S253",
@@ -485,32 +528,57 @@
           "text": "Notably, AWQ under the INT4- g128 configuration demonstrates comparable performance to the original FP16 model across both datasets."
         },
         {
-          "id": "S293",
-          "section": "§5.2 Evaluation",
-          "text": "We quantize CodeLlama-7b-Instruct-hf and Llama-2 to INT4-g128 and perform experiments on programming and math datasets (Table 8)."
+          "id": "FIG-Table8",
+          "section": "Table 8",
+          "text": "Table 8: INT4-g128 quantization results of CodeLlama-7b- Instruct-hf on MBPP dataset and Llama-2 (7B/13B/70B) on GSM8K dataset. AWQ outperforms existing methods on programming and math datasets, demonstrating the generability to different scenarios and evaluation settings. Notably, AWQ under the INT4- g128 configuration demonstrates comparable performance to the original FP16 model across both datasets."
         }
       ]
     },
     {
       "label": "Figure 6",
-      "text": "Qualitative visual reasoning on LLaVA-13B demonstrates that AWQ INT4-g128 provides accurate meme descriptions where RTN fails.",
+      "text": "Presents qualitative meme-understanding responses from INT4-g128 LLaVA-13B, showing AWQ generates correct descriptions while RTN outputs factually wrong details.",
       "quotes": [
         {
-          "id": "FIG-Figure6",
-          "section": "Figure 6",
-          "text": "Figure 6: Visual reasoning examples from LLaVA-13B model (Liu et al., 2023a). AWQ improves over the round-to-nearest (RTN) baseline, providing more reasonable answers. We color the text to show the correct or wrong responses.\nLabels drawn in it: Question, Can, you, explain, this, meme, in, detail?, INT4-g128, RTN, The, the, image, features, plate, of, food, likely, fried, chicken, with, unique, twist, There, are, small, pictures, Earth, and, other"
+          "id": "S260",
+          "section": "§5.2 Evaluation",
+          "text": "INT4-g128 RTN: The meme in the image features a plate of food, likely fried chicken, with a unique twist."
+        },
+        {
+          "id": "S261",
+          "section": "§5.2 Evaluation",
+          "text": "There are small pictures of the Earth and other planets placed on top of the food, creating an interesting and amusing visual."
+        },
+        {
+          "id": "S264",
+          "section": "§5.2 Evaluation",
+          "text": "INT4-g128 AWQ: The meme in the image is a lighthearted and humorous take on the concept of looking at pictures of the Earth from space."
+        },
+        {
+          "id": "S265",
+          "section": "§5.2 Evaluation",
+          "text": "A plate of fried food, specifically chicken nuggets, is presented with the caption, \"Sometimes I look at pictures of the Earth from space and I marvel at how beautiful it all is."
         },
         {
           "id": "S284",
           "section": "§5.2 Evaluation",
           "text": "In this first example, the AWQ model can understand the meme as it resembles the Earth when looking from space, while RTN produces wrong descriptions (marked in red)."
+        },
+        {
+          "id": "FIG-Figure6",
+          "section": "Figure 6",
+          "text": "Figure 6: Visual reasoning examples from LLaVA-13B model (Liu et al., 2023a). AWQ improves over the round-to-nearest (RTN) baseline, providing more reasonable answers. We color the text to show the correct or wrong responses.\nLabels drawn in it: Question, Can, you, explain, this, meme, in, detail?, INT4-g128, RTN, The, the, image, features, plate, of, food, likely, fried, chicken, with, unique, twist, There, are, small, pictures, Earth, and, other"
         }
       ]
     },
     {
       "label": "Figure 7",
-      "text": "Qualitative captioning results on 4-shot INT4-g128 OpenFlamingo-9B show AWQ generates correct image descriptions compared to RTN.",
+      "text": "Displays qualitative COCO image captioning examples on 4-shot INT4-g128 OpenFlamingo-9B, demonstrating visibly better caption quality from AWQ compared to RTN.",
       "quotes": [
+        {
+          "id": "S269",
+          "section": "§5.2 Evaluation",
+          "text": "Our method significantly improves the captioning quality compared to the round-to-nearest (RTN) baseline."
+        },
         {
           "id": "FIG-Figure7",
           "section": "Figure 7",
@@ -520,50 +588,101 @@
     },
     {
       "label": "Table 9",
-      "text": "Combining AWQ with GPTQ improves perplexity under extreme INT2-g64 quantization on OPT models, showing the two techniques are orthogonal.",
+      "text": "Shows OPT model perplexities under extreme INT2-g64 quantization, where combining AWQ with GPTQ substantially closes the accuracy gap compared to standalone GPTQ.",
       "quotes": [
+        {
+          "id": "S286",
+          "section": "§5.2 Evaluation",
+          "text": "FP16 14.62 12.47 10.86 10.13 9.56"
+        },
+        {
+          "id": "S287",
+          "section": "§5.2 Evaluation",
+          "text": "RTN 10476 193210 7622 17564 8170 GPTQ 46.67 28.15 16.65 16.74 11.75"
+        },
+        {
+          "id": "S288",
+          "section": "§5.2 Evaluation",
+          "text": "AWQ +GPTQ 35.71 25.70 15.71 13.25 11.38"
+        },
+        {
+          "id": "S289",
+          "section": "§5.2 Evaluation",
+          "text": "performance gap under extreme low-bit quantization (INT2-g64) when combined with GPTQ."
+        },
         {
           "id": "FIG-Table9",
           "section": "Table 9",
           "text": "Table 9: Our method is orthogonal to GPTQ: it further closes the performance gap under extreme low-bit quantization (INT2-g64) when combined with GPTQ. Results are WikiText-2 perplexity of OPT models."
+        }
+      ]
+    },
+    {
+      "label": "Figure 8",
+      "text": "Demonstrates that AWQ requires a 10× smaller calibration set than GPTQ (16 vs 192 sequences) and only increases perplexity by 0.5-0.6 when evaluated across mismatched domains compared to GPTQ's 2.3-4.9 degradation.",
+      "quotes": [
+        {
+          "id": "S302",
+          "section": "§5.2 Evaluation",
+          "text": "But when using a different calibration distribution (PubMed-Enron, Enron-PubMed), AWQ only increases the perplexity by 0.5-0.6, while GPTQ has 2.3-4.9 worse perplexity."
         },
         {
-          "id": "S308",
-          "section": "§5.2 Evaluation",
-          "text": "RTN completely fails, and AWQ brings significant perplexity improvement on top of GPTQ.Our method is orthogonal to GPTQ."
+          "id": "S313",
+          "section": "§5.3 Data Efficiency and Generalization",
+          "text": "AWQ needs a much smaller calibration to reach a good quantized performance; it can achieve better perplexity using 10× smaller calibration set compared to GPTQ (16 sequences v.s. 192 sequences)."
         },
         {
-          "id": "S309",
-          "section": "§5.2 Evaluation",
-          "text": "We can combine our method with GPTQ to further improve the INT2 quantization performance, making it a more practical setting."
+          "id": "FIG-Figure8",
+          "section": "Figure 8",
+          "text": "Figure 8: Left: AWQ needs a much smaller calibration set to reach a good quantized performance. It can achieve better perplexity using 10× smaller calibration set compared to GPTQ. Right: Our method is more robust to the calibration set distribution. Overall, using the same calibration and evaluation distribution works the best (PubMed-PubMed, Enron-Enron). But when using a different calibration distribution (PubMed-Enron, Enron-PubMed), AWQ only increases the perplexity by 0.5-0.6, while GPTQ has 2.3-4.9 worse perplexity. All experiments are done with the OPT-6.7B model under INT3-g128 quanti"
         }
       ]
     },
     {
       "label": "Figure 9",
-      "text": "TinyChat provides up to 3.9x speedup on an RTX 4090 GPU and 3.5x on a Jetson Orin GPU, allowing Llama-2-13B to run at 33 tokens/s on an 8GB RTX 4070 laptop GPU.",
+      "text": "Demonstrates inference acceleration with TinyChat, achieving up to 3.9× speedup on RTX 4090 and 3.5× on Jetson Orin over Huggingface FP16, while running Llama-2-13B on an 8GB laptop RTX 4070 GPU.",
       "quotes": [
-        {
-          "id": "FIG-Figure9",
-          "section": "Figure 9",
-          "text": "Figure 9: TinyChat provides a turn-key solution to transform the theoretical memory footprint reduction into a quantifiable speedup. As a result, TinyChat is up to 3.9× and 3.5× faster than the FP16 implementation from Huggingface on 4090 (desktop GPU) and Orin (mobile GPU), respectively. AWQ also democratizes Llama-2-13B deployment on laptop GPUs (4070) with merely 8GB memory."
-        },
         {
           "id": "S306",
           "section": "§5.2 Evaluation",
           "text": "result, TinyChat is up to 3.9× and 3.5× faster than the FP16 implementation from Huggingface on 4090 (desktop GPU) and Orin (mobile GPU), respectively."
         },
         {
-          "id": "S341",
-          "section": "§5.4 Speedup Evaluation",
-          "text": "On the laptop 4070 GPU with only 8GB memory, we are still able to run Llama-2-13B models at 33 tokens/s, while the FP16 implementation cannot fit 7B models."
+          "id": "S307",
+          "section": "§5.2 Evaluation",
+          "text": "AWQ also democratizes Llama-2-13B deployment on laptop GPUs (4070) with merely 8GB memory."
+        },
+        {
+          "id": "FIG-Figure9",
+          "section": "Figure 9",
+          "text": "Figure 9: TinyChat provides a turn-key solution to transform the theoretical memory footprint reduction into a quantifiable speedup. As a result, TinyChat is up to 3.9× and 3.5× faster than the FP16 implementation from Huggingface on 4090 (desktop GPU) and Orin (mobile GPU), respectively. AWQ also democratizes Llama-2-13B deployment on laptop GPUs (4070) with merely 8GB memory."
         }
       ]
     },
     {
       "label": "Table 10",
-      "text": "Using 4-bit AWQ, TinyChat accelerates VILA-7B by up to 3.1x and VILA-13B by up to 2.9x across hardware platforms.",
+      "text": "Presents throughput metrics for VILA-7B and VILA-13B models across A100, RTX 4090, and Orin platforms, showing 4-bit AWQ with TinyChat accelerates VILA-7B by up to 3.1× and VILA-13B by up to 2.9×.",
       "quotes": [
+        {
+          "id": "S319",
+          "section": "§5.3 Data Efficiency and Generalization",
+          "text": "Model (Throughput↑) Precision A100 4090 Orin"
+        },
+        {
+          "id": "S320",
+          "section": "§5.3 Data Efficiency and Generalization",
+          "text": "VILA-7B FP16 81.6 58.5 11.5 VILA-7B-AWQ W4A16 155.3 168.1 35.6"
+        },
+        {
+          "id": "S321",
+          "section": "§5.3 Data Efficiency and Generalization",
+          "text": "VILA-13B FP16 48.5 OOM 6.1 VILA-13B-AWQ W4A16 102.1 99.0 17.5"
+        },
+        {
+          "id": "S323",
+          "section": "§5.3 Data Efficiency and Generalization",
+          "text": "Leveraging our 4-bit AWQ quantization, TinyChat accelerates VILA-7B by up to 3.1× and VILA-13B by up to 2.9×."
+        },
         {
           "id": "FIG-Table10",
           "section": "Table 10",
@@ -573,17 +692,22 @@
     },
     {
       "label": "Figure 10",
-      "text": "TinyChat achieves 1.2-3.0x speedups over llama.cpp and at least 2.6x over AutoGPTQ on Jetson Orin, and enables 7B parameter models to run on Raspberry Pi 4B at 0.7 tokens/s.",
+      "text": "Compares TinyChat latency against edge inference engines on Jetson Orin and Raspberry Pi 4B, delivering 1.2-3.0× speedups over llama.cpp and at least 2.6× speedups over AutoGPTQ.",
       "quotes": [
+        {
+          "id": "S348",
+          "section": "§5.4 Speedup Evaluation",
+          "text": "Our system achieves up to 1.7× speedup over llama.cpp on Orin."
+        },
+        {
+          "id": "S350",
+          "section": "§5.4 Speedup Evaluation",
+          "text": "In contrast, our TinyChat supports a wide range of applications, including StarCoder (Li et al., 2023c), StableCode (GPT- NeoX) (Black et al., 2022), Mistral (Jiang et al., 2023), and Falcon (Penedo et al., 2023) while consistently delivering significant speedup over AutoGPTQ."
+        },
         {
           "id": "FIG-Figure10",
           "section": "Figure 10",
           "text": "Figure 10: TinyChat offers 1.2-3.0× speedup over existing systems when running 4-bit quantized Llama models on NVIDIA Jetson Orin. It also supports a diverse range of general-purpose and coding-specific LLMs with at least 2.6× speedup over AutoGPTQ, which also supports all these workloads. Moreover, TinyChat seamlessly operates on Raspberry Pi and enables the deployment of LLMs with up to 7 billion parameters on extremely resource-constrained IoT devices."
-        },
-        {
-          "id": "S351",
-          "section": "§5.4 Speedup Evaluation",
-          "text": "TinyChat even democratizes LLM deployment on extremely resource-constrained Raspberry Pi 4B, achieving 0.7 tokens/s for 7B models."
         }
       ]
     }

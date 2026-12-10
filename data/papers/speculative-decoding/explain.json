@@ -1,15 +1,57 @@
 {
   "explainVersion": 1,
   "digestVersion": 2,
-  "model": "gemini-3.6-flash",
+  "model": "gemini-3.8-flash",
   "checks": {
-    "kept": 18,
+    "kept": 16,
     "dropped": 0,
     "reasons": {}
   },
   "summary": [
     {
-      "text": "Standard inference from large autoregressive models is slow because generating K tokens requires K serial runs of the model.",
+      "text": "Speculative decoding accelerates autoregressive generation by using a fast approximation model to propose multiple candidate tokens and verifying them in parallel with the large target model.",
+      "quotes": [
+        {
+          "id": "S2",
+          "section": "Abstract",
+          "text": "In this work we introduce speculative decoding - an algorithm to sample from autoregressive models faster without any changes to the outputs, by computing several tokens in parallel."
+        },
+        {
+          "id": "S3",
+          "section": "Abstract",
+          "text": "At the heart of our approach lie the observations that (1) hard language-modeling tasks often include easier subtasks that can be approximated well by more efficient models, and (2) using speculative execution and a novel sampling method, we can make exact decoding from the large models faster, by running them in parallel on the outputs of the approximation models, potentially generating several tokens concurrently, and without changing the distribution."
+        },
+        {
+          "id": "S40",
+          "section": "§2.1 Overview",
+          "text": "The core idea is to (1) use the more efficient model Mq to generate γ ∈ Z+ completions (see Section 3.5 for how to optimally choose this parameter), then (2) use the target model Mp to evaluate all of the guesses and their respective probabilities from Mq in parallel, accepting all those that can lead to an identical distribution, and (3) sampling an additional token from an adjusted distribution to fix the first one that was rejected, or to add an additional one if they are all accepted."
+        }
+      ]
+    },
+    {
+      "text": "Through a specialized speculative sampling mechanism, the approach produces the exact same output distribution as the target model alone, without retraining models or modifying their architectures.",
+      "quotes": [
+        {
+          "id": "S3",
+          "section": "Abstract",
+          "text": "At the heart of our approach lie the observations that (1) hard language-modeling tasks often include easier subtasks that can be approximated well by more efficient models, and (2) using speculative execution and a novel sampling method, we can make exact decoding from the large models faster, by running them in parallel on the outputs of the approximation models, potentially generating several tokens concurrently, and without changing the distribution."
+        },
+        {
+          "id": "S4",
+          "section": "Abstract",
+          "text": "Our method can accelerate existing off-the-shelf models without retraining or architecture changes."
+        },
+        {
+          "id": "S31",
+          "section": "§1 Introduction",
+          "text": "be accepted, while guaranteeing that the outputs from our system have the same distribution as those from the target model alone."
+        }
+      ]
+    }
+  ],
+  "whyItMatters": [
+    {
+      "text": "Large autoregressive Transformer decoding is slow because generating K tokens serially takes K model runs, and execution is frequently bottlenecked on memory bandwidth rather than arithmetic operations.",
       "quotes": [
         {
           "id": "S1",
@@ -20,31 +62,16 @@
           "id": "S7",
           "section": "§1 Introduction",
           "text": "Unfortunately, a single decode step from these larger models is significantly slower than a step from their smaller counterparts, and making things worse, these steps are done serially - decoding K tokens takes K serial runs of the model."
+        },
+        {
+          "id": "S19",
+          "section": "§1 Introduction",
+          "text": "We additionally observe that inference from large models is often not bottlenecked on arithmetic operations, but rather on memory bandwidth and communication, so additional computation resources might be available."
         }
       ]
     },
     {
-      "text": "Speculative decoding uses a smaller, faster approximation model to draft γ candidate tokens autoregressively, then evaluates those draft tokens concurrently with the large target model.",
-      "quotes": [
-        {
-          "id": "S2",
-          "section": "Abstract",
-          "text": "In this work we introduce speculative decoding - an algorithm to sample from autoregressive models faster without any changes to the outputs, by computing several tokens in parallel."
-        },
-        {
-          "id": "S40",
-          "section": "§2.1 Overview",
-          "text": "The core idea is to (1) use the more efficient model Mq to generate γ ∈ Z+ completions (see Section 3.5 for how to optimally choose this parameter), then (2) use the target model Mp to evaluate all of the guesses and their respective probabilities from Mq in parallel, accepting all those that can lead to an identical distribution, and (3) sampling an additional token from an adjusted distribution to fix the first one that was rejected, or to add an additional one if they are all accepted."
-        },
-        {
-          "id": "S54",
-          "section": "§2.3 Speculative Sampling",
-          "text": "Inputs: Mp, Mq, prefix. ▷ Sample γ guesses x1,...,γ from Mq autoregressively. for i = 1 to γ do qi(x) ← Mq(prefix + [x1,..., xi-1]) xi ∼ qi(x) end for ▷ Run Mp in parallel. p1(x),..., pγ+1(x) ← Mp(prefix),..., Mp(prefix + [x1,..., xγ]) ▷ Determine the number of accepted guesses n. r1 ∼ U(0, 1),..., rγ ∼ U(0, 1) n ← min({i - 1 | 1 ≤ i ≤ γ, ri > pi(x) qi(x) } ∪{γ}) ▷ Adjust the distribution from Mp if needed. p′(x) ← pn+1(x) if n < γ then p′(x) ← norm(max(0, pn+1(x) - qn+1(x))) end if ▷ Return one token from Mp, and n tokens from Mq. t ∼ p′(x) return prefix + [x1,..., xn, t]"
-        }
-      ]
-    },
-    {
-      "text": "This parallel verification scheme speeds up inference on models like T5-XXL by 2X-3X without altering output distributions or requiring model retraining.",
+      "text": "The method achieves 2X-3X acceleration on off-the-shelf architectures such as T5-XXL without altering parameters, modifying training procedures, or changing output distributions.",
       "quotes": [
         {
           "id": "S4",
@@ -60,46 +87,19 @@
           "id": "S34",
           "section": "§1 Introduction",
           "text": "We implement our method and compare actual walltimes for T5-XXL to those of the robust T5X implementation (Roberts et al., 2022), showing an out-ofthe-box latency improvement of 2X-3X, without any change to the outputs (Section 4)."
-        }
-      ]
-    }
-  ],
-  "whyItMatters": [
-    {
-      "text": "Traditional acceleration techniques often require modifying model architectures, retraining parameters, or changing output distributions.",
-      "quotes": [
-        {
-          "id": "S17",
-          "section": "§1 Introduction",
-          "text": "While many of these solutions have proven extremely effective in practice, they usually require changing the model architecture, changing the training-procedure and re-training the models, and don't maintain identical outputs."
-        }
-      ]
-    },
-    {
-      "text": "Speculative decoding accelerates off-the-shelf target models like T5-XXL with out-of-the-box latency gains of 2X-3X while guaranteeing mathematically identical output distributions.",
-      "quotes": [
-        {
-          "id": "S4",
-          "section": "Abstract",
-          "text": "Our method can accelerate existing off-the-shelf models without retraining or architecture changes."
         },
         {
-          "id": "S5",
-          "section": "Abstract",
-          "text": "We demonstrate it on T5-XXL and show a 2X-3X acceleration compared to the standard T5X implementation, with identical outputs."
-        },
-        {
-          "id": "S34",
-          "section": "§1 Introduction",
-          "text": "We implement our method and compare actual walltimes for T5-XXL to those of the robust T5X implementation (Roberts et al., 2022), showing an out-ofthe-box latency improvement of 2X-3X, without any change to the outputs (Section 4)."
+          "id": "S182",
+          "section": "§6 Discussion",
+          "text": "However, in common cases where additional computation resources are available (e.g. when memory bandwidth is the bottleneck) our method provides the speedup with significant benefits: the model architecture doesn't change, retraining isn't required, and most importantly, the output distribution is guaranteed to stay the same."
         }
       ]
     }
   ],
   "steps": [
     {
-      "title": "Draft candidate tokens",
-      "text": "The smaller approximation model generates γ tokens autoregressively based on the given prefix.",
+      "title": "Propose speculative tokens",
+      "text": "A lightweight approximation model runs autoregressively to generate a sequence of speculative candidate tokens.",
       "quotes": [
         {
           "id": "S40",
@@ -114,8 +114,8 @@
       ]
     },
     {
-      "title": "Evaluate candidates concurrently",
-      "text": "The large target model processes the prefix and all candidate completions in parallel to obtain target probability distributions.",
+      "title": "Parallel verification",
+      "text": "The large target model evaluates all proposed prefixes in parallel in a single inference call.",
       "quotes": [
         {
           "id": "S40",
@@ -135,14 +135,9 @@
       ]
     },
     {
-      "title": "Verify draft tokens",
-      "text": "Speculative sampling compares target and draft probability distributions sequentially to accept or reject each candidate token.",
+      "title": "Accept or reject guesses",
+      "text": "Guesses are evaluated against uniform random numbers and accepted based on the ratio between the target model probability and the approximation model probability.",
       "quotes": [
-        {
-          "id": "S40",
-          "section": "§2.1 Overview",
-          "text": "The core idea is to (1) use the more efficient model Mq to generate γ ∈ Z+ completions (see Section 3.5 for how to optimally choose this parameter), then (2) use the target model Mp to evaluate all of the guesses and their respective probabilities from Mq in parallel, accepting all those that can lead to an identical distribution, and (3) sampling an additional token from an adjusted distribution to fix the first one that was rejected, or to add an additional one if they are all accepted."
-        },
         {
           "id": "S48",
           "section": "§2.3 Speculative Sampling",
@@ -156,8 +151,8 @@
       ]
     },
     {
-      "title": "Sample replacement or extra token",
-      "text": "If a candidate is rejected, a replacement token is drawn from an adjusted distribution; if all candidates are accepted, an additional token is sampled from the target model.",
+      "title": "Distribution recovery and emission",
+      "text": "When a candidate token is rejected, an alternate token is sampled from an adjusted difference distribution, ensuring the overall process yields at least one valid token per step.",
       "quotes": [
         {
           "id": "S40",
@@ -168,32 +163,6 @@
           "id": "S48",
           "section": "§2.3 Speculative Sampling",
           "text": "To sample x ∼ p(x), we instead sample x ∼ q(x), keeping it if q(x) ≤ p(x), and in case q(x) > p(x) we reject the sample with probability 1- p(x) q(x) and sample x again from an adjusted distribution p′(x) = norm(max(0, p(x) - q(x))) instead."
-        },
-        {
-          "id": "S54",
-          "section": "§2.3 Speculative Sampling",
-          "text": "Inputs: Mp, Mq, prefix. ▷ Sample γ guesses x1,...,γ from Mq autoregressively. for i = 1 to γ do qi(x) ← Mq(prefix + [x1,..., xi-1]) xi ∼ qi(x) end for ▷ Run Mp in parallel. p1(x),..., pγ+1(x) ← Mp(prefix),..., Mp(prefix + [x1,..., xγ]) ▷ Determine the number of accepted guesses n. r1 ∼ U(0, 1),..., rγ ∼ U(0, 1) n ← min({i - 1 | 1 ≤ i ≤ γ, ri > pi(x) qi(x) } ∪{γ}) ▷ Adjust the distribution from Mp if needed. p′(x) ← pn+1(x) if n < γ then p′(x) ← norm(max(0, pn+1(x) - qn+1(x))) end if ▷ Return one token from Mp, and n tokens from Mq. t ∼ p′(x) return prefix + [x1,..., xn, t]"
-        }
-      ]
-    },
-    {
-      "title": "Return generated prefix",
-      "text": "The step returns between 1 and γ + 1 accepted tokens and appends them to the running sequence.",
-      "quotes": [
-        {
-          "id": "S40",
-          "section": "§2.1 Overview",
-          "text": "The core idea is to (1) use the more efficient model Mq to generate γ ∈ Z+ completions (see Section 3.5 for how to optimally choose this parameter), then (2) use the target model Mp to evaluate all of the guesses and their respective probabilities from Mq in parallel, accepting all those that can lead to an identical distribution, and (3) sampling an additional token from an adjusted distribution to fix the first one that was rejected, or to add an additional one if they are all accepted."
-        },
-        {
-          "id": "S41",
-          "section": "§2.1 Overview",
-          "text": "That way, each parallel run of the target model Mp will produce at least one new token (so the number of serial runs of the target model can never, even in the worst case, be larger than the simple autoregressive method), but it can potentially generate many new tokens, up to γ + 1, depending on how well Mq approximates Mp."
-        },
-        {
-          "id": "S53",
-          "section": "§2.3 Speculative Sampling",
-          "text": "Algorithm 1 generalizes this idea to sample between 1 and γ + 1 tokens at once."
         },
         {
           "id": "S54",
@@ -207,39 +176,39 @@
   "figures": [
     {
       "label": "Figure 1",
-      "text": "Shows an example sentence where 38 tokens are generated using only 9 serial runs of a 97M parameter target model assisted by a 6M parameter approximation model.",
+      "text": "This example shows unconditional language generation where 38 tokens are generated using only 9 serial executions of a 97M parameter target model paired with a 6M parameter approximation model.",
       "quotes": [
+        {
+          "id": "S32",
+          "section": "§1 Introduction",
+          "text": "For example, the sentence in Figure 1, consisting of 38 tokens, was generated by our method with only 9 serial runs of a larger target model (97M parameters) thanks to a smaller and more efficient approximation model (6M parameters), while the probability of generating it is unchanged."
+        },
         {
           "id": "FIG-Figure1",
           "section": "Figure 1",
           "text": "Figure 1: Our technique illustrated in the case of unconditional language modeling. Each line represents one iteration of the algorithm. The green tokens are the suggestions made by the approximation model (here, a GPT-like Transformer decoder with 6M parameters trained on lm1b with 8k tokens) that the target model (here, a GPT-like Transformer decoder with 97M parameters in the same setting) accepted, while the red and blue tokens are the rejected suggestions and their corrections, respectively. For example, in the first line the target model was run only once, and 5 tokens were generated."
         },
         {
-          "id": "S32",
-          "section": "§1 Introduction",
+          "id": "FIG-Figure1-M1",
+          "section": "Introduction",
           "text": "For example, the sentence in Figure 1, consisting of 38 tokens, was generated by our method with only 9 serial runs of a larger target model (97M parameters) thanks to a smaller and more efficient approximation model (6M parameters), while the probability of generating it is unchanged."
         }
       ]
     },
     {
       "label": "Figure 2",
-      "text": "Plots the expected number of generated tokens produced per iteration as a function of acceptance rate α for various values of γ.",
+      "text": "This plot illustrates the theoretical expected number of generated tokens per cycle as a function of the acceptance rate alpha across multiple candidate counts gamma.",
       "quotes": [
         {
           "id": "FIG-Figure2",
           "section": "Figure 2",
           "text": "Figure 2: The expected number of tokens generated by Algorithm 1 as a function of α for various values of γ."
-        },
-        {
-          "id": "S62",
-          "section": "§3.1 Number of Generated Tokens",
-          "text": "as a function of α for various values of γ."
         }
       ]
     },
     {
       "label": "Figure 3",
-      "text": "Displays the optimal parameter value for γ across different values of α and model cost ratios c.",
+      "text": "This chart displays how the optimal number of candidate tokens gamma changes according to acceptance rate alpha and relative model execution cost c.",
       "quotes": [
         {
           "id": "FIG-Figure3",
@@ -250,7 +219,7 @@
     },
     {
       "label": "Table 1",
-      "text": "Illustrates the trade-off between total arithmetic operations and inference speedup for combinations of α and γ when c = ˆc = 0.",
+      "text": "This table outlines the trade-off between inference speedup and total arithmetic operations relative to the baseline across selected alpha and gamma values when approximation cost is zero.",
       "quotes": [
         {
           "id": "FIG-Table1",
@@ -258,37 +227,47 @@
           "text": "Table 1: The total number of arithmetic operations and the inference speed vs the baseline, for various values of γ and α, assuming c = ˆc = 0."
         },
         {
-          "id": "S115",
-          "section": "§3.4 Number of Arithmetic Operations",
+          "id": "FIG-Table1-M1",
+          "section": "Number of Arithmetic Operations",
           "text": "Table 1 and Figure 4 illustrate the trade-off between inference speed and the total number of arithmetic operations for various values of α and γ, assuming c = ˆc = 0."
         }
       ]
     },
     {
       "label": "Figure 4",
-      "text": "Plots both speedup factors and increases in arithmetic operations against α for different settings of γ.",
+      "text": "This figure graphs the overall speedup factor together with the increase in arithmetic operations across varying values of alpha and gamma.",
       "quotes": [
         {
           "id": "FIG-Figure4",
           "section": "Figure 4",
           "text": "Figure 4: The speedup factor and the increase in number of arithmetic operations as a function of α for various values of γ."
+        },
+        {
+          "id": "FIG-Figure4-M1",
+          "section": "Number of Arithmetic Operations",
+          "text": "Table 1 and Figure 4 illustrate the trade-off between inference speed and the total number of arithmetic operations for various values of α and γ, assuming c = ˆc = 0."
         }
       ]
     },
     {
       "label": "Figure 5",
-      "text": "Provides a trace diagram comparing timelines for speculative decoding with γ = 7 and γ = 3 against standard decoding.",
+      "text": "This trace diagram contrasts standard decoding with speculative decoding using 7 and 3 candidate guesses, showing target model runs preceded by approximation steps.",
       "quotes": [
         {
           "id": "FIG-Figure5",
           "section": "Figure 5",
           "text": "Figure 5: A simplified trace diagram for a full encoder-decoder Transformer stack. The top row shows speculative decoding with γ = 7 so each of the calls to Mp (the purple blocks) is preceded by 7 calls to Mq (the blue blocks). The yellow block on the left is the call to the encoder for Mp and the orange block is the call to the encoder for Mq. Likewise the middle row shows speculative decoding with γ = 3, and the bottom row shows standard decoding.\nLabels drawn in it: Wall, time, Base, Mp, encoder, Mq, decoder"
+        },
+        {
+          "id": "FIG-Figure5-M1",
+          "section": "Number of Arithmetic Operations",
+          "text": "Figure 5 shows a simplified trace diagram."
         }
       ]
     },
     {
       "label": "Table 2",
-      "text": "Presents empirical latency results showing speedups reaching up to 3.4X on an 11B parameter T5-XXL model across different tasks.",
+      "text": "This table presents empirical speedups and observed acceptance rates for accelerating an 11B parameter T5-XXL model across different tasks and sampling temperatures.",
       "quotes": [
         {
           "id": "FIG-Table2",
@@ -296,20 +275,15 @@
           "text": "Table 2: Empirical results for speeding up inference from a T5- XXL 11B model."
         },
         {
-          "id": "S150",
-          "section": "§4.1 Empirical Walltime Improvement",
-          "text": "For both tasks, we use T5-XXL (11B) for Mp."
-        },
-        {
-          "id": "S161",
-          "section": "§4.1 Empirical Walltime Improvement",
-          "text": "ENDE T5-SMALL ⋆ 0 7 0.75 3.4X ENDE T5-BASE 0 7 0.8 2.8X ENDE T5-LARGE 0 7 0.82 1.7X ENDE T5-SMALL ⋆ 1 7 0.62 2.6X ENDE T5-BASE 1 5 0.68 2.4X ENDE T5-LARGE 1 3 0.71 1.4X"
+          "id": "FIG-Table2-M1",
+          "section": "Empirical Walltime Improvement",
+          "text": "Results Table 2 shows the empirical results from our method."
         }
       ]
     },
     {
       "label": "Table 3",
-      "text": "Summarizes measured empirical acceptance rates α across various model choices, task domains, and sampling setups.",
+      "text": "This table reports measured alpha acceptance values across various model architectures, model sizes, and sampling settings.",
       "quotes": [
         {
           "id": "FIG-Table3",
@@ -317,8 +291,13 @@
           "text": "Table 3: Empirical α values for various target models Mp, approximation models Mq, and sampling settings. T=0 and T=1 denote argmax and standard sampling respectively6."
         },
         {
-          "id": "S173",
-          "section": "§4.2 Empirical α Values",
+          "id": "FIG-Table3-M1",
+          "section": "Number of Generated Tokens",
+          "text": "See Table 3 for empirically observed α values in our experiments."
+        },
+        {
+          "id": "FIG-Table3-M2",
+          "section": "Empirical α Values",
           "text": "Table 3 summarizes the α values for the tested cases."
         }
       ]

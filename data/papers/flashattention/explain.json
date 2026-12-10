@@ -1,7 +1,7 @@
 {
   "explainVersion": 1,
   "digestVersion": 2,
-  "model": "gemini-3.7-flash",
+  "model": "gemini-3.8-flash",
   "checks": {
     "kept": 23,
     "dropped": 0,
@@ -9,7 +9,7 @@
   },
   "summary": [
     {
-      "text": "FlashAttention is an exact attention algorithm designed to account for reads and writes between slow GPU high bandwidth memory (HBM) and fast on-chip SRAM.",
+      "text": "FlashAttention is an exact attention algorithm that uses tiling to compute standard attention while minimizing memory reads and writes between slow GPU high bandwidth memory (HBM) and fast on-chip SRAM.",
       "quotes": [
         {
           "id": "S3",
@@ -25,21 +25,26 @@
           "id": "S16",
           "section": "§1 Introduction",
           "text": "In this paper, we argue that a missing principle is making attention algorithms IO-aware—that is, carefully accounting for reads and writes to different levels of fast and slow memory (e.g., between fast GPU on-chip SRAM and relatively slow GPU high bandwidth memory, or HBM, Figure 1 left)."
+        },
+        {
+          "id": "S26",
+          "section": "§1 Introduction",
+          "text": "We propose FlashAttention, a new attention algorithm that computes exact attention with far fewer memory accesses."
         }
       ]
     },
     {
-      "text": "It uses tiling to incrementally compute softmax and recomputes intermediate attention values on-chip during the backward pass instead of writing the full intermediate attention matrix to HBM.",
+      "text": "The algorithm splits inputs into blocks to evaluate softmax incrementally without materializing the large intermediate attention matrix in HBM, and it recomputes attention values on chip during the backward pass using stored normalization factors.",
       "quotes": [
-        {
-          "id": "S4",
-          "section": "Abstract",
-          "text": "We propose FlashAttention, an IO-aware exact attention algorithm that uses tiling to reduce the number of memory reads/writes between GPU high bandwidth memory (HBM) and GPU on-chip SRAM."
-        },
         {
           "id": "S27",
           "section": "§1 Introduction",
           "text": "Our main goal is to avoid reading and writing the attention matrix to and from HBM."
+        },
+        {
+          "id": "S28",
+          "section": "§1 Introduction",
+          "text": "This requires (i) computing the softmax reduction without access to the whole input (ii) not storing the large intermediate attention matrix for the backward pass."
         },
         {
           "id": "S30",
@@ -50,68 +55,16 @@
           "id": "S31",
           "section": "§1 Introduction",
           "text": "(ii) We store the softmax normalization factor from the forward pass to quickly recompute attention on-chip in the backward pass, which is faster than the standard approach of reading the intermediate attention matrix from HBM."
+        },
+        {
+          "id": "S107",
+          "section": "§3.1 An Efficient Attention Algorithm With Tiling and Recomputation",
+          "text": "However, by storing the output O and the softmax normalization statistics (m, l), we can recompute the attention matrix S and P easily in the backward pass from blocks of Q, K, V in SRAM."
         }
       ]
     },
     {
-      "text": "This design reduces HBM accesses to sub-quadratic complexity, yielding wall-clock speedups while requiring only linear additional memory in sequence length.",
-      "quotes": [
-        {
-          "id": "S33",
-          "section": "§1 Introduction",
-          "text": "Even with the increased FLOPs due to recomputation, our algorithm both runs faster (up to 7.6x on GPT-2, Figure 1 right) and uses less memory—linear in sequence length—than standard attention, thanks to the massively reduced amount of HBM access."
-        },
-        {
-          "id": "S34",
-          "section": "§1 Introduction",
-          "text": "We analyze the IO complexity of FlashAttention, proving that it requires O(N2d2M-1) HBM accesses where d is the head dimension and M is the size of SRAM, as compared to Ω(Nd + N2) of standard attention."
-        },
-        {
-          "id": "S91",
-          "section": "§3.1 An Efficient Attention Algorithm With Tiling and Recomputation",
-          "text": "Our goal is to reduce the amount of HBM accesses (to sub-quadratic in N)."
-        },
-        {
-          "id": "S123",
-          "section": "§3.1 An Efficient Attention Algorithm With Tiling and Recomputation",
-          "text": "Algorithm 1 returns O = softmax(QK⊤)V with O(N2d) FLOPs and requires O(N) additional memory beyond inputs and output."
-        }
-      ]
-    }
-  ],
-  "whyItMatters": [
-    {
-      "text": "Standard attention creates an intermediate N-by-N matrix in HBM, causing execution to become memory-bound due to excessive memory access overhead.",
-      "quotes": [
-        {
-          "id": "S22",
-          "section": "§1 Introduction",
-          "text": "FlashAttention does not read and write the large N × N attention matrix to HBM, resulting in an 7.6× speedup on the attention computation."
-        },
-        {
-          "id": "S23",
-          "section": "§1 Introduction",
-          "text": "GPUs, compute speed has out-paced memory speed, and most operations in Transformers are bottlenecked by memory accesses."
-        },
-        {
-          "id": "S27",
-          "section": "§1 Introduction",
-          "text": "Our main goal is to avoid reading and writing the attention matrix to and from HBM."
-        },
-        {
-          "id": "S76",
-          "section": "§2.2 Standard Attention Implementation",
-          "text": "Standard attention implementations materialize the matrices S and P to HBM, which takes O(N2) memory."
-        },
-        {
-          "id": "S79",
-          "section": "§2.2 Standard Attention Implementation",
-          "text": "As some or most of the operations are memory-bound (e.g., softmax), the large number of memory accesses translates to slow wall-clock time."
-        }
-      ]
-    },
-    {
-      "text": "By massively cutting down HBM reads and writes, FlashAttention speeds up training across models like BERT-large, GPT-2, and Long-Range Arena benchmarks.",
+      "text": "By drastically decreasing HBM accesses, FlashAttention cuts memory footprint to scale linearly with sequence length and accelerates Transformer training across models such as BERT and GPT-2.",
       "quotes": [
         {
           "id": "S7",
@@ -124,19 +77,61 @@
           "text": "Even with the increased FLOPs due to recomputation, our algorithm both runs faster (up to 7.6x on GPT-2, Figure 1 right) and uses less memory—linear in sequence length—than standard attention, thanks to the massively reduced amount of HBM access."
         },
         {
-          "id": "S43",
+          "id": "S123",
+          "section": "§3.1 An Efficient Attention Algorithm With Tiling and Recomputation",
+          "text": "Algorithm 1 returns O = softmax(QK⊤)V with O(N2d) FLOPs and requires O(N) additional memory beyond inputs and output."
+        }
+      ]
+    }
+  ],
+  "whyItMatters": [
+    {
+      "text": "Compute throughput on modern GPUs has out-paced memory bandwidth, leaving Transformer self-attention severely bottlenecked by slow memory transfers between HBM and SRAM rather than arithmetic operations.",
+      "quotes": [
+        {
+          "id": "S15",
           "section": "§1 Introduction",
-          "text": "FlashAttention trains Transformer models faster in wall-clock time."
+          "text": "One main reason is that they focus on FLOP reduction (which may not correlate with wall-clock speed) and tend to ignore overheads from memory access (IO)."
         },
         {
-          "id": "S44",
+          "id": "S23",
           "section": "§1 Introduction",
-          "text": "We train BERT-large (seq. length 512) 15% faster than the training speed record in MLPerf 1.1, GPT2 (seq. length 1K) 3× faster than baseline implementations from HuggingFace and Megatron-LM, and long-range arena (seq. length 1K-4K) 2.4× faster than baselines."
+          "text": "GPUs, compute speed has out-paced memory speed, and most operations in Transformers are bottlenecked by memory accesses."
+        },
+        {
+          "id": "S60",
+          "section": "§2.1 Hardware Performance",
+          "text": "As compute has gotten faster relative to memory speed, operations are increasingly bottlenecked by memory (HBM) accesses."
+        },
+        {
+          "id": "S68",
+          "section": "§2.1 Hardware Performance",
+          "text": "Memory-bound: the time taken by the operation is determined by the number of memory accesses, while time spent in computation is much smaller."
         }
       ]
     },
     {
-      "text": "It enables Transformers to scale to context lengths up to 16K and 64K, unlocking tasks such as Path-X and Path-256 that previously failed or ran out of memory.",
+      "text": "Unlike approximate attention methods that fail to achieve wall-clock speedups, FlashAttention yields actual wall-clock speedups while retaining exact attention and keeping memory linear in sequence length.",
+      "quotes": [
+        {
+          "id": "S2",
+          "section": "Abstract",
+          "text": "Approximate attention methods have attempted to address this problem by trading offmodel quality to reduce the compute complexity, but often do not achieve wall-clock speedup."
+        },
+        {
+          "id": "S14",
+          "section": "§1 Introduction",
+          "text": "Although these methods reduce the compute requirements to linear or near-linear in sequence length, many of them do not display wall-clock speedup against standard attention and have not gained wide adoption."
+        },
+        {
+          "id": "S33",
+          "section": "§1 Introduction",
+          "text": "Even with the increased FLOPs due to recomputation, our algorithm both runs faster (up to 7.6x on GPT-2, Figure 1 right) and uses less memory—linear in sequence length—than standard attention, thanks to the massively reduced amount of HBM access."
+        }
+      ]
+    },
+    {
+      "text": "The memory reduction allows models to process much longer context sequences up to 64K, enabling higher model accuracy and solving long-context tasks that previously resulted in out-of-memory errors or random guessing.",
       "quotes": [
         {
           "id": "S8",
@@ -144,14 +139,14 @@
           "text": "FlashAttention and block-sparse FlashAttention enable longer context in Transformers, yielding higher quality models (0.7 better perplexity on GPT-2 and 6.4 points of lift on long-document classification) and entirely new capabilities: the first Transformers to achieve better-than-chance performance on the Path-X challenge (seq. length 16K, 61.4% accuracy) and Path-256 (seq. length 64K, 63.1% accuracy)."
         },
         {
-          "id": "S48",
+          "id": "S46",
           "section": "§1 Introduction",
-          "text": "FlashAttention enables the first Transformer that can achieve better-than-chance performance on the Path-X challenge, solely from using a longer sequence length (16K)."
+          "text": "FlashAttention scales Transformers to longer sequences, which improves their quality and enables new capabilities."
         },
         {
-          "id": "S49",
+          "id": "S50",
           "section": "§1 Introduction",
-          "text": "Block-sparse FlashAttention enables a Transformer to scale to even longer sequences (64K), resulting in the first model that can achieve better-than-chance performance on Path-256."
+          "text": "FlashAttention is up to 3× faster than the standard attention implementation across common sequence lengths from 128 to 2K and scales up to 64K."
         },
         {
           "id": "S227",
@@ -163,9 +158,14 @@
   ],
   "steps": [
     {
-      "title": "Block Division and Initialization",
-      "text": "Inputs Q, K, and V are divided into blocks based on SRAM size M, and output O along with normalization statistics l and m are initialized in HBM.",
+      "title": "Block Partitioning",
+      "text": "Split the input matrices Q, K, and V into blocks sized to fit the GPU on-chip SRAM, and initialize the output and softmax statistics in HBM.",
       "quotes": [
+        {
+          "id": "S94",
+          "section": "§3.1 An Efficient Attention Algorithm With Tiling and Recomputation",
+          "text": "The main idea is that we split the inputs Q, K, V into blocks, load them from slow HBM to fast SRAM, then compute the attention output with respect to those blocks."
+        },
         {
           "id": "S115",
           "section": "§3.1 An Efficient Attention Algorithm With Tiling and Recomputation",
@@ -180,17 +180,12 @@
           "id": "S117",
           "section": "§3.1 An Efficient Attention Algorithm With Tiling and Recomputation",
           "text": "� blocks Q1,..., QTr of size Br × d each, and divide K, V in to Tc ="
-        },
-        {
-          "id": "S118",
-          "section": "§3.1 An Efficient Attention Algorithm With Tiling and Recomputation",
-          "text": "� blocks K1,..., KTc and V1,..., VTc, of size Bc × d each. 4: Divide O into Tr blocks Oi,..., OTr of size Br × d each, divide l into Tr blocks li,..., lTr of size Br each, divide m into Tr blocks m1,..., mTr of size Br each. 5: for 1 ≤ j ≤ Tc do 6: Load K j, Vj from HBM to on-chip SRAM. 7: for 1 ≤ i ≤ Tr do 8: Load Qi, Oi, li, mi from HBM to on-chip SRAM. 9: On chip, compute Sij = QiKT"
         }
       ]
     },
     {
-      "title": "Outer Loop Over K and V Blocks",
-      "text": "Blocks of K and V are loaded sequentially from slow HBM into the fast on-chip SRAM.",
+      "title": "Loading Key and Value Blocks",
+      "text": "In the outer loop of the fused kernel, load a block of K and a block of V from slow HBM directly into fast on-chip SRAM.",
       "quotes": [
         {
           "id": "S19",
@@ -198,6 +193,11 @@
           "text": "In the outer loop (red arrows), FlashAttention loops through blocks of the K and V matrices and loads them to fast on-chip SRAM."
         },
         {
+          "id": "S32",
+          "section": "§1 Introduction",
+          "text": "We implement FlashAttention in CUDA to achieve fine-grained control over memory access and fuse all the attention operations into one GPU kernel."
+        },
+        {
           "id": "S118",
           "section": "§3.1 An Efficient Attention Algorithm With Tiling and Recomputation",
           "text": "� blocks K1,..., KTc and V1,..., VTc, of size Bc × d each. 4: Divide O into Tr blocks Oi,..., OTr of size Br × d each, divide l into Tr blocks li,..., lTr of size Br each, divide m into Tr blocks m1,..., mTr of size Br each. 5: for 1 ≤ j ≤ Tc do 6: Load K j, Vj from HBM to on-chip SRAM. 7: for 1 ≤ i ≤ Tr do 8: Load Qi, Oi, li, mi from HBM to on-chip SRAM. 9: On chip, compute Sij = QiKT"
@@ -205,8 +205,8 @@
       ]
     },
     {
-      "title": "Inner Loop Over Q Blocks and Local Attention",
-      "text": "For each K and V pair, blocks of Q along with previous outputs and statistics are loaded into SRAM, where local scores Sij are computed via matrix multiplication.",
+      "title": "Loading Query and State Blocks",
+      "text": "In the inner loop, load a block of Q along with previously accumulated output and softmax normalization statistics from HBM into SRAM.",
       "quotes": [
         {
           "id": "S20",
@@ -221,34 +221,24 @@
       ]
     },
     {
-      "title": "Incremental Softmax Reduction",
-      "text": "On-chip row-wise maximums and exponent sums are evaluated to update running softmax statistics m and l incrementally.",
+      "title": "Local Matrix Multiplication and Softmax Update",
+      "text": "Multiply the Q and K blocks on chip to compute unnormalized attention scores, determine local row maximums, and update running softmax statistics.",
       "quotes": [
         {
-          "id": "S30",
-          "section": "§1 Introduction",
-          "text": "(i) We restructure the attention computation to split the input into blocks and make several passes over input blocks, thus incrementally performing the softmax reduction (also known as tiling)."
-        },
-        {
-          "id": "S104",
+          "id": "S118",
           "section": "§3.1 An Efficient Attention Algorithm With Tiling and Recomputation",
-          "text": "Therefore if we keep track of some extra statistics (m(x), l(x)), we can compute softmax one block at a time.2 We thus split the inputs Q, K, V into blocks (Algorithm 1 line 3), compute the softmax values along with extra statistics (Algorithm 1 line 10), and combine the results (Algorithm 1 line 12)."
+          "text": "� blocks K1,..., KTc and V1,..., VTc, of size Bc × d each. 4: Divide O into Tr blocks Oi,..., OTr of size Br × d each, divide l into Tr blocks li,..., lTr of size Br each, divide m into Tr blocks m1,..., mTr of size Br each. 5: for 1 ≤ j ≤ Tc do 6: Load K j, Vj from HBM to on-chip SRAM. 7: for 1 ≤ i ≤ Tr do 8: Load Qi, Oi, li, mi from HBM to on-chip SRAM. 9: On chip, compute Sij = QiKT"
         },
         {
           "id": "S119",
           "section": "§3.1 An Efficient Attention Algorithm With Tiling and Recomputation",
           "text": "10: On chip, compute ̃mij = rowmax(Sij) ∈ RBr, ̃Pij = exp(Sij - ̃mij) ∈ RBr ×Bc (pointwise), ̃lij = rowsum(̃Pij) ∈ RBr. 11: On chip, compute mnew i = max(mi, ̃mij) ∈ RBr, lnew"
-        },
-        {
-          "id": "S120",
-          "section": "§3.1 An Efficient Attention Algorithm With Tiling and Recomputation",
-          "text": "̃lij ∈ RBr. 12: Write Oi ← diag(lnew i)-1(diag(li)emi-mnew"
         }
       ]
     },
     {
-      "title": "Normalized Output Write-Back",
-      "text": "Attention outputs are rescaled using the updated normalization factors, combined with local outputs, and written back to HBM alongside the new statistics.",
+      "title": "Accumulating Scaled Output",
+      "text": "Rescale the existing output block using the updated normalization factors, add the contribution of the current block, and write the updated output and normalization statistics back to HBM.",
       "quotes": [
         {
           "id": "S95",
@@ -268,18 +258,13 @@
       ]
     },
     {
-      "title": "Selective Backward Recomputation",
-      "text": "During the backward pass, the saved normalization statistics and output O are used to recompute the attention matrices S and P on-chip from Q, K, and V blocks instead of loading them from HBM.",
+      "title": "Backward Pass Recomputation",
+      "text": "During the backward pass, load the Q, K, and V blocks and recompute the intermediate attention matrices on chip using the stored softmax normalization factors instead of reading quadratic intermediate matrices from HBM.",
       "quotes": [
         {
           "id": "S31",
           "section": "§1 Introduction",
           "text": "(ii) We store the softmax normalization factor from the forward pass to quickly recompute attention on-chip in the backward pass, which is faster than the standard approach of reading the intermediate attention matrix from HBM."
-        },
-        {
-          "id": "S106",
-          "section": "§3.1 An Efficient Attention Algorithm With Tiling and Recomputation",
-          "text": "The backward pass typically requires the matrices S, P ∈ RN×N to compute the gradients with respect to Q, K, V."
         },
         {
           "id": "S107",
@@ -292,7 +277,7 @@
   "algorithms": [
     {
       "name": "Algorithm 0",
-      "text": "Standard attention materializes intermediate N-by-N matrices S and P in HBM across distinct steps, making it memory-bound and quadratic in memory accesses.",
+      "text": "Algorithm 0 is the standard attention implementation, which repeatedly materializes intermediate score and probability matrices by reading and writing quadratic-sized matrices to and from HBM.",
       "quotes": [
         {
           "id": "S76",
@@ -323,23 +308,8 @@
     },
     {
       "name": "Algorithm 1",
-      "text": "FlashAttention breaks Q, K, and V into blocks to perform tiled attention and incremental softmax tracking in SRAM, eliminating the materialization of large intermediate matrices in HBM.",
+      "text": "Algorithm 1 is FlashAttention, which divides inputs into blocks matching SRAM size M to compute exact attention output and running softmax statistics incrementally without storing intermediate attention matrices.",
       "quotes": [
-        {
-          "id": "S4",
-          "section": "Abstract",
-          "text": "We propose FlashAttention, an IO-aware exact attention algorithm that uses tiling to reduce the number of memory reads/writes between GPU high bandwidth memory (HBM) and GPU on-chip SRAM."
-        },
-        {
-          "id": "S93",
-          "section": "§3.1 An Efficient Attention Algorithm With Tiling and Recomputation",
-          "text": "We describe this in Algorithm 1."
-        },
-        {
-          "id": "S94",
-          "section": "§3.1 An Efficient Attention Algorithm With Tiling and Recomputation",
-          "text": "The main idea is that we split the inputs Q, K, V into blocks, load them from slow HBM to fast SRAM, then compute the attention output with respect to those blocks."
-        },
         {
           "id": "S104",
           "section": "§3.1 An Efficient Attention Algorithm With Tiling and Recomputation",
@@ -356,6 +326,26 @@
           "text": "� blocks K1,..., KTc and V1,..., VTc, of size Bc × d each. 4: Divide O into Tr blocks Oi,..., OTr of size Br × d each, divide l into Tr blocks li,..., lTr of size Br each, divide m into Tr blocks m1,..., mTr of size Br each. 5: for 1 ≤ j ≤ Tc do 6: Load K j, Vj from HBM to on-chip SRAM. 7: for 1 ≤ i ≤ Tr do 8: Load Qi, Oi, li, mi from HBM to on-chip SRAM. 9: On chip, compute Sij = QiKT"
         },
         {
+          "id": "S119",
+          "section": "§3.1 An Efficient Attention Algorithm With Tiling and Recomputation",
+          "text": "10: On chip, compute ̃mij = rowmax(Sij) ∈ RBr, ̃Pij = exp(Sij - ̃mij) ∈ RBr ×Bc (pointwise), ̃lij = rowsum(̃Pij) ∈ RBr. 11: On chip, compute mnew i = max(mi, ̃mij) ∈ RBr, lnew"
+        },
+        {
+          "id": "S120",
+          "section": "§3.1 An Efficient Attention Algorithm With Tiling and Recomputation",
+          "text": "̃lij ∈ RBr. 12: Write Oi ← diag(lnew i)-1(diag(li)emi-mnew"
+        },
+        {
+          "id": "S121",
+          "section": "§3.1 An Efficient Attention Algorithm With Tiling and Recomputation",
+          "text": "̃PijVj) to HBM. 13: Write li ← lnew i, mi ← mnew i to HBM. 14: end for 15: end for 16: Return O."
+        },
+        {
+          "id": "S123",
+          "section": "§3.1 An Efficient Attention Algorithm With Tiling and Recomputation",
+          "text": "Algorithm 1 returns O = softmax(QK⊤)V with O(N2d) FLOPs and requires O(N) additional memory beyond inputs and output."
+        },
+        {
           "id": "ALG2",
           "section": "Algorithm 1",
           "text": "Algorithm 1: FlashAttention\nRequire: Matrices Q, K, V ∈ RN×d in HBM, on-chip SRAM of size M.\n  Set block sizes Bc = � M\n                4d\n                �\n                , Br = min �� M\n                4d\n                �, d�.\n  Initialize O = (0)N×d ∈ RN×d, l = (0)N ∈ RN, m = (-∞)N ∈ RN in HBM.\n  Divide Q into Tr =\n                �\n                N\n                Br\n                �"
@@ -366,12 +356,22 @@
   "figures": [
     {
       "label": "Figure 1",
-      "text": "Illustrates how FlashAttention tiles matrices to load blocks of K, V, and Q into fast on-chip SRAM, avoiding writing the large intermediate matrix to HBM and achieving a 7.6x attention speedup on GPT-2.",
+      "text": "Figure 1 contrasts the GPU memory hierarchy with FlashAttention's block-tiling loop structure, showing that avoiding attention matrix writes to HBM provides a 7.6x speedup over PyTorch attention on GPT-2.",
       "quotes": [
+        {
+          "id": "S22",
+          "section": "§1 Introduction",
+          "text": "FlashAttention does not read and write the large N × N attention matrix to HBM, resulting in an 7.6× speedup on the attention computation."
+        },
         {
           "id": "FIG-Figure1",
           "section": "Figure 1",
           "text": "Figure 1: Left: FlashAttention uses tiling to prevent materialization of the large N × N attention matrix (dotted box) on (relatively) slow GPU HBM. In the outer loop (red arrows), FlashAttention loops through blocks of the K and V matrices and loads them to fast on-chip SRAM. In each block, FlashAttention loops over blocks of Q matrix (blue arrows), loading them to SRAM, and writing the output of the attention computation back to HBM. Right: Speedup over the PyTorch implementation of attention on GPT-2. FlashAttention does not read and write the large N × N attention matrix to HBM, resulting "
+        },
+        {
+          "id": "FIG-Figure1-M1",
+          "section": "Introduction",
+          "text": "In this paper, we argue that a missing principle is making attention algorithms IO-aware—that is, carefully accounting for reads and writes to different levels of fast and slow memory (e.g., between fast GPU on-chip SRAM and relatively slow GPU high bandwidth memory, or HBM, Figure 1 left)."
         },
         {
           "id": "FIG-Figure1-M2",
@@ -382,22 +382,22 @@
     },
     {
       "label": "Figure 2",
-      "text": "Demonstrates that HBM accesses dominate attention runtime, showing runtime decreases as block size increases, and that block-sparse FlashAttention's runtime scales with sparsity.",
+      "text": "Figure 2 demonstrates that HBM access is the dominant factor determining attention runtime, showing that increasing block size Bc reduces HBM accesses and runtime, and that block-sparse FlashAttention speeds up proportionally to sparsity.",
       "quotes": [
         {
-          "id": "FIG-Figure2",
-          "section": "Figure 2",
-          "text": "Figure 2: Left: Forward + backward runtime of standard attention and FlashAttention for GPT-2 medium (seq. length 1024, head dim. 64, 16 heads, batch size 64) on A100 GPU. HBM access is the primary factor affecting runtime. Middle: Forward runtime of FlashAttention (seq. length 1024, head dim. 64, 16 heads, batch size 64) on A100 GPU. Fewer HBM accesses result in faster runtime, up to a point. Right: The runtime (for seq. length 4K) of block-sparse FlashAttention is faster than FlashAttention by a factor proportional to the sparsity."
+          "id": "S128",
+          "section": "§3.2 Analysis: IO Complexity of FlashAttention",
+          "text": "HBM access is the primary factor affecting runtime."
         },
         {
-          "id": "FIG-Figure2-M3",
-          "section": "Analysis: IO Complexity of FlashAttention",
-          "text": "In Fig. 2 (left), we see that even though FlashAttention has higher FLOP count compared to standard attention (due to recomputation in the backward pass), it has much fewer HBM accesses, resulting in much faster runtime."
+          "id": "S130",
+          "section": "§3.2 Analysis: IO Complexity of FlashAttention",
+          "text": "Fewer HBM accesses result in faster runtime, up to a point."
         },
         {
-          "id": "FIG-Figure2-M4",
-          "section": "Analysis: IO Complexity of FlashAttention",
-          "text": "In Fig. 2 (middle), we vary the block size Bc of FlashAttention, which results in different amounts of HBM accesses, and measure the runtime of the forward pass."
+          "id": "S131",
+          "section": "§3.2 Analysis: IO Complexity of FlashAttention",
+          "text": "Right: The runtime (for seq. length 4K) of block-sparse FlashAttention is faster than FlashAttention by a factor proportional to the sparsity."
         },
         {
           "id": "S150",
@@ -408,21 +408,21 @@
           "id": "S151",
           "section": "§3.2 Analysis: IO Complexity of FlashAttention",
           "text": "As block size increases, the number of HBM accesses decreases (as we make fewer passes over the input), and runtime decreases."
+        },
+        {
+          "id": "FIG-Figure2",
+          "section": "Figure 2",
+          "text": "Figure 2: Left: Forward + backward runtime of standard attention and FlashAttention for GPT-2 medium (seq. length 1024, head dim. 64, 16 heads, batch size 64) on A100 GPU. HBM access is the primary factor affecting runtime. Middle: Forward runtime of FlashAttention (seq. length 1024, head dim. 64, 16 heads, batch size 64) on A100 GPU. Fewer HBM accesses result in faster runtime, up to a point. Right: The runtime (for seq. length 4K) of block-sparse FlashAttention is faster than FlashAttention by a factor proportional to the sparsity."
         }
       ]
     },
     {
       "label": "Table 1",
-      "text": "Shows FlashAttention trains BERT-large to the MLPerf 72.0% target accuracy in 17.4 minutes, 15% faster than the Nvidia MLPerf 1.1 record of 20.0 minutes.",
+      "text": "Table 1 compares BERT-large training times on 8xA100 GPUs to reach 72.0% accuracy, showing FlashAttention takes 17.4 minutes and outperforms the Nvidia MLPerf 1.1 record of 20.0 minutes by 15%.",
       "quotes": [
         {
-          "id": "FIG-Table1",
-          "section": "Table 1",
-          "text": "Table 1: Training time of BERT-large, starting from the same initialization provided by the MLPerf benchmark, to reach the target accuracy of 72.0% on masked language modeling. Averaged over 10 runs on 8×A100 GPUs."
-        },
-        {
-          "id": "FIG-Table1-M1",
-          "section": "Faster Models with FlashAttention",
+          "id": "S185",
+          "section": "§4.1 Faster Models with FlashAttention",
           "text": "Table 1 compares our training time to the implementation from Nvidia that set the training speed record for MLPerf 1.1."
         },
         {
@@ -431,24 +431,34 @@
           "text": "Our implementation is 15% faster."
         },
         {
+          "id": "S187",
+          "section": "§4.1 Faster Models with FlashAttention",
+          "text": "reach the target accuracy of 72.0% on masked language modeling."
+        },
+        {
+          "id": "S188",
+          "section": "§4.1 Faster Models with FlashAttention",
+          "text": "Averaged over 10 runs on 8×A100 GPUs."
+        },
+        {
           "id": "S189",
           "section": "§4.1 Faster Models with FlashAttention",
           "text": "BERT Implementation Training time (minutes) Nvidia MLPerf 1.1 20.0 ± 1.5 FlashAttention (ours) 17.4 ± 1.4"
+        },
+        {
+          "id": "FIG-Table1",
+          "section": "Table 1",
+          "text": "Table 1: Training time of BERT-large, starting from the same initialization provided by the MLPerf benchmark, to reach the target accuracy of 72.0% on masked language modeling. Averaged over 10 runs on 8×A100 GPUs."
         }
       ]
     },
     {
       "label": "Table 2",
-      "text": "Shows training time speedups on GPT-2 small and medium of up to 3x over HuggingFace and up to 1.7x over Megatron-LM while achieving identical perplexity.",
+      "text": "Table 2 reports training times for GPT-2 small and medium on 8xA100 GPUs, showing FlashAttention achieves up to 3x speedup compared to HuggingFace and up to 1.7x speedup compared to Megatron-LM with identical perplexity.",
       "quotes": [
         {
-          "id": "FIG-Table2",
-          "section": "Table 2",
-          "text": "Table 2: GPT-2 small and medium using FlashAttention achieve up to 3× speed up compared to Huggingface implementation and up to 1.7× compared to Megatron-LM. Training time reported on 8×A100s GPUs."
-        },
-        {
-          "id": "FIG-Table2-M1",
-          "section": "Faster Models with FlashAttention",
+          "id": "S191",
+          "section": "§4.1 Faster Models with FlashAttention",
           "text": "Table 2 shows up to 3× endto-end speedup compared to Huggingface and 1.7× speedup compared to Megatron-LM."
         },
         {
@@ -457,77 +467,87 @@
           "text": "FlashAttention achieves the same perplexity as the other two implementations, as we do not change the model definition."
         },
         {
+          "id": "S195",
+          "section": "§4.1 Faster Models with FlashAttention",
+          "text": "Training time reported on 8×A100s GPUs."
+        },
+        {
           "id": "S196",
           "section": "§4.1 Faster Models with FlashAttention",
           "text": "Model implementations OpenWebText (ppl) Training time (speedup) GPT-2 small - Huggingface 18.2 9.5 days (1.0×) GPT-2 small - Megatron-LM 18.2 4.7 days (2.0×) GPT-2 small - FlashAttention 18.2 2.7 days (3.5×) GPT-2 medium - Huggingface 14.2 21.0 days (1.0×) GPT-2 medium - Megatron-LM 14.3 11.5 days (1.8×) GPT-2 medium - FlashAttention 14.3 6.9 days (3.0×)"
+        },
+        {
+          "id": "FIG-Table2",
+          "section": "Table 2",
+          "text": "Table 2: GPT-2 small and medium using FlashAttention achieve up to 3× speed up compared to Huggingface implementation and up to 1.7× compared to Megatron-LM. Training time reported on 8×A100s GPUs."
         }
       ]
     },
     {
       "label": "Table 3",
-      "text": "Compares implementations across Long-Range Arena tasks, reporting that FlashAttention yields a 2.4x speedup and block-sparse FlashAttention yields a 2.8x speedup over standard attention.",
+      "text": "Table 3 reports benchmark metrics across the Long-Range Arena tasks, demonstrating that FlashAttention attains a 2.4x speedup over standard Transformer while block-sparse FlashAttention achieves a 2.8x speedup.",
       "quotes": [
         {
-          "id": "FIG-Table3",
-          "section": "Table 3",
-          "text": "Table 3: The performance of standard attention, FlashAttention, block-sparse FlashAttention, and approximate attention baselines on the Long-Range-Arena benchmarks."
-        },
-        {
-          "id": "FIG-Table3-M1",
-          "section": "Faster Models with FlashAttention",
+          "id": "S200",
+          "section": "§4.1 Faster Models with FlashAttention",
           "text": "We follow the implementation and experimental setting in Tay et al.and Xiong et al..3 Table 3 shows that FlashAttention achieves up 2.4× speed-up compared to standard attention."
         },
         {
           "id": "S203",
           "section": "§4.1 Faster Models with FlashAttention",
           "text": "Models ListOps Text Retrieval Image Pathfinder Avg Speedup Transformer 36.0 63.6 81.6 42.3 72.7 59.3 - FlashAttention 37.6 63.9 81.4 43.5 72.7 59.8 2.4× Block-sparse FlashAttention 37.0 63.0 81.3 43.6 73.3 59.6 2.8× Linformer 35.6 55.9 77.7 37.8 67.6 54.9 2.5× Linear Attention 38.8 63.2 80.7 42.6 72.5 59.6 2.3× Performer 36.8 63.6 82.2 42.1 69.9 58.9 1.8× Local Attention 36.1 60.2 76.7 40.6 66.6 56.0 1.7× Reformer 36.5 63.8 78.5 39.6 69.4 57.6 1.3× Smyrf 36.1 64.1 79.0 39.6 70.5 57.9 1.7×"
+        },
+        {
+          "id": "FIG-Table3",
+          "section": "Table 3",
+          "text": "Table 3: The performance of standard attention, FlashAttention, block-sparse FlashAttention, and approximate attention baselines on the Long-Range-Arena benchmarks."
         }
       ]
     },
     {
       "label": "Table 4",
-      "text": "Shows that GPT-2 small trained with FlashAttention at a 4K context length runs 30% faster and achieves 0.7 better perplexity than Megatron-LM at a 1K context length.",
+      "text": "Table 4 demonstrates that FlashAttention allows GPT-2 small with a 4K context length to train 30% faster on 8xA100 GPUs than Megatron-LM with a 1K context length, while improving perplexity by 0.7.",
       "quotes": [
-        {
-          "id": "FIG-Table4",
-          "section": "Table 4",
-          "text": "Table 4: GPT-2 small with FlashAttention, with 4× larger context length compared to Megatron-LM, is still 30% faster while achieving 0.7 better perplexity. Training time on 8×A100 GPUs is reported."
-        },
-        {
-          "id": "FIG-Table4-M1",
-          "section": "Better Models with Longer Sequences",
-          "text": "Table 4 shows that that GPT-2 with FlashAttention and context length 4K is still 30% faster than GPT-2 from Megatron with context length 1K, while achieving 0.7 better perplexity."
-        },
         {
           "id": "S206",
           "section": "§4.2 Better Models with Longer Sequences",
           "text": "Table 4 shows that that GPT-2 with FlashAttention and context length 4K is still 30% faster than GPT-2 from Megatron with context length 1K, while achieving 0.7 better perplexity."
         },
         {
+          "id": "S208",
+          "section": "§4.2 Better Models with Longer Sequences",
+          "text": "Training time on 8×A100 GPUs is reported."
+        },
+        {
           "id": "S209",
           "section": "§4.2 Better Models with Longer Sequences",
           "text": "Model implementations Context length OpenWebText (ppl) Training time (speedup) GPT-2 small - Megatron-LM 1k 18.2 4.7 days (1.0×) GPT-2 small - FlashAttention 1k 18.2 2.7 days (1.7×) GPT-2 small - FlashAttention 2k 17.6 3.0 days (1.6×) GPT-2 small - FlashAttention 4k 17.5 3.6 days (1.3×)"
+        },
+        {
+          "id": "FIG-Table4",
+          "section": "Table 4",
+          "text": "Table 4: GPT-2 small with FlashAttention, with 4× larger context length compared to Megatron-LM, is still 30% faster while achieving 0.7 better perplexity. Training time on 8×A100 GPUs is reported."
         }
       ]
     },
     {
       "label": "Figure 3",
-      "text": "Benchmarks show FlashAttention running faster than exact attention baselines with memory scaling linearly, remaining up to 20x more memory-efficient than standard attention.",
+      "text": "Figure 3 benchmarks runtime and memory across sequence lengths, showing FlashAttention is up to 3x faster than PyTorch exact attention and up to 20x more memory-efficient while scaling memory linearly.",
       "quotes": [
         {
-          "id": "FIG-Figure3-M1",
-          "section": "Benchmarking Attention",
+          "id": "S237",
+          "section": "§4.3 Benchmarking Attention",
           "text": "Figure 3 (left) reports the runtime in milliseconds of the forward + backward pass of FlashAttention and block-sparse FlashAttention compared to the baselines in exact, approximate, and sparse attention (exact numbers in Appendix E)."
-        },
-        {
-          "id": "FIG-Figure3-M2",
-          "section": "Benchmarking Attention",
-          "text": "Figure 3 (right) shows the memory footprint of FlashAttention and block-sparse FlashAttention compared to various exact, approximate, and sparse attention baselines."
         },
         {
           "id": "S238",
           "section": "§4.3 Benchmarking Attention",
           "text": "Runtime grows quadratically with sequence length, but FlashAttention runs significantly faster than exact attention baselines, up to 3× faster than the PyTorch implementation."
+        },
+        {
+          "id": "S242",
+          "section": "§4.3 Benchmarking Attention",
+          "text": "Figure 3 (right) shows the memory footprint of FlashAttention and block-sparse FlashAttention compared to various exact, approximate, and sparse attention baselines."
         },
         {
           "id": "S243",
@@ -538,23 +558,18 @@
           "id": "S244",
           "section": "§4.3 Benchmarking Attention",
           "text": "FlashAttention is up to 20× more memory efficient than exact attention baselines, and is more memory-efficient than the approximate attention baselines."
+        },
+        {
+          "id": "FIG-Figure3",
+          "section": "Figure 3",
+          "text": "Figure 3: Left: runtime of forward pass + backward pass. Right: attention memory usage."
         }
       ]
     },
     {
       "label": "Table 5",
-      "text": "Demonstrates that increasing sequence length with FlashAttention improves classification performance, achieving 57.1 micro F1 at 16K on MIMIC-III and 80.7 micro F1 at 8K on ECtHR.",
+      "text": "Table 5 shows classification micro F1 improvements at longer sequence lengths enabled by FlashAttention, where sequence length 16K beats length 512 by 4.3 points on MIMIC-III and sequence length 8K beats length 512 by 8.5 points on ECtHR.",
       "quotes": [
-        {
-          "id": "FIG-Table5",
-          "section": "Table 5",
-          "text": "Table 5: Long Document performance (micro F1) at different sequence lengths using FlashAttention."
-        },
-        {
-          "id": "FIG-Table5-M1",
-          "section": "Better Models with Longer Sequences",
-          "text": "Table 5 shows that sequence length 16K outperforms length 512 by 4.3 points on MIMIC, and that length 8K outperforms length 512 by 8.5 points on ECtHR."
-        },
         {
           "id": "S220",
           "section": "§4.2 Better Models with Longer Sequences",
@@ -564,22 +579,32 @@
           "id": "S223",
           "section": "§4.2 Better Models with Longer Sequences",
           "text": "512 1024 2048 4096 8192 16384 MIMIC-III 52.8 50.7 51.7 54.6 56.4 57.1 ECtHR 72.2 74.3 77.1 78.6 80.7 79.2"
+        },
+        {
+          "id": "FIG-Table5",
+          "section": "Table 5",
+          "text": "Table 5: Long Document performance (micro F1) at different sequence lengths using FlashAttention."
+        },
+        {
+          "id": "FIG-Table5-M1",
+          "section": "Better Models with Longer Sequences",
+          "text": "Table 5 shows that sequence length 16K outperforms length 512 by 4.3 points on MIMIC, and that length 8K outperforms length 512 by 8.5 points on ECtHR."
         }
       ]
     },
     {
       "label": "Table 6",
-      "text": "Reports the first Transformers capable of achieving non-random accuracy on Path-X (61.4% accuracy at 16K length) and Path-256 (63.1% accuracy at 64K length).",
+      "text": "Table 6 highlights the first Transformer models to achieve better-than-random accuracy on Path-X (61.4% accuracy at sequence length 16K) and Path-256 (63.1% accuracy at sequence length 64K using block-sparse FlashAttention).",
       "quotes": [
-        {
-          "id": "FIG-Table6",
-          "section": "Table 6",
-          "text": "Table 6: We report the first Transformer model that can achieve non-random performance on Path-X and Path-256."
-        },
         {
           "id": "S8",
           "section": "Abstract",
           "text": "FlashAttention and block-sparse FlashAttention enable longer context in Transformers, yielding higher quality models (0.7 better perplexity on GPT-2 and 6.4 points of lift on long-document classification) and entirely new capabilities: the first Transformers to achieve better-than-chance performance on the Path-X challenge (seq. length 16K, 61.4% accuracy) and Path-256 (seq. length 64K, 63.1% accuracy)."
+        },
+        {
+          "id": "S229",
+          "section": "§4.2 Better Models with Longer Sequences",
+          "text": "We present here the first result of Transformer models being able to solve Path-X and Path-256 (Table 6)."
         },
         {
           "id": "S231",
@@ -590,6 +615,11 @@
           "id": "S232",
           "section": "§4.2 Better Models with Longer Sequences",
           "text": "Additionally, block-sparse FlashAttention enables the Transformers to scale to sequence length 64K, achieving 63.1 accuracy4 on Path-256."
+        },
+        {
+          "id": "FIG-Table6",
+          "section": "Table 6",
+          "text": "Table 6: We report the first Transformer model that can achieve non-random performance on Path-X and Path-256."
         }
       ]
     }

@@ -1,52 +1,20 @@
 {
   "explainVersion": 1,
   "digestVersion": 2,
-  "model": "gemini-3.7-flash",
+  "model": "gemini-3.8-flash",
   "checks": {
-    "kept": 20,
-    "dropped": 1,
-    "reasons": {
-      "term not in paper": 1
-    }
+    "kept": 21,
+    "dropped": 0,
+    "reasons": {}
   },
   "summary": [
     {
-      "text": "Full fine-tuning of massive language models requires retraining all parameters, making adaptation and deployment across many tasks prohibitively expensive.",
-      "quotes": [
-        {
-          "id": "S2",
-          "section": "Abstract",
-          "text": "As we pre-train larger models, full fine-tuning, which retrains all model parameters, becomes less feasible."
-        },
-        {
-          "id": "S3",
-          "section": "Abstract",
-          "text": "Using GPT-3 175B as an example – deploying independent instances of fine-tuned models, each with 175B parameters, is prohibitively expensive."
-        },
-        {
-          "id": "S11",
-          "section": "§1 Introduction",
-          "text": "Such adaptation is usually done via fine-tuning, which updates all the parameters of the pre-trained model."
-        },
-        {
-          "id": "S12",
-          "section": "§1 Introduction",
-          "text": "The major downside of fine-tuning is that the new model contains as many parameters as in the original model."
-        }
-      ]
-    },
-    {
-      "text": "Low-Rank Adaptation (LoRA) freezes the original model weights and injects trainable rank decomposition matrices into layers, training these low-rank matrices instead of updating full dense layers.",
+      "text": "Low-Rank Adaptation (LoRA) adapts large language models by freezing the original weights and injecting trainable rank decomposition matrices into layers, significantly cutting down on trainable parameters.",
       "quotes": [
         {
           "id": "S4",
           "section": "Abstract",
           "text": "We propose Low-Rank Adaptation, or LoRA, which freezes the pretrained model weights and injects trainable rank decomposition matrices into each layer of the Transformer architecture, greatly reducing the number of trainable parameters for downstream tasks."
-        },
-        {
-          "id": "S21",
-          "section": "§1 Introduction",
-          "text": "LoRA allows us to train some dense layers in a neural network indirectly by optimizing rank decomposition matrices of the dense layers' change during adaptation instead, while keeping the pre-trained weights frozen, as shown in Figure 1."
         },
         {
           "id": "S85",
@@ -61,59 +29,32 @@
       ]
     },
     {
-      "text": "LoRA matches or outperforms full fine-tuning across models like RoBERTa, DeBERTa, and GPT-3, while adding zero inference latency and reducing trainable parameters by up to 10,000 times.",
+      "text": "The method is grounded in the hypothesis that the weight updates during task adaptation have a low intrinsic rank, allowing dense layers to be trained indirectly via small low-rank matrices.",
       "quotes": [
         {
-          "id": "S5",
-          "section": "Abstract",
-          "text": "Compared to GPT-3 175B fine-tuned with Adam, LoRA can reduce the number of trainable parameters by 10,000 times and the GPU memory requirement by 3 times."
-        },
-        {
-          "id": "S6",
-          "section": "Abstract",
-          "text": "LoRA performs on-par or better than finetuning in model quality on RoBERTa, DeBERTa, GPT-2, and GPT-3, despite having fewer trainable parameters, a higher training throughput, and, unlike adapters, no additional inference latency."
-        },
-        {
-          "id": "S28",
+          "id": "S20",
           "section": "§1 Introduction",
-          "text": "• Our simple linear design allows us to merge the trainable matrices with the frozen weights when deployed, introducing no inference latency compared to a fully fine-tuned model, by construction."
+          "text": "We hypothesize that the change in weights during model adaptation also has a low \"intrinsic rank\", leading to our proposed Low-Rank Adaptation (LoRA) approach."
         },
         {
-          "id": "S201",
-          "section": "§5 Empirical Experiments",
-          "text": "As shown in Table 4, LoRA matches or exceeds the fine-tuning baseline on all three datasets."
-        }
-      ]
-    }
-  ],
-  "whyItMatters": [
-    {
-      "text": "For GPT-3 175B, LoRA lowers the VRAM footprint during training from 1.2TB down to 350GB and cuts checkpoint storage from 350GB to 35MB.",
-      "quotes": [
-        {
-          "id": "S115",
-          "section": "§4 Our Method",
-          "text": "On GPT-3 175B, we reduce the VRAM consumption during training from 1.2TB to 350GB."
+          "id": "S21",
+          "section": "§1 Introduction",
+          "text": "LoRA allows us to train some dense layers in a neural network indirectly by optimizing rank decomposition matrices of the dense layers' change during adaptation instead, while keeping the pre-trained weights frozen, as shown in Figure 1."
         },
         {
-          "id": "S116",
+          "id": "S84",
           "section": "§4 Our Method",
-          "text": "With r = 4 and only the query and value projection matrices being adapted, the checkpoint size is reduced by roughly 10,000× (from 350GB to 35MB)4."
+          "text": "Inspired by this, we hypothesize the updates to the weights also have a low \"intrinsic rank\" during adaptation."
         }
       ]
     },
     {
-      "text": "Unlike adapter modules that add sequential layers and latency during inference, LoRA's linear update matrices can be directly merged into the frozen weights, leaving inference speed unaffected.",
+      "text": "During deployment, the low-rank updates can be directly merged back into the frozen pre-trained weights, avoiding any extra inference latency compared to full fine-tuning.",
       "quotes": [
         {
           "id": "S28",
           "section": "§1 Introduction",
           "text": "• Our simple linear design allows us to merge the trainable matrices with the frozen weights when deployed, introducing no inference latency compared to a fully fine-tuned model, by construction."
-        },
-        {
-          "id": "S62",
-          "section": "§2 Problem Statement",
-          "text": "However, large neural networks rely on hardware parallelism to keep the latency low, and adapter layers have to be processed sequentially."
         },
         {
           "id": "S102",
@@ -126,37 +67,84 @@
           "text": "guarantees that we do not introduce any additional latency during inference compared to a fine-tuned model by construction."
         }
       ]
-    },
+    }
+  ],
+  "whyItMatters": [
     {
-      "text": "A single frozen base model can be reused across multiple downstream applications simply by swapping the small LoRA matrices, drastically reducing task-switching overhead.",
+      "text": "Full fine-tuning of massive models like GPT-3 175B requires massive hardware and produces huge task-specific models that are prohibitively expensive to store and serve independently.",
       "quotes": [
         {
-          "id": "S24",
+          "id": "S2",
+          "section": "Abstract",
+          "text": "As we pre-train larger models, full fine-tuning, which retrains all model parameters, becomes less feasible."
+        },
+        {
+          "id": "S3",
+          "section": "Abstract",
+          "text": "Using GPT-3 175B as an example – deploying independent instances of fine-tuned models, each with 175B parameters, is prohibitively expensive."
+        },
+        {
+          "id": "S12",
           "section": "§1 Introduction",
-          "text": "• A pre-trained model can be shared and used to build many small LoRA modules for different tasks."
+          "text": "The major downside of fine-tuning is that the new model contains as many parameters as in the original model."
         },
         {
-          "id": "S25",
+          "id": "S47",
+          "section": "§2 Problem Statement",
+          "text": "Thus, if the pre-trained model is large (such as GPT-3 with |Φ0| ≈ 175 Billion), storing and deploying many independent instances of fine-tuned models can be challenging, if at all feasible."
+        }
+      ]
+    },
+    {
+      "text": "On GPT-3 175B, LoRA lowers the number of trainable parameters by 10,000 times, reduces training GPU memory by 3 times (from 1.2TB to 350GB), and achieves a 25% training throughput speedup.",
+      "quotes": [
+        {
+          "id": "S5",
+          "section": "Abstract",
+          "text": "Compared to GPT-3 175B fine-tuned with Adam, LoRA can reduce the number of trainable parameters by 10,000 times and the GPU memory requirement by 3 times."
+        },
+        {
+          "id": "S115",
+          "section": "§4 Our Method",
+          "text": "On GPT-3 175B, we reduce the VRAM consumption during training from 1.2TB to 350GB."
+        },
+        {
+          "id": "S120",
+          "section": "§4 Our Method",
+          "text": "We also observe a 25% speedup during training on GPT-3 175B compared to full fine-tuning5 as we do not need to calculate the gradient for the vast majority of the parameters."
+        }
+      ]
+    },
+    {
+      "text": "Unlike adapter layers that introduce latency or prompt-tuning methods that consume usable context length, LoRA maintains full context length and matches or outperforms full fine-tuning quality without adding runtime overhead.",
+      "quotes": [
+        {
+          "id": "S6",
+          "section": "Abstract",
+          "text": "LoRA performs on-par or better than finetuning in model quality on RoBERTa, DeBERTa, GPT-2, and GPT-3, despite having fewer trainable parameters, a higher training throughput, and, unlike adapters, no additional inference latency."
+        },
+        {
+          "id": "S17",
           "section": "§1 Introduction",
-          "text": "We can freeze the shared model and efficiently switch tasks by replacing the matrices A and B in Figure 1, reducing the storage requirement and task-switching overhead significantly."
+          "text": "often introduce inference latency (Houlsby et al., 2019; Rebuffiet al., 2017) by extending model depth or reduce the model's usable sequence length (Li & Liang, 2021; Lester et al., 2021; Hambardzumyan et al., 2020; Liu et al., 2021) (Section 3)."
         },
         {
-          "id": "S118",
-          "section": "§4 Our Method",
-          "text": "Another benefit is that we can switch between tasks while deployed at a much lower cost by only swapping the LoRA weights as opposed to all the parameters."
+          "id": "S68",
+          "section": "§2 Problem Statement",
+          "text": "More fundamentally, reserving a part of the sequence length for adaptation necessarily reduces the sequence length available to process a downstream task, which we suspect makes tuning the prompt less performant compared to other methods."
         },
         {
-          "id": "S119",
-          "section": "§4 Our Method",
-          "text": "This allows for the creation of many customized models that can be swapped in and out on the fly on machines that store the pre-trained weights in VRAM."
+          "id": "S294",
+          "section": "§8 Conclusion and Future Work",
+          "text": "We propose LoRA, an efficient adaptation strategy that neither introduces inference latency nor reduces input sequence length while retaining high model quality."
         }
       ]
     }
   ],
   "steps": [
     {
-      "title": "Freeze pretrained weights",
-      "text": "Freeze the original pretrained weight matrix W0 so that it receives no gradient updates during adaptation.",
+      "title": "Freeze pre-trained weights",
+      "text": "Freeze the original pre-trained weight matrix W0 in the model dense layers so it receives no gradient updates during adaptation.",
       "quotes": [
         {
           "id": "S4",
@@ -176,8 +164,8 @@
       ]
     },
     {
-      "title": "Introduce low-rank decomposition matrices",
-      "text": "Decompose the weight update into two low-rank matrices, B and A, where the intermediate rank r is significantly smaller than the layer dimensions.",
+      "title": "Inject low-rank matrices",
+      "text": "Represent the weight update delta-W as a product of two low-rank matrices B and A, with rank r much smaller than the original dimensions.",
       "quotes": [
         {
           "id": "S85",
@@ -192,8 +180,8 @@
       ]
     },
     {
-      "title": "Initialize adapter matrices",
-      "text": "Initialize matrix A with random Gaussian values and matrix B with zeros, ensuring the initial update product BA equals zero at the start of training.",
+      "title": "Initialize parameters",
+      "text": "Initialize matrix A with random Gaussian values and matrix B with zeros so that the initial product delta-W is zero at the start of training.",
       "quotes": [
         {
           "id": "S91",
@@ -203,8 +191,8 @@
       ]
     },
     {
-      "title": "Compute parallel forward pass with scaling",
-      "text": "Feed the input to both W0 and the low-rank branch BA, scale the low-rank output by alpha over r, and sum the resulting vectors coordinate-wise to produce the final activation.",
+      "title": "Compute forward pass with scaling",
+      "text": "Feed the input to both W0 and the low-rank branch in parallel, scale the delta-W output by a constant factor alpha divided by r, and sum the resulting vectors coordinate-wise.",
       "quotes": [
         {
           "id": "S87",
@@ -224,8 +212,8 @@
       ]
     },
     {
-      "title": "Optimize adapter parameters",
-      "text": "Train only the low-rank matrices A and B using an adaptive optimizer like Adam, bypassing the need to store optimizer states or compute gradients for the frozen parameters.",
+      "title": "Train low-rank weights",
+      "text": "Optimize only matrices A and B using gradient updates while keeping pre-trained weights unchanged.",
       "quotes": [
         {
           "id": "S9",
@@ -233,35 +221,35 @@
           "text": "We only train A and B."
         },
         {
-          "id": "S26",
-          "section": "§1 Introduction",
-          "text": "• LoRA makes training more efficient and lowers the hardware barrier to entry by up to 3 times when using adaptive optimizers since we do not need to calculate the gradients or maintain the optimizer states for most parameters."
-        },
-        {
           "id": "S27",
           "section": "§1 Introduction",
           "text": "Instead, we only optimize the injected, much smaller low-rank matrices."
         },
         {
-          "id": "S36",
-          "section": "§1 Introduction",
-          "text": "We follow the conventions set out by (Vaswani et al., 2017; Brown et al., 2020) and use Adam (Loshchilov & Hutter, 2019; Kingma & Ba, 2017) for model optimization and use a Transformer MLP feedforward dimension dffn = 4 × dmodel."
-        },
-        {
-          "id": "S93",
+          "id": "S86",
           "section": "§4 Our Method",
-          "text": "When optimizing with Adam, tuning α is roughly the same as tuning the learning rate if we scale the initialization appropriately."
+          "text": "During training, W0 is frozen and does not receive gradient updates, while A and B contain trainable parameters."
         }
       ]
     },
     {
-      "title": "Merge weights for deployment",
-      "text": "Deploy by explicitly computing and saving the merged weight matrix W0 + BA, enabling standard inference execution without extra runtime overhead.",
+      "title": "Merge weights for inference",
+      "text": "For deployment, compute W = W0 + BA directly into the weight matrices to serve inference without latency, or swap the small low-rank matrices to quickly switch tasks.",
       "quotes": [
+        {
+          "id": "S25",
+          "section": "§1 Introduction",
+          "text": "We can freeze the shared model and efficiently switch tasks by replacing the matrices A and B in Figure 1, reducing the storage requirement and task-switching overhead significantly."
+        },
         {
           "id": "S102",
           "section": "§4 Our Method",
           "text": "When deployed in production, we can explicitly compute and store W = W0 + BA and perform inference as usual."
+        },
+        {
+          "id": "S104",
+          "section": "§4 Our Method",
+          "text": "When we need to switch to another downstream task, we can recover W0 by subtracting BA and then adding a different B′A′, a quick operation with very little memory overhead."
         },
         {
           "id": "S106",
@@ -274,7 +262,7 @@
   "algorithms": [
     {
       "name": "Listing 1",
-      "text": "Contains author email contact information for Microsoft and Carnegie Mellon University.",
+      "text": "Listing 1 provides the contact email addresses of the authors at Microsoft and Carnegie Mellon University.",
       "quotes": [
         {
           "id": "ALG1",
@@ -287,7 +275,7 @@
   "figures": [
     {
       "label": "Figure 1",
-      "text": "Illustrates the reparametrization scheme where the original pretrained weights remain frozen while parallel low-rank matrices A and B are trained.",
+      "text": "Illustrates the reparametrization architecture where pre-trained weights remain frozen while trainable low-rank decomposition matrices A and B compute parallel updates.",
       "quotes": [
         {
           "id": "FIG-Figure1",
@@ -300,16 +288,31 @@
           "text": "LoRA allows us to train some dense layers in a neural network indirectly by optimizing rank decomposition matrices of the dense layers' change during adaptation instead, while keeping the pre-trained weights frozen, as shown in Figure 1."
         },
         {
-          "id": "FIG-Figure1-M4",
-          "section": "Our Method",
+          "id": "S90",
+          "section": "§4 Our Method",
           "text": "We illustrate our reparametrization in Figure 1."
         }
       ]
     },
     {
       "label": "Table 1",
-      "text": "Shows that adapter layers introduce noticeable inference latency on GPT-2 medium at low batch sizes and short sequences, whereas LoRA and full fine-tuning do not.",
+      "text": "Demonstrates that adapter methods introduce notable inference latency in GPT-2 medium during single-GPU execution, especially in online settings with batch size 1 and short sequences.",
       "quotes": [
+        {
+          "id": "FIG-Table1",
+          "section": "Table 1",
+          "text": "Table 1: Infernece latency of a single forward pass in GPT-2 medium measured in milliseconds, averaged over 100 trials. We use an NVIDIA Quadro RTX8000. \"|Θ|\" denotes the number of trainable parameters in adapter layers. AdapterL and AdapterH are two variants of adapter tuning, which we describe in Section 5.1. The inference latency introduced by adapter layers can be significant in an online, short-sequence-length scenario. See the full study in Appendix B."
+        },
+        {
+          "id": "S64",
+          "section": "§2 Problem Statement",
+          "text": "In a generic scenario without model parallelism, such as running inference on GPT-2 (Radford et al., b) medium on a single GPU, we see a noticeable increase in latency when using adapters, even with a very small bottleneck dimension (Table 1)."
+        },
+        {
+          "id": "S70",
+          "section": "§2 Problem Statement",
+          "text": "Batch Size 32 16 1 Sequence Length 512 256 128 |Θ| 0.5M 11M 11M"
+        },
         {
           "id": "S71",
           "section": "§2 Problem Statement",
@@ -319,23 +322,18 @@
           "id": "S72",
           "section": "§2 Problem Statement",
           "text": "AdapterL 1482.0±1.0 (+2.2%) 354.8±0.5 (+5.0%) 23.9±2.1 (+20.7%) AdapterH 1492.2±1.0 (+3.0%) 366.3±0.5 (+8.4%) 25.8±2.2 (+30.3%)"
-        },
-        {
-          "id": "S77",
-          "section": "§2 Problem Statement",
-          "text": "The inference latency introduced by adapter layers can be significant in an online, short-sequence-length scenario."
-        },
-        {
-          "id": "FIG-Table1-M1",
-          "section": "Problem Statement",
-          "text": "In a generic scenario without model parallelism, such as running inference on GPT-2 (Radford et al., b) medium on a single GPU, we see a noticeable increase in latency when using adapters, even with a very small bottleneck dimension (Table 1)."
         }
       ]
     },
     {
       "label": "Table 2",
-      "text": "Demonstrates that LoRA achieves on-par or superior GLUE benchmark scores compared to full fine-tuning and adapters on RoBERTa base, RoBERTa large, and DeBERTa XXL using far fewer trainable parameters.",
+      "text": "Shows that LoRA matches or exceeds full fine-tuning performance across GLUE tasks on RoBERTa base, RoBERTa large, and DeBERTa XXL while using far fewer trainable parameters.",
       "quotes": [
+        {
+          "id": "FIG-Table2",
+          "section": "Table 2",
+          "text": "Table 2: RoBERTabase, RoBERTalarge, and DeBERTaXXL with different adaptation methods on the GLUE benchmark. We report the overall (matched and mismatched) accuracy for MNLI, Matthew's correlation for CoLA, Pearson correlation for STS-B, and accuracy for other tasks. Higher is better for all metrics. * indicates numbers published in prior works. † indicates runs configured in a setup similar to Houlsby et al. (2019) for a fair comparison."
+        },
         {
           "id": "S137",
           "section": "§5 Empirical Experiments",
@@ -347,31 +345,26 @@
           "text": "RoBlarge (FT)* 355.0M 90.2 96.4 90.9 68.0 94.7 92.2 86.6 92.4 88.9 RoBlarge (LoRA) 0.8M 90.6±.2 96.2±.5 90.9±1.2 68.2±1.9 94.9±.3 91.6±.1 87.4±2.5 92.6±.2 89.0"
         },
         {
-          "id": "S139",
-          "section": "§5 Empirical Experiments",
-          "text": "RoBlarge (AdptP)† 3.0M 90.2±.3 96.1±.3 90.2±.7 68.3±1.0 94.8±.2 91.9±.1 83.8±2.9 92.1±.7 88.4 RoBlarge (AdptP)† 0.8M 90.5±.3 96.6±.2 89.7±1.2 67.8±2.5 94.8±.3 91.7±.2 80.1±2.9 91.9±.4 87.9 RoBlarge (AdptH)† 6.0M 89.9±.5 96.2±.3 88.7±2.9 66.5±4.4 94.7±.2 92.1±.1 83.4±1.1 91.0±1.7 87.8 RoBlarge (AdptH)† 0.8M 90.3±.3 96.3±.5 87.7±1.7 66.3±2.0 94.7±.2 91.5±.1 72.9±2.9 91.5±.5 86.4 RoBlarge (LoRA)† 0.8M 90.6±.2 96.2±.5 90.2±1.0 68.2±1.9 94.8±.3 91.6±.2 85.2±1.1 92.3±.5 88.6"
-        },
-        {
           "id": "S140",
           "section": "§5 Empirical Experiments",
           "text": "DeBXXL (FT)* 1500.0M 91.8 97.2 92.0 72.0 96.0 92.7 93.9 92.9 91.1 DeBXXL (LoRA) 4.7M 91.9±.2 96.9±.2 92.6±.6 72.4±1.1 96.0±.1 92.9±.1 94.9±.4 93.0±.2 91.3"
-        },
-        {
-          "id": "FIG-Table2-M1",
-          "section": "Empirical Experiments",
-          "text": "The result is presented in Table 2 (Top Three Sections)."
-        },
-        {
-          "id": "FIG-Table2-M2",
-          "section": "Empirical Experiments",
-          "text": "The result is presented in Table 2 (Bottom Section)."
         }
       ]
     },
     {
       "label": "Table 4",
-      "text": "Compares performance on GPT-3 175B across WikiSQL, MultiNLI-matched, and SAMSum, demonstrating that LoRA matches or exceeds full fine-tuning.",
+      "text": "Reports that LoRA matches or outperforms full fine-tuning and other parameter-efficient baselines on GPT-3 175B across WikiSQL, MultiNLI-matched, and SAMSum.",
       "quotes": [
+        {
+          "id": "FIG-Table4",
+          "section": "Table 4",
+          "text": "Table 4: Performance of different adaptation methods on GPT-3 175B. We report the logical form validation accuracy on WikiSQL, validation accuracy on MultiNLI-matched, and Rouge-1/2/L on SAMSum. LoRA performs better than prior approaches, including full fine-tuning. The results on WikiSQL have a fluctuation around ±0.5%, MNLI-m around ±0.1%, and SAMSum around ±0.2/±0.2/±0.1 for the three metrics."
+        },
+        {
+          "id": "FIG-Table4-M1",
+          "section": "Empirical Experiments",
+          "text": "As shown in Table 4, LoRA matches or exceeds the fine-tuning baseline on all three datasets."
+        },
         {
           "id": "S192",
           "section": "§5 Empirical Experiments",
@@ -381,49 +374,44 @@
           "id": "S193",
           "section": "§5 Empirical Experiments",
           "text": "GPT-3 (LoRA) 4.7M 73.4 91.7 53.8/29.8/45.9 GPT-3 (LoRA) 37.7M 74.0 91.6 53.4/29.2/45.1"
-        },
-        {
-          "id": "S195",
-          "section": "§5 Empirical Experiments",
-          "text": "LoRA performs better than prior approaches, including full fine-tuning."
-        },
-        {
-          "id": "FIG-Table4-M1",
-          "section": "Empirical Experiments",
-          "text": "As shown in Table 4, LoRA matches or exceeds the fine-tuning baseline on all three datasets."
         }
       ]
     },
     {
       "label": "Figure 2",
-      "text": "Shows validation accuracy on WikiSQL and MultiNLI as parameter counts change, highlighting that LoRA scales better than prefix-tuning approaches that drop in performance with more tokens.",
+      "text": "Compares validation accuracy versus parameter count on GPT-3 175B, illustrating that LoRA scales better and achieves higher task performance than prefix-tuning baselines.",
       "quotes": [
         {
-          "id": "S202",
-          "section": "§5 Empirical Experiments",
+          "id": "FIG-Figure2",
+          "section": "Figure 2",
+          "text": "Figure 2: GPT-3 175B validation accuracy vs. number of trainable parameters of several adaptation methods on WikiSQL and MNLI-matched. LoRA exhibits better scalability and task performance. See Section F.2 for more details on the plotted data points."
+        },
+        {
+          "id": "FIG-Figure2-M1",
+          "section": "Empirical Experiments",
           "text": "Note that not all methods benefit monotonically from having more trainable parameters, as shown in Figure 2."
         },
         {
           "id": "S203",
           "section": "§5 Empirical Experiments",
           "text": "We observe a significant performance drop when we use more than 256 special tokens for prefix-embedding tuning or more than 32 special tokens for prefix-layer tuning."
-        },
-        {
-          "id": "S210",
-          "section": "§5 Empirical Experiments",
-          "text": "LoRA exhibits better scalability and task performance."
-        },
-        {
-          "id": "FIG-Figure2",
-          "section": "Figure 2",
-          "text": "Figure 2: GPT-3 175B validation accuracy vs. number of trainable parameters of several adaptation methods on WikiSQL and MNLI-matched. LoRA exhibits better scalability and task performance. See Section F.2 for more details on the plotted data points."
         }
       ]
     },
     {
       "label": "Table 6",
-      "text": "Demonstrates that adapting both Wq and Wv with a rank as small as one or two suffices to achieve strong performance on GPT-3 downstream tasks.",
+      "text": "Reveals that setting rank r as low as 1 or 2 captures sufficient task information when adapting both query and value weights in GPT-3.",
       "quotes": [
+        {
+          "id": "FIG-Table6",
+          "section": "Table 6",
+          "text": "Table 6: Validation accuracy on WikiSQL and MultiNLI with different rank r. To our surprise, a rank as small as one suffices for adapting both Wq and Wv on these datasets while training Wq alone needs a larger r. We conduct a similar experiment on GPT-2 in Section H.2."
+        },
+        {
+          "id": "FIG-Table6-M1",
+          "section": "Understanding the Low-rank Updates",
+          "text": "Table 6 shows that, surprisingly, LoRA already performs competitively with a very small r (more so for {Wq, Wv} than just Wq)."
+        },
         {
           "id": "S237",
           "section": "§7 Understanding the Low-rank Updates",
@@ -433,23 +421,49 @@
           "id": "S238",
           "section": "§7 Understanding the Low-rank Updates",
           "text": "Wq 90.7 90.9 91.1 90.7 90.7 Wq, Wv 91.3 91.4 91.3 91.6 91.4 Wq, Wk, Wv, Wo 91.2 91.7 91.7 91.5 91.4"
+        }
+      ]
+    },
+    {
+      "label": "Figure 3",
+      "text": "Shows normalized subspace similarity between rank 8 and rank 64 adaptations, demonstrating that the primary singular-vector directions are shared while other directions are mostly noise.",
+      "quotes": [
+        {
+          "id": "FIG-Figure3",
+          "section": "Figure 3",
+          "text": "Figure 3: Subspace similarity between column vectors of Ar=8 and Ar=64 for both ∆Wq and ∆Wv. The third and the fourth figures zoom in on the lower-left triangle in the first two figures. The top directions in r = 8 are included in r = 64, and vice versa.\nLabels drawn in it: Wq, Wv, Ar"
         },
         {
-          "id": "S239",
-          "section": "§7 Understanding the Low-rank Updates",
-          "text": "rank as small as one suffices for adapting both Wq and Wv on these datasets while training Wq alone needs a larger r."
-        },
-        {
-          "id": "FIG-Table6-M1",
+          "id": "FIG-Figure3-M3",
           "section": "Understanding the Low-rank Updates",
-          "text": "Table 6 shows that, surprisingly, LoRA already performs competitively with a very small r (more so for {Wq, Wv} than just Wq)."
+          "text": "Since both Ar=8 and Ar=64 are learned using the same pre-trained model, Figure 3 indicates that the top singular-vector directions of Ar=8 and Ar=64 are the most useful, while other directions potentially contain mostly random noises accumulated during training."
+        },
+        {
+          "id": "S260",
+          "section": "§7 Understanding the Low-rank Updates",
+          "text": "Directions corresponding to the top singular vector overlap significantly between Ar=8 and Ar=64, while others do not."
+        },
+        {
+          "id": "S261",
+          "section": "§7 Understanding the Low-rank Updates",
+          "text": "Specifically, ∆Wv (resp. ∆Wq) of Ar=8 and ∆Wv (resp. ∆Wq) of Ar=64 share a subspace of dimension 1 with normalized similarity > 0.5, providing an explanation of why r = 1 performs quite well in our downstream tasks for GPT-3."
         }
       ]
     },
     {
       "label": "Figure 4",
-      "text": "Compares subspace similarities of adaptation matrices learned from different random seeds, revealing that updates share common singular directions unlike random Gaussian matrices.",
+      "text": "Exhibits normalized subspace similarity between two random seeds at rank 64, showing shared learned directions for query and value updates that are absent in random Gaussian baseline matrices.",
       "quotes": [
+        {
+          "id": "FIG-Figure4",
+          "section": "Figure 4",
+          "text": "Figure 4: Left and Middle: Normalized subspace similarity between the column vectors of Ar=64 from two random seeds, for both ∆Wq and ∆Wv in the 48-th layer. Right: the same heat-map between the column vectors of two random Gaussian matrices. See Section H.1 for other layers.\nLabels drawn in it: Wq, Ar, A′r, Wv, Random, Gaussian"
+        },
+        {
+          "id": "FIG-Figure4-M1",
+          "section": "Understanding the Low-rank Updates",
+          "text": "We further confirm this by plotting the normalized subspace similarity between two randomly seeded runs with r = 64, shown in Figure 4. ∆Wq appears to have a higher \"intrinsic rank\" than ∆Wv, since more common singular value directions are learned by both runs for ∆Wq, which is in line with our empirical observation in Table 6."
+        },
         {
           "id": "S265",
           "section": "§7 Understanding the Low-rank Updates",
@@ -459,11 +473,6 @@
           "id": "S266",
           "section": "§7 Understanding the Low-rank Updates",
           "text": "As a comparison, we also plot two random Gaussian matrices, which do not share any common singular value directions with each other."
-        },
-        {
-          "id": "FIG-Figure4",
-          "section": "Figure 4",
-          "text": "Figure 4: Left and Middle: Normalized subspace similarity between the column vectors of Ar=64 from two random seeds, for both ∆Wq and ∆Wv in the 48-th layer. Right: the same heat-map between the column vectors of two random Gaussian matrices. See Section H.1 for other layers.\nLabels drawn in it: Wq, Ar, A′r, Wv, Random, Gaussian"
         }
       ]
     }

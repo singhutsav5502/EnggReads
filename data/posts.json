@@ -1,9 +1,70 @@
 {
-  "generatedAt": "2026-12-10T03:10:38.774739+00:00",
+  "generatedAt": "2026-12-10T22:53:14.926995+00:00",
   "feedCount": 37,
   "fetchedOk": 37,
   "postCount": 379,
   "posts": [
+    {
+      "id": "github:https://blog.github.com/security/update-on-the-may-2026-github-security-incident/",
+      "sourceId": "github",
+      "title": "Update on the May 2026 GitHub security incident",
+      "url": "https://blog.github.com/security/update-on-the-may-2026-github-security-incident/",
+      "publishedAt": "2026-12-10T22:01:44+00:00",
+      "excerpt": "We have completed our review of this incident. In this post, we\u2019re sharing the root cause, impact, and what we\u2019re changing. The post Update on the May 2026 GitHub security incident appeared first on The GitHub Blog .",
+      "tags": [
+        "recommended",
+        "engineering",
+        "internal",
+        "infrastructure",
+        "devops",
+        "reliability",
+        "security"
+      ]
+    },
+    {
+      "id": "meta:https://engineering.fb.com/2026/12/10/security/oblivious-http-ohttp-raising-the-bar-for-privacy-at-meta/",
+      "sourceId": "meta",
+      "title": "Oblivious HTTP (OHTTP): Raising the Bar for Privacy at Meta",
+      "url": "https://engineering.fb.com/2026/12/10/security/oblivious-http-ohttp-raising-the-bar-for-privacy-at-meta/",
+      "publishedAt": "2026-12-10T18:00:32+00:00",
+      "excerpt": "As part of our ongoing commitment to enhancing privacy across our products and services, we use Oblivious HTTP (OHTTP) for select features in WhatsApp and Messenger. OHTTP is used to separate a user\u2019s identity from the requests they make on",
+      "tags": [
+        "recommended",
+        "engineering",
+        "internal",
+        "ai",
+        "infrastructure"
+      ]
+    },
+    {
+      "id": "cloudflare:https://blog.cloudflare.com/1111-withdrawal-from-belgium/",
+      "sourceId": "cloudflare",
+      "title": "Cloudflare\u2019s forced withdrawal of 1.1.1.1 from Belgium",
+      "url": "https://blog.cloudflare.com/1111-withdrawal-from-belgium/",
+      "publishedAt": "2026-12-10T10:00:00+00:00",
+      "excerpt": "On January 2, 2027, as a result of a recent court order, Cloudflare will stop offering its public DNS resolver 1.1.1.1 to users in Belgium. We have serious concerns about the impact this will have on Internet users in Belgium, and about the",
+      "tags": [
+        "recommended",
+        "infrastructure",
+        "security",
+        "engineering",
+        "internal"
+      ]
+    },
+    {
+      "id": "sentry:https://blog.sentry.io/nextjs-use-cache/",
+      "sourceId": "sentry",
+      "title": "Does your Next.js app really 'use cache'?",
+      "url": "https://blog.sentry.io/nextjs-use-cache/",
+      "publishedAt": "2026-12-10T09:00:00+00:00",
+      "excerpt": "The same 'use cache' function reused its result on a local Next.js server and ran on every request on Vercel. See the cause and how to check your own app.",
+      "tags": [
+        "engineering",
+        "internal",
+        "reliability",
+        "frontend"
+      ]
+    },
     {
       "id": "github:https://blog.github.com/news-insights/company-news/github-availability-report-november-2026/",
       "sourceId": "github",
@@ -17,6 +78,39 @@
         "internal",
         "infrastructure",
         "devops"
+      ]
+    },
+    {
+      "id": "fly:https://fly.io/blog/post-quantum-blue-collar-security/",
+      "sourceId": "fly",
+      "title": "Blue Collar Security in the Quantum Age",
+      "url": "https://fly.io/blog/post-quantum-blue-collar-security/",
+      "publishedAt": "2026-12-10T00:00:00+00:00",
+      "excerpt": "After the year we\u2019ve all had, post-quantum fear is a fairly fitting theme for December 2026. It\u2019s a hot enough topic that people are turning up in our community forum to tell us they\u2019re going to have to move their workloads off Fly.io becau",
+      "tags": [
+        "recommended",
+        "infrastructure",
+        "engineering",
+        "internal",
+        "devops",
+        "security",
+        "frontend",
+        "databases"
+      ]
+    },
+    {
+      "id": "planetscale:https://planetscale.com/blog/retiring-p-256-post-quantum-tls",
+      "sourceId": "planetscale",
+      "title": "Retiring P-256 and moving to post-quantum TLS",
+      "url": "https://planetscale.com/blog/retiring-p-256-post-quantum-tls",
+      "publishedAt": "2026-12-10T00:00:00+00:00",
+      "excerpt": "On December 2, 2026, the NSA published Immediate Actions to Push Toward Post-Quantum (PP-26-4956) , urging organizations to accelerate the transition to stronger classical and post-quantum cryptography. The advisory sets no precise deadline",
+      "tags": [
+        "databases",
+        "engineering",
+        "internal",
+        "infrastructure",
+        "security"
       ]
     },
     {
@@ -117,6 +211,21 @@
         "engineering",
         "internal",
         "backend"
+      ]
+    },
+    {
+      "id": "uber:https://medium.com/uber-under-the-hood/higher-fares-fewer-rides-dcs-rideshare-bill-risks-widening-transportation-gaps-c3969d2d3a10?source=rss----d3cda1fa1866---4",
+      "sourceId": "uber",
+      "title": "Higher fares, fewer rides: DC\u2019s rideshare bill risks widening transportation gaps",
+      "url": "https://medium.com/uber-under-the-hood/higher-fares-fewer-rides-dcs-rideshare-bill-risks-widening-transportation-gaps-c3969d2d3a10?source=rss----d3cda1fa1866---4",
+      "publishedAt": "2026-12-09T16:07:37+00:00",
+      "excerpt": "For DC residents who depend on rideshare to get to work, reach a medical appointment, or connect to Metro, an affordable, reliable ride is essential. The DC Council\u2019s proposed For-Hire Passenger Service Reform Act of 2026 ( Bill 26\u20130818 ) w",
+      "tags": [
+        "engineering",
+        "internal",
+        "infrastructure",
+        "mobile",
+        "frontend"
       ]
     },
     {
@@ -751,21 +860,6 @@
       ]
     },
     {
-      "id": "github:https://blog.github.com/ai-and-ml/github-copilot/how-to-choose-the-next-safe-step-in-application-modernization/",
-      "sourceId": "github",
-      "title": "How to choose the next safe step in application modernization",
-      "url": "https://blog.github.com/ai-and-ml/github-copilot/how-to-choose-the-next-safe-step-in-application-modernization/",
-      "publishedAt": "2026-11-25T15:00:00+00:00",
-      "excerpt": "Learn how to assess a legacy application, choose a bounded modernization step, and reuse the method with a GitHub Copilot agent skill. The post How to choose the next safe step in application modernization appeared first on The GitHub Blog ",
-      "tags": [
-        "recommended",
-        "engineering",
-        "internal",
-        "infrastructure",
-        "devops"
-      ]
-    },
-    {
       "id": "sentry:https://blog.sentry.io/quadratic-webhook-autoscaler-ceiling/",
       "sourceId": "sentry",
       "title": "How one quadratic webhook handler pinned our autoscaler at its ceiling",
@@ -1036,21 +1130,6 @@
         "devops",
         "ai",
         "reliability"
-      ]
-    },
-    {
-      "id": "cloudflare:https://blog.cloudflare.com/internet-traffic-2026-us-election/",
-      "sourceId": "cloudflare",
-      "title": "Internet traffic and attacks during the 2026 U.S. midterm elections",
-      "url": "https://blog.cloudflare.com/internet-traffic-2026-us-election/",
-      "publishedAt": "2026-11-19T14:00:00+00:00",
-      "excerpt": "On November 3, 2026 U.S. voters headed to the polls. Here\u2019s what Cloudflare data across more than 1,400 protected sites tells us about Election Day Internet traffic and cyberattacks.",
-      "tags": [
-        "recommended",
-        "infrastructure",
-        "security",
-        "engineering",
-        "internal"
       ]
     },
     {
@@ -1397,20 +1476,6 @@
       ]
     },
     {
-      "id": "sentry:https://blog.sentry.io/slopware-factory/",
-      "sourceId": "sentry",
-      "title": "We have a Slopware Factory",
-      "url": "https://blog.sentry.io/slopware-factory/",
-      "publishedAt": "2026-11-12T16:30:00+00:00",
-      "excerpt": "What a state of the art software factory looks like this week: Junior, our Slack intern, turns a one-line ask into a merged PR for $1.32.",
-      "tags": [
-        "engineering",
-        "internal",
-        "reliability",
-        "frontend"
-      ]
-    },
-    {
       "id": "pinterest:https://medium.com/pinterest-engineering/how-pinterest-improved-analytics-agent-compliance-with-loop-engineering-d3c52d0abaa2?source=rss----4c5a5f6279b6---4",
       "sourceId": "pinterest",
       "title": "How Pinterest Improved Analytics Agent Compliance with Loop Engineering",
@@ -1435,21 +1500,6 @@
         "engineering",
         "internal",
         "backend"
-      ]
-    },
-    {
-      "id": "meta:https://engineering.fb.com/2026/11/11/ml-applications/intelligent-delivery-serve-better-ads/",
-      "sourceId": "meta",
-      "title": "Intelligent Delivery: Making Every Unit of Compute Serve Better Ads",
-      "url": "https://engineering.fb.com/2026/11/11/ml-applications/intelligent-delivery-serve-better-ads/",
-      "publishedAt": "2026-11-11T17:00:38+00:00",
-      "excerpt": "Ads ranking models are growing toward LLM scale faster than the hardware to run them can keep up. An extra unit of compute has more impact on some ad requests, models, and chips than on others. The challenge is deciding where to allocate it",
-      "tags": [
-        "recommended",
-        "engineering",
-        "internal",
-        "ai",
-        "infrastructure"
       ]
     },
     {
@@ -1976,20 +2026,6 @@
         "reliability",
         "security",
         "devops"
-      ]
-    },
-    {
-      "id": "planetscale:https://planetscale.com/blog/neki-updates-and-preparing-for-production",
-      "sourceId": "planetscale",
-      "title": "Neki update: $50 Metal, read-only replicas, Azure, and more",
-      "url": "https://planetscale.com/blog/neki-updates-and-preparing-for-production",
-      "publishedAt": "2026-10-20T04:00:00+00:00",
-      "excerpt": "Neki, our sharded Postgres, has been in platform preview for about a month. The team continues to work towards the path to production-readiness, and we've added quite a few new features and capabilities since launch. Here's a quick look at ",
-      "tags": [
-        "databases",
-        "engineering",
-        "internal",
-        "infrastructure"
       ]
     },
     {
@@ -3938,21 +3974,6 @@
       ]
     },
     {
-      "id": "uber:https://medium.com/uber-under-the-hood/unnecessary-and-abusive-lawsuits-are-making-your-rides-more-expensive-f323e440e0a6?source=rss----d3cda1fa1866---4",
-      "sourceId": "uber",
-      "title": "Unnecessary and Abusive Lawsuits Are Making Your Rides More Expensive",
-      "url": "https://medium.com/uber-under-the-hood/unnecessary-and-abusive-lawsuits-are-making-your-rides-more-expensive-f323e440e0a6?source=rss----d3cda1fa1866---4",
-      "publishedAt": "2026-03-24T21:18:57+00:00",
-      "excerpt": "Every day, millions of Americans rely on rideshare and delivery services to get to work, pick up groceries, or support their families. But behind the scenes, unnecessary and abusive lawsuits are driving up insurance costs\u2014and ultimately pus",
-      "tags": [
-        "engineering",
-        "internal",
-        "infrastructure",
-        "mobile",
-        "reliability"
-      ]
-    },
-    {
       "id": "ebay:https://innovation.ebayinc.com/stories/ebay-partners-with-meta-for-new-affiliate-program-boosting-social-commerce-for-sellers-and-creators/",
       "sourceId": "ebay",
       "title": "eBay Partners with Meta for New Affiliate Program, Boosting Social Commerce for Sellers and Creators",
@@ -4132,22 +4153,6 @@
         "internal",
         "frontend",
         "security"
-      ]
-    },
-    {
-      "id": "fly:https://fly.io/blog/context-engineering-is-just-writing-things-down/",
-      "sourceId": "fly",
-      "title": "Context Engineering Is Just Writing Things Down",
-      "url": "https://fly.io/blog/context-engineering-is-just-writing-things-down/",
-      "publishedAt": "2026-02-23T00:00:00+00:00",
-      "excerpt": "\u201cContext engineering\u201d is the internet\u2019s new shibboleth. Fine. We\u2019ve had worse. So here\u2019s an argument starter: The only interesting thing about OpenClaw is its context engineering. The way it manages and inserts memory into agent context. Ye",
-      "tags": [
-        "recommended",
-        "infrastructure",
-        "engineering",
-        "internal",
-        "devops",
-        "databases"
       ]
     },
     {
