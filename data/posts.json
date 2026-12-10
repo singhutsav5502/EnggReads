@@ -1,9 +1,184 @@
 {
-  "generatedAt": "2026-12-09T11:31:41.436748+00:00",
+  "generatedAt": "2026-12-10T03:10:38.774739+00:00",
   "feedCount": 37,
   "fetchedOk": 37,
   "postCount": 379,
   "posts": [
+    {
+      "id": "github:https://blog.github.com/news-insights/company-news/github-availability-report-november-2026/",
+      "sourceId": "github",
+      "title": "GitHub availability report: November 2026",
+      "url": "https://blog.github.com/news-insights/company-news/github-availability-report-november-2026/",
+      "publishedAt": "2026-12-10T01:36:41+00:00",
+      "excerpt": "In November, we experienced five incidents that resulted in degraded performance across GitHub services. The post GitHub availability report: November 2026 appeared first on The GitHub Blog .",
+      "tags": [
+        "recommended",
+        "engineering",
+        "internal",
+        "infrastructure",
+        "devops"
+      ]
+    },
+    {
+      "id": "cloudflare:https://blog.cloudflare.com/new-security-audit-skill/",
+      "sourceId": "cloudflare",
+      "title": "Open-sourcing the new security-audit skill: Built from the bugs we found and the ones we missed",
+      "url": "https://blog.cloudflare.com/new-security-audit-skill/",
+      "publishedAt": "2026-12-09T20:27:24+00:00",
+      "excerpt": "Our open source security-audit skill has a new version. It finds bugs that other open source tools miss, runs on any modern frontier model, and is built from everything we\u2019ve learned finding bugs at scale.",
+      "tags": [
+        "recommended",
+        "infrastructure",
+        "security",
+        "engineering",
+        "internal"
+      ]
+    },
+    {
+      "id": "dropbox:https://dropbox.tech/machine-learning/nova-helps-dropbox-connect-ai-token-spend-to-measurable-engineering-roi",
+      "sourceId": "dropbox",
+      "title": "How Nova helps Dropbox connect AI token spend to measurable engineering ROI",
+      "url": "https://dropbox.tech/machine-learning/nova-helps-dropbox-connect-ai-token-spend-to-measurable-engineering-roi",
+      "publishedAt": "2026-12-09T20:00:00+00:00",
+      "excerpt": "Nova gives teams a standardized way to automate defined, repeatable software delivery tasks like testing, debugging, and code review inside our workflows.",
+      "tags": [
+        "engineering",
+        "internal",
+        "infrastructure"
+      ]
+    },
+    {
+      "id": "meta:https://engineering.fb.com/2026/12/09/production-engineering/battery-life-engineering-for-ai-glasses/",
+      "sourceId": "meta",
+      "title": "Battery Life Engineering for AI Glasses",
+      "url": "https://engineering.fb.com/2026/12/09/production-engineering/battery-life-engineering-for-ai-glasses/",
+      "publishedAt": "2026-12-09T18:45:05+00:00",
+      "excerpt": "Our last episode delved into the hardware engineering that goes into the ultra-narrow batteries for Meta\u2019s AI Glasses. On this episode of the Meta Tech Podcast, Pascal is joined by Rey and Dmitrii to discuss the software side of battery lif",
+      "tags": [
+        "recommended",
+        "engineering",
+        "internal",
+        "ai",
+        "infrastructure"
+      ]
+    },
+    {
+      "id": "github:https://blog.github.com/ai-and-ml/generative-ai/podcast-from-algoraves-to-quantum-computing/",
+      "sourceId": "github",
+      "title": "Creative coding from algoraves to quantum computing",
+      "url": "https://blog.github.com/ai-and-ml/generative-ai/podcast-from-algoraves-to-quantum-computing/",
+      "publishedAt": "2026-12-09T18:29:37+00:00",
+      "excerpt": "We sat down with computational artist and developer Char Stiles to discuss what it means to keep learning without limiting yourself. The post Creative coding from algoraves to quantum computing appeared first on The GitHub Blog .",
+      "tags": [
+        "recommended",
+        "engineering",
+        "internal",
+        "infrastructure",
+        "devops"
+      ]
+    },
+    {
+      "id": "slack:https://slack.engineering/speck-we-moved-the-agent-not-the-work/",
+      "sourceId": "slack",
+      "title": "Speck: We moved the agent, not the work",
+      "url": "https://slack.engineering/speck-we-moved-the-agent-not-the-work/",
+      "publishedAt": "2026-12-09T18:24:35+00:00",
+      "excerpt": "At Slack, we now do this work in Slack. A task starts as a message, and we plan, write, review, merge and monitor the change in a code channel.",
+      "tags": [
+        "engineering",
+        "internal",
+        "backend"
+      ]
+    },
+    {
+      "id": "github:https://blog.github.com/security/2026-12-10-12-years-of-the-github-security-bug-bounty-program/",
+      "sourceId": "github",
+      "title": "12 years of the GitHub Security Bug Bounty program",
+      "url": "https://blog.github.com/security/2026-12-10-12-years-of-the-github-security-bug-bounty-program/",
+      "publishedAt": "2026-12-09T17:01:50+00:00",
+      "excerpt": "2026 was a year of change for our bug bounty program. From our highest bounty ever to a restructured program built around the researchers we work with most, here's a look back at what we accomplished together. The post 12 years of the GitHu",
+      "tags": [
+        "recommended",
+        "engineering",
+        "internal",
+        "infrastructure",
+        "devops",
+        "security"
+      ]
+    },
+    {
+      "id": "nubank:https://building.nu.com/from-customer-to-nubanker-what-i-discovered-when-i-got-to-know-from-the-inside-the-company-i-already-admired/",
+      "sourceId": "nubank",
+      "title": "From customer to Nubanker: what I discovered when I got to know, from the inside, the company I already admired",
+      "url": "https://building.nu.com/from-customer-to-nubanker-what-i-discovered-when-i-got-to-know-from-the-inside-the-company-i-already-admired/",
+      "publishedAt": "2026-12-09T16:27:33+00:00",
+      "excerpt": "What made me admire Nubank as a customer, what brought me here, and what I discovered about the culture, the routine and the challenges behind the experience The post From customer to Nubanker: what I discovered when I got to know, from the",
+      "tags": [
+        "engineering",
+        "internal",
+        "backend"
+      ]
+    },
+    {
+      "id": "cloudflare:https://blog.cloudflare.com/consent-aware-rum-zaraz/",
+      "sourceId": "cloudflare",
+      "title": "Bringing consent-aware real user monitoring to Cloudflare Zaraz",
+      "url": "https://blog.cloudflare.com/consent-aware-rum-zaraz/",
+      "publishedAt": "2026-12-09T14:00:00+00:00",
+      "excerpt": "Cloudflare RUM now integrates with our tag manager Zaraz, letting you collect performance data with visitor consent, including in the European Economic Area, the UK, and Switzerland. RUM excludes these regions by default on Free plans.",
+      "tags": [
+        "recommended",
+        "infrastructure",
+        "security",
+        "engineering",
+        "internal"
+      ]
+    },
+    {
+      "id": "cloudflare:https://blog.cloudflare.com/freedom-on-the-net/",
+      "sourceId": "cloudflare",
+      "title": "Why Cloudflare supports Freedom House's Freedom on the Net",
+      "url": "https://blog.cloudflare.com/freedom-on-the-net/",
+      "publishedAt": "2026-12-09T14:00:00+00:00",
+      "excerpt": "Global Internet freedom has declined for 16 consecutive years, and funding cuts threaten independent monitoring. Starting in 2027, Cloudflare will become the first private-sector lead sponsor of Freedom House\u2019s Freedom on the Net report.",
+      "tags": [
+        "recommended",
+        "infrastructure",
+        "security",
+        "engineering",
+        "internal"
+      ]
+    },
+    {
+      "id": "wise:https://medium.com/wise-engineering/building-wise-for-iphone-duo-006664c3779f?source=rss----f2565bbe9c46---4",
+      "sourceId": "wise",
+      "title": "Building Wise for iPhone Duo",
+      "url": "https://medium.com/wise-engineering/building-wise-for-iphone-duo-006664c3779f?source=rss----f2565bbe9c46---4",
+      "publishedAt": "2026-12-09T12:04:33+00:00",
+      "excerpt": "Preparing for iPhone Duo A phone that unfolds changes how an app needs to behave. Layouts and navigation must adapt from a compact display to a larger space while keeping customers in the middle of their task. When Apple announced iPhone Du",
+      "tags": [
+        "engineering",
+        "internal",
+        "backend",
+        "reliability",
+        "frontend",
+        "mobile"
+      ]
+    },
+    {
+      "id": "sentry:https://blog.sentry.io/godot-performance-metrics-xo/",
+      "sourceId": "sentry",
+      "title": "Sentry Metrics and Xo for debugging performance issues in Godot",
+      "url": "https://blog.sentry.io/godot-performance-metrics-xo/",
+      "publishedAt": "2026-12-09T09:00:00+00:00",
+      "excerpt": "Sentry's Godot SDK 2.4.0 adds automatic performance metrics. Trace a frame spike to its root cause yourself, or with an AI agent using Sentry MCP and Xo.",
+      "tags": [
+        "engineering",
+        "internal",
+        "reliability",
+        "frontend"
+      ]
+    },
     {
       "id": "grab:https://engineering.grab.com/part-1-grading-an-analytics-agent",
       "sourceId": "grab",
@@ -620,21 +795,6 @@
       ]
     },
     {
-      "id": "github:https://blog.github.com/news-insights/company-news/these-are-the-gifts-developers-will-actually-want/",
-      "sourceId": "github",
-      "title": "These are the gifts developers will actually want",
-      "url": "https://blog.github.com/news-insights/company-news/these-are-the-gifts-developers-will-actually-want/",
-      "publishedAt": "2026-11-24T16:00:00+00:00",
-      "excerpt": "The developer you\u2019re shopping for hasn\u2019t shared their holiday wish list with you yet? Check out these gifts, plus our Black Friday discount all week long. The post These are the gifts developers will actually want appeared first on The GitH",
-      "tags": [
-        "recommended",
-        "engineering",
-        "internal",
-        "infrastructure",
-        "devops"
-      ]
-    },
-    {
       "id": "sentry:https://blog.sentry.io/expo-router-react-native-sdk/",
       "sourceId": "sentry",
       "title": "More ways to debug Expo apps with the React Native SDK",
@@ -879,22 +1039,6 @@
       ]
     },
     {
-      "id": "github:https://blog.github.com/open-source/maintainers/the-best-things-in-open-source-are-built-together/",
-      "sourceId": "github",
-      "title": "The best things in open source are built together",
-      "url": "https://blog.github.com/open-source/maintainers/the-best-things-in-open-source-are-built-together/",
-      "publishedAt": "2026-11-19T16:00:00+00:00",
-      "excerpt": "Introducing Replica and the Open Source Accessibility Framework, new open source projects for collaboration and inclusion. The post The best things in open source are built together appeared first on The GitHub Blog .",
-      "tags": [
-        "recommended",
-        "engineering",
-        "internal",
-        "infrastructure",
-        "devops",
-        "frontend"
-      ]
-    },
-    {
       "id": "cloudflare:https://blog.cloudflare.com/internet-traffic-2026-us-election/",
       "sourceId": "cloudflare",
       "title": "Internet traffic and attacks during the 2026 U.S. midterm elections",
@@ -953,21 +1097,6 @@
       ]
     },
     {
-      "id": "cloudflare:https://blog.cloudflare.com/open-clairic/",
-      "sourceId": "cloudflare",
-      "title": "An updated Clairic and Clairic-flash are now open-weight, from the new Workers AI Superintelligence team",
-      "url": "https://blog.cloudflare.com/open-clairic/",
-      "publishedAt": "2026-11-18T22:00:00+00:00",
-      "excerpt": "Clairic graduates from preview, while Clairic-flash joins the repertoire on Workers AI. We\u2019re doing an open-weight release for both extraction models.",
-      "tags": [
-        "recommended",
-        "infrastructure",
-        "security",
-        "engineering",
-        "internal"
-      ]
-    },
-    {
       "id": "nubank:https://building.nu.com/beyond-borders-why-international-talent-chooses-to-build-a-career-at-nubank/",
       "sourceId": "nubank",
       "title": "Beyond Borders: Why International Talent Chooses to Build a Career at Nubank",
@@ -1009,21 +1138,6 @@
         "ai",
         "infrastructure",
         "devops"
-      ]
-    },
-    {
-      "id": "cloudflare:https://blog.cloudflare.com/java4shell-waf-protection/",
-      "sourceId": "cloudflare",
-      "title": "How Cloudflare WAF helps protect against Java4Shell (CVE-2026-114938)",
-      "url": "https://blog.cloudflare.com/java4shell-waf-protection/",
-      "publishedAt": "2026-11-18T14:52:10+00:00",
-      "excerpt": "Java4Shell is a critical memory-corruption flaw in OpenJDK's Base64 decoder that can lead to remote code execution. Cloudflare has released six WAF managed rules for paid plans that logs matching requests by default. Patch your Java runtime",
-      "tags": [
-        "recommended",
-        "infrastructure",
-        "security",
-        "engineering",
-        "internal"
       ]
     },
     {
@@ -1084,36 +1198,6 @@
         "internal",
         "infrastructure",
         "security"
-      ]
-    },
-    {
-      "id": "cloudflare:https://blog.cloudflare.com/quad9-withdrawal-from-france/",
-      "sourceId": "cloudflare",
-      "title": "Quad9\u2019s withdrawal from France: A canary in the coal mine",
-      "url": "https://blog.cloudflare.com/quad9-withdrawal-from-france/",
-      "publishedAt": "2026-11-17T20:24:27+00:00",
-      "excerpt": "Quad9's forced withdrawal from France highlights the dangers of mandating DNS-level blocking. We explore why forcing public resolvers to act as content filters is technically flawed and threatens the open Internet.",
-      "tags": [
-        "recommended",
-        "infrastructure",
-        "security",
-        "engineering",
-        "internal"
-      ]
-    },
-    {
-      "id": "github:https://blog.github.com/open-source/maintainers/maintainers-dont-need-more-ai-bug-reports-they-need-fixes/",
-      "sourceId": "github",
-      "title": "Maintainers don\u2019t need more AI bug reports. They need fixes.",
-      "url": "https://blog.github.com/open-source/maintainers/maintainers-dont-need-more-ai-bug-reports-they-need-fixes/",
-      "publishedAt": "2026-11-17T18:29:29+00:00",
-      "excerpt": "In the Codename MDASH pilot, GitHub and Microsoft turned thousands of raw AI findings into 99 checked, private reports with suggested fixes for six widely used open source projects. Maintainers have already fixed more than half. The post Ma",
-      "tags": [
-        "recommended",
-        "engineering",
-        "internal",
-        "infrastructure",
-        "devops"
       ]
     },
     {
@@ -1297,19 +1381,6 @@
       ]
     },
     {
-      "id": "nubank:https://building.nu.com/when-the-code-is-hard-to-trust-the-hidden-cost-of-technical-uncertainty/",
-      "sourceId": "nubank",
-      "title": "When the code is hard to trust: The hidden cost of technical uncertainty",
-      "url": "https://building.nu.com/when-the-code-is-hard-to-trust-the-hidden-cost-of-technical-uncertainty/",
-      "publishedAt": "2026-11-13T14:13:48+00:00",
-      "excerpt": "Even in collaborative engineering teams, fragile systems can make developers hesitate before changing a single line The post When the code is hard to trust: The hidden cost of technical uncertainty appeared first on Building Nubank .",
-      "tags": [
-        "engineering",
-        "internal",
-        "backend"
-      ]
-    },
-    {
       "id": "fly:https://fly.io/blog/throwing-out-the-phonebook/",
       "sourceId": "fly",
       "title": "Throwing Out The Phonebook",
@@ -1415,21 +1486,6 @@
       ]
     },
     {
-      "id": "meta:https://engineering.fb.com/2026/11/10/ml-applications/your-algorithm-giving-people-more-ways-to-personalize-facebook-recommendations/",
-      "sourceId": "meta",
-      "title": "Your Algorithm: Giving People More Ways to Personalize Facebook Recommendations",
-      "url": "https://engineering.fb.com/2026/11/10/ml-applications/your-algorithm-giving-people-more-ways-to-personalize-facebook-recommendations/",
-      "publishedAt": "2026-11-10T17:00:49+00:00",
-      "excerpt": "Your algorithm is a suite of AI-powered tools that makes Facebook recommendations more transparent and steerable, with a single editable view of the interests that shape Feed and Reels. We\u2019re sharing how Your algorithm turns people\u2019s natura",
-      "tags": [
-        "recommended",
-        "engineering",
-        "internal",
-        "ai",
-        "infrastructure"
-      ]
-    },
-    {
       "id": "mercari:https://engineering.mercari.com/en/blog/entry/20261110-ai-native-catalog-integration-at-mercari-with-llms-and-a-prompt-generation-agent/",
       "sourceId": "mercari",
       "title": "AI-Native Catalog Integration at Mercari with LLMs and a Prompt Generation Agent",
@@ -1440,20 +1496,6 @@
         "engineering",
         "internal",
         "infrastructure"
-      ]
-    },
-    {
-      "id": "sentry:https://blog.sentry.io/mcp-or-cli/",
-      "sourceId": "sentry",
-      "title": "MCP or CLI? Yes.",
-      "url": "https://blog.sentry.io/mcp-or-cli/",
-      "publishedAt": "2026-11-10T09:00:00+00:00",
-      "excerpt": "Sentry now bridges its CLI and MCP server: shared auth, CLI-only capabilities like a filesystem, and native MCP steering. Here's why you want both.",
-      "tags": [
-        "engineering",
-        "internal",
-        "reliability",
-        "frontend"
       ]
     },
     {
@@ -3331,20 +3373,6 @@
       ]
     },
     {
-      "id": "dropbox:https://dropbox.tech/security/dropbox-mcp-dash-design-code-security",
-      "sourceId": "dropbox",
-      "title": "How Dropbox uses MCP and Dash to close the design-to-code security gap",
-      "url": "https://dropbox.tech/security/dropbox-mcp-dash-design-code-security",
-      "publishedAt": "2026-06-12T18:00:00+00:00",
-      "excerpt": "Using an agentic AI system to surface threat models during code review and spot gaps between security requirements and implementation.",
-      "tags": [
-        "engineering",
-        "internal",
-        "infrastructure",
-        "security"
-      ]
-    },
-    {
       "id": "slack:https://slack.engineering/agentic-testing-where-agents-fit-in-the-e2e-testing-stack/",
       "sourceId": "slack",
       "title": "Agentic Testing: Where Agents Fit in the E2E Testing Stack",
@@ -4263,21 +4291,6 @@
         "security",
         "frontend",
         "devops"
-      ]
-    },
-    {
-      "id": "slack:https://slack.engineering/streamlining-security-investigations-with-agents/",
-      "sourceId": "slack",
-      "title": "Streamlining Security Investigations with Agents",
-      "url": "https://slack.engineering/streamlining-security-investigations-with-agents/",
-      "publishedAt": "2025-12-01T16:00:42+00:00",
-      "excerpt": "Slack\u2019s Security Engineering team is responsible for protecting Slack\u2019s core infrastructure and services. Our security event ingestion pipeline handles billions of events per day from a diverse array of data sources. Reviewing alerts produc",
-      "tags": [
-        "engineering",
-        "internal",
-        "backend",
-        "reliability",
-        "security"
       ]
     },
     {
@@ -5466,21 +5479,6 @@
         "internal",
         "backend",
         "infrastructure",
-        "security",
-        "devops"
-      ]
-    },
-    {
-      "id": "wise:https://medium.com/wise-engineering/improving-the-developer-experience-our-application-security-journey-part-3-757e0e6d32e4?source=rss----f2565bbe9c46---4",
-      "sourceId": "wise",
-      "title": "Improving the Developer Experience \u2014 Our Application Security Journey (Part 3)",
-      "url": "https://medium.com/wise-engineering/improving-the-developer-experience-our-application-security-journey-part-3-757e0e6d32e4?source=rss----f2565bbe9c46---4",
-      "publishedAt": "2023-01-17T11:19:44+00:00",
-      "excerpt": "Improving the Developer Experience \u2014 Our Application Security Journey (Part 3) This is the third in a series of articles on the state of Application Security at Wise, describing our integration of security in the Software Development Lifecy",
-      "tags": [
-        "engineering",
-        "internal",
-        "backend",
         "security",
         "devops"
       ]

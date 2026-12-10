@@ -1,17 +1,15 @@
 {
   "explainVersion": 1,
   "digestVersion": 2,
-  "model": "gemini-3.5-flash",
+  "model": "gemini-3.7-flash",
   "checks": {
-    "kept": 16,
-    "dropped": 1,
-    "reasons": {
-      "number not in cited sources": 1
-    }
+    "kept": 17,
+    "dropped": 0,
+    "reasons": {}
   },
   "summary": [
     {
-      "text": "GPipe is a model parallelism library that enables training deep neural networks partitioned across multiple accelerators by treating models as sequences of layers.",
+      "text": "GPipe is a model-parallelism library designed to scale deep neural networks partitioned as sequential layers across multiple accelerators.",
       "quotes": [
         {
           "id": "S4",
@@ -27,12 +25,22 @@
           "id": "S25",
           "section": "§1 Introduction",
           "text": "With GPipe, each model can be specified as a sequence of layers, and consecutive groups of layers can be partitioned into cells."
+        },
+        {
+          "id": "S26",
+          "section": "§1 Introduction",
+          "text": "Each cell is then placed on a separate accelerator."
         }
       ]
     },
     {
-      "text": "It divides training mini-batches into micro-batches to pipeline execution across accelerator partitions while accumulating gradients synchronously.",
+      "text": "It divides training mini-batches into smaller micro-batches to pipeline execution across hardware, using re-materialization to reduce activation memory and updating parameters with synchronous gradients.",
       "quotes": [
+        {
+          "id": "S24",
+          "section": "§1 Introduction",
+          "text": "GPipe allows scaling arbitrary deep neural network architectures beyond the memory limitations of a single accelerator by partitioning the model across different accelerators and supporting re-materialization on every accelerator."
+        },
         {
           "id": "S27",
           "section": "§1 Introduction",
@@ -47,78 +55,58 @@
           "id": "S29",
           "section": "§1 Introduction",
           "text": "We apply synchronous mini-batch gradient descent for training, where gradients are accumulated across all micro-batches in a mini-batch and applied at the end of a mini-batch."
-        }
-      ]
-    },
-    {
-      "text": "GPipe incorporates re-materialization during backward passes to reduce activation memory requirements without introducing weight staleness.",
-      "quotes": [
-        {
-          "id": "S73",
-          "section": "§2.3 Performance Optimization",
-          "text": "In order to reduce activation memory requirements, GPipe supports re-materialization."
         },
         {
-          "id": "S74",
-          "section": "§2.3 Performance Optimization",
-          "text": "During forward computation, each accelerator only stores output activations at the partition boundaries."
-        },
-        {
-          "id": "S75",
-          "section": "§2.3 Performance Optimization",
-          "text": "During the backward pass, the k-th accelerator recomputes the composite forward function Fk."
-        },
-        {
-          "id": "S207",
-          "section": "§6 Design Features and Trade-Offs",
-          "text": "GPipe introduces a new brand of pipeline parallelism that pipelines the execution of micro-batches before applying a single synchronous gradient update for the entire mini-batch."
-        },
-        {
-          "id": "S208",
-          "section": "§6 Design Features and Trade-Offs",
-          "text": "Our novel batchsplitting pipeline parallelism algorithm, when combined with re-materialization, allows scaling to a large number of micro-batches."
+          "id": "S43",
+          "section": "§2 The GPipe Library",
+          "text": "(c) Pipeline parallelism divides the input mini-batch into smaller micro-batches, enabling different accelerators to work on different micro-batches simultaneously."
         }
       ]
     }
   ],
   "whyItMatters": [
     {
-      "text": "Sequential layer dependencies in naive model parallelism lead to under-utilized hardware, whereas traditional parallel approaches introduce severe communication bottlenecks or task-specific restrictions.",
+      "text": "Large models frequently exceed the memory capacity of single accelerators, while traditional model-parallel techniques are often complex, task-specific, and architecture-dependent.",
       "quotes": [
+        {
+          "id": "S2",
+          "section": "Abstract",
+          "text": "In many cases, increasing model capacity beyond the memory limit of a single accelerator has required developing special algorithms or infrastructure."
+        },
         {
           "id": "S3",
           "section": "Abstract",
           "text": "These solutions are often architecture-specific and do not transfer to other tasks."
         },
         {
+          "id": "S12",
+          "section": "§1 Introduction",
+          "text": "Hardware constraints, including memory limitations and communication bandwidths on accelerators (GPU or TPU), force users to divide larger"
+        },
+        {
+          "id": "S20",
+          "section": "§1 Introduction",
+          "text": "However, efficient model parallelism algorithms are extremely hard to design and implement, which often requires the practitioner to make difficult choices among scaling capacity, flexibility (or specificity to particular tasks and architectures) and training efficiency."
+        },
+        {
           "id": "S21",
           "section": "§1 Introduction",
           "text": "As a result, most efficient model-parallel algorithms are architecture and task-specific."
-        },
-        {
-          "id": "S42",
-          "section": "§2 The GPipe Library",
-          "text": "(b) The naive model parallelism strategy leads to severe under-utilization due to the sequential dependency of the network."
-        },
-        {
-          "id": "S197",
-          "section": "§6 Design Features and Trade-Offs",
-          "text": "However, this also introduces high communication overhead between the accelerators due to an abundance of AllReduce-like operations used to combine the outputs of each parallelized matrix multiplication."
-        },
-        {
-          "id": "S199",
-          "section": "§6 Design Features and Trade-Offs",
-          "text": "Further, SPMD limits the type of operations that can be efficiently scaled, restricting its use to a specific set of network architectures and machine learning tasks."
         }
       ]
     },
     {
-      "text": "GPipe allows practitioners to scale large networks like a 557-million-parameter AmoebaNet and a 6-billion-parameter Transformer without requiring high-speed interconnects or asynchronous updates.",
+      "text": "GPipe provides an efficient and general pipeline parallelism approach that achieves near-linear speedups without requiring high-speed interconnects or asynchronous gradient updates.",
       "quotes": [
         {
-          "id": "S7",
+          "id": "S4",
           "section": "Abstract",
-          "text": "We demonstrate the advantages of GPipe by training large-scale neural networks on two different tasks with distinct network architectures: (i) Image Classification: We train a 557-million-parameter AmoebaNet model and attain a top-1 accuracy of 84.4% on ImageNet-2012, (ii) Multilingual Neural Machine Translation: We train a single 6-billion-parameter, 128-layer Transformer model on a corpus spanning over 100 languages and achieve better quality than all bilingual models."
+          "text": "To address the need for efficient and task-independent model parallelism, we introduce GPipe, a pipeline parallelism library that allows scaling any network that can be expressed as a sequence of layers."
+        },
+        {
+          "id": "S6",
+          "section": "Abstract",
+          "text": "Moreover, GPipe utilizes a novel batchsplitting pipelining algorithm, resulting in almost linear speedup when a model is partitioned across multiple accelerators."
         },
         {
           "id": "S84",
@@ -126,14 +114,9 @@
           "text": "Therefore, we can achieve efficient scaling performance even on accelerators without high-speed interconnects."
         },
         {
-          "id": "S205",
+          "id": "S209",
           "section": "§6 Design Features and Trade-Offs",
-          "text": "This design suffers from weight staleness introduced by asynchronous backward updates."
-        },
-        {
-          "id": "S207",
-          "section": "§6 Design Features and Trade-Offs",
-          "text": "GPipe introduces a new brand of pipeline parallelism that pipelines the execution of micro-batches before applying a single synchronous gradient update for the entire mini-batch."
+          "text": "This minimizes the bubble overhead without the need for asynchronous gradient updates."
         }
       ]
     }
@@ -141,7 +124,7 @@
   "steps": [
     {
       "title": "Model Partitioning",
-      "text": "The model sequence of layers is divided into cells and assigned to separate accelerators while minimizing computational variance across partitions.",
+      "text": "The user specifies the network as a sequence of layers, which GPipe partitions into cells placed on individual accelerators while balancing estimated computational costs.",
       "quotes": [
         {
           "id": "S25",
@@ -171,8 +154,8 @@
       ]
     },
     {
-      "title": "Micro-Batch Pipelining",
-      "text": "Each input mini-batch is split into micro-batches that are pushed through the pipeline of accelerators to run computations simultaneously.",
+      "title": "Micro-batch Splitting",
+      "text": "Every training mini-batch is split into smaller, equal micro-batches whose execution is pipelined across the accelerator cells.",
       "quotes": [
         {
           "id": "S28",
@@ -192,9 +175,14 @@
       ]
     },
     {
-      "title": "Re-Materialization",
-      "text": "Accelerators store only boundary activations during the forward pass and recompute internal forward functions during the backward pass to conserve memory.",
+      "title": "Re-materialization",
+      "text": "Accelerators store only boundary activations during the forward pass and recompute intermediate layer activations on the backward pass to minimize memory footprint.",
       "quotes": [
+        {
+          "id": "S73",
+          "section": "§2.3 Performance Optimization",
+          "text": "In order to reduce activation memory requirements, GPipe supports re-materialization."
+        },
         {
           "id": "S74",
           "section": "§2.3 Performance Optimization",
@@ -204,17 +192,23 @@
           "id": "S75",
           "section": "§2.3 Performance Optimization",
           "text": "During the backward pass, the k-th accelerator recomputes the composite forward function Fk."
-        },
+        }
+      ]
+    },
+    {
+      "title": "Backward Gradient Computation",
+      "text": "During the backward pass, gradients for each micro-batch are evaluated using the identical model parameters applied during the forward pass.",
+      "quotes": [
         {
-          "id": "S83",
-          "section": "§2.3 Performance Optimization",
-          "text": "GPipe also introduces low communication overhead, given that we only need to pass activation tensors at the partition boundaries between accelerators."
+          "id": "S59",
+          "section": "§2.2 Algorithm",
+          "text": "During the backward pass, gradients for each micro-batch are computed based on the same model parameters used for the forward pass."
         }
       ]
     },
     {
       "title": "Synchronous Gradient Update",
-      "text": "Gradients computed across all micro-batches are accumulated and synchronously applied to update parameters at the end of each mini-batch.",
+      "text": "Gradients from all micro-batches are accumulated across the entire mini-batch and applied synchronously at the end to update parameters on all accelerators.",
       "quotes": [
         {
           "id": "S29",
@@ -222,19 +216,14 @@
           "text": "We apply synchronous mini-batch gradient descent for training, where gradients are accumulated across all micro-batches in a mini-batch and applied at the end of a mini-batch."
         },
         {
-          "id": "S59",
-          "section": "§2.2 Algorithm",
-          "text": "During the backward pass, gradients for each micro-batch are computed based on the same model parameters used for the forward pass."
+          "id": "S44",
+          "section": "§2 The GPipe Library",
+          "text": "Gradients are applied synchronously at the end."
         },
         {
           "id": "S60",
           "section": "§2.2 Algorithm",
           "text": "At the end of each mini-batch, gradients from all M micro-batches are accumulated and applied to update the model parameters across all accelerators."
-        },
-        {
-          "id": "S207",
-          "section": "§6 Design Features and Trade-Offs",
-          "text": "GPipe introduces a new brand of pipeline parallelism that pipelines the execution of micro-batches before applying a single synchronous gradient update for the entire mini-batch."
         }
       ]
     }
@@ -243,7 +232,7 @@
   "figures": [
     {
       "label": "Figure 1",
-      "text": "Shows a 36x increase in model capacity correlating with higher ImageNet-2012 accuracy reaching 84.4% for a 550M parameter AmoebaNet, along with BLEU gains for a 128-layer 6B parameter Transformer.",
+      "text": "Demonstrates that scaling model size leads to higher validation accuracy on ImageNet (up to 84.4% with a 550M parameter AmoebaNet) and consistent translation improvements across a multilingual corpus (scaling up to a 128-layer 6B parameter Transformer).",
       "quotes": [
         {
           "id": "FIG-Figure1",
@@ -251,9 +240,14 @@
           "text": "Figure 1: (a) Strong correlation between top-1 accuracy on ImageNet 2012 validation dataset [5] and model size for representative state-of-the-art image classification models in recent years [6, 7, 8, 9, 10, 11, 12]. There has been a 36× increase in the model capacity. Red dot depicts 84.4% top-1 accuracy for the 550M parameter AmoebaNet model. (b) Average improvement in translation quality (BLEU) compared against bilingual baselines on our massively multilingual in-house corpus, with increasing model size. Each point, T(L, H, A), depicts the performance of a Transformer with L encoder and L d"
         },
         {
-          "id": "S14",
+          "id": "S9",
           "section": "§1 Introduction",
-          "text": "There has been a 36× increase in the model capacity."
+          "text": "This trend has been most visible for image classification, as demonstrated by the accuracy improvements on ImageNet with the increase in model capacity (Figure 1a)."
+        },
+        {
+          "id": "S10",
+          "section": "§1 Introduction",
+          "text": "A similar phenomenon can also be observed in the context of natural language processing (Figure 1b) where simple shallow models of sentence representations are outperformed by their deeper and larger counterparts."
         },
         {
           "id": "S15",
@@ -268,13 +262,49 @@
       ]
     },
     {
+      "label": "Figure 2",
+      "text": "Illustrates model partitioning across accelerators, contrasting naive sequential execution which leaves devices idle with pipeline parallelism that runs micro-batches concurrently and updates gradients synchronously.",
+      "quotes": [
+        {
+          "id": "FIG-Figure2",
+          "section": "Figure 2",
+          "text": "Figure 2: (a) An example neural network with sequential layers is partitioned across four accelerators. Fk is the composite forward computation function of the k-th cell. Bk is the back-propagation function, which depends on both Bk+1 from the upper layer and Fk. (b) The naive model parallelism strategy leads to severe under-utilization due to the sequential dependency of the network. (c) Pipeline parallelism divides the input mini-batch into smaller micro-batches, enabling different accelerators to work on different micro-batches simultaneously. Gradients are applied synchronously at the end."
+        },
+        {
+          "id": "S42",
+          "section": "§2 The GPipe Library",
+          "text": "(b) The naive model parallelism strategy leads to severe under-utilization due to the sequential dependency of the network."
+        },
+        {
+          "id": "S43",
+          "section": "§2 The GPipe Library",
+          "text": "(c) Pipeline parallelism divides the input mini-batch into smaller micro-batches, enabling different accelerators to work on different micro-batches simultaneously."
+        },
+        {
+          "id": "S44",
+          "section": "§2 The GPipe Library",
+          "text": "Gradients are applied synchronously at the end."
+        }
+      ]
+    },
+    {
       "label": "Table 1",
-      "text": "Displays maximum supported parameters, showing AmoebaNet scaling to 1.8B parameters on 8 accelerators and Transformer reaching 83.9B parameters on 128 TPUv3 partitions.",
+      "text": "Reports maximum model capacities supported by GPipe, demonstrating scaling AmoebaNet to 1.8B parameters on 8 accelerators and Transformer to 83.9B parameters on 128 accelerators.",
       "quotes": [
         {
           "id": "FIG-Table1",
           "section": "Table 1",
           "text": "Table 1: Maximum model size of AmoebaNet supported by GPipe under different scenarios. Naive-1 refers to the sequential version without GPipe. Pipeline-k means k partitions with GPipe on k accelerators. AmoebaNet-D (L, D): AmoebaNet model with L normal cell layers and filter size D . Transformer-L: Transformer model with L layers, 2048 model and 8192 hidden dimensions. Each model parameter needs 12 bytes since we applied RMSProp during training."
+        },
+        {
+          "id": "S70",
+          "section": "§2.2 Algorithm",
+          "text": "AmoebaNet-D (L, D) (18, 208) (18, 416) (18, 544) (36, 544) (72, 512) # of Model Parameters 82M 318M 542M 1.05B 1.8B Total Model Parameter Memory 1.05GB 3.8GB 6.45GB 12.53GB 24.62GB Peak Activation Memory 6.26GB 3.46GB 8.11GB 15.21GB 26.24GB"
+        },
+        {
+          "id": "S72",
+          "section": "§2.2 Algorithm",
+          "text": "Transformer-L 3 13 103 415 1663 # of Model Parameters 282.2M 785.8M 5.3B 21.0B 83.9B Total Model Parameter Memory 11.7G 8.8G 59.5G 235.1G 937.9G Peak Activation Memory 3.15G 6.4G 50.9G 199.9G 796.1G"
         },
         {
           "id": "S97",
@@ -290,7 +320,7 @@
     },
     {
       "label": "Table 2",
-      "text": "Reports normalized throughput for AmoebaNet-D and Transformer-48 across micro-batch and partition counts, showing near-linear scaling when micro-batches far exceed partitions.",
+      "text": "Evaluates normalized training throughput across partition and micro-batch counts, demonstrating near-linear speedups when micro-batches are at least 4 times the partition count.",
       "quotes": [
         {
           "id": "FIG-Table2",
@@ -306,12 +336,17 @@
           "id": "S110",
           "section": "§3 Performance Analyses",
           "text": "K = 2 4 8 2 4 8 M = 1 1 1.13 1.38 1 1.07 1.3 M = 4 1.07 1.26 1.72 1.7 3.2 4.8 M = 32 1.21 1.84 3.48 1.8 3.4 6.3 To evaluate efficiency, we report the normalized training throughput of AmoebaNet-D (18, 256) and Transformer-48 using GPipe with different numbers of partitions and different numbers of micro-batches in Table 2."
+        },
+        {
+          "id": "S112",
+          "section": "§3 Performance Analyses",
+          "text": "We observe that when the number of micro-batches M is at least 4× the number of partitions, the bubble overhead is almost negligible."
         }
       ]
     },
     {
       "label": "Table 3",
-      "text": "Demonstrates GPU performance without high-speed interconnects, obtaining speedups of 2.7x for AmoebaNet-D and 3.3x for Transformer when moving from 2 to 8 partitions with 32 micro-batches.",
+      "text": "Measures normalized throughput on GPUs connected via PCI-E without high-speed interconnects, displaying a 2.7x speedup for AmoebaNet and a 3.3x speedup for Transformer when scaling from 2 to 8 partitions.",
       "quotes": [
         {
           "id": "FIG-Table3",
@@ -319,9 +354,14 @@
           "text": "Table 3: Normalized training throughput using GPipe on GPUs without high-speed interconnect."
         },
         {
-          "id": "S121",
+          "id": "S119",
           "section": "§3 Performance Analyses",
-          "text": "The number of micro-batches was fixed at 32."
+          "text": "To measure the effect of communication overhead with GPipe, we ran our experiments on a single host with multiple NVIDIA P100 GPUs but without NVLinks."
+        },
+        {
+          "id": "S120",
+          "section": "§3 Performance Analyses",
+          "text": "Data transfer across GPUs then has to involve the relatively slow device-to-host and host-to-device transfers through PCI-E."
         },
         {
           "id": "S122",
@@ -337,7 +377,7 @@
     },
     {
       "label": "Table 4",
-      "text": "Lists transfer learning accuracies of an AmoebaNet-B model pre-trained on ImageNet-2012, achieving 99.0% test accuracy on CIFAR-10 and 91.3% on CIFAR-100 across 5 fine-tuning runs.",
+      "text": "Presents image classification results using a 557-million-parameter AmoebaNet achieving 84.4% on ImageNet-2012 and competitive transfer accuracy such as 99.0% on CIFAR-10.",
       "quotes": [
         {
           "id": "FIG-Table4",
@@ -345,25 +385,25 @@
           "text": "Table 4: Image classification accuracy using AmoebaNet-B (18, 512) first trained on ImageNet 2012 then fine-tuned on others. Please refer to the supplementary material for a detailed description of our training setup. Our fine-tuned results were averaged across 5 fine-tuning runs. Baseline results from Real et al. [12] and Cubuk et al. [26] were directly trained from scratch. *Mahajan et al.'s model [27] achieved 85.4% top-1 accuracy but it was pretrained on non-public Instagram data. Ngiam et al. [28] achieved better results by pre-training with data from a private dataset (JFT-300M)."
         },
         {
-          "id": "S139",
+          "id": "S130",
           "section": "§4 Image Classification",
-          "text": "Our fine-tuned results were averaged across 5 fine-tuning runs."
+          "text": "We trained this 557-millionparameter AmoebaNet-B(18, 512) on the ImageNet 2012 dataset, using the same hyper-parameters as described in."
+        },
+        {
+          "id": "S132",
+          "section": "§4 Image Classification",
+          "text": "This single model achieves 84.4% top-1 and 97% top-5 validation accuracy with single-crop."
         },
         {
           "id": "S143",
           "section": "§4 Image Classification",
           "text": "ImageNet-2012 1,281,167 50,000 1000 84.4 83.9 (85.4∗) CIFAR-10 50,000 10,000 10 99.0 98.5 CIFAR-100 50,000 10,000 100 91.3 89.3 Stanford Cars 8,144 8,041 196 94.6 94.8∗ Oxford Pets 3,680 3,369 37 95.9 93.8∗ Food-101 75,750 25,250 101 93.0 90.4∗ FGVC Aircraft 6,667 3,333 100 92.7 92.9∗ Birdsnap 47,386 2,443 500 83.6 80.2∗"
-        },
-        {
-          "id": "S146",
-          "section": "§4 Image Classification",
-          "text": "In Table 4, we report the average single-crop test accuracy over 5 fine-tuning runs for each dataset."
         }
       ]
     },
     {
       "label": "Figure 3",
-      "text": "Illustrates multilingual translation performance across 102 languages to English when scaling Transformer parameters from 400M to 1.3B and 6B, showing strong gains on low-resource languages.",
+      "text": "Compares multilingual translation quality across languages as model capacity scales from 400M to 6B parameters, showing substantial gains on low-resource languages and superior generalization from deeper models.",
       "quotes": [
         {
           "id": "FIG-Figure3",
@@ -371,20 +411,25 @@
           "text": "Figure 3: Translation quality across all languages with increasing multilingual model capacity. Languages are arranged in the order of decreasing training dataset size from left to right. T(L, H, A), depicts the performance of a Transformer with L encoder and L decoder layers, a feed-forward hidden dimension of H and A attention heads. We notice that increasing the model capacity, from 400M params (T(6, 8192, 16)) to 1.3B (T(24, 8192, 16)), and further, to 6B (T(64, 16384, 32)), leads to significant quality improvements across all languages. We also notice huge quality improvements for low-res"
         },
         {
-          "id": "S153",
+          "id": "S165",
           "section": "§5 Massive Massively Multilingual Machine Translation",
-          "text": "We use a corpus of parallel documents over 102 languages and English, containing a total of 25 billion training examples, ranging from 104 to 109 per language."
+          "text": "The model dimension is fixed to 1024. 2https://github.com/google-research/bert/blob/master/multilingual.md From Figure 3, we can observe that increasing the model capacity from 400M to 1.3B parameters significantly improves performance across all languages."
         },
         {
           "id": "S170",
           "section": "§5 Massive Massively Multilingual Machine Translation",
           "text": "We notice that increasing the model capacity, from 400M params (T(6, 8192, 16)) to 1.3B (T(24, 8192, 16)), and further, to 6B (T(64, 16384, 32)), leads to significant quality improvements across all languages."
+        },
+        {
+          "id": "S173",
+          "section": "§5 Massive Massively Multilingual Machine Translation",
+          "text": "While the quality of these two models on high-resource languages (left of Figure 3) is very similar, the deeper model outperforms by huge margins on low-resource languages, suggesting that increasing model depth might be better for generalization."
         }
       ]
     },
     {
       "label": "Table 5",
-      "text": "Shows that increasing effective translation batch size from 260K to 4M tokens per batch improves BLEU score from 30.92 to 32.71.",
+      "text": "Shows that scaling effective batch size from 260K to 4M tokens reduces negative log-likelihood loss from 2.58 to 2.46 and increases BLEU scores from 30.92 to 32.71.",
       "quotes": [
         {
           "id": "FIG-Table5",
@@ -400,6 +445,11 @@
           "id": "S183",
           "section": "§5 Massive Massively Multilingual Machine Translation",
           "text": "Starting from 260K tokens per batch, we increase the effective batch size to 4M and observe the validation loss and BLEU scores on the high-resource language pair, German-English (similar trend can also be observed for other language pairs)."
+        },
+        {
+          "id": "S186",
+          "section": "§5 Massive Massively Multilingual Machine Translation",
+          "text": "Table 5 shows that both metrics improve significantly as we increase the batch size."
         }
       ]
     }

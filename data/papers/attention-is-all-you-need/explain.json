@@ -1,30 +1,25 @@
 {
   "explainVersion": 1,
   "digestVersion": 2,
-  "model": "gemini-3.7-flash",
+  "model": "gemini-3.8-flash",
   "checks": {
-    "kept": 16,
+    "kept": 13,
     "dropped": 0,
     "reasons": {}
   },
   "summary": [
     {
-      "text": "The Transformer is a sequence transduction architecture that eliminates recurrent and convolutional layers, relying entirely on attention mechanisms to connect inputs and outputs.",
+      "text": "The Transformer is a sequence transduction architecture that relies solely on attention mechanisms, dispensing with recurrence and convolutions.",
       "quotes": [
         {
           "id": "S3",
           "section": "Abstract",
           "text": "We propose a new simple network architecture, the Transformer, based solely on attention mechanisms, dispensing with recurrence and convolutions entirely."
-        },
-        {
-          "id": "S25",
-          "section": "§1 Introduction",
-          "text": "In this work we propose the Transformer, a model architecture eschewing recurrence and instead relying entirely on an attention mechanism to draw global dependencies between input and output."
         }
       ]
     },
     {
-      "text": "It uses an encoder-decoder framework composed of stacked layers of multi-head self-attention and position-wise feed-forward networks.",
+      "text": "It uses an encoder-decoder structure based on stacked self-attention and point-wise fully connected layers.",
       "quotes": [
         {
           "id": "S36",
@@ -35,43 +30,18 @@
           "id": "S40",
           "section": "§3 Model Architecture",
           "text": "The Transformer follows this overall architecture using stacked self-attention and point-wise, fully connected layers for both the encoder and decoder, shown in the left and right halves of Figure 1, respectively."
-        },
-        {
-          "id": "S43",
-          "section": "§3.1 Encoder and Decoder Stacks",
-          "text": "The first is a multi-head self-attention mechanism, and the second is a simple, positionwise fully connected feed-forward network."
-        }
-      ]
-    },
-    {
-      "text": "This design allows significantly increased parallelization during training while improving translation quality over previous architectures.",
-      "quotes": [
-        {
-          "id": "S4",
-          "section": "Abstract",
-          "text": "Experiments on two machine translation tasks show these models to be superior in quality while being more parallelizable and requiring significantly less time to train."
-        },
-        {
-          "id": "S26",
-          "section": "§1 Introduction",
-          "text": "The Transformer allows for significantly more parallelization and can reach a new state of the art in translation quality after being trained for as little as twelve hours on eight P100 GPUs."
         }
       ]
     }
   ],
   "whyItMatters": [
     {
-      "text": "Standard recurrent models compute hidden states sequentially step by step, which prevents parallelization within training examples and creates bottlenecks for long sequences.",
+      "text": "Recurrent models operate sequentially along symbol positions, which prevents parallelization within training examples.",
       "quotes": [
         {
           "id": "S18",
           "section": "§1 Introduction",
           "text": "Recurrent models typically factor computation along the symbol positions of the input and output sequences."
-        },
-        {
-          "id": "S19",
-          "section": "§1 Introduction",
-          "text": "Aligning the positions to steps in computation time, they generate a sequence of hidden states ht, as a function of the previous hidden state ht-1 and the input for position t."
         },
         {
           "id": "S20",
@@ -86,40 +56,30 @@
       ]
     },
     {
-      "text": "Convolutional sequence models require operations to grow with distance to connect distant tokens, whereas self-attention links all positions within a constant number of operations.",
+      "text": "The Transformer connects all positions with a constant number of sequential operations, allowing significantly more parallelization and faster training.",
       "quotes": [
         {
-          "id": "S28",
-          "section": "§2 Background",
-          "text": "In these models, the number of operations required to relate signals from two arbitrary input or output positions grows in the distance between positions, linearly for ConvS2S and logarithmically for ByteNet."
+          "id": "S4",
+          "section": "Abstract",
+          "text": "Experiments on two machine translation tasks show these models to be superior in quality while being more parallelizable and requiring significantly less time to train."
         },
         {
-          "id": "S30",
-          "section": "§2 Background",
-          "text": "In the Transformer this is reduced to a constant number of operations, albeit at the cost of reduced effective resolution due to averaging attention-weighted positions, an effect we counteract with Multi-Head Attention as described in section 3.2."
-        }
-      ]
-    },
-    {
-      "text": "The architecture established state-of-the-art results on translation tasks, reaching 28.4 BLEU on English-to-German and 41.8 BLEU on English-to-French while significantly reducing training costs.",
-      "quotes": [
-        {
-          "id": "S5",
-          "section": "Abstract",
-          "text": "Our model achieves 28.4 BLEU on the WMT 2014 Englishto-German translation task, improving over the existing best results, including ensembles, by over 2 BLEU."
+          "id": "S26",
+          "section": "§1 Introduction",
+          "text": "The Transformer allows for significantly more parallelization and can reach a new state of the art in translation quality after being trained for as little as twelve hours on eight P100 GPUs."
         },
         {
-          "id": "S6",
-          "section": "Abstract",
-          "text": "On the WMT 2014 English-to-French translation task, our model establishes a new single-model state-of-the-art BLEU score of 41.8 after training for 3.5 days on eight GPUs, a small fraction of the training costs of the best models from the literature."
+          "id": "S126",
+          "section": "§4 Why Self-Attention",
+          "text": "As noted in Table 1, a self-attention layer connects all positions with a constant number of sequentially executed operations, whereas a recurrent layer requires O(n) sequential operations."
         }
       ]
     }
   ],
   "steps": [
     {
-      "title": "Input and Positional Embedding",
-      "text": "Input and output tokens are mapped to vectors of dimension 512 and combined by addition with sinusoidal positional encodings to inject sequence order information.",
+      "title": "Input Embedding and Positional Encoding",
+      "text": "Input tokens are converted to vectors of dimension dmodel = 512 and summed with sinusoidal positional encodings to inject sequence order information.",
       "quotes": [
         {
           "id": "S46",
@@ -130,11 +90,6 @@
           "id": "S100",
           "section": "§3.4 Embeddings and Softmax",
           "text": "Similarly to other sequence transduction models, we use learned embeddings to convert the input tokens and output tokens to vectors of dimension dmodel."
-        },
-        {
-          "id": "S106",
-          "section": "§3.5 Positional Encoding",
-          "text": "Since our model contains no recurrence and no convolution, in order for the model to make use of the order of the sequence, we must inject some information about the relative or absolute position of the tokens in the sequence."
         },
         {
           "id": "S107",
@@ -154,8 +109,8 @@
       ]
     },
     {
-      "title": "Encoder Self-Attention",
-      "text": "The encoder stack consists of 6 identical layers where each layer uses multi-head self-attention to let every position attend to all positions from the previous encoder layer.",
+      "title": "Encoder Processing",
+      "text": "A stack of N = 6 identical encoder layers processes the representations, where each layer applies multi-head self-attention followed by a position-wise fully connected feed-forward network with residual connections and layer normalization.",
       "quotes": [
         {
           "id": "S41",
@@ -173,32 +128,6 @@
           "text": "The first is a multi-head self-attention mechanism, and the second is a simple, positionwise fully connected feed-forward network."
         },
         {
-          "id": "S88",
-          "section": "§3.2.3 Applications of Attention in our Model",
-          "text": "• The encoder contains self-attention layers."
-        },
-        {
-          "id": "S89",
-          "section": "§3.2.3 Applications of Attention in our Model",
-          "text": "In a self-attention layer all of the keys, values and queries come from the same place, in this case, the output of the previous layer in the encoder."
-        },
-        {
-          "id": "S90",
-          "section": "§3.2.3 Applications of Attention in our Model",
-          "text": "Each position in the encoder can attend to all positions in the previous layer of the encoder."
-        }
-      ]
-    },
-    {
-      "title": "Encoder Feed-Forward Network",
-      "text": "Each encoder layer further processes representations through a position-wise feed-forward network made of two linear transformations with a ReLU activation, accompanied by residual connections and layer normalization.",
-      "quotes": [
-        {
-          "id": "S43",
-          "section": "§3.1 Encoder and Decoder Stacks",
-          "text": "The first is a multi-head self-attention mechanism, and the second is a simple, positionwise fully connected feed-forward network."
-        },
-        {
           "id": "S44",
           "section": "§3.1 Encoder and Decoder Stacks",
           "text": "We employ a residual connection around each of the two sub-layers, followed by layer normalization."
@@ -207,22 +136,12 @@
           "id": "S45",
           "section": "§3.1 Encoder and Decoder Stacks",
           "text": "That is, the output of each sub-layer is LayerNorm(x + Sublayer(x)), where Sublayer(x) is the function implemented by the sub-layer itself."
-        },
-        {
-          "id": "S94",
-          "section": "§3.3 Position-wise Feed-Forward Networks",
-          "text": "In addition to attention sub-layers, each of the layers in our encoder and decoder contains a fully connected feed-forward network, which is applied to each position separately and identically."
-        },
-        {
-          "id": "S95",
-          "section": "§3.3 Position-wise Feed-Forward Networks",
-          "text": "This consists of two linear transformations with a ReLU activation in between."
         }
       ]
     },
     {
       "title": "Decoder Masked Self-Attention",
-      "text": "The decoder stack also consists of 6 identical layers that apply self-attention with masking so each position can only attend to earlier positions.",
+      "text": "The decoder processes target sequence representations through N = 6 layers, using a masked multi-head self-attention sub-layer that sets illegal subsequent connections to -∞ so predictions depend only on known earlier positions.",
       "quotes": [
         {
           "id": "S47",
@@ -245,15 +164,15 @@
           "text": "• Similarly, self-attention layers in the decoder allow each position in the decoder to attend to all positions in the decoder up to and including that position."
         },
         {
-          "id": "S92",
+          "id": "S93",
           "section": "§3.2.3 Applications of Attention in our Model",
-          "text": "We need to prevent leftward information flow in the decoder to preserve the auto-regressive property."
+          "text": "We implement this inside of scaled dot-product attention by masking out (setting to -∞) all values in the input of the softmax which correspond to illegal connections."
         }
       ]
     },
     {
-      "title": "Encoder-Decoder Attention",
-      "text": "A third sub-layer in each decoder layer runs multi-head attention using queries from the decoder and keys and values from the encoder output to attend over all input positions.",
+      "title": "Decoder Encoder-Decoder Attention",
+      "text": "A third sub-layer in each decoder layer runs multi-head attention where queries come from the previous decoder layer and keys and values come from the encoder stack output, allowing the decoder to attend over all input positions.",
       "quotes": [
         {
           "id": "S48",
@@ -273,18 +192,18 @@
       ]
     },
     {
-      "title": "Decoder Feed-Forward and Output Generation",
-      "text": "The decoder finishes each layer with a position-wise feed-forward network and converts the final representations to output token probabilities using a linear transformation and softmax.",
+      "title": "Output Generation",
+      "text": "A position-wise feed-forward network processes each position before a learned linear transformation and softmax function convert the decoder output vectors into predicted next-token probabilities.",
       "quotes": [
-        {
-          "id": "S48",
-          "section": "§3.1 Encoder and Decoder Stacks",
-          "text": "In addition to the two sub-layers in each encoder layer, the decoder inserts a third sub-layer, which performs multi-head attention over the output of the encoder stack."
-        },
         {
           "id": "S94",
           "section": "§3.3 Position-wise Feed-Forward Networks",
           "text": "In addition to attention sub-layers, each of the layers in our encoder and decoder contains a fully connected feed-forward network, which is applied to each position separately and identically."
+        },
+        {
+          "id": "S95",
+          "section": "§3.3 Position-wise Feed-Forward Networks",
+          "text": "This consists of two linear transformations with a ReLU activation in between."
         },
         {
           "id": "S101",
@@ -298,7 +217,7 @@
   "figures": [
     {
       "label": "Figure 1",
-      "text": "Figure 1 illustrates the overall Transformer architecture, showing the encoder on the left and the decoder on the right built from stacked self-attention and feed-forward layers.",
+      "text": "Figure 1 shows the Transformer architecture, with stacked self-attention and point-wise fully connected layers in the encoder on the left and the decoder on the right.",
       "quotes": [
         {
           "id": "FIG-Figure1",
@@ -314,17 +233,12 @@
     },
     {
       "label": "Figure 2",
-      "text": "Figure 2 depicts Scaled Dot-Product Attention alongside Multi-Head Attention, which runs parallel attention operations and concatenates the resulting projections.",
+      "text": "Figure 2 illustrates scaled dot-product attention and multi-head attention, where several attention layers run in parallel before their outputs are concatenated and projected.",
       "quotes": [
         {
           "id": "FIG-Figure2",
           "section": "Figure 2",
           "text": "Figure 2: (left) Scaled Dot-Product Attention. (right) Multi-Head Attention consists of several attention layers running in parallel.\nLabels drawn in it: Multi, Head, Attention"
-        },
-        {
-          "id": "FIG-Figure2-M1",
-          "section": "Scaled Dot-Product Attention",
-          "text": "We call our particular attention \"Scaled Dot-Product Attention\" (Figure 2)."
         },
         {
           "id": "FIG-Figure2-M2",
@@ -335,7 +249,7 @@
     },
     {
       "label": "Table 2",
-      "text": "Table 2 demonstrates that the Transformer outperforms competitive translation baselines on English-to-German and English-to-French benchmarks while using a fraction of the training compute.",
+      "text": "Table 2 compares translation quality and training costs, demonstrating that the Transformer achieves higher BLEU scores on translation tasks at a fraction of the training cost of earlier models.",
       "quotes": [
         {
           "id": "FIG-Table2",
@@ -351,7 +265,7 @@
     },
     {
       "label": "Table 3",
-      "text": "Table 3 shows how varying components of the base model, such as the number of attention heads, key sizes, and positional embeddings, affects translation performance.",
+      "text": "Table 3 details variations on the Transformer architecture on English-to-German translation, evaluating how performance changes when modifying attention heads, key sizes, and positional embeddings.",
       "quotes": [
         {
           "id": "FIG-Table3",

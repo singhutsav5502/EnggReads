@@ -1,7 +1,7 @@
 {
   "explainVersion": 1,
   "digestVersion": 2,
-  "model": "gemini-3.7-flash",
+  "model": "gemini-3.8-flash",
   "checks": {
     "kept": 26,
     "dropped": 0,
@@ -9,7 +9,7 @@
   },
   "summary": [
     {
-      "text": "As neural networks become substantially deeper, they run into a degradation problem where training error increases rather than decreases.",
+      "text": "Deep networks suffer from an optimization degradation problem where stacking more layers leads to higher training error, which is not caused by overfitting.",
       "quotes": [
         {
           "id": "S1",
@@ -29,7 +29,7 @@
       ]
     },
     {
-      "text": "The authors introduce a residual learning framework where stacked layers fit a residual mapping F(x) := H(x) - x instead of the unreferenced mapping H(x), implemented via identity shortcut connections that perform F(x) + x.",
+      "text": "The authors introduce a deep residual learning framework where stacked layers fit a residual mapping F(x) := H(x) - x instead of directly fitting the target mapping H(x).",
       "quotes": [
         {
           "id": "S2",
@@ -41,6 +41,131 @@
           "section": "Abstract",
           "text": "We explicitly reformulate the layers as learning residual functions with reference to the layer inputs, instead of learning unreferenced functions."
         },
+        {
+          "id": "S34",
+          "section": "§1 Introduction",
+          "text": "In this paper, we address the degradation problem by introducing a deep residual learning framework."
+        },
+        {
+          "id": "S36",
+          "section": "§1 Introduction",
+          "text": "Formally, denoting the desired underlying mapping as H(x), we let the stacked nonlinear layers fit another mapping of F(x):= H(x)-x."
+        }
+      ]
+    },
+    {
+      "text": "This framework is implemented using identity shortcut connections that perform element-wise addition to the layer outputs, adding no extra parameters or computational complexity.",
+      "quotes": [
+        {
+          "id": "S40",
+          "section": "§1 Introduction",
+          "text": "The formulation of F(x)+x can be realized by feedforward neural networks with \"shortcut connections\" (Fig. 2)."
+        },
+        {
+          "id": "S42",
+          "section": "§1 Introduction",
+          "text": "In our case, the shortcut connections simply perform identity mapping, and their outputs are added to the outputs of the stacked layers (Fig. 2)."
+        },
+        {
+          "id": "S43",
+          "section": "§1 Introduction",
+          "text": "Identity shortcut connections add neither extra parameter nor computational complexity."
+        }
+      ]
+    }
+  ],
+  "whyItMatters": [
+    {
+      "text": "Residual networks overcome degradation and become easier to optimize, enabling accuracy gains from vastly increased depth up to 152 layers on ImageNet and over 1000 layers on CIFAR-10.",
+      "quotes": [
+        {
+          "id": "S4",
+          "section": "Abstract",
+          "text": "We provide comprehensive empirical evidence showing that these residual networks are easier to optimize, and can gain accuracy from considerably increased depth."
+        },
+        {
+          "id": "S5",
+          "section": "Abstract",
+          "text": "On the ImageNet dataset we evaluate residual nets with a depth of up to 152 layers—8× deeper than VGG nets but still having lower complexity."
+        },
+        {
+          "id": "S8",
+          "section": "Abstract",
+          "text": "We also present analysis on CIFAR-10 with 100 and 1000 layers."
+        },
+        {
+          "id": "S46",
+          "section": "§1 Introduction",
+          "text": "We show that: 1) Our extremely deep residual nets are easy to optimize, but the counterpart \"plain\" nets (that simply stack layers) exhibit higher training error when the depth increases; 2) Our deep residual nets can easily enjoy accuracy gains from greatly increased depth, producing results substantially better than previous networks."
+        },
+        {
+          "id": "S270",
+          "section": "§4.2 CIFAR-10 and Analysis",
+          "text": "We explore an aggressively deep model of over 1000 layers."
+        }
+      ]
+    },
+    {
+      "text": "An ensemble of these residual networks achieved a 3.57% top-5 error on the ImageNet test set and took 1st place in the ILSVRC 2015 classification competition.",
+      "quotes": [
+        {
+          "id": "S6",
+          "section": "Abstract",
+          "text": "An ensemble of these residual nets achieves 3.57% error on the ImageNet test set."
+        },
+        {
+          "id": "S7",
+          "section": "Abstract",
+          "text": "This result won the 1st place on the ILSVRC 2015 classification task."
+        },
+        {
+          "id": "S51",
+          "section": "§1 Introduction",
+          "text": "Our ensemble has 3.57% top-5 error on the"
+        },
+        {
+          "id": "S52",
+          "section": "§1 Introduction",
+          "text": "ImageNet test set, and won the 1st place in the ILSVRC 2015 classification competition."
+        }
+      ]
+    },
+    {
+      "text": "The representations transfer effectively to other tasks, delivering a 28% relative improvement on the COCO object detection benchmark and winning multiple 2015 ILSVRC and COCO competitions.",
+      "quotes": [
+        {
+          "id": "S10",
+          "section": "Abstract",
+          "text": "Solely due to our extremely deep representations, we obtain a 28% relative improvement on the COCO object detection dataset."
+        },
+        {
+          "id": "S11",
+          "section": "Abstract",
+          "text": "Deep residual nets are foundations of our submissions to ILSVRC & COCO 2015 competitions1, where we also won the 1st places on the tasks of ImageNet detection, ImageNet localization, COCO detection, and COCO segmentation."
+        },
+        {
+          "id": "S53",
+          "section": "§1 Introduction",
+          "text": "The extremely deep representations also have excellent generalization performance on other recognition tasks, and lead us to further win the 1st places on: ImageNet detection, ImageNet localization, COCO detection, and COCO segmentation in ILSVRC & COCO 2015 competitions."
+        },
+        {
+          "id": "S293",
+          "section": "§4.3 Object Detection on PASCAL and MS COCO",
+          "text": "Most remarkably, on the challenging COCO dataset we obtain a 6.0% increase in COCO's standard metric (mAP@[.5,.95]), which is a 28% relative improvement."
+        },
+        {
+          "id": "S295",
+          "section": "§4.3 Object Detection on PASCAL and MS COCO",
+          "text": "Based on deep residual nets, we won the 1st places in several tracks in ILSVRC & COCO 2015 competitions: ImageNet detection, ImageNet localization, COCO detection, and COCO segmentation."
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "title": "Reformulate mapping into a residual function",
+      "text": "Instead of fitting an unreferenced mapping H(x), configure a stack of nonlinear layers to approximate a residual function F(x) = H(x) - x, recasting the overall output as F(x) + x.",
+      "quotes": [
         {
           "id": "S35",
           "section": "§1 Introduction",
@@ -57,186 +182,66 @@
           "text": "The original mapping is recast into F(x)+x."
         },
         {
-          "id": "S42",
-          "section": "§1 Introduction",
-          "text": "In our case, the shortcut connections simply perform identity mapping, and their outputs are added to the outputs of the stacked layers (Fig. 2)."
-        }
-      ]
-    },
-    {
-      "text": "These residual networks optimize more easily and successfully gain accuracy as depth increases, scaling up to 152 layers on ImageNet and over 1000 layers on CIFAR-10.",
-      "quotes": [
-        {
-          "id": "S4",
-          "section": "Abstract",
-          "text": "We provide comprehensive empirical evidence showing that these residual networks are easier to optimize, and can gain accuracy from considerably increased depth."
-        },
-        {
-          "id": "S5",
-          "section": "Abstract",
-          "text": "On the ImageNet dataset we evaluate residual nets with a depth of up to 152 layers—8× deeper than VGG nets but still having lower complexity."
-        },
-        {
-          "id": "S48",
-          "section": "§1 Introduction",
-          "text": "We present successfully trained models on this dataset with over 100 layers, and explore models with over 1000 layers."
-        }
-      ]
-    }
-  ],
-  "whyItMatters": [
-    {
-      "text": "It solves the degradation problem where stacking more layers onto a model caused higher training and test error despite the absence of vanishing gradients or overfitting.",
-      "quotes": [
-        {
-          "id": "S25",
-          "section": "§1 Introduction",
-          "text": "When deeper networks are able to start converging, a degradation problem has been exposed: with the network depth increasing, accuracy gets saturated (which might be unsurprising) and then degrades rapidly."
-        },
-        {
-          "id": "S26",
-          "section": "§1 Introduction",
-          "text": "Unexpectedly, such degradation is not caused by overfitting, and adding more layers to a suitably deep model leads to higher training error, as reported in and thoroughly verified by our experiments."
-        },
-        {
-          "id": "S143",
-          "section": "§4.1 ImageNet Classification",
-          "text": "We argue that this optimization difficulty is unlikely to be caused by vanishing gradients."
-        },
-        {
-          "id": "S144",
-          "section": "§4.1 ImageNet Classification",
-          "text": "These plain networks are trained with BN, which ensures forward propagated signals to have non-zero variances."
-        },
-        {
-          "id": "S145",
-          "section": "§4.1 ImageNet Classification",
-          "text": "We also verify that the backward propagated gradients exhibit healthy norms with BN."
-        },
-        {
-          "id": "S158",
-          "section": "§4.1 ImageNet Classification",
-          "text": "This indicates that the degradation problem is well addressed in this setting and we manage to obtain accuracy gains from increased depth."
-        }
-      ]
-    },
-    {
-      "text": "Identity shortcuts add zero extra parameters and zero computational overhead, allowing fair comparisons and training via standard SGD backpropagation.",
-      "quotes": [
-        {
-          "id": "S42",
-          "section": "§1 Introduction",
-          "text": "In our case, the shortcut connections simply perform identity mapping, and their outputs are added to the outputs of the stacked layers (Fig. 2)."
-        },
-        {
-          "id": "S43",
-          "section": "§1 Introduction",
-          "text": "Identity shortcut connections add neither extra parameter nor computational complexity."
-        },
-        {
-          "id": "S44",
-          "section": "§1 Introduction",
-          "text": "The entire network can still be trained end-to-end by SGD with backpropagation, and can be easily implemented using common libraries (e.g., Caffe) without modifying the solvers."
-        },
-        {
-          "id": "S77",
-          "section": "§3.2 Identity Mapping by Shortcuts",
-          "text": "The shortcut connections in Eqn.(1) introduce neither extra parameter nor computation complexity."
-        },
-        {
-          "id": "S79",
-          "section": "§3.2 Identity Mapping by Shortcuts",
-          "text": "We can fairly compare plain/residual networks that simultaneously have the same number of parameters, depth, width, and computational cost (except for the negligible element-wise addition)."
-        }
-      ]
-    },
-    {
-      "text": "A 152-layer residual network achieves lower computational complexity than VGG-16 and VGG-19 nets while an ensemble achieved 3.57% top-5 error to win 1st place in ILSVRC 2015.",
-      "quotes": [
-        {
-          "id": "S50",
-          "section": "§1 Introduction",
-          "text": "Our 152- layer residual net is the deepest network ever presented on ImageNet, while still having lower complexity than VGG nets."
-        },
-        {
-          "id": "S51",
-          "section": "§1 Introduction",
-          "text": "Our ensemble has 3.57% top-5 error on the"
-        },
-        {
-          "id": "S52",
-          "section": "§1 Introduction",
-          "text": "ImageNet test set, and won the 1st place in the ILSVRC 2015 classification competition."
-        },
-        {
-          "id": "S203",
-          "section": "§4.1 ImageNet Classification",
-          "text": "Remarkably, although the depth is significantly increased, the 152-layer ResNet (11.3 billion FLOPs) still has lower complexity than VGG-16/19 nets (15.3/19.6 billion FLOPs)."
-        }
-      ]
-    }
-  ],
-  "steps": [
-    {
-      "title": "Reformulate mapping into a residual function",
-      "text": "Define the target mapping H(x) as F(x) + x, configuring intermediate stacked nonlinear layers to approximate the residual function F(x) := H(x) - x.",
-      "quotes": [
-        {
-          "id": "S36",
-          "section": "§1 Introduction",
-          "text": "Formally, denoting the desired underlying mapping as H(x), we let the stacked nonlinear layers fit another mapping of F(x):= H(x)-x."
-        },
-        {
-          "id": "S37",
-          "section": "§1 Introduction",
-          "text": "The original mapping is recast into F(x)+x."
-        },
-        {
           "id": "S57",
           "section": "§3.1 Residual Learning",
           "text": "So rather than expect stacked layers to approximate H(x), we explicitly let these layers approximate a residual function F(x):= H(x) - x."
         },
         {
-          "id": "S70",
-          "section": "§3.2 Identity Mapping by Shortcuts",
-          "text": "y = F(x, {Wi}) + x."
+          "id": "S58",
+          "section": "§3.1 Residual Learning",
+          "text": "The original function thus becomes F(x)+x."
         }
       ]
     },
     {
-      "title": "Add shortcut connections",
-      "text": "Connect the block input directly to the block output using an identity shortcut connection and perform channel-by-channel element-wise addition before applying a final ReLU nonlinearity.",
+      "title": "Connect layers with identity shortcuts",
+      "text": "Add feedforward shortcut connections that skip one or more layers to carry the input x directly, performing an element-wise addition with the output of the stacked layers F(x).",
       "quotes": [
+        {
+          "id": "S40",
+          "section": "§1 Introduction",
+          "text": "The formulation of F(x)+x can be realized by feedforward neural networks with \"shortcut connections\" (Fig. 2)."
+        },
+        {
+          "id": "S41",
+          "section": "§1 Introduction",
+          "text": "Shortcut connections are those skipping one or more layers."
+        },
         {
           "id": "S42",
           "section": "§1 Introduction",
           "text": "In our case, the shortcut connections simply perform identity mapping, and their outputs are added to the outputs of the stacked layers (Fig. 2)."
         },
         {
+          "id": "S70",
+          "section": "§3.2 Identity Mapping by Shortcuts",
+          "text": "y = F(x, {Wi}) + x."
+        },
+        {
           "id": "S75",
           "section": "§3.2 Identity Mapping by Shortcuts",
           "text": "The operation F + x is performed by a shortcut connection and element-wise addition."
-        },
-        {
-          "id": "S76",
-          "section": "§3.2 Identity Mapping by Shortcuts",
-          "text": "We adopt the second nonlinearity after the addition (i.e., σ(y), see Fig. 2)."
-        },
-        {
-          "id": "S90",
-          "section": "§3.2 Identity Mapping by Shortcuts",
-          "text": "The element-wise addition is performed on two feature maps, channel by channel."
         }
       ]
     },
     {
-      "title": "Match dimensions across feature maps",
-      "text": "When layer transitions alter spatial dimensions or channel counts, perform downsampling with stride 2 and match dimensions either by padding extra zero entries or applying 1x1 projection convolutions.",
+      "title": "Match feature dimensions when downsampling",
+      "text": "When spatial sizes decrease and channel counts increase across stages, either pad extra entries with zeros (Option A) or use 1x1 convolution projections (Option B) with a stride of 2.",
       "quotes": [
         {
           "id": "S81",
           "section": "§3.2 Identity Mapping by Shortcuts",
           "text": "If this is not the case (e.g., when changing the input/output channels), we can perform a linear projection Ws by the shortcut connections to match the dimensions:"
+        },
+        {
+          "id": "S82",
+          "section": "§3.2 Identity Mapping by Shortcuts",
+          "text": "y = F(x, {Wi}) + Wsx."
+        },
+        {
+          "id": "S106",
+          "section": "§3.3 Network Architectures",
+          "text": "The identity shortcuts (Eqn.(1)) can be directly used when the input and output are of the same dimensions (solid line shortcuts in Fig. 3)."
         },
         {
           "id": "S107",
@@ -256,9 +261,14 @@
       ]
     },
     {
-      "title": "Apply bottleneck blocks for deep architectures",
-      "text": "For nets with 50 or more layers, substitute 2-layer residual blocks with 3-layer bottleneck blocks containing 1x1, 3x3, and 1x1 convolutions to lower and restore feature dimensions.",
+      "title": "Construct bottleneck blocks for deeper architectures",
+      "text": "For models with 50 or more layers, substitute 2-layer blocks with 3-layer bottleneck designs (1x1, 3x3, and 1x1 convolutions) to reduce and restore dimensions, keeping computational complexity practical.",
       "quotes": [
+        {
+          "id": "S176",
+          "section": "§4.1 ImageNet Classification",
+          "text": "Right: a \"bottleneck\" building block for ResNet-50/101/152."
+        },
         {
           "id": "S188",
           "section": "§4.1 ImageNet Classification",
@@ -278,12 +288,17 @@
           "id": "S199",
           "section": "§4.1 ImageNet Classification",
           "text": "34-layer net with this 3-layer bottleneck block, resulting in a 50-layer ResNet (Table 1)."
+        },
+        {
+          "id": "S202",
+          "section": "§4.1 ImageNet Classification",
+          "text": "101-layer and 152-layer ResNets: We construct 101- layer and 152-layer ResNets by using more 3-layer blocks (Table 1)."
         }
       ]
     },
     {
-      "title": "Train with standard normalization and optimization",
-      "text": "Insert batch normalization right after each convolution and train end-to-end using SGD with standard momentum and weight decay without dropout.",
+      "title": "Train end-to-end with standard optimization",
+      "text": "Apply batch normalization after each convolution before activation, initialize weights properly, and train from scratch via SGD without dropout.",
       "quotes": [
         {
           "id": "S44",
@@ -294,6 +309,11 @@
           "id": "S114",
           "section": "§3.4 Implementation",
           "text": "We adopt batch normalization (BN) right after each convolution and before activation, following."
+        },
+        {
+          "id": "S115",
+          "section": "§3.4 Implementation",
+          "text": "We initialize the weights as in and train all plain/residual nets from scratch."
         },
         {
           "id": "S116",
@@ -317,7 +337,7 @@
   "figures": [
     {
       "label": "Figure 1",
-      "text": "Demonstrates the degradation problem on CIFAR-10, where a 56-layer plain network produces higher training and testing error than a 20-layer plain network.",
+      "text": "Illustrates the degradation problem on CIFAR-10, where a 56-layer plain network produces higher training error and test error than a 20-layer plain network.",
       "quotes": [
         {
           "id": "S18",
@@ -338,17 +358,22 @@
     },
     {
       "label": "Figure 2",
-      "text": "Illustrates the core residual building block where an input x passes through weight layers to compute F(x) and is combined with the identity shortcut before ReLU.",
+      "text": "Displays the basic residual building block where an identity shortcut routes input x around weight layers and adds it element-wise to F(x) prior to a second ReLU nonlinearity.",
       "quotes": [
-        {
-          "id": "S40",
-          "section": "§1 Introduction",
-          "text": "The formulation of F(x)+x can be realized by feedforward neural networks with \"shortcut connections\" (Fig. 2)."
-        },
         {
           "id": "S42",
           "section": "§1 Introduction",
           "text": "In our case, the shortcut connections simply perform identity mapping, and their outputs are added to the outputs of the stacked layers (Fig. 2)."
+        },
+        {
+          "id": "S70",
+          "section": "§3.2 Identity Mapping by Shortcuts",
+          "text": "y = F(x, {Wi}) + x."
+        },
+        {
+          "id": "S73",
+          "section": "§3.2 Identity Mapping by Shortcuts",
+          "text": "For the example in Fig. 2 that has two layers, F = W2σ(W1x) in which σ denotes 2This hypothesis, however, is still an open question."
         },
         {
           "id": "S75",
@@ -369,18 +394,8 @@
     },
     {
       "label": "Figure 3",
-      "text": "Compares network architectures for ImageNet, showing that a 34-layer plain baseline and a 34-layer residual net use 3.6 billion FLOPs, which is only 18% of VGG-19's 19.6 billion FLOPs.",
+      "text": "Compares architectures: VGG-19 with 19.6 billion FLOPs, a 34-layer plain baseline with 3.6 billion FLOPs, and a 34-layer ResNet adding shortcut connections to the baseline without increasing FLOPs.",
       "quotes": [
-        {
-          "id": "S97",
-          "section": "§3.3 Network Architectures",
-          "text": "The total number of weighted layers is 34 in Fig. 3 (middle)."
-        },
-        {
-          "id": "S99",
-          "section": "§3.3 Network Architectures",
-          "text": "Our 34- layer baseline has 3.6 billion FLOPs (multiply-adds), which is only 18% of VGG-19 (19.6 billion FLOPs)."
-        },
         {
           "id": "S100",
           "section": "§3.3 Network Architectures",
@@ -397,6 +412,11 @@
           "text": "Right: a residual network with 34 parameter layers (3.6 billion FLOPs)."
         },
         {
+          "id": "S103",
+          "section": "§3.3 Network Architectures",
+          "text": "The dotted shortcuts increase dimensions."
+        },
+        {
           "id": "FIG-Figure3",
           "section": "Figure 3",
           "text": "Figure 3: Example network architectures for ImageNet. Left: the VGG-19 model [41] (19.6 billion FLOPs) as a reference. Middle: a plain network with 34 parameter layers (3.6 billion FLOPs). Right: a residual network with 34 parameter layers (3.6 billion FLOPs). The dotted shortcuts increase dimensions. Table 1 shows more details and other variants.\nLabels drawn in it: 7x7, conv, /2, pool, 3x3, avg, fc, image, output, size, VGG-19, 34-layer, plain, residual"
@@ -404,49 +424,18 @@
       ]
     },
     {
-      "label": "Table 1",
-      "text": "Details the architecture configurations, filter counts, and block repetition numbers across 18, 34, 50, 101, and 152-layer networks for ImageNet.",
-      "quotes": [
-        {
-          "id": "S104",
-          "section": "§3.3 Network Architectures",
-          "text": "Table 1 shows more details and other variants."
-        },
-        {
-          "id": "S129",
-          "section": "§4.1 ImageNet Classification",
-          "text": "See Table 1 for detailed architectures."
-        },
-        {
-          "id": "S132",
-          "section": "§4.1 ImageNet Classification",
-          "text": "We have observed the degradation problem - the layer name output size 18-layer 34-layer 50-layer 101-layer 152-layer"
-        },
-        {
-          "id": "S202",
-          "section": "§4.1 ImageNet Classification",
-          "text": "101-layer and 152-layer ResNets: We construct 101- layer and 152-layer ResNets by using more 3-layer blocks (Table 1)."
-        },
-        {
-          "id": "FIG-Table1",
-          "section": "Table 1",
-          "text": "Table 1: Architectures for ImageNet. Building blocks are shown in brackets (see also Fig. 5), with the numbers of blocks stacked. Downsampling is performed by conv3 1, conv4 1, and conv5 1 with a stride of 2."
-        }
-      ]
-    },
-    {
       "label": "Figure 4",
-      "text": "Contrasts optimization curves on ImageNet: the 34-layer plain network suffers higher training error than an 18-layer plain network, whereas the 34-layer ResNet achieves lower training error than the 18-layer ResNet.",
+      "text": "Contrasts ImageNet training dynamics: the 34-layer plain net suffers higher training error than an 18-layer plain net, whereas the 34-layer ResNet achieves lower training error than the 18-layer ResNet.",
       "quotes": [
         {
-          "id": "S136",
+          "id": "S130",
           "section": "§4.1 ImageNet Classification",
-          "text": "networks of 18 and 34 layers."
+          "text": "The results in Table 2 show that the deeper 34-layer plain net has higher validation error than the shallower 18-layer plain net."
         },
         {
-          "id": "S137",
+          "id": "S131",
           "section": "§4.1 ImageNet Classification",
-          "text": "Right: ResNets of 18 and 34 layers."
+          "text": "To reveal the reasons, in Fig. 4 (left) we compare their training/validation errors during the training procedure."
         },
         {
           "id": "S142",
@@ -471,113 +460,19 @@
       ]
     },
     {
-      "label": "Table 2",
-      "text": "Presents top-1 validation errors on ImageNet showing that a 34-layer ResNet achieves 25.03% error compared to 28.54% for a 34-layer plain network.",
-      "quotes": [
-        {
-          "id": "S139",
-          "section": "§4.1 ImageNet Classification",
-          "text": "plain ResNet 18 layers 27.94 27.88 34 layers 28.54 25.03"
-        },
-        {
-          "id": "S156",
-          "section": "§4.1 ImageNet Classification",
-          "text": "ing – the 34-layer ResNet is better than the 18-layer ResNet (by 2.8%)."
-        },
-        {
-          "id": "S168",
-          "section": "§4.1 ImageNet Classification",
-          "text": "ResNet reduces the top-1 error by 3.5% (Table 2), resulting from the successfully reduced training error (Fig. 4 right vs. left)."
-        },
-        {
-          "id": "FIG-Table2",
-          "section": "Table 2",
-          "text": "Table 2: Top-1 error (%, 10-crop testing) on ImageNet validation. Here the ResNets have no extra parameter compared to their plain counterparts. Fig. 4 shows the training procedures."
-        }
-      ]
-    },
-    {
-      "label": "Table 3",
-      "text": "Compares shortcut methods on ImageNet validation, indicating that parameter-free zero-padding (A), projection for dimension increases (B), and all-projection shortcuts (C) all clearly outperform plain networks.",
-      "quotes": [
-        {
-          "id": "S179",
-          "section": "§4.1 ImageNet Classification",
-          "text": "In Table 3 we compare three options: (A) zero-padding shortcuts are used for increasing dimensions, and all shortcuts are parameterfree (the same as Table 2 and Fig. 4 right); (B) projection shortcuts are used for increasing dimensions, and other shortcuts are identity; and (C) all shortcuts are projections."
-        },
-        {
-          "id": "S180",
-          "section": "§4.1 ImageNet Classification",
-          "text": "Table 3 shows that all three options are considerably better than the plain counterpart."
-        },
-        {
-          "id": "S184",
-          "section": "§4.1 ImageNet Classification",
-          "text": "But the small differences among A/B/C indicate that projection shortcuts are not essential for addressing the degradation problem."
-        },
-        {
-          "id": "FIG-Table3",
-          "section": "Table 3",
-          "text": "Table 3: Error rates (%, 10-crop testing) on ImageNet validation. VGG-16 is based on our test. ResNet-50/101/152 are of option B that only uses projections for increasing dimensions."
-        }
-      ]
-    },
-    {
-      "label": "Table 4",
-      "text": "Displays single-model validation error rates on ImageNet, showing ResNet-152 reaching a 4.49% top-5 error.",
-      "quotes": [
-        {
-          "id": "S164",
-          "section": "§4.1 ImageNet Classification",
-          "text": "GoogLeNet (ILSVRC'14) - 7.89 VGG (v5) 24.4 7.1 PReLU-net 21.59 5.71 BN-inception 21.99 5.81 ResNet-34 B 21.84 5.71 ResNet-34 C 21.53 5.60 ResNet-50 20.74 5.25 ResNet-101 19.87 4.60 ResNet-152 19.38 4.49"
-        },
-        {
-          "id": "S210",
-          "section": "§4.1 ImageNet Classification",
-          "text": "Our 152-layer ResNet has a single-model top-5 validation error of 4.49%."
-        },
-        {
-          "id": "FIG-Table4",
-          "section": "Table 4",
-          "text": "Table 4: Error rates (%) of single-model results on the ImageNet validation set (except † reported on the test set)."
-        }
-      ]
-    },
-    {
-      "label": "Table 5",
-      "text": "Reports top-5 test error on ImageNet where an ensemble of residual networks achieves 3.57%, outperforming previous competition models.",
-      "quotes": [
-        {
-          "id": "S51",
-          "section": "§1 Introduction",
-          "text": "Our ensemble has 3.57% top-5 error on the"
-        },
-        {
-          "id": "S166",
-          "section": "§4.1 ImageNet Classification",
-          "text": "(test) VGG (ILSVRC'14) 7.32 GoogLeNet (ILSVRC'14) 6.66 VGG (v5) 6.8 PReLU-net 4.94 BN-inception 4.82 ResNet (ILSVRC'15) 3.57"
-        },
-        {
-          "id": "S211",
-          "section": "§4.1 ImageNet Classification",
-          "text": "This single-model result outperforms all previous ensemble results (Table 5)."
-        },
-        {
-          "id": "S213",
-          "section": "§4.1 ImageNet Classification",
-          "text": "This leads to 3.57% top-5 error on the test set (Table 5)."
-        },
-        {
-          "id": "FIG-Table5",
-          "section": "Table 5",
-          "text": "Table 5: Error rates (%) of ensembles. The top-5 error is on the test set of ImageNet and reported by the test server."
-        }
-      ]
-    },
-    {
       "label": "Figure 5",
-      "text": "Compares a 2-layer residual block using 3x3 convolutions with a 3-layer bottleneck block using 1x1, 3x3, and 1x1 convolutions designed to preserve similar complexity at higher depths.",
+      "text": "Compares the 2-layer 3x3 residual block for ResNet-34 against the 3-layer bottleneck block (1x1, 3x3, 1x1 convolutions) used in ResNet-50, 101, and 152 to maintain similar computational complexity.",
       "quotes": [
+        {
+          "id": "S175",
+          "section": "§4.1 ImageNet Classification",
+          "text": "building block (on 56×56 feature maps) as in Fig. 3 for ResNet- 34."
+        },
+        {
+          "id": "S176",
+          "section": "§4.1 ImageNet Classification",
+          "text": "Right: a \"bottleneck\" building block for ResNet-50/101/152."
+        },
         {
           "id": "S189",
           "section": "§4.1 ImageNet Classification",
@@ -601,34 +496,8 @@
       ]
     },
     {
-      "label": "Table 6",
-      "text": "Lists classification test error rates on CIFAR-10, highlighting ResNet-110 achieving 6.43% error and a 1202-layer model achieving 7.93%.",
-      "quotes": [
-        {
-          "id": "S230",
-          "section": "§4.2 CIFAR-10 and Analysis",
-          "text": "method error (%) Maxout 9.38 NIN 8.81 DSN 8.22 # layers # params FitNet 19 2.5M 8.39 Highway 19 2.3M 7.54 (7.72±0.16) Highway 32 1.25M 8.80 ResNet 20 0.27M 8.75 ResNet 32 0.46M 7.51 ResNet 44 0.66M 7.17 ResNet 56 0.85M 6.97 ResNet 110 1.7M 6.43 (6.61±0.16) ResNet 1202 19.4M 7.93"
-        },
-        {
-          "id": "S260",
-          "section": "§4.2 CIFAR-10 and Analysis",
-          "text": "networks such as FitNet and Highway (Table 6), yet is among the state-of-the-art results (6.43%, Table 6)."
-        },
-        {
-          "id": "S273",
-          "section": "§4.2 CIFAR-10 and Analysis",
-          "text": "Its test error is still fairly good (7.93%, Table 6)."
-        },
-        {
-          "id": "FIG-Table6",
-          "section": "Table 6",
-          "text": "Table 6: Classification error on the CIFAR-10 test set. All methods are with data augmentation. For ResNet-110, we run it 5 times and show \"best (mean±std)\" as in [43]."
-        }
-      ]
-    },
-    {
       "label": "Figure 6",
-      "text": "Shows training and testing error curves on CIFAR-10, demonstrating that plain nets worsen as depth grows while ResNets scale successfully up to 110 and 1202 layers.",
+      "text": "Shows CIFAR-10 training curves where plain nets degrade as depth increases, ResNets improve with depth from 20 to 110 layers, and a 1202-layer ResNet trains to under 0.1% training error.",
       "quotes": [
         {
           "id": "S240",
@@ -651,6 +520,11 @@
           "text": "Also similar to the ImageNet cases (Fig. 4, right), our ResNets manage to overcome the optimization difficulty and demonstrate accuracy gains when the depth increases."
         },
         {
+          "id": "S249",
+          "section": "§4.2 CIFAR-10 and Analysis",
+          "text": "This 110-layer network converges well (Fig. 6, middle)."
+        },
+        {
           "id": "S272",
           "section": "§4.2 CIFAR-10 and Analysis",
           "text": "Our method shows no optimization difficulty, and this 103-layer network is able to achieve training error <0.1% (Fig. 6, right)."
@@ -664,17 +538,17 @@
     },
     {
       "label": "Figure 7",
-      "text": "Plots standard deviations of layer responses on CIFAR-10, verifying that ResNets produce smaller responses than plain networks and deeper ResNets modify signals less per layer.",
+      "text": "Measures standard deviations of layer responses on CIFAR-10, demonstrating that ResNets have generally smaller responses than plain nets, and deeper ResNets modify signals even less per layer.",
       "quotes": [
-        {
-          "id": "S66",
-          "section": "§3.1 Residual Learning",
-          "text": "We show by experiments (Fig. 7) that the learned residual functions in general have small responses, suggesting that identity mappings provide reasonable preconditioning."
-        },
         {
           "id": "S262",
           "section": "§4.2 CIFAR-10 and Analysis",
           "text": "Fig. 7 shows the standard deviations (std) of the layer responses."
+        },
+        {
+          "id": "S263",
+          "section": "§4.2 CIFAR-10 and Analysis",
+          "text": "The responses are the outputs of each 3×3 layer, after BN and before other nonlinearity (ReLU/addition)."
         },
         {
           "id": "S265",
@@ -699,13 +573,174 @@
       ]
     },
     {
+      "label": "Table 1",
+      "text": "Outlines detailed layer architectures, filter counts, and block repetition structures for 18, 34, 50, 101, and 152-layer networks evaluated on ImageNet.",
+      "quotes": [
+        {
+          "id": "S132",
+          "section": "§4.1 ImageNet Classification",
+          "text": "We have observed the degradation problem - the layer name output size 18-layer 34-layer 50-layer 101-layer 152-layer"
+        },
+        {
+          "id": "S133",
+          "section": "§4.1 ImageNet Classification",
+          "text": "sampling is performed by conv3 1, conv4 1, and conv5 1 with a stride of 2."
+        },
+        {
+          "id": "FIG-Table1",
+          "section": "Table 1",
+          "text": "Table 1: Architectures for ImageNet. Building blocks are shown in brackets (see also Fig. 5), with the numbers of blocks stacked. Downsampling is performed by conv3 1, conv4 1, and conv5 1 with a stride of 2."
+        }
+      ]
+    },
+    {
+      "label": "Table 2",
+      "text": "Shows ImageNet validation top-1 errors where the 34-layer plain network degrades to 28.54% error compared to 27.94% for 18 layers, while the 34-layer ResNet reduces error to 25.03%.",
+      "quotes": [
+        {
+          "id": "S139",
+          "section": "§4.1 ImageNet Classification",
+          "text": "plain ResNet 18 layers 27.94 27.88 34 layers 28.54 25.03"
+        },
+        {
+          "id": "S140",
+          "section": "§4.1 ImageNet Classification",
+          "text": "Here the ResNets have no extra parameter compared to their plain counterparts."
+        },
+        {
+          "id": "S156",
+          "section": "§4.1 ImageNet Classification",
+          "text": "ing – the 34-layer ResNet is better than the 18-layer ResNet (by 2.8%)."
+        },
+        {
+          "id": "S168",
+          "section": "§4.1 ImageNet Classification",
+          "text": "ResNet reduces the top-1 error by 3.5% (Table 2), resulting from the successfully reduced training error (Fig. 4 right vs. left)."
+        },
+        {
+          "id": "FIG-Table2",
+          "section": "Table 2",
+          "text": "Table 2: Top-1 error (%, 10-crop testing) on ImageNet validation. Here the ResNets have no extra parameter compared to their plain counterparts. Fig. 4 shows the training procedures."
+        }
+      ]
+    },
+    {
+      "label": "Table 3",
+      "text": "Compares shortcut methods (zero-padding A, projection for increases B, all projection C) on ResNet-34, and reports errors for deeper ResNet-50, 101, and 152 models.",
+      "quotes": [
+        {
+          "id": "S162",
+          "section": "§4.1 ImageNet Classification",
+          "text": "ResNet-50/101/152 are of option B that only uses projections for increasing dimensions."
+        },
+        {
+          "id": "S164",
+          "section": "§4.1 ImageNet Classification",
+          "text": "GoogLeNet (ILSVRC'14) - 7.89 VGG (v5) 24.4 7.1 PReLU-net 21.59 5.71 BN-inception 21.99 5.81 ResNet-34 B 21.84 5.71 ResNet-34 C 21.53 5.60 ResNet-50 20.74 5.25 ResNet-101 19.87 4.60 ResNet-152 19.38 4.49"
+        },
+        {
+          "id": "S179",
+          "section": "§4.1 ImageNet Classification",
+          "text": "In Table 3 we compare three options: (A) zero-padding shortcuts are used for increasing dimensions, and all shortcuts are parameterfree (the same as Table 2 and Fig. 4 right); (B) projection shortcuts are used for increasing dimensions, and other shortcuts are identity; and (C) all shortcuts are projections."
+        },
+        {
+          "id": "S180",
+          "section": "§4.1 ImageNet Classification",
+          "text": "Table 3 shows that all three options are considerably better than the plain counterpart."
+        },
+        {
+          "id": "FIG-Table3",
+          "section": "Table 3",
+          "text": "Table 3: Error rates (%, 10-crop testing) on ImageNet validation. VGG-16 is based on our test. ResNet-50/101/152 are of option B that only uses projections for increasing dimensions."
+        }
+      ]
+    },
+    {
+      "label": "Table 4",
+      "text": "Lists top single-model ImageNet validation error rates, highlighting ResNet-152 achieving 4.49% top-5 error and 19.38% top-1 error.",
+      "quotes": [
+        {
+          "id": "S164",
+          "section": "§4.1 ImageNet Classification",
+          "text": "GoogLeNet (ILSVRC'14) - 7.89 VGG (v5) 24.4 7.1 PReLU-net 21.59 5.71 BN-inception 21.99 5.81 ResNet-34 B 21.84 5.71 ResNet-34 C 21.53 5.60 ResNet-50 20.74 5.25 ResNet-101 19.87 4.60 ResNet-152 19.38 4.49"
+        },
+        {
+          "id": "S210",
+          "section": "§4.1 ImageNet Classification",
+          "text": "Our 152-layer ResNet has a single-model top-5 validation error of 4.49%."
+        },
+        {
+          "id": "FIG-Table4",
+          "section": "Table 4",
+          "text": "Table 4: Error rates (%) of single-model results on the ImageNet validation set (except † reported on the test set)."
+        }
+      ]
+    },
+    {
+      "label": "Table 5",
+      "text": "Reports test set ensemble performance on ImageNet, showing the ResNet ensemble winning ILSVRC 2015 with 3.57% top-5 error.",
+      "quotes": [
+        {
+          "id": "S166",
+          "section": "§4.1 ImageNet Classification",
+          "text": "(test) VGG (ILSVRC'14) 7.32 GoogLeNet (ILSVRC'14) 6.66 VGG (v5) 6.8 PReLU-net 4.94 BN-inception 4.82 ResNet (ILSVRC'15) 3.57"
+        },
+        {
+          "id": "S213",
+          "section": "§4.1 ImageNet Classification",
+          "text": "This leads to 3.57% top-5 error on the test set (Table 5)."
+        },
+        {
+          "id": "S214",
+          "section": "§4.1 ImageNet Classification",
+          "text": "This entry won the 1st place in ILSVRC 2015."
+        },
+        {
+          "id": "FIG-Table5",
+          "section": "Table 5",
+          "text": "Table 5: Error rates (%) of ensembles. The top-5 error is on the test set of ImageNet and reported by the test server."
+        }
+      ]
+    },
+    {
+      "label": "Table 6",
+      "text": "Details CIFAR-10 test errors across architectures, showing ResNet error dropping from 8.75% at 20 layers to 6.43% at 110 layers, and reaching 7.93% at 1202 layers.",
+      "quotes": [
+        {
+          "id": "S230",
+          "section": "§4.2 CIFAR-10 and Analysis",
+          "text": "method error (%) Maxout 9.38 NIN 8.81 DSN 8.22 # layers # params FitNet 19 2.5M 8.39 Highway 19 2.3M 7.54 (7.72±0.16) Highway 32 1.25M 8.80 ResNet 20 0.27M 8.75 ResNet 32 0.46M 7.51 ResNet 44 0.66M 7.17 ResNet 56 0.85M 6.97 ResNet 110 1.7M 6.43 (6.61±0.16) ResNet 1202 19.4M 7.93"
+        },
+        {
+          "id": "S260",
+          "section": "§4.2 CIFAR-10 and Analysis",
+          "text": "networks such as FitNet and Highway (Table 6), yet is among the state-of-the-art results (6.43%, Table 6)."
+        },
+        {
+          "id": "S273",
+          "section": "§4.2 CIFAR-10 and Analysis",
+          "text": "Its test error is still fairly good (7.93%, Table 6)."
+        },
+        {
+          "id": "FIG-Table6",
+          "section": "Table 6",
+          "text": "Table 6: Classification error on the CIFAR-10 test set. All methods are with data augmentation. For ResNet-110, we run it 5 times and show \"best (mean±std)\" as in [43]."
+        }
+      ]
+    },
+    {
       "label": "Table 7",
-      "text": "Reports object detection performance on PASCAL VOC using Faster R-CNN, showing ResNet-101 improves performance over VGG-16.",
+      "text": "Compares object detection mean average precision on PASCAL VOC test sets using Faster R-CNN, where ResNet-101 improves over VGG-16 (76.4% vs 73.2% on VOC 07, 73.8% vs 70.4% on VOC 12).",
       "quotes": [
         {
           "id": "S276",
           "section": "§4.2 CIFAR-10 and Analysis",
           "text": "training data 07+12 07++12 test data VOC 07 test VOC 12 test VGG-16 73.2 70.4 ResNet-101 76.4 73.8"
+        },
+        {
+          "id": "S277",
+          "section": "§4.2 CIFAR-10 and Analysis",
+          "text": "2007/2012 test sets using baseline Faster R-CNN."
         },
         {
           "id": "S289",
@@ -726,12 +761,17 @@
     },
     {
       "label": "Table 8",
-      "text": "Shows baseline Faster R-CNN detection results on COCO, where substituting VGG-16 with ResNet-101 yields a 6.0% gain in mAP@[.5,.95].",
+      "text": "Presents COCO object detection metrics using Faster R-CNN, where ResNet-101 raises mAP@[.5,.95] to 27.2% and mAP@.5 to 48.4% compared to VGG-16's 21.2% and 41.5%.",
       "quotes": [
         {
           "id": "S279",
           "section": "§4.2 CIFAR-10 and Analysis",
           "text": "metric mAP@.5 mAP@[.5,.95] VGG-16 41.5 21.2 ResNet-101 48.4 27.2"
+        },
+        {
+          "id": "S280",
+          "section": "§4.2 CIFAR-10 and Analysis",
+          "text": "using baseline Faster R-CNN."
         },
         {
           "id": "S289",

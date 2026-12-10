@@ -1,16 +1,21 @@
 {
   "explainVersion": 1,
   "digestVersion": 2,
-  "model": "gemini-3.5-flash-lite",
+  "model": "gemini-3.6-flash",
   "checks": {
-    "kept": 21,
+    "kept": 24,
     "dropped": 0,
     "reasons": {}
   },
   "summary": [
     {
-      "text": "SGLang is a system for executing complex language model programs that consists of a frontend language for specifying generation and parallelism alongside a runtime that accelerates execution.",
+      "text": "SGLang is a system designed for efficient execution of complex language model programs that require multiple generation calls, structured inputs/outputs, and control flow. It pairs a Python-embedded domain-specific frontend language with an optimized backend runtime.",
       "quotes": [
+        {
+          "id": "S1",
+          "section": "Abstract",
+          "text": "Large language models (LLMs) are increasingly used for complex tasks that require multiple generation calls, advanced prompting techniques, control flow, and structured inputs/outputs."
+        },
         {
           "id": "S3",
           "section": "Abstract",
@@ -22,6 +27,21 @@
           "text": "SGLang consists of a frontend language and a runtime."
         },
         {
+          "id": "S17",
+          "section": "§1 Introduction",
+          "text": "(2) LM programs receive structured inputs and produce structured outputs."
+        },
+        {
+          "id": "S37",
+          "section": "§1 Introduction",
+          "text": "We introduce SGLang as a domain-specific language embedded in Python."
+        }
+      ]
+    },
+    {
+      "text": "The frontend language provides primitives for generation and parallelism control, while the runtime backend accelerates execution using novel optimization techniques.",
+      "quotes": [
+        {
           "id": "S5",
           "section": "Abstract",
           "text": "The frontend simplifies programming with primitives for generation and parallelism control."
@@ -30,83 +50,134 @@
           "id": "S6",
           "section": "Abstract",
           "text": "The runtime accelerates execution with novel optimizations like RadixAttention for KV cache reuse and compressed finite state machines for faster structured output decoding."
+        },
+        {
+          "id": "S38",
+          "section": "§1 Introduction",
+          "text": "It provides primitives for generation (e.g., extend, gen, select) and parallelism control (e.g., fork, join)."
         }
       ]
     },
     {
-      "text": "The core idea is to systematically exploit the multi-call structure in language model programs using features like RadixAttention for KV cache reuse and compressed finite state machines for structured decoding.",
+      "text": "SGLang achieves up to 6.4x higher throughput compared to state-of-the-art inference systems across diverse large language and multi-modal model tasks.",
       "quotes": [
         {
-          "id": "S6",
+          "id": "S7",
           "section": "Abstract",
-          "text": "The runtime accelerates execution with novel optimizations like RadixAttention for KV cache reuse and compressed finite state machines for faster structured output decoding."
+          "text": "Experiments show that SGLang achieves up to 6.4× higher throughput compared to state-of-the-art inference systems on various large language and multi-modal models on tasks including agent control, logical reasoning, few-shot learning benchmarks, JSON decoding, retrieval-augmented generation pipelines, and multi-turn chat."
         },
         {
-          "id": "S33",
+          "id": "S56",
           "section": "§1 Introduction",
-          "text": "To address these challenges, we present SGLang, a Structured Generation Language for LLMs. The core idea is to systematically exploit the multi-call structure in LM programs for efficient execution."
+          "text": "Experimental results show that SGLang achieves up to 6.4× higher throughput across a wide range of workloads, models, and hardware setups, compared to existing programming and inference systems, including Guidance, vLLM, and LMQL."
         }
       ]
     }
   ],
   "whyItMatters": [
     {
-      "text": "Current systems for programming and executing language model programs are inefficient due to redundant computations, memory usage, and lack of workload-aware optimizations.",
+      "text": "Standard inference systems discard Key-Value caches after request completion, leading to redundant computation and wasted memory across multi-call programs that share prompt prefixes.",
       "quotes": [
-        {
-          "id": "S20",
-          "section": "§1 Introduction",
-          "text": "Despite the widespread use of LM programs, current systems for expressing and executing them remain inefficient."
-        },
         {
           "id": "S23",
           "section": "§1 Introduction",
           "text": "Secondly and importantly, executing LM programs is inefficient due to redundant computation and memory usage."
         },
         {
-          "id": "S24",
+          "id": "S28",
           "section": "§1 Introduction",
-          "text": "State-of-the-art inference engines (e.g., vLLM, TGI, and TensorRT- LLM), have been optimized to reduce latency and improve throughput without direct knowledge of the workload."
+          "text": "During typical batch executions of LM programs, numerous opportunities exist to reuse the KV cache across multiple different LLM calls that share a common prefix."
+        },
+        {
+          "id": "S29",
+          "section": "§1 Introduction",
+          "text": "However, current systems lack effective mechanisms to facilitate this reuse, resulting in unnecessary computations and wasted memory."
+        },
+        {
+          "id": "S45",
+          "section": "§1 Introduction",
+          "text": "In existing inference engines, the KV cache of a request is discarded after processing is completed, preventing the KV cache from being reused across multiple calls and significantly slowing down the execution."
         }
       ]
     },
     {
-      "text": "SGLang achieves up to 6.4 higher throughput compared to state-of-the-art inference systems across various models and tasks.",
+      "text": "Existing systems decode constrained structured outputs one token at a time, resulting in slow decoding speeds when multiple tokens could be processed at once.",
       "quotes": [
         {
-          "id": "S7",
-          "section": "Abstract",
-          "text": "Experiments show that SGLang achieves up to 6.4× higher throughput compared to state-of-the-art inference systems on various large language and multi-modal models on tasks including agent control, logical reasoning, few-shot learning benchmarks, JSON decoding, retrieval-augmented generation pipelines, and multi-turn chat."
+          "id": "S30",
+          "section": "§1 Introduction",
+          "text": "Another example is constrained decoding for structured outputs (e.g., JSON mode), where the output of LLMs is restricted to follow specific grammatical rules defined by a regular expression (Sec. 4)."
+        },
+        {
+          "id": "S32",
+          "section": "§1 Introduction",
+          "text": "However, existing systems only decode one token at a time, leading to suboptimal decoding speeds."
+        },
+        {
+          "id": "S50",
+          "section": "§1 Introduction",
+          "text": "Existing systems follow the constraints only for the next token by masking probabilities of disallowed tokens, making them able to decode only one token at a time."
+        }
+      ]
+    },
+    {
+      "text": "In evaluations on open-weight models, SGLang reduces latency by up to 3.7x while increasing throughput by up to 6.4x.",
+      "quotes": [
+        {
+          "id": "S232",
+          "section": "§6.2 End-to-End Performance",
+          "text": "SGLang improves throughput by up to 6.4× and reduces latency by up to 3.7×."
         }
       ]
     }
   ],
   "steps": [
     {
-      "title": "Frontend Interpretation",
-      "text": "The interpreter manages the prompt state as an asynchronous stream and submits primitive operations like extend, gen, and select for asynchronous execution.",
+      "title": "Program Definition",
+      "text": "Developers write language model programs using Python syntax combined with SGLang primitives such as extend, gen, select, fork, and join.",
       "quotes": [
         {
-          "id": "S41",
+          "id": "S37",
           "section": "§1 Introduction",
-          "text": "The interpreter manages the prompt state as a stream and submits primitive operations to the stream for asynchronous execution, ensuring proper control over synchronization and intra-program parallelism."
+          "text": "We introduce SGLang as a domain-specific language embedded in Python."
+        },
+        {
+          "id": "S38",
+          "section": "§1 Introduction",
+          "text": "It provides primitives for generation (e.g., extend, gen, select) and parallelism control (e.g., fork, join)."
+        },
+        {
+          "id": "S39",
+          "section": "§1 Introduction",
+          "text": "SGLang is compatible with Python's control flow and libraries, so users can develop advanced prompting workflows easily with native Python syntax."
+        }
+      ]
+    },
+    {
+      "title": "Asynchronous Execution",
+      "text": "The SGLang interpreter treats prompts as asynchronous streams and submits primitive operations without blocking the execution of Python code.",
+      "quotes": [
+        {
+          "id": "S80",
+          "section": "§2 Programming Model",
+          "text": "The simplest way to execute an SGLang program is through an interpreter, where a prompt is treated as an asynchronous stream."
         },
         {
           "id": "S81",
           "section": "§2 Programming Model",
           "text": "Primitives like extend, gen, and select are submitted to the stream for asynchronous execution."
+        },
+        {
+          "id": "S82",
+          "section": "§2 Programming Model",
+          "text": "These non-blocking calls allow Python code to continue running without waiting for the generation to finish."
         }
       ]
     },
     {
-      "title": "Frontend Hints and Parallelism",
-      "text": "During execution of primitives like fork, the frontend sends prefixes as hints to the runtime to ensure proper tree insertion and handle intra-program parallelism.",
+      "title": "Frontend Hinting",
+      "text": "When invoking parallel branches using the fork primitive, the frontend sends prefix hints to the runtime backend to simplify scheduling and matching.",
       "quotes": [
-        {
-          "id": "S84",
-          "section": "§2 Programming Model",
-          "text": "Each prompt is managed by a stream executor in a background thread, enabling intra-program parallelism."
-        },
         {
           "id": "S158",
           "section": "§3 Efficient KV Cache Reuse with RadixAttention",
@@ -120,55 +191,70 @@
       ]
     },
     {
-      "title": "RadixAttention KV Cache Reuse",
-      "text": "The runtime maintains an LRU cache of the KV cache for all requests within a radix tree to automatically reuse shared prompt prefixes across generation calls.",
+      "title": "RadixTree Cache Matching",
+      "text": "The runtime backend maintains Key-Value caches in a radix tree structure, performing prefix matching, node splitting, and insertion to maximize cache reuse.",
       "quotes": [
-        {
-          "id": "S44",
-          "section": "§1 Introduction",
-          "text": "The first technique, RadixAttention, enables the automatic reuse of the KV cache across multiple generation calls."
-        },
         {
           "id": "S46",
           "section": "§1 Introduction",
           "text": "Instead, our system maintains an LRU cache of the KV cache for all requests within a radix tree."
         },
         {
-          "id": "S115",
+          "id": "S116",
           "section": "§3 Efficient KV Cache Reuse with RadixAttention",
-          "text": "This section introduces RadixAttention, a novel technique for automatic and systematic KV cache reuse during runtime."
+          "text": "Unlike existing systems that discard the KV cache after a generation request finishes, our system retains the cache for prompts and generation results in a radix tree, enabling efficient prefix search, reuse, insertion, and eviction."
+        },
+        {
+          "id": "S144",
+          "section": "§3 Efficient KV Cache Reuse with RadixAttention",
+          "text": "The node \"b\" from (3) is split into two nodes to allow the two chat sessions to share the system prompt."
         }
       ]
     },
     {
       "title": "Cache-Aware Scheduling",
-      "text": "The request scheduler sorts requests by matched prefix length and prioritizes requests with longer matched prefixes rather than using a first-come, first-served schedule.",
+      "text": "The runtime orders waiting requests by longest shared prefix length to prioritize requests with higher cache hit potential.",
       "quotes": [
+        {
+          "id": "S164",
+          "section": "§3 Efficient KV Cache Reuse with RadixAttention",
+          "text": "We design a cache-aware scheduling algorithm to increase the cache hit rate."
+        },
         {
           "id": "S168",
           "section": "§3 Efficient KV Cache Reuse with RadixAttention",
           "text": "requests by matched prefix length and prioritize requests with longer matched prefixes instead of using a first-come, first-served schedule."
+        },
+        {
+          "id": "S170",
+          "section": "§3 Efficient KV Cache Reuse with RadixAttention",
+          "text": "The algorithm uses longest-shared-prefix-first order."
         }
       ]
     },
     {
-      "title": "Compressed Finite State Machine Decoding",
-      "text": "The runtime analyzes regular expression constraints and builds a compressed finite-state machine that combines adjacent singular-transition edges to decode multiple tokens at once.",
+      "title": "Compressed FSM Decoding",
+      "text": "For regex-constrained decoding, the runtime compresses adjacent singular-transition edges in a finite state machine into single edges to decode multiple tokens in one forward pass.",
       "quotes": [
         {
-          "id": "S51",
-          "section": "§1 Introduction",
-          "text": "Instead, our system analyzes the constraints and builds a compressed finite-state machine to represent the constraint."
+          "id": "S73",
+          "section": "§2 Programming Model",
+          "text": "It supports a \"regex\" argument to constrain the output to follow a grammar defined by a regular expression (e.g., a JSON schema)."
         },
         {
-          "id": "S52",
-          "section": "§1 Introduction",
-          "text": "This approach compresses a multi-token path into a single-step path whenever possible, allowing the decoding of multiple tokens at once to achieve faster decoding speed."
+          "id": "S192",
+          "section": "§4 Efficient Constrained Decoding with Compressed Finite State Machine",
+          "text": "SGLang overcomes this limitation by creating a fast constrained decoding runtime with a compressed FSM."
         },
         {
           "id": "S193",
           "section": "§4 Efficient Constrained Decoding with Compressed Finite State Machine",
           "text": "This runtime analyzes the FSM and compresses adjacent singular-transition edges in the FSM into single edges as demonstrated in Fig. 4 (b), allowing it to recognize when multiple tokens can be decoded together."
+        },
+        {
+          "id": "S194",
+          "section": "§4 Efficient Constrained Decoding with Compressed Finite State Machine",
+          "text": "In Fig. 4 (d), multiple tokens on the compressed transition edge can be decoded in one forward pass, which greatly accelerates the decoding process."
         }
       ]
     }
@@ -176,18 +262,38 @@
   "algorithms": [
     {
       "name": "Listing 1",
-      "text": "The multi_dimensional_judge function demonstrates an LM program using SGLang primitives like system, user, assistant, select, fork, and gen to evaluate an essay based on an image.",
+      "text": "Demonstrates an SGLang script for a multi-dimensional essay judge that uses prompt extension, select for relevance check, fork/join for parallel evaluation across dimensions, and regex-constrained gen for output formatting.",
       "quotes": [
         {
           "id": "ALG1",
           "section": "Listing 1",
           "text": "Listing 1: Code in §1 Introduction\ndimensions = [\"Clarity\", \"Originality\", \"Evidence\"]\n@function\ndef multi_dimensional_judge(s, path, essay):\n  s += system(\"Evaluate an essay about an image.\")\n  s += user(image(path) + \"Essay:\" + essay)\n  s += assistant(\"Sure!\")\n  # Return directly if it is not related\n  s += user(\"Is the essay related to the image?\")\n  s += assistant(select(\"related\", choices=[\"yes\", \"no\"]))\n  if s[\"related\"] == \"no\": return\n  # Judge multiple dimensions in parallel\n  forks = s.fork(len(dimensions))\n  for f, dim in zip(forks, dimensions):\n    f += user(\"Evaluate based on the "
+        },
+        {
+          "id": "S61",
+          "section": "§2 Programming Model",
+          "text": "Fig. 2 shows a program that evaluates an essay about an image using the branch-solve-merge prompting method."
+        },
+        {
+          "id": "S65",
+          "section": "§2 Programming Model",
+          "text": "It then checks if the essay is related to the image using select, storing the result in s[\"related\"]."
+        },
+        {
+          "id": "S66",
+          "section": "§2 Programming Model",
+          "text": "If related, the prompt is forked into three copies for parallel evaluation from different dimensions, using gen to store results in f[\"judgment\"]."
+        },
+        {
+          "id": "S68",
+          "section": "§2 Programming Model",
+          "text": "Finally, it returns the results in JSON format, following a schema defined by a regular expression constraint regex."
         }
       ]
     },
     {
       "name": "Figure 4",
-      "text": "Compares normal and compressed FSMs, showing how compressing adjacent singular-transition edges allows decoding multiple tokens in one forward pass instead of one token at a time.",
+      "text": "Compares standard token-by-token finite state machine decoding against compressed finite state machine decoding, which combines single-transition edges to decode full string segments in one forward pass.",
       "quotes": [
         {
           "id": "ALG2",
@@ -195,13 +301,18 @@
           "text": "Figure 4: The decoding process of normal and compressed FSMs (the underscore _ means a space). requests by matched prefix length and prioritize requests with longer matched prefixes instead of using a first-come, first-served schedule. Alg. 1 (Appendix) shows the pseudo-code for cache-aware scheduling with contiguous batching. The algorithm uses longest-shared-prefix-first order. In more latency-sensitive settings we may still be able to tolerate limited batch re-ordering to improve cache reuse. Additionally, we prove the following theorem for optimal scheduling in the offline case. 2 Theorem "
         },
         {
+          "id": "S187",
+          "section": "§4 Efficient Constrained Decoding with Compressed Finite State Machine",
+          "text": "During decoding, they maintain the current FSM state, retrieve allowed tokens from the next states, and set the probability of invalid tokens to zero, decoding token by token."
+        },
+        {
           "id": "S193",
           "section": "§4 Efficient Constrained Decoding with Compressed Finite State Machine",
           "text": "This runtime analyzes the FSM and compresses adjacent singular-transition edges in the FSM into single edges as demonstrated in Fig. 4 (b), allowing it to recognize when multiple tokens can be decoded together."
         },
         {
-          "id": "FIG-Figure4-M3",
-          "section": "Efficient Constrained Decoding with Compressed Finite State Machine",
+          "id": "S194",
+          "section": "§4 Efficient Constrained Decoding with Compressed Finite State Machine",
           "text": "In Fig. 4 (d), multiple tokens on the compressed transition edge can be decoded in one forward pass, which greatly accelerates the decoding process."
         }
       ]
@@ -210,24 +321,34 @@
   "figures": [
     {
       "label": "Figure 1",
-      "text": "Shows the system architecture consisting of a frontend language and a back-end runtime.",
+      "text": "Shows the overall system architecture, illustrating how the domain-specific frontend language interpreter works together with the optimized backend runtime.",
       "quotes": [
         {
-          "id": "S34",
-          "section": "§1 Introduction",
-          "text": "As shown in Fig. 1, it has two parts: a front-end language and a back-end runtime."
+          "id": "FIG-Figure1",
+          "section": "Figure 1",
+          "text": "Figure 1: System architecture: An interpreter executes language primitives with optimized runtime."
         },
         {
           "id": "FIG-Figure1-M1",
           "section": "Introduction",
+          "text": "As shown in Fig. 1, it has two parts: a front-end language and a back-end runtime."
+        },
+        {
+          "id": "S34",
+          "section": "§1 Introduction",
           "text": "As shown in Fig. 1, it has two parts: a front-end language and a back-end runtime."
         }
       ]
     },
     {
       "label": "Figure 2",
-      "text": "Illustrates a program evaluating an essay about an image using branch-solve-merge prompting and highlights three runtime optimization opportunities.",
+      "text": "Presents an SGLang implementation of a multi-dimensional essay evaluator using branch-solve-merge prompting and highlights key language primitives.",
       "quotes": [
+        {
+          "id": "FIG-Figure2",
+          "section": "Figure 2",
+          "text": "Figure 2: The implementation of a multi-dimensional essay judge in SGLang utilizes the branch-solve-merge prompting technique [40]. Primitives provided by SGLang are shown in red.\nLabels drawn in it: dimensions, \"Clarity\", \"Originality\", \"Evidence\", @function, def, multi_dimensional_judge(s, path, essay, +=, system(\"Evaluate, an, about, image.\", user(image(path, \"Essay:\", assistant(\"Sure!\", Return, directly, if, it, is, not, related, user(\"Is, the, to, image?\", assistant(select(\"related\", choices=[\"yes\""
+        },
         {
           "id": "FIG-Figure2-M1",
           "section": "Programming Model",
@@ -242,18 +363,38 @@
     },
     {
       "label": "Table 1",
-      "text": "Compares features among the programming systems LMQL, Guidance, and SGLang.",
+      "text": "Compares LMQL, Guidance, and SGLang across system syntax, language primitives, and supported runtime backends.",
       "quotes": [
+        {
+          "id": "FIG-Table1",
+          "section": "Table 1",
+          "text": "Table 1: Comparison among LMQL, Guidance, and SGLang."
+        },
         {
           "id": "FIG-Table1-M1",
           "section": "Programming Model",
           "text": "Table 1 compares their features."
+        },
+        {
+          "id": "S87",
+          "section": "§2 Programming Model",
+          "text": "System Syntax Language Primitives Runtime Backends"
+        },
+        {
+          "id": "S88",
+          "section": "§2 Programming Model",
+          "text": "LMQL Custom extend, gen, select HF Transformers, llama.cpp, OpenAI Guidance Python extend, gen, select, image HF Transformers, llama.cpp, OpenAI"
+        },
+        {
+          "id": "S89",
+          "section": "§2 Programming Model",
+          "text": "SGLang Python extend, gen, select, image, video, fork, join SGLang Runtime (SRT), OpenAI"
         }
       ]
     },
     {
       "label": "Figure 3",
-      "text": "Demonstrates the dynamic evolution and operations of the radix tree for KV cache reuse across multiple incoming requests.",
+      "text": "Illustrates how RadixAttention dynamically updates its tree structure and LRU eviction policy across nine time points of incoming requests.",
       "quotes": [
         {
           "id": "FIG-Figure3",
@@ -264,15 +405,20 @@
           "id": "FIG-Figure3-M1",
           "section": "Efficient KV Cache Reuse with RadixAttention",
           "text": "Fig. 3 shows how the radix tree is maintained for several incoming requests."
+        },
+        {
+          "id": "S133",
+          "section": "§3 Efficient KV Cache Reuse with RadixAttention",
+          "text": "Fig. 3 shows how the radix tree is maintained for several incoming requests."
         }
       ]
     },
     {
       "label": "Figure 4",
-      "text": "Compares the decoding process and states of normal versus compressed finite state machines for regular expressions.",
+      "text": "Demonstrates how compressing singular transition edges in a finite state machine allows decoding multiple tokens in a single model forward pass.",
       "quotes": [
         {
-          "id": "ALG2",
+          "id": "FIG-Figure4",
           "section": "Figure 4",
           "text": "Figure 4: The decoding process of normal and compressed FSMs (the underscore _ means a space). requests by matched prefix length and prioritize requests with longer matched prefixes instead of using a first-come, first-served schedule. Alg. 1 (Appendix) shows the pseudo-code for cache-aware scheduling with contiguous batching. The algorithm uses longest-shared-prefix-first order. In more latency-sensitive settings we may still be able to tolerate limited batch re-ordering to improve cache reuse. Additionally, we prove the following theorem for optimal scheduling in the offline case. 2 Theorem "
         },
@@ -295,7 +441,7 @@
     },
     {
       "label": "Figure 5",
-      "text": "Presents normalized throughput results on Llama-7B models.",
+      "text": "Reports normalized throughput results for SGLang compared to baseline inference systems on Llama-7B models across several benchmarks.",
       "quotes": [
         {
           "id": "FIG-Figure5",
@@ -311,7 +457,7 @@
     },
     {
       "label": "Figure 6",
-      "text": "Presents normalized latency results on Llama-7B models.",
+      "text": "Displays normalized execution latency on Llama-7B models, demonstrating latency reductions offered by SGLang.",
       "quotes": [
         {
           "id": "FIG-Figure6",
@@ -327,7 +473,7 @@
     },
     {
       "label": "Figure 7",
-      "text": "Reports normalized throughput results on Mixtral-8x7B models using tensor parallelism.",
+      "text": "Shows normalized throughput results for SGLang running Mixtral-8x7B models using tensor parallelism.",
       "quotes": [
         {
           "id": "FIG-Figure7",
@@ -343,7 +489,7 @@
     },
     {
       "label": "Table 2",
-      "text": "Compares throughput performance on multi-modal LLaVA image and video models.",
+      "text": "Compares throughput on multi-modal LLaVA image and video benchmarks between SGLang and the original author implementation, showing up to 6x higher throughput.",
       "quotes": [
         {
           "id": "FIG-Table2",
@@ -354,12 +500,17 @@
           "id": "FIG-Table2-M1",
           "section": "End-to-End Performance",
           "text": "As shown in Table 2, SGLang provides throughput up to 6× higher on these benchmarks."
+        },
+        {
+          "id": "S262",
+          "section": "§6.2 End-to-End Performance",
+          "text": "As shown in Table 2, SGLang provides throughput up to 6× higher on these benchmarks."
         }
       ]
     },
     {
       "label": "Figure 8",
-      "text": "Shows ablation studies on cache hit rates, performance metrics, and individual components of RadixAttention.",
+      "text": "Presents ablation studies showing that higher cache hit rates improve performance and that each optimization component contributes to overall efficiency.",
       "quotes": [
         {
           "id": "FIG-Figure8",
@@ -375,6 +526,16 @@
           "id": "FIG-Figure8-M2",
           "section": "Ablation Study",
           "text": "As shown in Fig. 8(c), \"No Cache\" means not using any cache, \"No Tree-Structure\" means using a simple table-based cache instead of a tree-structured cache, \"FCFS Schedule\" means using a first-come-first-serve policy instead of our cache-aware scheduling, \"Random Schedule\" means using a random order to schedule requests, \"No Frontend Parallelism\" means disabling parallelism in the interpreter, \"No Frontend Hint\" means disabling sending the fork hints from the interpreters, and \"Full optimizations\" means we turn on all optimizations."
+        },
+        {
+          "id": "S278",
+          "section": "§6.3 Ablation Study",
+          "text": "It shows that a higher cache hit rate leads to a larger batch size, higher throughput, and lower latency."
+        },
+        {
+          "id": "S281",
+          "section": "§6.3 Ablation Study",
+          "text": "The experimental results show that each of these components is required to achieve the best performance."
         }
       ]
     }

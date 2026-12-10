@@ -1,17 +1,17 @@
 {
   "explainVersion": 1,
   "digestVersion": 2,
-  "model": "gemini-3.5-flash-lite",
+  "model": "gemini-3.6-flash",
   "checks": {
-    "kept": 13,
-    "dropped": 2,
+    "kept": 17,
+    "dropped": 3,
     "reasons": {
-      "number not in cited sources": 2
+      "number not in cited sources": 3
     }
   },
   "summary": [
     {
-      "text": "FlexGen is a high-throughput generation engine designed to run large language models using limited hardware resources like a single commodity GPU.",
+      "text": "FlexGen is a high-throughput engine designed for running generative inference on large language models when GPU memory is limited.",
       "quotes": [
         {
           "id": "S2",
@@ -26,7 +26,7 @@
       ]
     },
     {
-      "text": "It aggregates memory from the GPU, CPU, and disk, and uses customized scheduling, tensor placement, and compression to maximize batch sizes and throughput.",
+      "text": "It aggregates memory and computation across GPU, CPU, and disk devices while using linear programming to optimize tensor access patterns.",
       "quotes": [
         {
           "id": "S4",
@@ -37,23 +37,28 @@
           "id": "S5",
           "section": "Abstract",
           "text": "By solving a linear programming problem, it searches for efficient patterns to store and access tensors."
-        },
+        }
+      ]
+    },
+    {
+      "text": "The framework also compresses model weights and key-value cache to 4 bits with negligible impact on accuracy.",
+      "quotes": [
         {
           "id": "S6",
           "section": "Abstract",
           "text": "FlexGen further compresses the weights and the attention cache to 4 bits with negligible accuracy loss."
         },
         {
-          "id": "S7",
-          "section": "Abstract",
-          "text": "These techniques enable FlexGen to have a larger space of batch size choices and thus significantly increase maximum throughput."
+          "id": "S58",
+          "section": "§1 Introduction",
+          "text": "(Contribution 2) We show that it is possible to compress both the weights and KV cache for LLMs like OPT-175B to 4 bits without retraining or calibration, all with negligible accuracy loss."
         }
       ]
     }
   ],
   "whyItMatters": [
     {
-      "text": "FlexGen removes these bottlenecks, achieving up to 100x higher maximum throughput than existing offloading systems on a single 16GB GPU.",
+      "text": "FlexGen reaches a generation throughput of 1 token/s for OPT-175B on a single 16GB GPU by enabling effective batch sizes like 144.",
       "quotes": [
         {
           "id": "S8",
@@ -61,53 +66,68 @@
           "text": "As a result, when running OPT-175B on a single 16GB GPU, FlexGen achieves significantly higher throughput compared to state-of-the-art offloading systems, reaching a generation throughput of 1 token/s for the first time with an effective batch size of 144."
         },
         {
+          "id": "S64",
+          "section": "§1 Introduction",
+          "text": "• With the same latency of 5000 seconds, FlexGen (effective batch size 64, or 2048 tokens in total) can achieve more than 40× higher throughput than DeepSpeed Zero-Inference (batch size 1, or 32 tokens in total), while Hugging Face Accelerate cannot complete a single batch. • By allowing a higher latency of 12000 seconds, FlexGen achieves 69× higher maximum throughput compared to baselines because it can enlarge the effective batch size to 256 (8192 tokens generated in total), while DeepSpeed Zero-Inference and Hugging Face Accelerate cannot use a batch size larger than 2 due to out-of-memory "
+        }
+      ]
+    },
+    {
+      "text": "With 4-bit compression enabled, it achieves up to 100× higher maximum throughput compared to prior offloading baselines by keeping weights in CPU DRAM.",
+      "quotes": [
+        {
           "id": "S17",
           "section": "Abstract",
           "text": "FlexGen achieves a new Pareto-optimal frontier with 100× higher maximum throughput for OPT-175B."
+        },
+        {
+          "id": "S64",
+          "section": "§1 Introduction",
+          "text": "• With the same latency of 5000 seconds, FlexGen (effective batch size 64, or 2048 tokens in total) can achieve more than 40× higher throughput than DeepSpeed Zero-Inference (batch size 1, or 32 tokens in total), while Hugging Face Accelerate cannot complete a single batch. • By allowing a higher latency of 12000 seconds, FlexGen achieves 69× higher maximum throughput compared to baselines because it can enlarge the effective batch size to 256 (8192 tokens generated in total), while DeepSpeed Zero-Inference and Hugging Face Accelerate cannot use a batch size larger than 2 due to out-of-memory "
         }
       ]
     }
   ],
   "steps": [
     {
-      "title": "Problem Formulation and Cost Modeling",
-      "text": "The inference offloading procedure across GPU, CPU, and disk is formulated as a graph traversal problem and analyzed with a cost model.",
+      "title": "Search Space Formulation",
+      "text": "Define possible execution choices by setting tensor storage percentages across GPU, CPU, and disk for weights, activations, and key-value cache.",
       "quotes": [
         {
-          "id": "S97",
-          "section": "§4 Offloading Strategy",
-          "text": "In this section, we do not relax any computation of LLM inference and illustrate how to formalize the offloading procedure under the GPU, CPU, and disk memory hierarchy."
+          "id": "S53",
+          "section": "§1 Introduction",
+          "text": "(Contribution 1) We formally define a search space of possible offloading strategies by considering computation schedule, tensor placement, and computation delegation."
         },
         {
-          "id": "S98",
-          "section": "§4 Offloading Strategy",
-          "text": "We first formulate the problem and then construct the search space of the possible offloading strategies in FlexGen."
+          "id": "S141",
+          "section": "§4.2 Search Space",
+          "text": "Besides compute schedule, a strategy should specify how to store these tensors within the memory hierarchy."
         },
+        {
+          "id": "S142",
+          "section": "§4.2 Search Space",
+          "text": "We use three variables wg, wc, and wd to define the percentages of weights stored on GPU, CPU, and disk respectively."
+        },
+        {
+          "id": "S143",
+          "section": "§4.2 Search Space",
+          "text": "Similarly, we use three variables hg, hc, hd to define the percentages of activations and use cg, cc, cd for the KV cache."
+        }
+      ]
+    },
+    {
+      "title": "Cost Modeling and Policy Optimization",
+      "text": "Estimate prefill and decoding latency using an analytical cost model and solve a linear programming problem to select optimal batch sizes and tensor placements.",
+      "quotes": [
         {
           "id": "S99",
           "section": "§4 Offloading Strategy",
           "text": "To find an efficient strategy, FlexGen builds an analytical cost model and searches for configurations with an optimizer based on linear programming."
         },
         {
-          "id": "S105",
-          "section": "§4.1 Problem Formulation",
-          "text": "We formulate the generative inference with offloading as a graph traversal problem."
-        }
-      ]
-    },
-    {
-      "title": "Policy Search via Linear Programming",
-      "text": "A linear programming-based search algorithm optimizes tensor placement and block sizes to minimize execution time within memory limits.",
-      "quotes": [
-        {
-          "id": "S55",
-          "section": "§1 Introduction",
-          "text": "We then develop a linear programming-based search algorithm to optimize the throughput within the search space."
-        },
-        {
-          "id": "S175",
+          "id": "S159",
           "section": "§4.3 Cost Model and Policy Search",
-          "text": "We solve the problem as a two-level optimization problem."
+          "text": "The cost model predicts the latency during prefill for one layer denoted as Tpre, and the averaged latency during decoding for one layer denoted as Tgen in one block."
         },
         {
           "id": "S178",
@@ -117,23 +137,86 @@
       ]
     },
     {
-      "title": "Block Scheduling and Overlapping",
-      "text": "A zig-zag block schedule and overlapped I/O operations with computation are used to reduce expensive weight and cache reloading overheads.",
+      "title": "Fine-Grained 4-Bit Quantization",
+      "text": "Compress model weights and key-value cache into 4-bit integers using group-wise asymmetric quantization to reduce I/O transfer volume.",
       "quotes": [
+        {
+          "id": "S59",
+          "section": "§1 Introduction",
+          "text": "This is achieved through fine-grained groupwise quantization (Shen et al., 2020), which is suitable for reducing I/O costs and memory usage during offloading."
+        },
+        {
+          "id": "S204",
+          "section": "§5 Approximate Methods",
+          "text": "We use a fine-grained group-wise asymmetric quantization method (Shen et al., 2020)."
+        },
+        {
+          "id": "S208",
+          "section": "§5 Approximate Methods",
+          "text": "Since both the weights and KV cache consume a significant amount of memory, we compress both to 4 bits with a group size of 64."
+        }
+      ]
+    },
+    {
+      "title": "Zig-Zag Block Scheduling",
+      "text": "Traverse the execution graph in a column-by-column block pattern to reuse model weights on the GPU across batch blocks.",
+      "quotes": [
+        {
+          "id": "S120",
+          "section": "§4.2 Search Space",
+          "text": "To reduce the I/O costs of the weights, we can traverse the graph column-by-column."
+        },
+        {
+          "id": "S121",
+          "section": "§4.2 Search Space",
+          "text": "All squares in a column share weights, so we can let the weights stay on GPU for reusing and only load/unload the activations and KV cache."
+        },
         {
           "id": "S128",
           "section": "§4.2 Search Space",
           "text": "Taking all this into consideration, we converge to a zig-zag block schedule, as shown in Fig. 3(b)."
-        },
+        }
+      ]
+    },
+    {
+      "title": "Multi-Stream Overlapping",
+      "text": "Overlap loading upcoming layer weights, transferring key-value cache and activations, and performing current GPU computations across parallel streams.",
+      "quotes": [
         {
-          "id": "S132",
+          "id": "S133",
           "section": "§4.2 Search Space",
-          "text": "Another typical optimization is overlapping."
+          "text": "We can overlap the weights load of the next layer, cache/activation load of the next batch, cache/activation store of the previous batch, and the computation of the current batch."
         },
         {
           "id": "S134",
           "section": "§4.2 Search Space",
           "text": "Adding overlapping to the block schedule results in Algorithm 1."
+        },
+        {
+          "id": "S250",
+          "section": "§6 Evaluation",
+          "text": "FlexGen manages multiple CUDA streams and CPU threads to overlap I/O with compute."
+        }
+      ]
+    },
+    {
+      "title": "CPU Compute Delegation",
+      "text": "Delegate attention score calculations to the CPU when key-value caches reside on CPU DRAM to avoid high transfer overhead back to the GPU.",
+      "quotes": [
+        {
+          "id": "S148",
+          "section": "§4.2 Search Space",
+          "text": "While CPUs are much slower than GPUs, we find using CPU compute can still be beneficial in some cases."
+        },
+        {
+          "id": "S150",
+          "section": "§4.2 Search Space",
+          "text": "Consider a case where the KV cache is stored on the CPU."
+        },
+        {
+          "id": "S152",
+          "section": "§4.2 Search Space",
+          "text": "In contrast, computing the attention score on the CPU does not require moving the KV cache."
         }
       ]
     }
@@ -142,123 +225,117 @@
   "figures": [
     {
       "label": "Figure 1",
-      "text": "Shows that FlexGen establishes a new Pareto-optimal frontier with significantly higher throughput for OPT-175B and OPT-30B compared to other offloading systems.",
+      "text": "FlexGen establishes a higher Pareto-optimal throughput frontier on a single 16 GB T4 GPU, delivering up to 100× higher maximum throughput for OPT-175B.",
       "quotes": [
-        {
-          "id": "S39",
-          "section": "§1 Introduction",
-          "text": "Fig. 1 shows the latency-throughput trade-off of three inference systems with offloading on a single NVIDIA T4 (16 GB) GPU."
-        },
         {
           "id": "FIG-Figure1",
           "section": "Figure 1",
           "text": "Figure 1: The total latency for a block and throughput trade-offs of three offloading-based systems for OPT-175B (left) and OPT-30B (right) on a single NVIDIA T4 (16 GB) GPU with 208 GB CPU DRAM and 1.5TB SSD. FlexGen achieves a new Pareto-optimal frontier with 100× higher maximum throughput for OPT-175B. Other systems cannot further increase throughput due to out-ofmemory issues. \"(c)\" denotes compression."
+        },
+        {
+          "id": "S17",
+          "section": "Abstract",
+          "text": "FlexGen achieves a new Pareto-optimal frontier with 100× higher maximum throughput for OPT-175B."
         }
       ]
     },
     {
       "label": "Figure 2",
-      "text": "Illustrates an example computational graph for LLM inference where squares represent GPU batch computations for a layer.",
+      "text": "Depicts generative LLM inference as a computational graph across layers and generated token steps for an input dataset.",
       "quotes": [
-        {
-          "id": "S106",
-          "section": "§4.1 Problem Formulation",
-          "text": "Fig. 2 shows an example computational graph, where the model has 4 layers and we generate 3 tokens per prompt."
-        },
-        {
-          "id": "S108",
-          "section": "§4.1 Problem Formulation",
-          "text": "In the figure, a square means the computation of a GPU batch for a layer."
-        },
         {
           "id": "FIG-Figure2",
           "section": "Figure 2",
           "text": "Figure 2: Computational graph of LLM inference.\nLabels drawn in it: Token, layer, Dataset, infinite, batch"
+        },
+        {
+          "id": "FIG-Figure2-M1",
+          "section": "Problem Formulation",
+          "text": "Fig. 2 shows an example computational graph, where the model has 4 layers and we generate 3 tokens per prompt."
         }
       ]
     },
     {
       "label": "Figure 3",
-      "text": "Compares traditional row-by-row traversal against the zig-zag block schedule used by FlexGen to minimize weight I/O costs.",
+      "text": "Contrasts standard row-by-row traversal with FlexGen's zig-zag block schedule, which reduces model weight I/O by keeping weights on GPU.",
       "quotes": [
-        {
-          "id": "S117",
-          "section": "§4.2 Search Space",
-          "text": "All existing systems (Aminabadi et al., 2022; HuggingFace, 2022) traverse the graph row-by-row, as shown in Fig. 3(a)."
-        },
-        {
-          "id": "S128",
-          "section": "§4.2 Search Space",
-          "text": "Taking all this into consideration, we converge to a zig-zag block schedule, as shown in Fig. 3(b)."
-        },
         {
           "id": "FIG-Figure3",
           "section": "Figure 3",
           "text": "Figure 3: Two different schedules. The red arrows denote the computation order.\nLabels drawn in it: Token, layer, Dataset, infinite, batch, Row-by-row, schedule, block, Zig-zag"
+        },
+        {
+          "id": "FIG-Figure3-M1",
+          "section": "Search Space",
+          "text": "All existing systems (Aminabadi et al., 2022; HuggingFace, 2022) traverse the graph row-by-row, as shown in Fig. 3(a)."
+        },
+        {
+          "id": "FIG-Figure3-M2",
+          "section": "Search Space",
+          "text": "Taking all this into consideration, we converge to a zig-zag block schedule, as shown in Fig. 3(b)."
         }
       ]
     },
     {
       "label": "Table 2",
-      "text": "Demonstrates that FlexGen outperforms all baseline systems in generation throughput across various model sizes and sequence lengths.",
+      "text": "Demonstrates that FlexGen and its 4-bit compressed variant FlexGen (c) achieve higher single-GPU generation throughput than Accelerate, DeepSpeed, and Petals.",
       "quotes": [
-        {
-          "id": "S253",
-          "section": "§6.1 Offloading",
-          "text": "As shown in Table 2, FlexGen outperforms all baselines in all cases."
-        },
         {
           "id": "FIG-Table2",
           "section": "Table 2",
           "text": "Table 2: Generation throughput (token/s) of different systems. Accelerate, DeepSpeed, and FlexGen use 1 GPU. Petals uses 1 GPU for OPT-6.7B, 4 GPUs for OPT-30B, and 24 GPUs for OPT-175B, but reports per-GPU throughput. We benchmark Petals under a good network assumption with a delay of less than 10ms and bandwidth of 1 Gbps. The models are run in INT8 as the default for Petals. See Section 6.3 for more details about Petals. FlexGen is our system without compression; FlexGen (c) uses 4-bit compression. \"OOM\" means out-of-memory. Seq. length 512 1024"
+        },
+        {
+          "id": "FIG-Table2-M1",
+          "section": "Offloading",
+          "text": "As shown in Table 2, FlexGen outperforms all baselines in all cases."
         }
       ]
     },
     {
       "label": "Table 3",
-      "text": "Presents the scaling performance on 4 GPUs, showing super-linear scaling on decoding throughput when using pipeline parallelism.",
+      "text": "Shows performance across 4 GPUs, illustrating super-linear throughput scaling during the decoding phase under pipeline parallelism.",
       "quotes": [
-        {
-          "id": "S268",
-          "section": "§6.1 Offloading",
-          "text": "But here we show that pipeline parallelism can achieve super-linear scaling on decoding throughput."
-        },
         {
           "id": "FIG-Table3",
           "section": "Table 3",
           "text": "Table 3: The scaling performance on 4 GPUs. The prompt sequence length is 512. The number of GPUs is denoted in the parenthesis. Generation throughput (token/s) counts the time cost of both prefill and decoding while decoding throughput only counts the time cost of decoding assuming prefill is done."
-        }
-      ]
-    },
-    {
-      "label": "Table 4",
-      "text": "Provides an ablation study illustrating the impact of individual optimization techniques and policy search on throughput.",
-      "quotes": [
-        {
-          "id": "S301",
-          "section": "§6.1 Offloading",
-          "text": "We then isolate the improvement brought by each individual technique."
         },
         {
-          "id": "FIG-Table4",
-          "section": "Table 4",
-          "text": "Table 4: Ablation study of proposed techniques. The numbers are generation throughput on 1 GPU with prompt length 512. The gray tuple denotes a policy (GPU batch size × #GPU-batch, wg, wc). More see Appendix A.4."
+          "id": "FIG-Table3-M1",
+          "section": "Offloading",
+          "text": "Table 3 shows the results on 4 machines, with one GPU on each machine."
+        },
+        {
+          "id": "S273",
+          "section": "§6.1 Offloading",
+          "text": "This means if we generate more tokens, pipeline parallelism will show its benefits as decoding time will dominate."
         }
       ]
     },
     {
       "label": "Figure 4",
-      "text": "Compares FlexGen's single-GPU throughput against a multi-node Petals cluster across various simulated network conditions.",
+      "text": "Shows single T4 GPU FlexGen throughput outperforming the per-GPU throughput of a 4-node Petals cluster across various network delay and bandwidth settings.",
       "quotes": [
-        {
-          "id": "S334",
-          "section": "§6.2 Approximations",
-          "text": "As shown in Fig. 4, we find that the throughput of FlexGen with a single T4 outperforms the per-GPU throughput of the Petals cluster under all tested network conditions."
-        },
         {
           "id": "FIG-Figure4",
           "section": "Figure 4",
           "text": "Figure 4: Full latency and per-GPU throughput of FlexGen and Petals in different network delay and bandwidth."
+        },
+        {
+          "id": "FIG-Figure4-M1",
+          "section": "Approximations",
+          "text": "As shown in Fig. 4, we find that the throughput of FlexGen with a single T4 outperforms the per-GPU throughput of the Petals cluster under all tested network conditions."
+        },
+        {
+          "id": "S329",
+          "section": "§6.2 Approximations",
+          "text": "We compare FlexGen and Petals under different network conditions by setting a private Petals cluster on GCP with 4 nodes having one T4 GPU per node."
+        },
+        {
+          "id": "S334",
+          "section": "§6.2 Approximations",
+          "text": "As shown in Fig. 4, we find that the throughput of FlexGen with a single T4 outperforms the per-GPU throughput of the Petals cluster under all tested network conditions."
         }
       ]
     }
