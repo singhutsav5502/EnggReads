@@ -1,9 +1,39 @@
 {
-  "generatedAt": "2026-12-10T22:53:14.926995+00:00",
+  "generatedAt": "2026-12-11T15:13:42.248721+00:00",
   "feedCount": 37,
   "fetchedOk": 37,
-  "postCount": 379,
+  "postCount": 380,
   "posts": [
+    {
+      "id": "uber:https://medium.com/uber-under-the-hood/one-year-on-california-insurance-reform-is-a-resounding-success-9fd0dd271bcb?source=rss----d3cda1fa1866---4",
+      "sourceId": "uber",
+      "title": "One year on: California insurance reform is a resounding success",
+      "url": "https://medium.com/uber-under-the-hood/one-year-on-california-insurance-reform-is-a-resounding-success-9fd0dd271bcb?source=rss----d3cda1fa1866---4",
+      "publishedAt": "2026-12-11T14:01:02+00:00",
+      "excerpt": "This is a follow up to a previous post after we\u2019ve had more time to see impacts. In 2025, the California government passed Senate Bill 371. The bill reduced extremely high uninsured/underinsured insurance requirements for rideshare to numbe",
+      "tags": [
+        "engineering",
+        "internal",
+        "infrastructure",
+        "mobile"
+      ]
+    },
+    {
+      "id": "cloudflare:https://blog.cloudflare.com/open-sourcing-infire/",
+      "sourceId": "cloudflare",
+      "title": "Open-sourcing Infire: Lessons from building an inference engine in Rust",
+      "url": "https://blog.cloudflare.com/open-sourcing-infire/",
+      "publishedAt": "2026-12-11T14:00:00+00:00",
+      "excerpt": "We built Infire in Rust with disaggregated prefill over RDMA to push GPU efficiency, achieving up to 44% faster prefill than SGLang on Kimi K2.7 Code. Now, we\u2019re open-sourcing it as a reference implementation and sharing what we learned.",
+      "tags": [
+        "recommended",
+        "infrastructure",
+        "security",
+        "engineering",
+        "internal",
+        "ai"
+      ]
+    },
     {
       "id": "github:https://blog.github.com/security/update-on-the-may-2026-github-security-incident/",
       "sourceId": "github",
@@ -976,6 +1006,23 @@
       ]
     },
     {
+      "id": "planetscale:https://planetscale.com/blog/why-you-shouldnt-do-app-level-sharding",
+      "sourceId": "planetscale",
+      "title": "Why you shouldn't do application-level sharding",
+      "url": "https://planetscale.com/blog/why-you-shouldnt-do-app-level-sharding",
+      "publishedAt": "2026-11-23T00:00:00+00:00",
+      "excerpt": "This is application-level sharding. When an OLTP database like Postgres or MySQL grows so large that it no longer \"fits\" on one server, the common approach to scaling is sharding. One way to do it is app-level sharding, where all the logic ",
+      "tags": [
+        "databases",
+        "engineering",
+        "internal",
+        "infrastructure",
+        "reliability",
+        "data",
+        "devops"
+      ]
+    },
+    {
       "id": "grab:https://engineering.grab.com/part-1-ads-simulation-blogpost",
       "sourceId": "grab",
       "title": "Part 1: Simulation-first AI experimentation for ads at Grab",
@@ -1021,23 +1068,6 @@
         "internal",
         "data",
         "mobile"
-      ]
-    },
-    {
-      "id": "planetscale:https://planetscale.com/blog/why-you-shouldnt-do-app-level-sharding",
-      "sourceId": "planetscale",
-      "title": "Why you shouldn't do application-level sharding",
-      "url": "https://planetscale.com/blog/why-you-shouldnt-do-app-level-sharding",
-      "publishedAt": "2026-11-23T00:00:00+00:00",
-      "excerpt": "This is application-level sharding. When an OLTP database like Postgres or MySQL grows so large that it no longer \"fits\" on one server, the common approach to scaling is sharding. One way to do it is app-level sharding, where all the logic ",
-      "tags": [
-        "databases",
-        "engineering",
-        "internal",
-        "infrastructure",
-        "reliability",
-        "data",
-        "devops"
       ]
     },
     {
@@ -1092,21 +1122,6 @@
       "url": "https://blog.cloudflare.com/phpaftershell-waf-protection/",
       "publishedAt": "2026-11-20T20:00:45+00:00",
       "excerpt": "phpAfterShell is a critical flaw in PHP's default session handler that can lead to code execution. Cloudflare WAF blocks it for all customers, including Free plans, and adds new rules for other PHP flaws fixed in the same release.",
-      "tags": [
-        "recommended",
-        "infrastructure",
-        "security",
-        "engineering",
-        "internal"
-      ]
-    },
-    {
-      "id": "cloudflare:https://blog.cloudflare.com/nginx2root/",
-      "sourceId": "cloudflare",
-      "title": "nginx2root: Five new nginx vulnerabilities, and how Cloudflare protects origins from the worst of them",
-      "url": "https://blog.cloudflare.com/nginx2root/",
-      "publishedAt": "2026-11-20T01:58:29+00:00",
-      "excerpt": "Five memory corruption bugs in nginx, called nginx2root, can let an unauthenticated attacker run code on a server. Here\u2019s how they work, and why origins behind Cloudflare's proxy are shielded from the most serious of these bugs.",
       "tags": [
         "recommended",
         "infrastructure",
@@ -1248,6 +1263,21 @@
       ]
     },
     {
+      "id": "planetscale:https://planetscale.com/blog/planetscale-ranks-24-in-deloittes-technology-fast-500",
+      "sourceId": "planetscale",
+      "title": "PlanetScale ranks #24 in Deloitte's Technology Fast 500",
+      "url": "https://planetscale.com/blog/planetscale-ranks-24-in-deloittes-technology-fast-500",
+      "publishedAt": "2026-11-18T00:00:00+00:00",
+      "excerpt": "PlanetScale is #24 on the 2026 Deloitte Technology Fast 500 , a ranking of the fastest-growing technology companies in North America. Now in its 32nd year, the list ranks companies by revenue growth over a three-year period. To qualify, com",
+      "tags": [
+        "databases",
+        "engineering",
+        "internal",
+        "infrastructure",
+        "security"
+      ]
+    },
+    {
       "id": "grab:https://engineering.grab.com/shared-merchant-data-service",
       "sourceId": "grab",
       "title": "How a shared merchant data service can degrade gracefully",
@@ -1262,21 +1292,6 @@
         "reliability",
         "security",
         "databases"
-      ]
-    },
-    {
-      "id": "planetscale:https://planetscale.com/blog/planetscale-ranks-24-in-deloittes-technology-fast-500",
-      "sourceId": "planetscale",
-      "title": "PlanetScale ranks #24 in Deloitte's Technology Fast 500",
-      "url": "https://planetscale.com/blog/planetscale-ranks-24-in-deloittes-technology-fast-500",
-      "publishedAt": "2026-11-18T00:00:00+00:00",
-      "excerpt": "PlanetScale is #24 on the 2026 Deloitte Technology Fast 500 , a ranking of the fastest-growing technology companies in North America. Now in its 32nd year, the list ranks companies by revenue growth over a three-year period. To qualify, com",
-      "tags": [
-        "databases",
-        "engineering",
-        "internal",
-        "infrastructure",
-        "security"
       ]
     },
     {
