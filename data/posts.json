@@ -1,21 +1,55 @@
 {
-  "generatedAt": "2026-12-11T15:13:42.248721+00:00",
+  "generatedAt": "2026-12-12T09:39:17.393131+00:00",
   "feedCount": 37,
   "fetchedOk": 37,
-  "postCount": 380,
+  "postCount": 379,
   "posts": [
     {
-      "id": "uber:https://medium.com/uber-under-the-hood/one-year-on-california-insurance-reform-is-a-resounding-success-9fd0dd271bcb?source=rss----d3cda1fa1866---4",
-      "sourceId": "uber",
-      "title": "One year on: California insurance reform is a resounding success",
-      "url": "https://medium.com/uber-under-the-hood/one-year-on-california-insurance-reform-is-a-resounding-success-9fd0dd271bcb?source=rss----d3cda1fa1866---4",
-      "publishedAt": "2026-12-11T14:01:02+00:00",
-      "excerpt": "This is a follow up to a previous post after we\u2019ve had more time to see impacts. In 2025, the California government passed Senate Bill 371. The bill reduced extremely high uninsured/underinsured insurance requirements for rideshare to numbe",
+      "id": "pinterest:https://medium.com/pinterest-engineering/building-an-internal-data-science-agent-at-pinterest-fa90771b8dd4?source=rss----4c5a5f6279b6---4",
+      "sourceId": "pinterest",
+      "title": "Building an internal data science agent at Pinterest",
+      "url": "https://medium.com/pinterest-engineering/building-an-internal-data-science-agent-at-pinterest-fa90771b8dd4?source=rss----4c5a5f6279b6---4",
+      "publishedAt": "2026-12-11T20:01:01+00:00",
+      "excerpt": "Rahul Chaudhary, Sr. Data Scientist Pinterest is a data-driven company. Teams across the business rely on data to make decisions every day, but getting a trustworthy answer has often meant having a data science partner or deep knowledge of ",
       "tags": [
         "engineering",
         "internal",
+        "data",
+        "ai"
+      ]
+    },
+    {
+      "id": "netflix:https://netflixtechblog.com/inference-in-netflixs-model-serving-from-classical-ml-to-llms-28ba6b9b08f1?source=rss----2615bd06b42e---4",
+      "sourceId": "netflix",
+      "title": "Inference in Netflix\u2019s Model Serving: From Classical ML to LLMs",
+      "url": "https://netflixtechblog.com/inference-in-netflixs-model-serving-from-classical-ml-to-llms-28ba6b9b08f1?source=rss----2615bd06b42e---4",
+      "publishedAt": "2026-12-11T17:01:03+00:00",
+      "excerpt": "How inference evolved from in-process execution to a unified service built on Triton and the Open Inference Protocol By Rajat Shah , Fan Yang , Daneo Zhang Historically, running a model at Netflix looked like a function call. The inference ",
+      "tags": [
+        "recommended",
+        "engineering",
+        "internal",
         "infrastructure",
-        "mobile"
+        "data",
+        "ai",
+        "reliability",
+        "frontend",
+        "devops"
+      ]
+    },
+    {
+      "id": "cloudflare:https://blog.cloudflare.com/pq-your-domain/",
+      "sourceId": "cloudflare",
+      "title": "Ahead of the deadline: How Cloudflare is upgrading your domain's cryptography",
+      "url": "https://blog.cloudflare.com/pq-your-domain/",
+      "publishedAt": "2026-12-11T15:59:41+00:00",
+      "excerpt": "Newly disclosed cryptographic weaknesses are driving an urgent migration to post-quantum cryptography, and browsers will start rejecting P-256 CA keys starting in March 2027. Here is how Cloudflare is protecting your domains today and steps",
+      "tags": [
+        "recommended",
+        "infrastructure",
+        "security",
+        "engineering",
+        "internal"
       ]
     },
     {
@@ -32,6 +66,21 @@
         "engineering",
         "internal",
         "ai"
+      ]
+    },
+    {
+      "id": "planetscale:https://planetscale.com/blog/elliptic-curve-cryptography",
+      "sourceId": "planetscale",
+      "title": "Elliptic curve cryptography",
+      "url": "https://planetscale.com/blog/elliptic-curve-cryptography",
+      "publishedAt": "2026-12-11T00:00:00+00:00",
+      "excerpt": "The internet is freaking out over security right now. But you. You are different! Instead of panicking, you're going to use this jolt of security urgency to educate yourself on how things actually work, and proceed to make yourself secure. ",
+      "tags": [
+        "databases",
+        "engineering",
+        "internal",
+        "infrastructure",
+        "security"
       ]
     },
     {
@@ -111,6 +160,21 @@
       ]
     },
     {
+      "id": "planetscale:https://planetscale.com/blog/retiring-p-256-post-quantum-tls",
+      "sourceId": "planetscale",
+      "title": "Retiring P-256 and moving to post-quantum TLS",
+      "url": "https://planetscale.com/blog/retiring-p-256-post-quantum-tls",
+      "publishedAt": "2026-12-10T00:00:00+00:00",
+      "excerpt": "On December 2, 2026, the NSA published Immediate Actions to Push Toward Post-Quantum (PP-26-4956) , urging organizations to accelerate the transition to stronger classical and post-quantum cryptography. The advisory sets no precise deadline",
+      "tags": [
+        "databases",
+        "engineering",
+        "internal",
+        "infrastructure",
+        "security"
+      ]
+    },
+    {
       "id": "fly:https://fly.io/blog/post-quantum-blue-collar-security/",
       "sourceId": "fly",
       "title": "Blue Collar Security in the Quantum Age",
@@ -126,21 +190,6 @@
         "security",
         "frontend",
         "databases"
-      ]
-    },
-    {
-      "id": "planetscale:https://planetscale.com/blog/retiring-p-256-post-quantum-tls",
-      "sourceId": "planetscale",
-      "title": "Retiring P-256 and moving to post-quantum TLS",
-      "url": "https://planetscale.com/blog/retiring-p-256-post-quantum-tls",
-      "publishedAt": "2026-12-10T00:00:00+00:00",
-      "excerpt": "On December 2, 2026, the NSA published Immediate Actions to Push Toward Post-Quantum (PP-26-4956) , urging organizations to accelerate the transition to stronger classical and post-quantum cryptography. The advisory sets no precise deadline",
-      "tags": [
-        "databases",
-        "engineering",
-        "internal",
-        "infrastructure",
-        "security"
       ]
     },
     {
@@ -989,23 +1038,6 @@
       ]
     },
     {
-      "id": "fly:https://fly.io/blog/holding-the-door-for-agents/",
-      "sourceId": "fly",
-      "title": "Holding the Door for Agents",
-      "url": "https://fly.io/blog/holding-the-door-for-agents/",
-      "publishedAt": "2026-11-23T00:00:00+00:00",
-      "excerpt": "The agents, man. They\u2019re everywhere. At least 55% of deployments to Fly.io are now performed by agents. Bots passed humans in web traffic for the first time this year, mostly driven by the surge in agent use. Just a year ago, Cursor had 2.5",
-      "tags": [
-        "recommended",
-        "infrastructure",
-        "engineering",
-        "internal",
-        "devops",
-        "frontend",
-        "databases"
-      ]
-    },
-    {
       "id": "planetscale:https://planetscale.com/blog/why-you-shouldnt-do-app-level-sharding",
       "sourceId": "planetscale",
       "title": "Why you shouldn't do application-level sharding",
@@ -1020,6 +1052,23 @@
         "reliability",
         "data",
         "devops"
+      ]
+    },
+    {
+      "id": "fly:https://fly.io/blog/holding-the-door-for-agents/",
+      "sourceId": "fly",
+      "title": "Holding the Door for Agents",
+      "url": "https://fly.io/blog/holding-the-door-for-agents/",
+      "publishedAt": "2026-11-23T00:00:00+00:00",
+      "excerpt": "The agents, man. They\u2019re everywhere. At least 55% of deployments to Fly.io are now performed by agents. Bots passed humans in web traffic for the first time this year, mostly driven by the surge in agent use. Just a year ago, Cursor had 2.5",
+      "tags": [
+        "recommended",
+        "infrastructure",
+        "engineering",
+        "internal",
+        "devops",
+        "frontend",
+        "databases"
       ]
     },
     {
@@ -1107,21 +1156,6 @@
       "url": "https://blog.cloudflare.com/ruby2shell-waf-protection/",
       "publishedAt": "2026-11-20T20:24:38+00:00",
       "excerpt": "ruby2shell lets attackers corrupt memory in default Rails and Sinatra apps without logging in. Cloudflare WAF blocks it for every customer, including Free plans. Upgrade Ruby now, and use the WAF to cover the gap.",
-      "tags": [
-        "recommended",
-        "infrastructure",
-        "security",
-        "engineering",
-        "internal"
-      ]
-    },
-    {
-      "id": "cloudflare:https://blog.cloudflare.com/phpaftershell-waf-protection/",
-      "sourceId": "cloudflare",
-      "title": "How Cloudflare WAF helps protect against phpAfterShell and other critical PHP flaws",
-      "url": "https://blog.cloudflare.com/phpaftershell-waf-protection/",
-      "publishedAt": "2026-11-20T20:00:45+00:00",
-      "excerpt": "phpAfterShell is a critical flaw in PHP's default session handler that can lead to code execution. Cloudflare WAF blocks it for all customers, including Free plans, and adds new rules for other PHP flaws fixed in the same release.",
       "tags": [
         "recommended",
         "infrastructure",
@@ -1931,6 +1965,20 @@
       ]
     },
     {
+      "id": "planetscale:https://planetscale.com/blog/shard-groups-the-unit-of-co-location",
+      "sourceId": "planetscale",
+      "title": "Shard design doesn't start from your tables",
+      "url": "https://planetscale.com/blog/shard-groups-the-unit-of-co-location",
+      "publishedAt": "2026-10-23T00:00:00+00:00",
+      "excerpt": "Previously, in The lifecycle of a sharded Postgres query , the router had to join customers and orders itself, because each table was sharded by its own ID. The fix was to shard orders by customer_id , hashed and mapped the same way as cust",
+      "tags": [
+        "databases",
+        "engineering",
+        "internal",
+        "infrastructure"
+      ]
+    },
+    {
       "id": "fly:https://fly.io/blog/feng-shui-for-robots/",
       "sourceId": "fly",
       "title": "Feng Shui for Robots: The Fly MCP Server",
@@ -1945,20 +1993,6 @@
         "devops",
         "frontend",
         "databases"
-      ]
-    },
-    {
-      "id": "planetscale:https://planetscale.com/blog/shard-groups-the-unit-of-co-location",
-      "sourceId": "planetscale",
-      "title": "Shard design doesn't start from your tables",
-      "url": "https://planetscale.com/blog/shard-groups-the-unit-of-co-location",
-      "publishedAt": "2026-10-23T00:00:00+00:00",
-      "excerpt": "Previously, in The lifecycle of a sharded Postgres query , the router had to join customers and orders itself, because each table was sharded by its own ID. The fix was to shard orders by customer_id , hashed and mapped the same way as cust",
-      "tags": [
-        "databases",
-        "engineering",
-        "internal",
-        "infrastructure"
       ]
     },
     {
@@ -2008,21 +2042,6 @@
         "internal",
         "data",
         "mobile",
-        "reliability"
-      ]
-    },
-    {
-      "id": "planetscale:https://planetscale.com/blog/i-dont-like-delete-cascade",
-      "sourceId": "planetscale",
-      "title": "I don't trust ON DELETE CASCADE",
-      "url": "https://planetscale.com/blog/i-dont-like-delete-cascade",
-      "publishedAt": "2026-10-21T00:00:00+00:00",
-      "excerpt": "Postgres ON DELETE CASCADE is very tempting to use at first. Fully integrity checked, atomic deletion of your data. You don't need to write any application code to clean up related rows, you simply set up your foreign keys, then issue a sin",
-      "tags": [
-        "databases",
-        "engineering",
-        "internal",
-        "infrastructure",
         "reliability"
       ]
     },
@@ -2089,22 +2108,6 @@
         "internal",
         "data",
         "infrastructure",
-        "ai"
-      ]
-    },
-    {
-      "id": "netflix:https://netflixtechblog.com/integrating-netflixs-foundation-model-into-personalization-applications-cf176b5860eb?source=rss----2615bd06b42e---4",
-      "sourceId": "netflix",
-      "title": "Integrating Netflix\u2019s Foundation Model into Personalization applications",
-      "url": "https://netflixtechblog.com/integrating-netflixs-foundation-model-into-personalization-applications-cf176b5860eb?source=rss----2615bd06b42e---4",
-      "publishedAt": "2026-10-14T20:02:22+00:00",
-      "excerpt": "Authors: Divya Gadde , Ko-Jen Hsiao , Dhaval Patel and Moumita Bhattacharya The motivation for building the Netflix Foundation Model for personalization was laid out in this previous blog post. The Netflix homepage is powered by several spe",
-      "tags": [
-        "recommended",
-        "engineering",
-        "internal",
-        "infrastructure",
-        "data",
         "ai"
       ]
     },
@@ -2530,21 +2533,6 @@
         "engineering",
         "internal",
         "infrastructure"
-      ]
-    },
-    {
-      "id": "pinterest:https://medium.com/pinterest-engineering/partition-finalization-in-pinterests-next-generation-db-ingestion-framework-4c7da6e4cc8f?source=rss----4c5a5f6279b6---4",
-      "sourceId": "pinterest",
-      "title": "Partition Finalization in Pinterest\u2019s Next-Generation DB Ingestion Framework",
-      "url": "https://medium.com/pinterest-engineering/partition-finalization-in-pinterests-next-generation-db-ingestion-framework-4c7da6e4cc8f?source=rss----4c5a5f6279b6---4",
-      "publishedAt": "2026-09-25T15:01:03+00:00",
-      "excerpt": "Qianrui Zhang | Sr Software Engineer, Logging Platform Kanchi Masalia | Software Engineer II, Stream Processing Platform Liang Mou | Sr Staff Software Engineer, Logging Platform Yi Pan | Principal Engineer, Agent Platform Introduction This ",
-      "tags": [
-        "engineering",
-        "internal",
-        "data",
-        "ai",
-        "databases"
       ]
     },
     {
