@@ -1,9 +1,22 @@
 {
-  "generatedAt": "2026-12-13T21:44:57.519233+00:00",
+  "generatedAt": "2026-12-14T14:16:20.100548+00:00",
   "feedCount": 37,
   "fetchedOk": 37,
   "postCount": 379,
   "posts": [
+    {
+      "id": "nubank:https://building.nu.com/writing-code-was-never-the-bottleneck-the-ai-productivity-paradox/",
+      "sourceId": "nubank",
+      "title": "Writing code was never the bottleneck: The AI productivity paradox",
+      "url": "https://building.nu.com/writing-code-was-never-the-bottleneck-the-ai-productivity-paradox/",
+      "publishedAt": "2026-12-14T12:39:08+00:00",
+      "excerpt": "If AI helps us code four times faster, why aren't we delivering four times more? What timing my everyday tasks taught me about review, priorities, and where the hard part of software actually lives The post Writing code was never the bottle",
+      "tags": [
+        "engineering",
+        "internal",
+        "backend"
+      ]
+    },
     {
       "id": "pinterest:https://medium.com/pinterest-engineering/building-an-internal-data-science-agent-at-pinterest-fa90771b8dd4?source=rss----4c5a5f6279b6---4",
       "sourceId": "pinterest",
@@ -1492,20 +1505,6 @@
         "ai",
         "infrastructure",
         "mobile"
-      ]
-    },
-    {
-      "id": "nubank:https://building.nu.com/making-ai-initiatives-work-for-machine-learning-engineering/",
-      "sourceId": "nubank",
-      "title": "Making AI initiatives work for Machine Learning Engineering",
-      "url": "https://building.nu.com/making-ai-initiatives-work-for-machine-learning-engineering/",
-      "publishedAt": "2026-11-13T14:39:07+00:00",
-      "excerpt": "Before building with AI, ask three questions: what problem you're solving, how you'll measure success, and whether the solution can serve others The post Making AI initiatives work for Machine Learning Engineering appeared first on Building",
-      "tags": [
-        "engineering",
-        "internal",
-        "backend",
-        "ai"
       ]
     },
     {
