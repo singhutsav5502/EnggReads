@@ -1,9 +1,83 @@
 {
-  "generatedAt": "2026-12-14T14:16:20.100548+00:00",
+  "generatedAt": "2026-12-15T13:59:27.527630+00:00",
   "feedCount": 37,
   "fetchedOk": 37,
-  "postCount": 379,
+  "postCount": 378,
   "posts": [
+    {
+      "id": "gusto:https://engineering.gusto.com/personal-hubs-for-ever-changing-workflows-54668cf37df4?source=rss----645edd256348---4",
+      "sourceId": "gusto",
+      "title": "Personal Hubs for Ever-Changing Workflows",
+      "url": "https://engineering.gusto.com/personal-hubs-for-ever-changing-workflows-54668cf37df4?source=rss----645edd256348---4",
+      "publishedAt": "2026-12-14T18:51:54+00:00",
+      "excerpt": "co-authored by Ryan von Kunes Newton Originally, we planned to share our workflows and focus on the outcomes they could produce. We had built our own bespoke web apps using AI agents (\u2018RyanHub\u2019 and \u2018ConnorHub\u2019 as we called them) to reduce f",
+      "tags": [
+        "engineering",
+        "internal",
+        "backend",
+        "frontend"
+      ]
+    },
+    {
+      "id": "zendesk:https://zendesk.engineering/governing-ai-agents-with-cross-app-access-2eca0a161631?source=rss----a88376ea904a---4",
+      "sourceId": "zendesk",
+      "title": "Governing AI Agents with Cross-App Access",
+      "url": "https://zendesk.engineering/governing-ai-agents-with-cross-app-access-2eca0a161631?source=rss----a88376ea904a---4",
+      "publishedAt": "2026-12-14T18:06:01+00:00",
+      "excerpt": "Many of our customers use OAuth to authorize third-party applications to access Zendesk on their behalf. This usually involves logging into Zendesk and reviewing requested permissions on a consent. This works well for individual users, but ",
+      "tags": [
+        "engineering",
+        "internal",
+        "backend",
+        "security"
+      ]
+    },
+    {
+      "id": "cloudflare:https://blog.cloudflare.com/terms-and-privacy-policy-update/",
+      "sourceId": "cloudflare",
+      "title": "Building for the next era: Updates to Cloudflare\u2019s Privacy Policy and Subscription Agreements",
+      "url": "https://blog.cloudflare.com/terms-and-privacy-policy-update/",
+      "publishedAt": "2026-12-14T17:16:25+00:00",
+      "excerpt": "AI-driven attacks now move in minutes. We\u2019ve updated our agreements, including to clarify how we power real-time defenses while keeping our customer privacy commitments intact.",
+      "tags": [
+        "recommended",
+        "infrastructure",
+        "security",
+        "engineering",
+        "internal"
+      ]
+    },
+    {
+      "id": "meta:https://engineering.fb.com/2026/12/14/security/exploring-ai-assisted-privacy-vulnerability-discovery/",
+      "sourceId": "meta",
+      "title": "Exploring AI-Assisted Privacy Vulnerability Discovery",
+      "url": "https://engineering.fb.com/2026/12/14/security/exploring-ai-assisted-privacy-vulnerability-discovery/",
+      "publishedAt": "2026-12-14T17:00:41+00:00",
+      "excerpt": "Part of privacy compliance is continuously testing for privacy vulnerabilities \u2014 checking whether implementations meet the privacy requirements they are built against. We\u2019re experimenting with an AI-assisted pipeline that takes our large li",
+      "tags": [
+        "recommended",
+        "engineering",
+        "internal",
+        "ai",
+        "infrastructure",
+        "security"
+      ]
+    },
+    {
+      "id": "meta:https://engineering.fb.com/2026/12/14/data-infrastructure/from-batch-to-streaming-reusing-a-migration-methodology-at-meta-scale/",
+      "sourceId": "meta",
+      "title": "From Batch to Streaming: Reusing a Migration Methodology at Meta Scale",
+      "url": "https://engineering.fb.com/2026/12/14/data-infrastructure/from-batch-to-streaming-reusing-a-migration-methodology-at-meta-scale/",
+      "publishedAt": "2026-12-14T16:59:59+00:00",
+      "excerpt": "We\u2019re sharing how we applied the methodology we recently used to migrate Meta\u2019s data ingestion system to the migration of our ads ranking data pipelines. This post covers what we reused, what we had to build from scratch, and where we see o",
+      "tags": [
+        "recommended",
+        "engineering",
+        "internal",
+        "ai",
+        "infrastructure"
+      ]
+    },
     {
       "id": "nubank:https://building.nu.com/writing-code-was-never-the-bottleneck-the-ai-productivity-paradox/",
       "sourceId": "nubank",
@@ -15,6 +89,36 @@
         "engineering",
         "internal",
         "backend"
+      ]
+    },
+    {
+      "id": "sentry:https://blog.sentry.io/using-application-metrics-to-understand-product-adoption/",
+      "sourceId": "sentry",
+      "title": "Using Application Metrics to understand product adoption",
+      "url": "https://blog.sentry.io/using-application-metrics-to-understand-product-adoption/",
+      "publishedAt": "2026-12-14T09:00:00+00:00",
+      "excerpt": "Find where people drop out of a signup, checkout, or form with one Sentry gauge, then watch the replays of the people who stopped to see why.",
+      "tags": [
+        "engineering",
+        "internal",
+        "reliability",
+        "frontend"
+      ]
+    },
+    {
+      "id": "datadog:https://www.datadoghq.com/blog/engineering/scaling-api-security-findings-with-streaming-and-bounded-memory/",
+      "sourceId": "datadog",
+      "title": "Scaling API security findings with streaming and bounded memory",
+      "url": "https://www.datadoghq.com/blog/engineering/scaling-api-security-findings-with-streaming-and-bounded-memory/",
+      "publishedAt": "2026-12-14T00:00:00+00:00",
+      "excerpt": "Learn how Datadog redesigned its API findings pipeline with streaming and bounded memory to process millions of endpoints and support compliance at scale.",
+      "tags": [
+        "recommended",
+        "engineering",
+        "internal",
+        "reliability",
+        "infrastructure",
+        "security"
       ]
     },
     {
@@ -1068,6 +1172,23 @@
       ]
     },
     {
+      "id": "planetscale:https://planetscale.com/blog/why-you-shouldnt-do-app-level-sharding",
+      "sourceId": "planetscale",
+      "title": "Why you shouldn't do application-level sharding",
+      "url": "https://planetscale.com/blog/why-you-shouldnt-do-app-level-sharding",
+      "publishedAt": "2026-11-23T00:00:00+00:00",
+      "excerpt": "This is application-level sharding. When an OLTP database like Postgres or MySQL grows so large that it no longer \"fits\" on one server, the common approach to scaling is sharding. One way to do it is app-level sharding, where all the logic ",
+      "tags": [
+        "databases",
+        "engineering",
+        "internal",
+        "infrastructure",
+        "reliability",
+        "data",
+        "devops"
+      ]
+    },
+    {
       "id": "grab:https://engineering.grab.com/part-1-ads-simulation-blogpost",
       "sourceId": "grab",
       "title": "Part 1: Simulation-first AI experimentation for ads at Grab",
@@ -1116,23 +1237,6 @@
       ]
     },
     {
-      "id": "planetscale:https://planetscale.com/blog/why-you-shouldnt-do-app-level-sharding",
-      "sourceId": "planetscale",
-      "title": "Why you shouldn't do application-level sharding",
-      "url": "https://planetscale.com/blog/why-you-shouldnt-do-app-level-sharding",
-      "publishedAt": "2026-11-23T00:00:00+00:00",
-      "excerpt": "This is application-level sharding. When an OLTP database like Postgres or MySQL grows so large that it no longer \"fits\" on one server, the common approach to scaling is sharding. One way to do it is app-level sharding, where all the logic ",
-      "tags": [
-        "databases",
-        "engineering",
-        "internal",
-        "infrastructure",
-        "reliability",
-        "data",
-        "devops"
-      ]
-    },
-    {
       "id": "deliveroo:https://deliveroo.engineering/2026/11/23/the-life-of-an-undercover-academic-at-deliveroo.html",
       "sourceId": "deliveroo",
       "title": "The life of an undercover academic at Deliveroo: what moving from research to data science actually looks like",
@@ -1160,21 +1264,6 @@
         "data",
         "infrastructure",
         "databases"
-      ]
-    },
-    {
-      "id": "cloudflare:https://blog.cloudflare.com/ruby2shell-waf-protection/",
-      "sourceId": "cloudflare",
-      "title": "How Cloudflare WAF protects against ruby2shell (CVE-2026-132825)",
-      "url": "https://blog.cloudflare.com/ruby2shell-waf-protection/",
-      "publishedAt": "2026-11-20T20:24:38+00:00",
-      "excerpt": "ruby2shell lets attackers corrupt memory in default Rails and Sinatra apps without logging in. Cloudflare WAF blocks it for every customer, including Free plans. Upgrade Ruby now, and use the WAF to cover the gap.",
-      "tags": [
-        "recommended",
-        "infrastructure",
-        "security",
-        "engineering",
-        "internal"
       ]
     },
     {
@@ -1266,22 +1355,6 @@
       ]
     },
     {
-      "id": "meta:https://engineering.fb.com/2026/11/18/ml-applications/design-once-deploy-at-scale-template-driven-ml-ecosystem/",
-      "sourceId": "meta",
-      "title": "Design Once, Deploy at Scale: Building a Template-Driven ML Ecosystem",
-      "url": "https://engineering.fb.com/2026/11/18/ml-applications/design-once-deploy-at-scale-template-driven-ml-ecosystem/",
-      "publishedAt": "2026-11-18T16:59:38+00:00",
-      "excerpt": "As ML ecosystems grow to a large number of production models, the bottleneck is no longer inventing new techniques to improve these models, but rather shipping them reliably and efficiently across a fragmented model space, creating a rising",
-      "tags": [
-        "recommended",
-        "engineering",
-        "internal",
-        "ai",
-        "infrastructure",
-        "devops"
-      ]
-    },
-    {
       "id": "snap:https://eng.snap.com/gaussian_splatting",
       "sourceId": "snap",
       "title": "Bringing Real People into Your World: Animated Gaussian Splatting on Specs AR Glasses",
@@ -1310,6 +1383,21 @@
       ]
     },
     {
+      "id": "planetscale:https://planetscale.com/blog/planetscale-ranks-24-in-deloittes-technology-fast-500",
+      "sourceId": "planetscale",
+      "title": "PlanetScale ranks #24 in Deloitte's Technology Fast 500",
+      "url": "https://planetscale.com/blog/planetscale-ranks-24-in-deloittes-technology-fast-500",
+      "publishedAt": "2026-11-18T00:00:00+00:00",
+      "excerpt": "PlanetScale is #24 on the 2026 Deloitte Technology Fast 500 , a ranking of the fastest-growing technology companies in North America. Now in its 32nd year, the list ranks companies by revenue growth over a three-year period. To qualify, com",
+      "tags": [
+        "databases",
+        "engineering",
+        "internal",
+        "infrastructure",
+        "security"
+      ]
+    },
+    {
       "id": "grab:https://engineering.grab.com/shared-merchant-data-service",
       "sourceId": "grab",
       "title": "How a shared merchant data service can degrade gracefully",
@@ -1324,21 +1412,6 @@
         "reliability",
         "security",
         "databases"
-      ]
-    },
-    {
-      "id": "planetscale:https://planetscale.com/blog/planetscale-ranks-24-in-deloittes-technology-fast-500",
-      "sourceId": "planetscale",
-      "title": "PlanetScale ranks #24 in Deloitte's Technology Fast 500",
-      "url": "https://planetscale.com/blog/planetscale-ranks-24-in-deloittes-technology-fast-500",
-      "publishedAt": "2026-11-18T00:00:00+00:00",
-      "excerpt": "PlanetScale is #24 on the 2026 Deloitte Technology Fast 500 , a ranking of the fastest-growing technology companies in North America. Now in its 32nd year, the list ranks companies by revenue growth over a three-year period. To qualify, com",
-      "tags": [
-        "databases",
-        "engineering",
-        "internal",
-        "infrastructure",
-        "security"
       ]
     },
     {
@@ -1475,36 +1548,6 @@
         "internal",
         "reliability",
         "frontend"
-      ]
-    },
-    {
-      "id": "sentry:https://blog.sentry.io/sentry-dotnet-sdk-7/",
-      "sourceId": "sentry",
-      "title": "Sentry's .NET SDK 7.0 is ready for .NET 11",
-      "url": "https://blog.sentry.io/sentry-dotnet-sdk-7/",
-      "publishedAt": "2026-11-16T09:00:00+00:00",
-      "excerpt": "Sentry's .NET SDK 7.0 adds .NET 11 support, UseSentry() for worker services, Quartz.NET cron monitors, and breaking changes to check before you upgrade.",
-      "tags": [
-        "engineering",
-        "internal",
-        "reliability",
-        "frontend"
-      ]
-    },
-    {
-      "id": "meta:https://engineering.fb.com/2026/11/13/android/cuttlefish-on-mac/",
-      "sourceId": "meta",
-      "title": "Cuttlefish on Mac: Running Android\u2019s Virtual Device Framework Natively on Apple Silicon",
-      "url": "https://engineering.fb.com/2026/11/13/android/cuttlefish-on-mac/",
-      "publishedAt": "2026-11-13T17:00:39+00:00",
-      "excerpt": "How Meta's Reality Labs brought Cuttlefish and its QEMU backend to macOS and Apple silicon. [...] Read More... The post Cuttlefish on Mac: Running Android\u2019s Virtual Device Framework Natively on Apple Silicon appeared first on Engineering at",
-      "tags": [
-        "recommended",
-        "engineering",
-        "internal",
-        "ai",
-        "infrastructure",
-        "mobile"
       ]
     },
     {
@@ -3112,21 +3155,6 @@
       ]
     },
     {
-      "id": "datadog:https://www.datadoghq.com/blog/engineering/jfr-cpu-time-profiling/",
-      "sourceId": "datadog",
-      "title": "Unbiased Java CPU profiling with JFR in JDK 25",
-      "url": "https://www.datadoghq.com/blog/engineering/jfr-cpu-time-profiling/",
-      "publishedAt": "2026-07-22T00:00:00+00:00",
-      "excerpt": "Modern Java profilers often rely on unsupported JVM internals for accurate CPU profiling. Here\u2019s how engineers from Datadog, SAP, Amazon, and the OpenJDK community helped bring a new CPU profiling event to JDK 25.",
-      "tags": [
-        "recommended",
-        "engineering",
-        "internal",
-        "reliability",
-        "infrastructure"
-      ]
-    },
-    {
       "id": "dropbox:https://dropbox.tech/infrastructure/how-our-universal-content-processing-platform-riviera-evolved-for-ai-and-beyond",
       "sourceId": "dropbox",
       "title": "How our universal content processing platform Riviera evolved for AI and beyond",
@@ -3196,21 +3224,6 @@
         "internal",
         "data",
         "ai"
-      ]
-    },
-    {
-      "id": "gusto:https://engineering.gusto.com/taste-over-tooling-craftsmanship-in-the-post-execution-era-891fbdcd5fe3?source=rss----645edd256348---4",
-      "sourceId": "gusto",
-      "title": "Taste Over Tooling: Craftsmanship in the Post-Execution Era",
-      "url": "https://engineering.gusto.com/taste-over-tooling-craftsmanship-in-the-post-execution-era-891fbdcd5fe3?source=rss----645edd256348---4",
-      "publishedAt": "2026-07-13T21:41:11+00:00",
-      "excerpt": "Photo by Bozhin Karaivanov on Unsplash As AI agents commoditize the execution of code, the leverage moves to the two things a machine can\u2019t do for you: deciding what belongs on the menu, and knowing when a finished plate is wrong. Introduct",
-      "tags": [
-        "engineering",
-        "internal",
-        "backend",
-        "ai",
-        "reliability"
       ]
     },
     {
@@ -3958,21 +3971,6 @@
         "internal",
         "backend",
         "reliability"
-      ]
-    },
-    {
-      "id": "lyft:https://eng.lyft.com/predicting-rider-conversion-in-sparse-data-environments-with-bayesian-trees-07227ff92789?source=rss----25cd379abb8---4",
-      "sourceId": "lyft",
-      "title": "Predicting Rider Conversion in Sparse Data Environments with Bayesian Trees",
-      "url": "https://eng.lyft.com/predicting-rider-conversion-in-sparse-data-environments-with-bayesian-trees-07227ff92789?source=rss----25cd379abb8---4",
-      "publishedAt": "2026-03-30T14:43:41+00:00",
-      "excerpt": "At Lyft, understanding how riders go through our user experience is fundamental to operating a healthy marketplace. Specifically, it is important to have a robust model determining if a rider will actually request a ride after entering a de",
-      "tags": [
-        "engineering",
-        "internal",
-        "data",
-        "infrastructure",
-        "ai"
       ]
     },
     {
@@ -4728,22 +4726,6 @@
         "security",
         "databases",
         "devops"
-      ]
-    },
-    {
-      "id": "zendesk:https://zendesk.engineering/resolving-incidents-with-the-remote-incident-console-a03cf8f809db?source=rss----a88376ea904a---4",
-      "sourceId": "zendesk",
-      "title": "Resolving Incidents With The Remote Incident Console",
-      "url": "https://zendesk.engineering/resolving-incidents-with-the-remote-incident-console-a03cf8f809db?source=rss----a88376ea904a---4",
-      "publishedAt": "2025-05-28T23:19:54+00:00",
-      "excerpt": "Supporting developers to debug and resolve issues with datastores in the Self-Service ecosystem. Welcome to the third blog post of our Self-Service Datastore series, where we share our journey towards creating a more efficient and reliable ",
-      "tags": [
-        "engineering",
-        "internal",
-        "backend",
-        "infrastructure",
-        "reliability",
-        "databases"
       ]
     },
     {
