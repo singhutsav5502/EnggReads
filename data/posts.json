@@ -1,9 +1,115 @@
 {
-  "generatedAt": "2026-12-16T08:37:42.435930+00:00",
+  "generatedAt": "2026-12-16T21:07:34.229656+00:00",
   "feedCount": 37,
   "fetchedOk": 37,
   "postCount": 378,
   "posts": [
+    {
+      "id": "github:https://blog.github.com/ai-and-ml/github-copilot/how-to-use-evals-to-make-github-copilot-more-effective/",
+      "sourceId": "github",
+      "title": "How to use evals to make GitHub Copilot more effective",
+      "url": "https://blog.github.com/ai-and-ml/github-copilot/how-to-use-evals-to-make-github-copilot-more-effective/",
+      "publishedAt": "2026-12-16T17:31:44+00:00",
+      "excerpt": "This step-by-step guide will help you make and improve the skills you use every day. The post How to use evals to make GitHub Copilot more effective appeared first on The GitHub Blog .",
+      "tags": [
+        "recommended",
+        "engineering",
+        "internal",
+        "infrastructure",
+        "devops"
+      ]
+    },
+    {
+      "id": "lyft:https://eng.lyft.com/the-long-way-back-to-industry-ac6a1aa221b7?source=rss----25cd379abb8---4",
+      "sourceId": "lyft",
+      "title": "The Long Way Back to Industry",
+      "url": "https://eng.lyft.com/the-long-way-back-to-industry-ac6a1aa221b7?source=rss----25cd379abb8---4",
+      "publishedAt": "2026-12-16T17:17:24+00:00",
+      "excerpt": "Most career stories move in one direction. Someone finishes school, enters the workforce, and discovers what the \u201creal world\u201d is like. Mine took a longer route, following Joseph Campbell\u2019s hero\u2019s journey : leaving the ordinary world, crossi",
+      "tags": [
+        "engineering",
+        "internal",
+        "data",
+        "infrastructure"
+      ]
+    },
+    {
+      "id": "cloudflare:https://blog.cloudflare.com/radar-2026-year-in-review/",
+      "sourceId": "cloudflare",
+      "title": "A year in milliseconds: 2026 Radar Year in Review",
+      "url": "https://blog.cloudflare.com/radar-2026-year-in-review/",
+      "publishedAt": "2026-12-16T14:01:07+00:00",
+      "excerpt": "Bots became the majority of HTML requests, a World Cup final moved global traffic, Starlink reached remote corners of the map, and the Internet got more secure. Here's what Cloudflare Radar saw in 2026.",
+      "tags": [
+        "recommended",
+        "infrastructure",
+        "security",
+        "engineering",
+        "internal"
+      ]
+    },
+    {
+      "id": "cloudflare:https://blog.cloudflare.com/oidc-workers-bindings/",
+      "sourceId": "cloudflare",
+      "title": "You can't leak an OIDC token your Worker never sees: OIDC bindings for Workers",
+      "url": "https://blog.cloudflare.com/oidc-workers-bindings/",
+      "publishedAt": "2026-12-16T14:00:00+00:00",
+      "excerpt": "Authenticate Workers to AWS, Google Cloud, Anthropic, and OpenAI with zero static keys, and without exposing OIDC JWTs or short-lived access tokens to your code, logs, or dependencies.",
+      "tags": [
+        "recommended",
+        "infrastructure",
+        "security",
+        "engineering",
+        "internal"
+      ]
+    },
+    {
+      "id": "cloudflare:https://blog.cloudflare.com/crawler-waste-freshness/",
+      "sourceId": "cloudflare",
+      "title": "So much crawling goes to waste. We looked at how to make it smarter.",
+      "url": "https://blog.cloudflare.com/crawler-waste-freshness/",
+      "publishedAt": "2026-12-16T14:00:00+00:00",
+      "excerpt": "About one in three crawler requests fetches something the crawler already has. Here's what we measured, why it happens, and what would help crawlers come back only when something has changed.",
+      "tags": [
+        "recommended",
+        "infrastructure",
+        "security",
+        "engineering",
+        "internal"
+      ]
+    },
+    {
+      "id": "fly:https://fly.io/blog/raising-agents-with-nous-research/",
+      "sourceId": "fly",
+      "title": "Raising Agents With Nous Research",
+      "url": "https://fly.io/blog/raising-agents-with-nous-research/",
+      "publishedAt": "2026-12-16T00:00:00+00:00",
+      "excerpt": "Sprites 2.0 is the latest update to our computers-for-agents platform. That platform now gives every agent a Sprite, a fast, forkable computer of its own, alongside Fly Machines for services that need to run around the clock and Managed Pos",
+      "tags": [
+        "recommended",
+        "infrastructure",
+        "engineering",
+        "internal",
+        "devops",
+        "security",
+        "databases"
+      ]
+    },
+    {
+      "id": "planetscale:https://planetscale.com/blog/go-vs-rust",
+      "sourceId": "planetscale",
+      "title": "Go vs Rust: What happens under the hood",
+      "url": "https://planetscale.com/blog/go-vs-rust",
+      "publishedAt": "2026-12-16T00:00:00+00:00",
+      "excerpt": "Not so long ago, abstraction in the software world was revered. Developers everywhere would look for ways to simplify their codebases. Our time as engineers was the bottleneck and simplifying allowed us to iterate quickly. We sacrificed mac",
+      "tags": [
+        "databases",
+        "engineering",
+        "internal",
+        "infrastructure",
+        "mobile"
+      ]
+    },
     {
       "id": "netflix:https://netflixtechblog.com/isolating-observing-and-controlling-ai-agents-c8f6e4c505e7?source=rss----2615bd06b42e---4",
       "sourceId": "netflix",
@@ -54,6 +160,20 @@
         "internal",
         "infrastructure",
         "devops"
+      ]
+    },
+    {
+      "id": "sentry:https://blog.sentry.io/debugging-ai-agent-conversations/",
+      "sourceId": "sentry",
+      "title": "Debugging our AI agents from the conversation to the stack trace",
+      "url": "https://blog.sentry.io/debugging-ai-agent-conversations/",
+      "publishedAt": "2026-12-15T09:00:00+00:00",
+      "excerpt": "How the Seer team uses agent conversations in Sentry to test new tools, jump from a Slack alert to the exact run, and track agent cost and tool usage.",
+      "tags": [
+        "engineering",
+        "internal",
+        "reliability",
+        "frontend"
       ]
     },
     {
@@ -849,21 +969,6 @@
       ]
     },
     {
-      "id": "cloudflare:https://blog.cloudflare.com/varlock-joins-cloudflare/",
-      "sourceId": "cloudflare",
-      "title": "Varlock is joining Cloudflare",
-      "url": "https://blog.cloudflare.com/varlock-joins-cloudflare/",
-      "publishedAt": "2026-12-02T14:00:00+00:00",
-      "excerpt": "Varlock is joining Cloudflare to bring structured schema validation and security guardrails to environment variables. Together, we are building open standards to protect secrets across local development, production, and AI workflows.",
-      "tags": [
-        "recommended",
-        "infrastructure",
-        "security",
-        "engineering",
-        "internal"
-      ]
-    },
-    {
       "id": "planetscale:https://planetscale.com/blog/what-would-postgres-do",
       "sourceId": "planetscale",
       "title": "What would Postgres do?",
@@ -949,21 +1054,6 @@
       ]
     },
     {
-      "id": "cloudflare:https://blog.cloudflare.com/pq-is-still-safe/",
-      "sourceId": "cloudflare",
-      "title": "Post-quantum cryptography is still safe",
-      "url": "https://blog.cloudflare.com/pq-is-still-safe/",
-      "publishedAt": "2026-12-01T01:04:14+00:00",
-      "excerpt": "Anthropic published new math on the lattice problems behind post-quantum cryptography. The attacks need quantum computers that don't exist, and runtimes longer than the life of the galaxy. Your encrypted data and Internet connections are st",
-      "tags": [
-        "recommended",
-        "infrastructure",
-        "security",
-        "engineering",
-        "internal"
-      ]
-    },
-    {
       "id": "datadog:https://www.datadoghq.com/blog/engineering/ebpf-profiling-application-context/",
       "sourceId": "datadog",
       "title": "Bringing application context to full-host eBPF profiling",
@@ -1007,22 +1097,6 @@
         "infrastructure",
         "data",
         "ai"
-      ]
-    },
-    {
-      "id": "github:https://blog.github.com/security/vulnerability-research/private-vulnerability-reporting-is-reshaping-open-source-security-on-github/",
-      "sourceId": "github",
-      "title": "Private vulnerability reporting is reshaping open source security on GitHub",
-      "url": "https://blog.github.com/security/vulnerability-research/private-vulnerability-reporting-is-reshaping-open-source-security-on-github/",
-      "publishedAt": "2026-11-30T16:00:00+00:00",
-      "excerpt": "More repositories are opening a private channel for vulnerability reports\u2014and researchers are using it at record scale. Here\u2019s what the data tells us about adoption, response times, advisory metadata, and the work ahead. The post Private vu",
-      "tags": [
-        "recommended",
-        "engineering",
-        "internal",
-        "infrastructure",
-        "devops",
-        "security"
       ]
     },
     {
@@ -1182,21 +1256,6 @@
       ]
     },
     {
-      "id": "cloudflare:https://blog.cloudflare.com/probing-dns-at-cloudflare/",
-      "sourceId": "cloudflare",
-      "title": "Probing DNS at Cloudflare",
-      "url": "https://blog.cloudflare.com/probing-dns-at-cloudflare/",
-      "publishedAt": "2026-11-23T14:00:00+00:00",
-      "excerpt": "At Cloudflare we\u2019ve built tools to enable teams to extend our internal testing framework and build test tooling for networking protocols. This is the story of how this was used for DNS.",
-      "tags": [
-        "recommended",
-        "infrastructure",
-        "security",
-        "engineering",
-        "internal"
-      ]
-    },
-    {
       "id": "snap:https://eng.snap.com/pytorch",
       "sourceId": "snap",
       "title": "Trillion Parameter Scale Recommendation Models on PyTorch",
@@ -1239,23 +1298,6 @@
         "devops",
         "frontend",
         "databases"
-      ]
-    },
-    {
-      "id": "planetscale:https://planetscale.com/blog/why-you-shouldnt-do-app-level-sharding",
-      "sourceId": "planetscale",
-      "title": "Why you shouldn't do application-level sharding",
-      "url": "https://planetscale.com/blog/why-you-shouldnt-do-app-level-sharding",
-      "publishedAt": "2026-11-23T00:00:00+00:00",
-      "excerpt": "This is application-level sharding. When an OLTP database like Postgres or MySQL grows so large that it no longer \"fits\" on one server, the common approach to scaling is sharding. One way to do it is app-level sharding, where all the logic ",
-      "tags": [
-        "databases",
-        "engineering",
-        "internal",
-        "infrastructure",
-        "reliability",
-        "data",
-        "devops"
       ]
     },
     {
@@ -1318,6 +1360,23 @@
         "internal",
         "data",
         "ai",
+        "devops"
+      ]
+    },
+    {
+      "id": "planetscale:https://planetscale.com/blog/why-you-shouldnt-do-app-level-sharding",
+      "sourceId": "planetscale",
+      "title": "Why you shouldn't do application-level sharding",
+      "url": "https://planetscale.com/blog/why-you-shouldnt-do-app-level-sharding",
+      "publishedAt": "2026-11-23T00:00:00+00:00",
+      "excerpt": "This is application-level sharding. When an OLTP database like Postgres or MySQL grows so large that it no longer \"fits\" on one server, the common approach to scaling is sharding. One way to do it is app-level sharding, where all the logic ",
+      "tags": [
+        "databases",
+        "engineering",
+        "internal",
+        "infrastructure",
+        "reliability",
+        "data",
         "devops"
       ]
     },
@@ -1453,21 +1512,6 @@
       ]
     },
     {
-      "id": "planetscale:https://planetscale.com/blog/planetscale-ranks-24-in-deloittes-technology-fast-500",
-      "sourceId": "planetscale",
-      "title": "PlanetScale ranks #24 in Deloitte's Technology Fast 500",
-      "url": "https://planetscale.com/blog/planetscale-ranks-24-in-deloittes-technology-fast-500",
-      "publishedAt": "2026-11-18T00:00:00+00:00",
-      "excerpt": "PlanetScale is #24 on the 2026 Deloitte Technology Fast 500 , a ranking of the fastest-growing technology companies in North America. Now in its 32nd year, the list ranks companies by revenue growth over a three-year period. To qualify, com",
-      "tags": [
-        "databases",
-        "engineering",
-        "internal",
-        "infrastructure",
-        "security"
-      ]
-    },
-    {
       "id": "grab:https://engineering.grab.com/shared-merchant-data-service",
       "sourceId": "grab",
       "title": "How a shared merchant data service can degrade gracefully",
@@ -1482,6 +1526,21 @@
         "reliability",
         "security",
         "databases"
+      ]
+    },
+    {
+      "id": "planetscale:https://planetscale.com/blog/planetscale-ranks-24-in-deloittes-technology-fast-500",
+      "sourceId": "planetscale",
+      "title": "PlanetScale ranks #24 in Deloitte's Technology Fast 500",
+      "url": "https://planetscale.com/blog/planetscale-ranks-24-in-deloittes-technology-fast-500",
+      "publishedAt": "2026-11-18T00:00:00+00:00",
+      "excerpt": "PlanetScale is #24 on the 2026 Deloitte Technology Fast 500 , a ranking of the fastest-growing technology companies in North America. Now in its 32nd year, the list ranks companies by revenue growth over a three-year period. To qualify, com",
+      "tags": [
+        "databases",
+        "engineering",
+        "internal",
+        "infrastructure",
+        "security"
       ]
     },
     {
@@ -1604,20 +1663,6 @@
         "internal",
         "infrastructure",
         "ai"
-      ]
-    },
-    {
-      "id": "sentry:https://blog.sentry.io/sentry-conventions/",
-      "sourceId": "sentry",
-      "title": "Naming is hard, semantics are hard(er): Inside Sentry Conventions",
-      "url": "https://blog.sentry.io/sentry-conventions/",
-      "publishedAt": "2026-11-16T11:00:00+00:00",
-      "excerpt": "How Sentry Conventions keep attribute names and their meaning aligned across our SDKs, our ingestion pipeline, and the Sentry product.",
-      "tags": [
-        "engineering",
-        "internal",
-        "reliability",
-        "frontend"
       ]
     },
     {
@@ -2008,23 +2053,6 @@
         "engineering",
         "internal",
         "backend"
-      ]
-    },
-    {
-      "id": "planetscale:https://planetscale.com/blog/what-was-the-turning-point-for-postgres",
-      "sourceId": "planetscale",
-      "title": "What was the turning point for Postgres?",
-      "url": "https://planetscale.com/blog/what-was-the-turning-point-for-postgres",
-      "publishedAt": "2026-10-27T00:00:00+00:00",
-      "excerpt": "Postgres is the most popular database choice among developers. Postgres is the default choice for agents, powering countless applications where those new to app building don't even know what a database is. Every major cloud offers hosted Po",
-      "tags": [
-        "databases",
-        "engineering",
-        "internal",
-        "infrastructure",
-        "ai",
-        "security",
-        "frontend"
       ]
     },
     {
@@ -3847,21 +3875,6 @@
       ]
     },
     {
-      "id": "lyft:https://eng.lyft.com/how-we-built-a-smarter-pickup-experience-for-gated-communities-47416e9df029?source=rss----25cd379abb8---4",
-      "sourceId": "lyft",
-      "title": "How We Built a Smarter Pickup Experience for Gated Communities",
-      "url": "https://eng.lyft.com/how-we-built-a-smarter-pickup-experience-for-gated-communities-47416e9df029?source=rss----25cd379abb8---4",
-      "publishedAt": "2026-04-23T19:16:44+00:00",
-      "excerpt": "If you live in a gated community, you\u2019ve been there: You request a ride from your apartment complex, expect your driver to come to you as usual, and then \u2014 your driver\u2019s car icon just stops right at the front gate. You watch helplessly as t",
-      "tags": [
-        "engineering",
-        "internal",
-        "data",
-        "infrastructure",
-        "reliability"
-      ]
-    },
-    {
       "id": "uber:https://medium.com/uber-under-the-hood/philadelphias-proposed-rideshare-tax-hurts-those-who-can-least-afford-it-ff54f12f113f?source=rss----d3cda1fa1866---4",
       "sourceId": "uber",
       "title": "Philadelphia\u2019s Proposed Rideshare Tax Hurts Those Who Can Least Afford It",
@@ -3959,23 +3972,6 @@
         "infrastructure",
         "mobile",
         "reliability"
-      ]
-    },
-    {
-      "id": "fly:https://fly.io/blog/paperclip-on-a-sprite/",
-      "sourceId": "fly",
-      "title": "Run Paperclip AI on a Sprite",
-      "url": "https://fly.io/blog/paperclip-on-a-sprite/",
-      "publishedAt": "2026-04-01T00:00:00+00:00",
-      "excerpt": "Paperclip is extremely hot right now. I\u2019m not going to explain what it is in any detail here because you have YouTube. But in short: it\u2019s an open-source orchestration platform that lets you set up teams of AI agents that operate like a comp",
-      "tags": [
-        "recommended",
-        "infrastructure",
-        "engineering",
-        "internal",
-        "devops",
-        "frontend",
-        "databases"
       ]
     },
     {
