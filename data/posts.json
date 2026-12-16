@@ -1,16 +1,101 @@
 {
-  "generatedAt": "2026-12-15T13:59:27.527630+00:00",
+  "generatedAt": "2026-12-16T08:37:42.435930+00:00",
   "feedCount": 37,
   "fetchedOk": 37,
   "postCount": 378,
   "posts": [
+    {
+      "id": "netflix:https://netflixtechblog.com/isolating-observing-and-controlling-ai-agents-c8f6e4c505e7?source=rss----2615bd06b42e---4",
+      "sourceId": "netflix",
+      "title": "Isolating, observing and controlling AI agents",
+      "url": "https://netflixtechblog.com/isolating-observing-and-controlling-ai-agents-c8f6e4c505e7?source=rss----2615bd06b42e---4",
+      "publishedAt": "2026-12-15T18:05:53+00:00",
+      "excerpt": "How Netflix sandboxed agents without slowing developers down Alex Burnos , Ian Haken , Josh Leder , Justice Cassel , Scott Behrens At Netflix we embrace AI agents for tasks ranging from internal productivity to member-facing workflows. Our ",
+      "tags": [
+        "recommended",
+        "engineering",
+        "internal",
+        "infrastructure",
+        "data",
+        "reliability",
+        "security",
+        "mobile"
+      ]
+    },
+    {
+      "id": "netflix:https://netflixtechblog.com/how-netflix-sees-inside-genai-requests-09a835d6335a?source=rss----2615bd06b42e---4",
+      "sourceId": "netflix",
+      "title": "How Netflix Sees Inside GenAI Requests",
+      "url": "https://netflixtechblog.com/how-netflix-sees-inside-genai-requests-09a835d6335a?source=rss----2615bd06b42e---4",
+      "publishedAt": "2026-12-15T18:05:43+00:00",
+      "excerpt": "By Dharamendra Kumar , Luis Pollo and David Leen . Introduction At Netflix, understanding a GenAI interaction requires more than its latency or status code. Engineers need to inspect what an application sent to a model or tool and what came",
+      "tags": [
+        "recommended",
+        "engineering",
+        "internal",
+        "infrastructure",
+        "data",
+        "ai",
+        "reliability",
+        "security",
+        "devops"
+      ]
+    },
+    {
+      "id": "github:https://blog.github.com/ai-and-ml/github-copilot/how-github-copilot-fusion-can-save-energy-on-coding-agent-tasks/",
+      "sourceId": "github",
+      "title": "How GitHub Copilot Fusion can save energy on coding agent tasks",
+      "url": "https://blog.github.com/ai-and-ml/github-copilot/how-github-copilot-fusion-can-save-energy-on-coding-agent-tasks/",
+      "publishedAt": "2026-12-15T16:00:00+00:00",
+      "excerpt": "In a new analysis with Microsoft's AI for Good Lab, Copilot Fusion used an estimated 41% less energy per attempt than the runner-up on Terminal-Bench 4.1. The post How GitHub Copilot Fusion can save energy on coding agent tasks appeared fir",
+      "tags": [
+        "recommended",
+        "engineering",
+        "internal",
+        "infrastructure",
+        "devops"
+      ]
+    },
+    {
+      "id": "fly:https://fly.io/blog/sprites-2/",
+      "sourceId": "fly",
+      "title": "Sprites 2.0",
+      "url": "https://fly.io/blog/sprites-2/",
+      "publishedAt": "2026-12-15T00:00:00+00:00",
+      "excerpt": "In just a few days, it will be a year since we revealed our computers-for-agents ambitions with the launch of Sprites. We were already firm in our belief that agents were going to need more than sandboxes. What we didn\u2019t know is that you we",
+      "tags": [
+        "recommended",
+        "infrastructure",
+        "engineering",
+        "internal",
+        "devops",
+        "reliability",
+        "security",
+        "databases"
+      ]
+    },
+    {
+      "id": "planetscale:https://planetscale.com/blog/insights-agent-branch-tuning",
+      "sourceId": "planetscale",
+      "title": "Size and tune your database with Insights Agent",
+      "url": "https://planetscale.com/blog/insights-agent-branch-tuning",
+      "publishedAt": "2026-12-15T00:00:00+00:00",
+      "excerpt": "Got database problems? Just add more resources. More CPU. More storage. Longer timeouts. max_connections=1000 . Always works. Right? Not so much. When you created your database, you estimated the required resources and then maybe never look",
+      "tags": [
+        "databases",
+        "engineering",
+        "internal",
+        "infrastructure",
+        "reliability"
+      ]
+    },
     {
       "id": "gusto:https://engineering.gusto.com/personal-hubs-for-ever-changing-workflows-54668cf37df4?source=rss----645edd256348---4",
       "sourceId": "gusto",
       "title": "Personal Hubs for Ever-Changing Workflows",
       "url": "https://engineering.gusto.com/personal-hubs-for-ever-changing-workflows-54668cf37df4?source=rss----645edd256348---4",
       "publishedAt": "2026-12-14T18:51:54+00:00",
-      "excerpt": "co-authored by Ryan von Kunes Newton Originally, we planned to share our workflows and focus on the outcomes they could produce. We had built our own bespoke web apps using AI agents (\u2018RyanHub\u2019 and \u2018ConnorHub\u2019 as we called them) to reduce f",
+      "excerpt": "The terrain keeps changing, so the tools we carry have to change too. co-authored by Ryan von Kunes Newton Originally, we planned to share our workflows and focus on the outcomes they could produce. We had built our own bespoke web apps usi",
       "tags": [
         "engineering",
         "internal",
@@ -238,7 +323,7 @@
       "title": "Cloudflare\u2019s forced withdrawal of 1.1.1.1 from Belgium",
       "url": "https://blog.cloudflare.com/1111-withdrawal-from-belgium/",
       "publishedAt": "2026-12-10T10:00:00+00:00",
-      "excerpt": "On January 2, 2027, as a result of a recent court order, Cloudflare will stop offering its public DNS resolver 1.1.1.1 to users in Belgium. We have serious concerns about the impact this will have on Internet users in Belgium, and about the",
+      "excerpt": "On January 9, 2027, as a result of a recent court order, Cloudflare will stop offering its public DNS resolver 1.1.1.1 to users in Belgium. We have serious concerns about the impact this will have on Internet users in Belgium, and about the",
       "tags": [
         "recommended",
         "infrastructure",
@@ -1038,21 +1123,6 @@
         "engineering",
         "internal",
         "backend"
-      ]
-    },
-    {
-      "id": "github:https://blog.github.com/news-insights/company-news/art-of-play-in-the-age-of-ai/",
-      "sourceId": "github",
-      "title": "Art of play in the age of AI",
-      "url": "https://blog.github.com/news-insights/company-news/art-of-play-in-the-age-of-ai/",
-      "publishedAt": "2026-11-25T16:00:00+00:00",
-      "excerpt": "Now that code ships faster than ever, you have more time to spend on projects just for the fun of it. Here\u2019s what we can learn through that process as developers. The post Art of play in the age of AI appeared first on The GitHub Blog .",
-      "tags": [
-        "recommended",
-        "engineering",
-        "internal",
-        "infrastructure",
-        "devops"
       ]
     },
     {
@@ -2024,38 +2094,6 @@
       ]
     },
     {
-      "id": "planetscale:https://planetscale.com/blog/shard-groups-the-unit-of-co-location",
-      "sourceId": "planetscale",
-      "title": "Shard design doesn't start from your tables",
-      "url": "https://planetscale.com/blog/shard-groups-the-unit-of-co-location",
-      "publishedAt": "2026-10-23T00:00:00+00:00",
-      "excerpt": "Previously, in The lifecycle of a sharded Postgres query , the router had to join customers and orders itself, because each table was sharded by its own ID. The fix was to shard orders by customer_id , hashed and mapped the same way as cust",
-      "tags": [
-        "databases",
-        "engineering",
-        "internal",
-        "infrastructure"
-      ]
-    },
-    {
-      "id": "netflix:https://netflixtechblog.com/single-tenant-titus-vm-level-isolation-on-a-multi-tenant-container-platform-6d8b1909d163?source=rss----2615bd06b42e---4",
-      "sourceId": "netflix",
-      "title": "Single-tenant Titus: VM-level isolation on a multi-tenant container platform",
-      "url": "https://netflixtechblog.com/single-tenant-titus-vm-level-isolation-on-a-multi-tenant-container-platform-6d8b1909d163?source=rss----2615bd06b42e---4",
-      "publishedAt": "2026-10-22T22:19:12+00:00",
-      "excerpt": "Samartha Chandrashekar & Nick Parker You click play on a Friday night, and in the second that follows, dozens of services answer in milliseconds. Most of them run on Titus, our internal container platform. Titus is, in essence, a Kubernetes",
-      "tags": [
-        "recommended",
-        "engineering",
-        "internal",
-        "infrastructure",
-        "data",
-        "reliability",
-        "security",
-        "devops"
-      ]
-    },
-    {
       "id": "fly:https://fly.io/blog/sprites-block-device/",
       "sourceId": "fly",
       "title": "SBD: We Have a Filesystem at Home",
@@ -2117,25 +2155,6 @@
         "internal",
         "reliability",
         "infrastructure"
-      ]
-    },
-    {
-      "id": "netflix:https://netflixtechblog.com/ontology-driven-observability-building-an-end-to-end-knowledge-graph-at-netflix-scale-421392cf5adf?source=rss----2615bd06b42e---4",
-      "sourceId": "netflix",
-      "title": "Ontology-Driven Observability: Building an End-to-End Knowledge Graph at Netflix Scale",
-      "url": "https://netflixtechblog.com/ontology-driven-observability-building-an-end-to-end-knowledge-graph-at-netflix-scale-421392cf5adf?source=rss----2615bd06b42e---4",
-      "publishedAt": "2026-10-16T16:01:02+00:00",
-      "excerpt": "Prasanna Vijayanathan , Renzo Sanchez-Silva When Jake Paul and Mike Tyson stepped into the ring in November 2024, we delivered the fight to roughly 65 million concurrent streams. On an ordinary day our infrastructure takes in more than 2 bi",
-      "tags": [
-        "recommended",
-        "engineering",
-        "internal",
-        "infrastructure",
-        "data",
-        "ai",
-        "reliability",
-        "frontend",
-        "databases"
       ]
     },
     {
@@ -4063,23 +4082,6 @@
         "mobile",
         "databases",
         "devops"
-      ]
-    },
-    {
-      "id": "fly:https://fly.io/blog/local-llm-on-a-sprite/",
-      "sourceId": "fly",
-      "title": "Run a Local LLM on a CPU With BitNet and a Sprite",
-      "url": "https://fly.io/blog/local-llm-on-a-sprite/",
-      "publishedAt": "2026-03-16T00:00:00+00:00",
-      "excerpt": "There\u2019s a wave of absurdly efficient local inference engines showing up. Models quantized so aggressively that they run on CPUs, no GPU required, at speeds that are actually usable. Microsoft\u2019s BitNet is one of them: 1.58-bit quantization, ",
-      "tags": [
-        "recommended",
-        "infrastructure",
-        "engineering",
-        "internal",
-        "devops",
-        "ai",
-        "frontend"
       ]
     },
     {
