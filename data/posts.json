@@ -1,9 +1,36 @@
 {
-  "generatedAt": "2026-12-17T13:13:28.835726+00:00",
+  "generatedAt": "2026-12-17T22:09:16.091711+00:00",
   "feedCount": 37,
   "fetchedOk": 37,
-  "postCount": 378,
+  "postCount": 379,
   "posts": [
+    {
+      "id": "dropbox:https://dropbox.tech/machine-learning/how-ai-protected-helps-creators-share-work-invisible-watermark",
+      "sourceId": "dropbox",
+      "title": "How AI Protected helps creators share their work with an invisible watermark",
+      "url": "https://dropbox.tech/machine-learning/how-ai-protected-helps-creators-share-work-invisible-watermark",
+      "publishedAt": "2026-12-17T17:00:00+00:00",
+      "excerpt": "When you use AI Protected on an image, Dropbox saves a new copy with an invisible watermark that gives your work an extra layer of protection when you share it.",
+      "tags": [
+        "engineering",
+        "internal",
+        "infrastructure"
+      ]
+    },
+    {
+      "id": "uber:https://medium.com/uber-under-the-hood/one-year-on-california-insurance-reform-is-a-resounding-success-1532e5397441?source=rss----d3cda1fa1866---4",
+      "sourceId": "uber",
+      "title": "One year on: California insurance reform is a resounding success",
+      "url": "https://medium.com/uber-under-the-hood/one-year-on-california-insurance-reform-is-a-resounding-success-1532e5397441?source=rss----d3cda1fa1866---4",
+      "publishedAt": "2026-12-17T14:01:02+00:00",
+      "excerpt": "This is a follow up to a previous post after we\u2019ve had more time to see impacts. In 2025, the California government passed Senate Bill 371. The bill reduced extremely high uninsured/underinsured insurance requirements for rideshare to numbe",
+      "tags": [
+        "engineering",
+        "internal",
+        "infrastructure",
+        "mobile"
+      ]
+    },
     {
       "id": "meta:https://engineering.fb.com/2026/12/16/security/a-framework-for-anonymizing-unstructured-data/",
       "sourceId": "meta",
@@ -17,6 +44,22 @@
         "internal",
         "ai",
         "infrastructure"
+      ]
+    },
+    {
+      "id": "datadog:https://www.datadoghq.com/blog/engineering/measuring-agent-experience/",
+      "sourceId": "datadog",
+      "title": "How we measured whether our CI/CD tooling was ready for AI agents",
+      "url": "https://www.datadoghq.com/blog/engineering/measuring-agent-experience/",
+      "publishedAt": "2026-12-17T00:00:00+00:00",
+      "excerpt": "Learn how Datadog evaluated whether AI agents could use its Software Delivery MCP tools to complete developer tasks and how the results guided improvements to tool descriptions, errors, and available actions.",
+      "tags": [
+        "recommended",
+        "engineering",
+        "internal",
+        "reliability",
+        "infrastructure",
+        "devops"
       ]
     },
     {
@@ -1316,6 +1359,23 @@
       ]
     },
     {
+      "id": "planetscale:https://planetscale.com/blog/why-you-shouldnt-do-app-level-sharding",
+      "sourceId": "planetscale",
+      "title": "Why you shouldn't do application-level sharding",
+      "url": "https://planetscale.com/blog/why-you-shouldnt-do-app-level-sharding",
+      "publishedAt": "2026-11-23T00:00:00+00:00",
+      "excerpt": "This is application-level sharding. When an OLTP database like Postgres or MySQL grows so large that it no longer \"fits\" on one server, the common approach to scaling is sharding. One way to do it is app-level sharding, where all the logic ",
+      "tags": [
+        "databases",
+        "engineering",
+        "internal",
+        "infrastructure",
+        "reliability",
+        "data",
+        "devops"
+      ]
+    },
+    {
       "id": "grab:https://engineering.grab.com/part-1-ads-simulation-blogpost",
       "sourceId": "grab",
       "title": "Part 1: Simulation-first AI experimentation for ads at Grab",
@@ -1361,23 +1421,6 @@
         "internal",
         "data",
         "mobile"
-      ]
-    },
-    {
-      "id": "planetscale:https://planetscale.com/blog/why-you-shouldnt-do-app-level-sharding",
-      "sourceId": "planetscale",
-      "title": "Why you shouldn't do application-level sharding",
-      "url": "https://planetscale.com/blog/why-you-shouldnt-do-app-level-sharding",
-      "publishedAt": "2026-11-23T00:00:00+00:00",
-      "excerpt": "This is application-level sharding. When an OLTP database like Postgres or MySQL grows so large that it no longer \"fits\" on one server, the common approach to scaling is sharding. One way to do it is app-level sharding, where all the logic ",
-      "tags": [
-        "databases",
-        "engineering",
-        "internal",
-        "infrastructure",
-        "reliability",
-        "data",
-        "devops"
       ]
     },
     {
@@ -1512,6 +1555,21 @@
       ]
     },
     {
+      "id": "planetscale:https://planetscale.com/blog/planetscale-ranks-24-in-deloittes-technology-fast-500",
+      "sourceId": "planetscale",
+      "title": "PlanetScale ranks #24 in Deloitte's Technology Fast 500",
+      "url": "https://planetscale.com/blog/planetscale-ranks-24-in-deloittes-technology-fast-500",
+      "publishedAt": "2026-11-18T00:00:00+00:00",
+      "excerpt": "PlanetScale is #24 on the 2026 Deloitte Technology Fast 500 , a ranking of the fastest-growing technology companies in North America. Now in its 32nd year, the list ranks companies by revenue growth over a three-year period. To qualify, com",
+      "tags": [
+        "databases",
+        "engineering",
+        "internal",
+        "infrastructure",
+        "security"
+      ]
+    },
+    {
       "id": "grab:https://engineering.grab.com/shared-merchant-data-service",
       "sourceId": "grab",
       "title": "How a shared merchant data service can degrade gracefully",
@@ -1526,21 +1584,6 @@
         "reliability",
         "security",
         "databases"
-      ]
-    },
-    {
-      "id": "planetscale:https://planetscale.com/blog/planetscale-ranks-24-in-deloittes-technology-fast-500",
-      "sourceId": "planetscale",
-      "title": "PlanetScale ranks #24 in Deloitte's Technology Fast 500",
-      "url": "https://planetscale.com/blog/planetscale-ranks-24-in-deloittes-technology-fast-500",
-      "publishedAt": "2026-11-18T00:00:00+00:00",
-      "excerpt": "PlanetScale is #24 on the 2026 Deloitte Technology Fast 500 , a ranking of the fastest-growing technology companies in North America. Now in its 32nd year, the list ranks companies by revenue growth over a three-year period. To qualify, com",
-      "tags": [
-        "databases",
-        "engineering",
-        "internal",
-        "infrastructure",
-        "security"
       ]
     },
     {
@@ -3035,21 +3078,6 @@
       ]
     },
     {
-      "id": "datadog:https://www.datadoghq.com/blog/engineering/improving-apm-java-startup-with-a-prefix-trie/",
-      "sourceId": "datadog",
-      "title": "How we improved APM Java startup by encoding a prefix trie as a JVM constant",
-      "url": "https://www.datadoghq.com/blog/engineering/improving-apm-java-startup-with-a-prefix-trie/",
-      "publishedAt": "2026-08-11T00:00:00+00:00",
-      "excerpt": "Learn how the Datadog APM team improved Java startup performance by encoding a prefix trie as a JVM string constant.",
-      "tags": [
-        "recommended",
-        "engineering",
-        "internal",
-        "reliability",
-        "infrastructure"
-      ]
-    },
-    {
       "id": "gusto:https://engineering.gusto.com/building-virtuous-pdf-how-gusto-replaced-a-deprecated-library-with-a-modern-pdf-microservice-b37c481eaa03?source=rss----645edd256348---4",
       "sourceId": "gusto",
       "title": "Building Virtuous PDF: How Gusto Replaced a Deprecated Library with a Modern PDF Microservice",
@@ -3372,20 +3400,6 @@
         "internal",
         "infrastructure",
         "mobile"
-      ]
-    },
-    {
-      "id": "dropbox:https://dropbox.tech/machine-learning/how-we-turned-ai-evaluations-into-better-responses-in-dash-chat",
-      "sourceId": "dropbox",
-      "title": "How we used DSPy to turn AI evaluations into better responses in Dash chat",
-      "url": "https://dropbox.tech/machine-learning/how-we-turned-ai-evaluations-into-better-responses-in-dash-chat",
-      "publishedAt": "2026-06-25T16:30:00+00:00",
-      "excerpt": "We used DSPy to improve LLM judges and optimize our chat experience, creating an evaluation-driven feedback loop that produced better outputs.",
-      "tags": [
-        "engineering",
-        "internal",
-        "infrastructure",
-        "ai"
       ]
     },
     {
