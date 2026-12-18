@@ -1,9 +1,24 @@
 {
-  "generatedAt": "2026-12-17T22:09:16.091711+00:00",
+  "generatedAt": "2026-12-18T05:28:50.945894+00:00",
   "feedCount": 37,
   "fetchedOk": 37,
   "postCount": 379,
   "posts": [
+    {
+      "id": "github:https://blog.github.com/ai-and-ml/how-github-copilot-fusion-picks-a-model-and-other-questions-from-github-copilot-day/",
+      "sourceId": "github",
+      "title": "How GitHub Copilot Fusion picks a model, and other questions from GitHub Copilot Day",
+      "url": "https://blog.github.com/ai-and-ml/how-github-copilot-fusion-picks-a-model-and-other-questions-from-github-copilot-day/",
+      "publishedAt": "2026-12-17T23:34:10+00:00",
+      "excerpt": "Get answers to your top questions from GitHub Copilot Day, from how Copilot Fusion picks models to fine-tuning code reviews, building automations, and keeping AI costs predictable. The post How GitHub Copilot Fusion picks a model, and other",
+      "tags": [
+        "recommended",
+        "engineering",
+        "internal",
+        "infrastructure",
+        "devops"
+      ]
+    },
     {
       "id": "dropbox:https://dropbox.tech/machine-learning/how-ai-protected-helps-creators-share-work-invisible-watermark",
       "sourceId": "dropbox",
@@ -1124,21 +1139,6 @@
         "internal",
         "reliability",
         "infrastructure"
-      ]
-    },
-    {
-      "id": "github:https://blog.github.com/ai-and-ml/github-copilot/more-agents-fewer-blind-spots-inside-github-copilot-code-review/",
-      "sourceId": "github",
-      "title": "More agents, fewer blind spots: Inside GitHub Copilot code review",
-      "url": "https://blog.github.com/ai-and-ml/github-copilot/more-agents-fewer-blind-spots-inside-github-copilot-code-review/",
-      "publishedAt": "2026-11-30T17:30:00+00:00",
-      "excerpt": "How Copilot code review combines independent AI reviewers to find more bugs with less noise. The post More agents, fewer blind spots: Inside GitHub Copilot code review appeared first on The GitHub Blog .",
-      "tags": [
-        "recommended",
-        "engineering",
-        "internal",
-        "infrastructure",
-        "devops"
       ]
     },
     {
