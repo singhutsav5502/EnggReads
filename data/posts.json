@@ -1,9 +1,53 @@
 {
-  "generatedAt": "2026-12-18T12:52:40.850368+00:00",
+  "generatedAt": "2026-12-18T22:02:59.402466+00:00",
   "feedCount": 37,
   "fetchedOk": 37,
   "postCount": 379,
   "posts": [
+    {
+      "id": "cloudflare:https://blog.cloudflare.com/bgp-during-rpki-outage/",
+      "sourceId": "cloudflare",
+      "title": "Observing BGP during an RPKI outage",
+      "url": "https://blog.cloudflare.com/bgp-during-rpki-outage/",
+      "publishedAt": "2026-12-18T16:45:08+00:00",
+      "excerpt": "On November 18, 2026, the RIPE NCC published a renewed RPKI Trust Anchor certificate that caused an RPKI outage for some networks. Here we take a look at how this RPKI outage impacted BGP, and suggest mitigations for the future.",
+      "tags": [
+        "recommended",
+        "infrastructure",
+        "security",
+        "engineering",
+        "internal",
+        "reliability"
+      ]
+    },
+    {
+      "id": "github:https://blog.github.com/security/adding-custom-codeql-queries-to-code-scanning/",
+      "sourceId": "github",
+      "title": "Adding custom CodeQL queries to Code Scanning",
+      "url": "https://blog.github.com/security/adding-custom-codeql-queries-to-code-scanning/",
+      "publishedAt": "2026-12-18T16:00:00+00:00",
+      "excerpt": "Learn how to configure options in the advanced setup and add custom CodeQL queries. The post Adding custom CodeQL queries to Code Scanning appeared first on The GitHub Blog .",
+      "tags": [
+        "recommended",
+        "engineering",
+        "internal",
+        "infrastructure",
+        "devops"
+      ]
+    },
+    {
+      "id": "nubank:https://building.nu.com/leading-through-uncertainty-lessons-from-managing-ml-teams/",
+      "sourceId": "nubank",
+      "title": "Leading through uncertainty: Lessons from managing ML teams",
+      "url": "https://building.nu.com/leading-through-uncertainty-lessons-from-managing-ml-teams/",
+      "publishedAt": "2026-12-18T14:37:29+00:00",
+      "excerpt": "How I learned that managing a technical team is less about knowing every detail of the work and more about helping people find a path forward The post Leading through uncertainty: Lessons from managing ML teams appeared first on Building Nu",
+      "tags": [
+        "engineering",
+        "internal",
+        "backend"
+      ]
+    },
     {
       "id": "github:https://blog.github.com/ai-and-ml/how-github-copilot-fusion-picks-a-model-and-other-questions-from-github-copilot-day/",
       "sourceId": "github",
@@ -969,21 +1013,6 @@
       ]
     },
     {
-      "id": "cloudflare:https://blog.cloudflare.com/project-quantum-leap/",
-      "sourceId": "cloudflare",
-      "title": "Project Quantum Leap: Cloudflare will be fully post-quantum in 2027",
-      "url": "https://blog.cloudflare.com/project-quantum-leap/",
-      "publishedAt": "2026-12-03T12:13:29+00:00",
-      "excerpt": "Cloudflare spent almost a decade helping push the industry to post-quantum cryptography. Now that AI-accelerated research has made the move to post-quantum even more urgent we\u2019ve moved our deadline to be fully post-quantum from 2029 to 2027",
-      "tags": [
-        "recommended",
-        "infrastructure",
-        "security",
-        "engineering",
-        "internal"
-      ]
-    },
-    {
       "id": "sentry:https://blog.sentry.io/python-sdk-3/",
       "sourceId": "sentry",
       "title": "Prettier API, better PII controls: Python SDK 3.0 is available",
@@ -995,22 +1024,6 @@
         "internal",
         "reliability",
         "frontend"
-      ]
-    },
-    {
-      "id": "github:https://blog.github.com/security/application-security/how-do-you-build-securely-when-ai-is-writing-more-of-the-code/",
-      "sourceId": "github",
-      "title": "How do you build securely when AI is writing more of the code?",
-      "url": "https://blog.github.com/security/application-security/how-do-you-build-securely-when-ai-is-writing-more-of-the-code/",
-      "publishedAt": "2026-12-02T18:30:34+00:00",
-      "excerpt": "AI writes more code, faster, but security still needs your judgment. See how GitHub combines static and AI-powered security analysis, right where you work. The post How do you build securely when AI is writing more of the code? appeared fir",
-      "tags": [
-        "recommended",
-        "engineering",
-        "internal",
-        "infrastructure",
-        "devops",
-        "security"
       ]
     },
     {
@@ -1407,21 +1420,6 @@
       ]
     },
     {
-      "id": "deliveroo:https://deliveroo.engineering/2026/11/23/the-life-of-an-undercover-academic-at-deliveroo.html",
-      "sourceId": "deliveroo",
-      "title": "The life of an undercover academic at Deliveroo: what moving from research to data science actually looks like",
-      "url": "https://deliveroo.engineering/2026/11/23/the-life-of-an-undercover-academic-at-deliveroo.html",
-      "publishedAt": "2026-11-23T00:00:00+00:00",
-      "excerpt": "We are Miguel and Giorgia. Miguel joined Deliveroo as a Senior Data Scientist in early 2026, working on rider pricing, logistics and delivery speed, and Giorgia joined at the end of 2025, working on Dispatcher, the model that matches riders",
-      "tags": [
-        "engineering",
-        "internal",
-        "data",
-        "ai",
-        "devops"
-      ]
-    },
-    {
       "id": "planetscale:https://planetscale.com/blog/why-you-shouldnt-do-app-level-sharding",
       "sourceId": "planetscale",
       "title": "Why you shouldn't do application-level sharding",
@@ -1435,6 +1433,21 @@
         "infrastructure",
         "reliability",
         "data",
+        "devops"
+      ]
+    },
+    {
+      "id": "deliveroo:https://deliveroo.engineering/2026/11/23/the-life-of-an-undercover-academic-at-deliveroo.html",
+      "sourceId": "deliveroo",
+      "title": "The life of an undercover academic at Deliveroo: what moving from research to data science actually looks like",
+      "url": "https://deliveroo.engineering/2026/11/23/the-life-of-an-undercover-academic-at-deliveroo.html",
+      "publishedAt": "2026-11-23T00:00:00+00:00",
+      "excerpt": "We are Miguel and Giorgia. Miguel joined Deliveroo as a Senior Data Scientist in early 2026, working on rider pricing, logistics and delivery speed, and Giorgia joined at the end of 2025, working on Dispatcher, the model that matches riders",
+      "tags": [
+        "engineering",
+        "internal",
+        "data",
+        "ai",
         "devops"
       ]
     },
@@ -1511,19 +1524,6 @@
         "engineering",
         "internal",
         "infrastructure"
-      ]
-    },
-    {
-      "id": "nubank:https://building.nu.com/beyond-borders-why-international-talent-chooses-to-build-a-career-at-nubank/",
-      "sourceId": "nubank",
-      "title": "Beyond Borders: Why International Talent Chooses to Build a Career at Nubank",
-      "url": "https://building.nu.com/beyond-borders-why-international-talent-chooses-to-build-a-career-at-nubank/",
-      "publishedAt": "2026-11-18T18:08:14+00:00",
-      "excerpt": "From Brazil to the world: how different backgrounds, shared ambitions, and a culture of continuous learning are shaping the way we work at Nubank. The post Beyond Borders: Why International Talent Chooses to Build a Career at Nubank appeare",
-      "tags": [
-        "engineering",
-        "internal",
-        "backend"
       ]
     },
     {
@@ -1872,6 +1872,20 @@
       ]
     },
     {
+      "id": "janestreet:https://blog.janestreet.com/writing-a-dsl-for-high-performance-parallel-programming-in-oxcaml/",
+      "sourceId": "janestreet",
+      "title": "Writing a DSL for high performance parallel programming in OxCaml",
+      "url": "https://blog.janestreet.com/writing-a-dsl-for-high-performance-parallel-programming-in-oxcaml/",
+      "publishedAt": "2026-11-06T00:00:00+00:00",
+      "excerpt": "The following is part of a series of posts about 2026 summer intern projects\u2014for more, see \u201cWhat the interns have wrought, special jumbo 2026 edition\u201d",
+      "tags": [
+        "recommended",
+        "engineering",
+        "internal",
+        "culture"
+      ]
+    },
+    {
       "id": "fly:https://fly.io/blog/well-that-wasnt-fun/",
       "sourceId": "fly",
       "title": "Well, That Wasn't Fun: October 16 '26",
@@ -1887,20 +1901,6 @@
         "reliability",
         "security",
         "databases"
-      ]
-    },
-    {
-      "id": "janestreet:https://blog.janestreet.com/writing-a-dsl-for-high-performance-parallel-programming-in-oxcaml/",
-      "sourceId": "janestreet",
-      "title": "Writing a DSL for high performance parallel programming in OxCaml",
-      "url": "https://blog.janestreet.com/writing-a-dsl-for-high-performance-parallel-programming-in-oxcaml/",
-      "publishedAt": "2026-11-06T00:00:00+00:00",
-      "excerpt": "The following is part of a series of posts about 2026 summer intern projects\u2014for more, see \u201cWhat the interns have wrought, special jumbo 2026 edition\u201d",
-      "tags": [
-        "recommended",
-        "engineering",
-        "internal",
-        "culture"
       ]
     },
     {
