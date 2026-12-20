@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-20T12:26:01.875726+00:00",
+  "generatedAt": "2026-12-20T21:39:47.232033+00:00",
   "feedCount": 37,
   "fetchedOk": 37,
   "postCount": 379,
@@ -212,21 +212,6 @@
       ]
     },
     {
-      "id": "planetscale:https://planetscale.com/blog/go-vs-rust",
-      "sourceId": "planetscale",
-      "title": "Go vs Rust: What happens under the hood",
-      "url": "https://planetscale.com/blog/go-vs-rust",
-      "publishedAt": "2026-12-16T00:00:00+00:00",
-      "excerpt": "Not so long ago, abstraction in the software world was revered. Developers everywhere would look for ways to simplify their codebases. Our time as engineers was the bottleneck and simplifying allowed us to iterate quickly. We sacrificed mac",
-      "tags": [
-        "databases",
-        "engineering",
-        "internal",
-        "infrastructure",
-        "mobile"
-      ]
-    },
-    {
       "id": "fly:https://fly.io/blog/raising-agents-with-nous-research/",
       "sourceId": "fly",
       "title": "Raising Agents With Nous Research",
@@ -241,6 +226,21 @@
         "devops",
         "security",
         "databases"
+      ]
+    },
+    {
+      "id": "planetscale:https://planetscale.com/blog/go-vs-rust",
+      "sourceId": "planetscale",
+      "title": "Go vs Rust: What happens under the hood",
+      "url": "https://planetscale.com/blog/go-vs-rust",
+      "publishedAt": "2026-12-16T00:00:00+00:00",
+      "excerpt": "Not so long ago, abstraction in the software world was revered. Developers everywhere would look for ways to simplify their codebases. Our time as engineers was the bottleneck and simplifying allowed us to iterate quickly. We sacrificed mac",
+      "tags": [
+        "databases",
+        "engineering",
+        "internal",
+        "infrastructure",
+        "mobile"
       ]
     },
     {
@@ -310,21 +310,6 @@
       ]
     },
     {
-      "id": "planetscale:https://planetscale.com/blog/insights-agent-branch-tuning",
-      "sourceId": "planetscale",
-      "title": "Size and tune your database with Insights Agent",
-      "url": "https://planetscale.com/blog/insights-agent-branch-tuning",
-      "publishedAt": "2026-12-15T00:00:00+00:00",
-      "excerpt": "Got database problems? Just add more resources. More CPU. More storage. Longer timeouts. max_connections=1000 . Always works. Right? Not so much. When you created your database, you estimated the required resources and then maybe never look",
-      "tags": [
-        "databases",
-        "engineering",
-        "internal",
-        "infrastructure",
-        "reliability"
-      ]
-    },
-    {
       "id": "fly:https://fly.io/blog/sprites-2/",
       "sourceId": "fly",
       "title": "Sprites 2.0",
@@ -340,6 +325,21 @@
         "reliability",
         "security",
         "databases"
+      ]
+    },
+    {
+      "id": "planetscale:https://planetscale.com/blog/insights-agent-branch-tuning",
+      "sourceId": "planetscale",
+      "title": "Size and tune your database with Insights Agent",
+      "url": "https://planetscale.com/blog/insights-agent-branch-tuning",
+      "publishedAt": "2026-12-15T00:00:00+00:00",
+      "excerpt": "Got database problems? Just add more resources. More CPU. More storage. Longer timeouts. max_connections=1000 . Always works. Right? Not so much. When you created your database, you estimated the required resources and then maybe never look",
+      "tags": [
+        "databases",
+        "engineering",
+        "internal",
+        "infrastructure",
+        "reliability"
       ]
     },
     {
@@ -615,21 +615,6 @@
       ]
     },
     {
-      "id": "planetscale:https://planetscale.com/blog/retiring-p-256-post-quantum-tls",
-      "sourceId": "planetscale",
-      "title": "Retiring P-256 and moving to post-quantum TLS",
-      "url": "https://planetscale.com/blog/retiring-p-256-post-quantum-tls",
-      "publishedAt": "2026-12-10T00:00:00+00:00",
-      "excerpt": "On December 2, 2026, the NSA published Immediate Actions to Push Toward Post-Quantum (PP-26-4956) , urging organizations to accelerate the transition to stronger classical and post-quantum cryptography. The advisory sets no precise deadline",
-      "tags": [
-        "databases",
-        "engineering",
-        "internal",
-        "infrastructure",
-        "security"
-      ]
-    },
-    {
       "id": "fly:https://fly.io/blog/post-quantum-blue-collar-security/",
       "sourceId": "fly",
       "title": "Blue Collar Security in the Quantum Age",
@@ -645,6 +630,21 @@
         "security",
         "frontend",
         "databases"
+      ]
+    },
+    {
+      "id": "planetscale:https://planetscale.com/blog/retiring-p-256-post-quantum-tls",
+      "sourceId": "planetscale",
+      "title": "Retiring P-256 and moving to post-quantum TLS",
+      "url": "https://planetscale.com/blog/retiring-p-256-post-quantum-tls",
+      "publishedAt": "2026-12-10T00:00:00+00:00",
+      "excerpt": "On December 2, 2026, the NSA published Immediate Actions to Push Toward Post-Quantum (PP-26-4956) , urging organizations to accelerate the transition to stronger classical and post-quantum cryptography. The advisory sets no precise deadline",
+      "tags": [
+        "databases",
+        "engineering",
+        "internal",
+        "infrastructure",
+        "security"
       ]
     },
     {
@@ -1371,23 +1371,6 @@
       ]
     },
     {
-      "id": "planetscale:https://planetscale.com/blog/why-you-shouldnt-do-app-level-sharding",
-      "sourceId": "planetscale",
-      "title": "Why you shouldn't do application-level sharding",
-      "url": "https://planetscale.com/blog/why-you-shouldnt-do-app-level-sharding",
-      "publishedAt": "2026-11-23T00:00:00+00:00",
-      "excerpt": "This is application-level sharding. When an OLTP database like Postgres or MySQL grows so large that it no longer \"fits\" on one server, the common approach to scaling is sharding. One way to do it is app-level sharding, where all the logic ",
-      "tags": [
-        "databases",
-        "engineering",
-        "internal",
-        "infrastructure",
-        "reliability",
-        "data",
-        "devops"
-      ]
-    },
-    {
       "id": "fly:https://fly.io/blog/holding-the-door-for-agents/",
       "sourceId": "fly",
       "title": "Holding the Door for Agents",
@@ -1450,6 +1433,23 @@
         "internal",
         "data",
         "mobile"
+      ]
+    },
+    {
+      "id": "planetscale:https://planetscale.com/blog/why-you-shouldnt-do-app-level-sharding",
+      "sourceId": "planetscale",
+      "title": "Why you shouldn't do application-level sharding",
+      "url": "https://planetscale.com/blog/why-you-shouldnt-do-app-level-sharding",
+      "publishedAt": "2026-11-23T00:00:00+00:00",
+      "excerpt": "This is application-level sharding. When an OLTP database like Postgres or MySQL grows so large that it no longer \"fits\" on one server, the common approach to scaling is sharding. One way to do it is app-level sharding, where all the logic ",
+      "tags": [
+        "databases",
+        "engineering",
+        "internal",
+        "infrastructure",
+        "reliability",
+        "data",
+        "devops"
       ]
     },
     {
@@ -1571,21 +1571,6 @@
       ]
     },
     {
-      "id": "planetscale:https://planetscale.com/blog/planetscale-ranks-24-in-deloittes-technology-fast-500",
-      "sourceId": "planetscale",
-      "title": "PlanetScale ranks #24 in Deloitte's Technology Fast 500",
-      "url": "https://planetscale.com/blog/planetscale-ranks-24-in-deloittes-technology-fast-500",
-      "publishedAt": "2026-11-18T00:00:00+00:00",
-      "excerpt": "PlanetScale is #24 on the 2026 Deloitte Technology Fast 500 , a ranking of the fastest-growing technology companies in North America. Now in its 32nd year, the list ranks companies by revenue growth over a three-year period. To qualify, com",
-      "tags": [
-        "databases",
-        "engineering",
-        "internal",
-        "infrastructure",
-        "security"
-      ]
-    },
-    {
       "id": "grab:https://engineering.grab.com/shared-merchant-data-service",
       "sourceId": "grab",
       "title": "How a shared merchant data service can degrade gracefully",
@@ -1600,6 +1585,21 @@
         "reliability",
         "security",
         "databases"
+      ]
+    },
+    {
+      "id": "planetscale:https://planetscale.com/blog/planetscale-ranks-24-in-deloittes-technology-fast-500",
+      "sourceId": "planetscale",
+      "title": "PlanetScale ranks #24 in Deloitte's Technology Fast 500",
+      "url": "https://planetscale.com/blog/planetscale-ranks-24-in-deloittes-technology-fast-500",
+      "publishedAt": "2026-11-18T00:00:00+00:00",
+      "excerpt": "PlanetScale is #24 on the 2026 Deloitte Technology Fast 500 , a ranking of the fastest-growing technology companies in North America. Now in its 32nd year, the list ranks companies by revenue growth over a three-year period. To qualify, com",
+      "tags": [
+        "databases",
+        "engineering",
+        "internal",
+        "infrastructure",
+        "security"
       ]
     },
     {
