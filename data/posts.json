@@ -1,9 +1,83 @@
 {
-  "generatedAt": "2026-12-20T21:39:47.232033+00:00",
+  "generatedAt": "2026-12-21T05:46:21.704146+00:00",
   "feedCount": 37,
   "fetchedOk": 37,
-  "postCount": 379,
+  "postCount": 378,
   "posts": [
+    {
+      "id": "lyft:https://eng.lyft.com/time-series-or-deep-learning-real-time-forecasting-at-lyft-josh-xi-on-mlops-community-79ffa5239709?source=rss----25cd379abb8---4",
+      "sourceId": "lyft",
+      "title": "Time series vs. deep learning: how Lyft picks models for real-time forecasts",
+      "url": "https://eng.lyft.com/time-series-or-deep-learning-real-time-forecasting-at-lyft-josh-xi-on-mlops-community-79ffa5239709?source=rss----25cd379abb8---4",
+      "publishedAt": "2026-12-21T01:27:12+00:00",
+      "excerpt": "Marketplace data scientist Josh Xi compares classic time series models with deep neural networks for the forecasts behind Lyft pricing and driver incentives. Lyft\u2019s pricing and driver incentives depend on forecasts of what the marketplace w",
+      "tags": [
+        "engineering",
+        "internal",
+        "data",
+        "infrastructure",
+        "ai"
+      ]
+    },
+    {
+      "id": "lyft:https://eng.lyft.com/how-lyft-builds-ml-features-in-real-time-rakesh-kumar-on-mlops-community-521922ab7c57?source=rss----25cd379abb8---4",
+      "sourceId": "lyft",
+      "title": "Every minute counts: inside Lyft\u2019s real-time ML feature pipeline",
+      "url": "https://eng.lyft.com/how-lyft-builds-ml-features-in-real-time-rakesh-kumar-on-mlops-community-521922ab7c57?source=rss----25cd379abb8---4",
+      "publishedAt": "2026-12-21T01:26:00+00:00",
+      "excerpt": "Senior Staff Software Engineer Rakesh Kumar walks through how Lyft keeps marketplace data fresh to the minute for its ML models. Pricing, ETAs and matching all depend on what is happening in the marketplace right now. Data that is even a fe",
+      "tags": [
+        "engineering",
+        "internal",
+        "data",
+        "infrastructure",
+        "ai"
+      ]
+    },
+    {
+      "id": "lyft:https://eng.lyft.com/what-its-really-like-to-do-data-science-on-lyft-s-driver-team-desmond-chan-on-mavens-of-data-bf431e5470c9?source=rss----25cd379abb8---4",
+      "sourceId": "lyft",
+      "title": "Inside Lyft\u2019s Driver team: data science where time and place are everything",
+      "url": "https://eng.lyft.com/what-its-really-like-to-do-data-science-on-lyft-s-driver-team-desmond-chan-on-mavens-of-data-bf431e5470c9?source=rss----25cd379abb8---4",
+      "publishedAt": "2026-12-21T01:24:26+00:00",
+      "excerpt": "Data science manager Desmond Chan talks candidly about building data products when location and time are at the center of everything. Every Lyft ride happens at a specific place and a specific time. That makes the data behind the driver exp",
+      "tags": [
+        "engineering",
+        "internal",
+        "data",
+        "infrastructure"
+      ]
+    },
+    {
+      "id": "lyft:https://eng.lyft.com/let-domain-experts-build-the-agents-lyft-on-the-data-exchange-6bd3125410b6?source=rss----25cd379abb8---4",
+      "sourceId": "lyft",
+      "title": "Why Lyft lets domain experts, not just engineers, build its AI agents",
+      "url": "https://eng.lyft.com/let-domain-experts-build-the-agents-lyft-on-the-data-exchange-6bd3125410b6?source=rss----25cd379abb8---4",
+      "publishedAt": "2026-12-21T01:18:59+00:00",
+      "excerpt": "ML Engineer Akshay Sharma and Staff Applied Scientist Nick Ung explain how Lyft lets non-engineers build customer-facing AI agents safely. The people who understand customer problems best are often support and product experts, not engineers",
+      "tags": [
+        "engineering",
+        "internal",
+        "data",
+        "infrastructure"
+      ]
+    },
+    {
+      "id": "zendesk:https://zendesk.engineering/one-mcp-for-every-zendesk-account-d737dd0328a9?source=rss----a88376ea904a---4",
+      "sourceId": "zendesk",
+      "title": "One MCP for every Zendesk account",
+      "url": "https://zendesk.engineering/one-mcp-for-every-zendesk-account-d737dd0328a9?source=rss----a88376ea904a---4",
+      "publishedAt": "2026-12-20T23:01:02+00:00",
+      "excerpt": "Zendesk accounts have subdomains. If you\u2019re setting up an AI application yourself, you\u2019ll configure that connection in Zendesk, and eventually point your agent at https:// .zendesk.com/mcp for a Model Context Protocol (MCP) connection. Howe",
+      "tags": [
+        "engineering",
+        "internal",
+        "backend",
+        "security",
+        "frontend",
+        "databases"
+      ]
+    },
     {
       "id": "netflix:https://netflixtechblog.com/generative-recommendation-at-netflix-with-semantic-ids-8626c8d802f4?source=rss----2615bd06b42e---4",
       "sourceId": "netflix",
@@ -1388,6 +1462,23 @@
       ]
     },
     {
+      "id": "planetscale:https://planetscale.com/blog/why-you-shouldnt-do-app-level-sharding",
+      "sourceId": "planetscale",
+      "title": "Why you shouldn't do application-level sharding",
+      "url": "https://planetscale.com/blog/why-you-shouldnt-do-app-level-sharding",
+      "publishedAt": "2026-11-23T00:00:00+00:00",
+      "excerpt": "This is application-level sharding. When an OLTP database like Postgres or MySQL grows so large that it no longer \"fits\" on one server, the common approach to scaling is sharding. One way to do it is app-level sharding, where all the logic ",
+      "tags": [
+        "databases",
+        "engineering",
+        "internal",
+        "infrastructure",
+        "reliability",
+        "data",
+        "devops"
+      ]
+    },
+    {
       "id": "grab:https://engineering.grab.com/part-1-ads-simulation-blogpost",
       "sourceId": "grab",
       "title": "Part 1: Simulation-first AI experimentation for ads at Grab",
@@ -1433,23 +1524,6 @@
         "internal",
         "data",
         "mobile"
-      ]
-    },
-    {
-      "id": "planetscale:https://planetscale.com/blog/why-you-shouldnt-do-app-level-sharding",
-      "sourceId": "planetscale",
-      "title": "Why you shouldn't do application-level sharding",
-      "url": "https://planetscale.com/blog/why-you-shouldnt-do-app-level-sharding",
-      "publishedAt": "2026-11-23T00:00:00+00:00",
-      "excerpt": "This is application-level sharding. When an OLTP database like Postgres or MySQL grows so large that it no longer \"fits\" on one server, the common approach to scaling is sharding. One way to do it is app-level sharding, where all the logic ",
-      "tags": [
-        "databases",
-        "engineering",
-        "internal",
-        "infrastructure",
-        "reliability",
-        "data",
-        "devops"
       ]
     },
     {
@@ -1571,6 +1645,21 @@
       ]
     },
     {
+      "id": "planetscale:https://planetscale.com/blog/planetscale-ranks-24-in-deloittes-technology-fast-500",
+      "sourceId": "planetscale",
+      "title": "PlanetScale ranks #24 in Deloitte's Technology Fast 500",
+      "url": "https://planetscale.com/blog/planetscale-ranks-24-in-deloittes-technology-fast-500",
+      "publishedAt": "2026-11-18T00:00:00+00:00",
+      "excerpt": "PlanetScale is #24 on the 2026 Deloitte Technology Fast 500 , a ranking of the fastest-growing technology companies in North America. Now in its 32nd year, the list ranks companies by revenue growth over a three-year period. To qualify, com",
+      "tags": [
+        "databases",
+        "engineering",
+        "internal",
+        "infrastructure",
+        "security"
+      ]
+    },
+    {
       "id": "grab:https://engineering.grab.com/shared-merchant-data-service",
       "sourceId": "grab",
       "title": "How a shared merchant data service can degrade gracefully",
@@ -1585,21 +1674,6 @@
         "reliability",
         "security",
         "databases"
-      ]
-    },
-    {
-      "id": "planetscale:https://planetscale.com/blog/planetscale-ranks-24-in-deloittes-technology-fast-500",
-      "sourceId": "planetscale",
-      "title": "PlanetScale ranks #24 in Deloitte's Technology Fast 500",
-      "url": "https://planetscale.com/blog/planetscale-ranks-24-in-deloittes-technology-fast-500",
-      "publishedAt": "2026-11-18T00:00:00+00:00",
-      "excerpt": "PlanetScale is #24 on the 2026 Deloitte Technology Fast 500 , a ranking of the fastest-growing technology companies in North America. Now in its 32nd year, the list ranks companies by revenue growth over a three-year period. To qualify, com",
-      "tags": [
-        "databases",
-        "engineering",
-        "internal",
-        "infrastructure",
-        "security"
       ]
     },
     {
@@ -2814,21 +2888,6 @@
       ]
     },
     {
-      "id": "lyft:https://eng.lyft.com/refreshing-the-travel-time-map-behind-lyfts-marketplace-rebuilding-neighborhood-reachability-5be3efbc82ea?source=rss----25cd379abb8---4",
-      "sourceId": "lyft",
-      "title": "Refreshing the Travel-Time Map Behind Lyft\u2019s Marketplace: Rebuilding Neighborhood Reachability\u2026",
-      "url": "https://eng.lyft.com/refreshing-the-travel-time-map-behind-lyfts-marketplace-rebuilding-neighborhood-reachability-5be3efbc82ea?source=rss----25cd379abb8---4",
-      "publishedAt": "2026-09-10T16:12:28+00:00",
-      "excerpt": "Refreshing the Travel-Time Map Behind Lyft\u2019s Marketplace: Rebuilding Neighborhood Reachability Signals Every time Lyft calculates pricing to balance a market, nudges a driver toward an under-served pocket of a city, or paints a heatmap of w",
-      "tags": [
-        "engineering",
-        "internal",
-        "data",
-        "infrastructure",
-        "ai"
-      ]
-    },
-    {
       "id": "snap:https://eng.snap.com/ds_agent",
       "sourceId": "snap",
       "title": "Page",
@@ -2915,23 +2974,6 @@
         "engineering",
         "internal",
         "infrastructure"
-      ]
-    },
-    {
-      "id": "lyft:https://eng.lyft.com/rerouting-the-stream-how-lyft-moved-to-the-apache-flink-operator-36f20246d250?source=rss----25cd379abb8---4",
-      "sourceId": "lyft",
-      "title": "Rerouting the Stream: How Lyft Moved to the Apache Flink Kubernetes Operator",
-      "url": "https://eng.lyft.com/rerouting-the-stream-how-lyft-moved-to-the-apache-flink-operator-36f20246d250?source=rss----25cd379abb8---4",
-      "publishedAt": "2026-08-31T19:08:16+00:00",
-      "excerpt": "Written by Maheep Myneni , Arda Kuyumcu , and Prem Santosh Udaya Shankar at Lyft. Why We Migrated : Technical Debt Meets Modern Streaming Demands Over the past several quarters, Lyft\u2019s Streaming Compute team retired our internally developed",
-      "tags": [
-        "engineering",
-        "internal",
-        "data",
-        "infrastructure",
-        "reliability",
-        "security",
-        "devops"
       ]
     },
     {
@@ -3317,21 +3359,6 @@
       ]
     },
     {
-      "id": "lyft:https://eng.lyft.com/from-day-1-to-production-building-lyfts-analytics-rides-intelligence-assistant-as-onboarding-5c5643c192d9?source=rss----25cd379abb8---4",
-      "sourceId": "lyft",
-      "title": "From Day 1 to Production: Building Lyft\u2019s Analytics & Rides Intelligence Assistant as Onboarding\u2026",
-      "url": "https://eng.lyft.com/from-day-1-to-production-building-lyfts-analytics-rides-intelligence-assistant-as-onboarding-5c5643c192d9?source=rss----25cd379abb8---4",
-      "publishedAt": "2026-07-09T22:01:15+00:00",
-      "excerpt": "From Day 1 to Production: Building Lyft\u2019s Analytics & Rides Intelligence Assistant as Onboarding Project Written by Sagar Baronia at Lyft. A Different Kind of Day One Most onboarding journeys follow a familiar arc: orientation sessions, ben",
-      "tags": [
-        "engineering",
-        "internal",
-        "data",
-        "infrastructure",
-        "frontend"
-      ]
-    },
-    {
       "id": "instacart:https://tech.instacart.com/variance-reduction-below-the-randomization-grain-31719f87a7d2?source=rss----587883b5d2ee---4",
       "sourceId": "instacart",
       "title": "Variance Reduction Below the Randomization Grain",
@@ -3499,23 +3526,6 @@
       ]
     },
     {
-      "id": "lyft:https://eng.lyft.com/metric-semantic-layer-how-lyft-governs-and-scales-key-data-definitions-56bee3643c29?source=rss----25cd379abb8---4",
-      "sourceId": "lyft",
-      "title": "Metric Semantic Layer: How Lyft Governs and Scales Key Data Definitions",
-      "url": "https://eng.lyft.com/metric-semantic-layer-how-lyft-governs-and-scales-key-data-definitions-56bee3643c29?source=rss----25cd379abb8---4",
-      "publishedAt": "2026-06-10T18:42:08+00:00",
-      "excerpt": "Written by Rohit Channe and Simran Mirchandani at Lyft. Motivation At Lyft, data isn\u2019t just a resource \u2014 it\u2019s woven into everything we do. Metrics drive key forecasts, steer operational decisions, and put our boldest hypotheses to the test.",
-      "tags": [
-        "engineering",
-        "internal",
-        "data",
-        "infrastructure",
-        "ai",
-        "reliability",
-        "frontend"
-      ]
-    },
-    {
       "id": "mercari:https://engineering.mercari.com/en/blog/entry/20260610-how-egp-code-works/",
       "sourceId": "mercari",
       "title": "Four Mechanisms Behind EGP Code, an AI-Powered Landing Page Editor",
@@ -3527,22 +3537,6 @@
         "internal",
         "infrastructure",
         "frontend"
-      ]
-    },
-    {
-      "id": "lyft:https://eng.lyft.com/from-chaos-to-clarity-2ab50856d0c8?source=rss----25cd379abb8---4",
-      "sourceId": "lyft",
-      "title": "From Chaos to Clarity: How We Built a Unified, Self-Routing Support Ops Ticketing System at Lyft",
-      "url": "https://eng.lyft.com/from-chaos-to-clarity-2ab50856d0c8?source=rss----25cd379abb8---4",
-      "publishedAt": "2026-06-09T17:30:51+00:00",
-      "excerpt": "Written by Atul Gupta , Analytics Manager \u2014 LUS Support Ops, Lyft At Lyft, getting operators and riders connected quickly and reliably depends on more than technology \u2014 it depends on the teams working behind the scenes to keep that technolo",
-      "tags": [
-        "engineering",
-        "internal",
-        "data",
-        "infrastructure",
-        "reliability",
-        "databases"
       ]
     },
     {
@@ -4721,24 +4715,6 @@
         "internal",
         "frontend",
         "infrastructure"
-      ]
-    },
-    {
-      "id": "zendesk:https://zendesk.engineering/connecting-applications-to-self-service-datastores-0c1853699dfb?source=rss----a88376ea904a---4",
-      "sourceId": "zendesk",
-      "title": "Connecting Applications to Self-Service Datastores",
-      "url": "https://zendesk.engineering/connecting-applications-to-self-service-datastores-0c1853699dfb?source=rss----a88376ea904a---4",
-      "publishedAt": "2025-06-08T23:02:16+00:00",
-      "excerpt": "Are you ready for more self-service datastore adventures? If you haven\u2019t already, have a look at our previous entries in this series: Unlocking Efficiency: A New Era for Datastore Provisioning Simplifying Datastore Provisioning with Kuberne",
-      "tags": [
-        "engineering",
-        "internal",
-        "backend",
-        "infrastructure",
-        "reliability",
-        "security",
-        "databases",
-        "devops"
       ]
     },
     {
