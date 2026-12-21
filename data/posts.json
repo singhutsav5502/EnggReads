@@ -1,9 +1,22 @@
 {
-  "generatedAt": "2026-12-21T05:46:21.704146+00:00",
+  "generatedAt": "2026-12-21T15:31:57.015285+00:00",
   "feedCount": 37,
   "fetchedOk": 37,
   "postCount": 378,
   "posts": [
+    {
+      "id": "nubank:https://building.nu.com/toronto-nu-one-year-of-building-the-purple-future-from-canada/",
+      "sourceId": "nubank",
+      "title": "Toronto & Nu: One year of building the purple future from Canada",
+      "url": "https://building.nu.com/toronto-nu-one-year-of-building-the-purple-future-from-canada/",
+      "publishedAt": "2026-12-21T14:16:20+00:00",
+      "excerpt": "How Nubank's Toronto tech hub grew to more than 100 people in its first year, how the team works today, and the answers to the questions candidates ask us most often The post Toronto & Nu: One year of building the purple future from Canada ",
+      "tags": [
+        "engineering",
+        "internal",
+        "backend"
+      ]
+    },
     {
       "id": "lyft:https://eng.lyft.com/time-series-or-deep-learning-real-time-forecasting-at-lyft-josh-xi-on-mlops-community-79ffa5239709?source=rss----25cd379abb8---4",
       "sourceId": "lyft",
@@ -1401,19 +1414,6 @@
         "internal",
         "reliability",
         "frontend"
-      ]
-    },
-    {
-      "id": "nubank:https://building.nu.com/people-first-ai-second-how-to-lead-an-ai-product-without-being-an-ai-expert/",
-      "sourceId": "nubank",
-      "title": "People first, AI second: How to lead an AI product without being an AI expert",
-      "url": "https://building.nu.com/people-first-ai-second-how-to-lead-an-ai-product-without-being-an-ai-expert/",
-      "publishedAt": "2026-11-23T18:15:44+00:00",
-      "excerpt": "What I've learned about deciding when AI belongs in a product, testing it before it exists and launching it without losing users' trust The post People first, AI second: How to lead an AI product without being an AI expert appeared first on",
-      "tags": [
-        "engineering",
-        "internal",
-        "backend"
       ]
     },
     {
