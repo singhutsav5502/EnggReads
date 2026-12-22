@@ -1,9 +1,68 @@
 {
-  "generatedAt": "2026-12-22T00:41:02.534275+00:00",
+  "generatedAt": "2026-12-22T14:09:28.355988+00:00",
   "feedCount": 37,
   "fetchedOk": 37,
-  "postCount": 378,
+  "postCount": 380,
   "posts": [
+    {
+      "id": "lyft:https://eng.lyft.com/when-simple-beats-optimal-how-lyft-designs-its-airport-marketplace-7cde95d9e4bb?source=rss----25cd379abb8---4",
+      "sourceId": "lyft",
+      "title": "When simple beats optimal: how Lyft designs its airport marketplace",
+      "url": "https://eng.lyft.com/when-simple-beats-optimal-how-lyft-designs-its-airport-marketplace-7cde95d9e4bb?source=rss----25cd379abb8---4",
+      "publishedAt": "2026-12-22T07:40:38+00:00",
+      "excerpt": "Staff Data Scientist Arman Jabbari talks about when a simpler solution beats the mathematically best one. Airports are one of the most demanding parts of a rideshare marketplace. Rider and driver experiences have to stay in balance, and eve",
+      "tags": [
+        "engineering",
+        "internal",
+        "data",
+        "infrastructure"
+      ]
+    },
+    {
+      "id": "lyft:https://eng.lyft.com/from-bandits-to-production-lessons-from-lyfts-ml-infrastructure-journey-8969771ce6a8?source=rss----25cd379abb8---4",
+      "sourceId": "lyft",
+      "title": "From bandits to production: lessons from Lyft\u2019s ML infrastructure journey",
+      "url": "https://eng.lyft.com/from-bandits-to-production-lessons-from-lyfts-ml-infrastructure-journey-8969771ce6a8?source=rss----25cd379abb8---4",
+      "publishedAt": "2026-12-22T07:38:42+00:00",
+      "excerpt": "Software engineers Konstantin Gizdarski and Jonas Timmermann explain how Lyft takes reinforcement learning from idea to production. Advanced techniques like reinforcement learning and contextual bandits sound great in a paper. Making them w",
+      "tags": [
+        "engineering",
+        "internal",
+        "data",
+        "infrastructure",
+        "ai"
+      ]
+    },
+    {
+      "id": "lyft:https://eng.lyft.com/what-it-takes-to-ship-eta-models-that-30-lyft-services-depend-on-0d0dfe230422?source=rss----25cd379abb8---4",
+      "sourceId": "lyft",
+      "title": "What it takes to ship ETA models that 30 Lyft services depend on",
+      "url": "https://eng.lyft.com/what-it-takes-to-ship-eta-models-that-30-lyft-services-depend-on-0d0dfe230422?source=rss----25cd379abb8---4",
+      "publishedAt": "2026-12-22T07:36:58+00:00",
+      "excerpt": "Deeksha Goyal and Michael Sun explain what it takes to change the arrival-time predictions that pricing, matching and riders all rely on. Every Lyft ride starts with an ETA. Pricing, driver matching and the arrival time riders see all depen",
+      "tags": [
+        "engineering",
+        "internal",
+        "data",
+        "infrastructure",
+        "ai"
+      ]
+    },
+    {
+      "id": "lyft:https://eng.lyft.com/from-your-eta-to-your-price-the-machine-learning-behind-every-lyft-ride-b0d2f924a224?source=rss----25cd379abb8---4",
+      "sourceId": "lyft",
+      "title": "From your ETA to your price: the machine learning behind every Lyft ride",
+      "url": "https://eng.lyft.com/from-your-eta-to-your-price-the-machine-learning-behind-every-lyft-ride-b0d2f924a224?source=rss----25cd379abb8---4",
+      "publishedAt": "2026-12-22T07:31:47+00:00",
+      "excerpt": "ML Engineer Rachita Naik explains where machine learning shows up in every Lyft ride, starting with the ETA you see in the app. When you request a Lyft, several ML models are already working: estimating when your driver will arrive, routing",
+      "tags": [
+        "engineering",
+        "internal",
+        "data",
+        "infrastructure",
+        "ai"
+      ]
+    },
     {
       "id": "netflix:https://netflixtechblog.com/building-a-real-time-ads-entity-graph-68e747e53371?source=rss----2615bd06b42e---4",
       "sourceId": "netflix",
@@ -1477,6 +1536,23 @@
       ]
     },
     {
+      "id": "planetscale:https://planetscale.com/blog/why-you-shouldnt-do-app-level-sharding",
+      "sourceId": "planetscale",
+      "title": "Why you shouldn't do application-level sharding",
+      "url": "https://planetscale.com/blog/why-you-shouldnt-do-app-level-sharding",
+      "publishedAt": "2026-11-23T00:00:00+00:00",
+      "excerpt": "This is application-level sharding. When an OLTP database like Postgres or MySQL grows so large that it no longer \"fits\" on one server, the common approach to scaling is sharding. One way to do it is app-level sharding, where all the logic ",
+      "tags": [
+        "databases",
+        "engineering",
+        "internal",
+        "infrastructure",
+        "reliability",
+        "data",
+        "devops"
+      ]
+    },
+    {
       "id": "grab:https://engineering.grab.com/part-1-ads-simulation-blogpost",
       "sourceId": "grab",
       "title": "Part 1: Simulation-first AI experimentation for ads at Grab",
@@ -1536,23 +1612,6 @@
         "internal",
         "data",
         "ai",
-        "devops"
-      ]
-    },
-    {
-      "id": "planetscale:https://planetscale.com/blog/why-you-shouldnt-do-app-level-sharding",
-      "sourceId": "planetscale",
-      "title": "Why you shouldn't do application-level sharding",
-      "url": "https://planetscale.com/blog/why-you-shouldnt-do-app-level-sharding",
-      "publishedAt": "2026-11-23T00:00:00+00:00",
-      "excerpt": "This is application-level sharding. When an OLTP database like Postgres or MySQL grows so large that it no longer \"fits\" on one server, the common approach to scaling is sharding. One way to do it is app-level sharding, where all the logic ",
-      "tags": [
-        "databases",
-        "engineering",
-        "internal",
-        "infrastructure",
-        "reliability",
-        "data",
         "devops"
       ]
     },
@@ -1660,6 +1719,21 @@
       ]
     },
     {
+      "id": "planetscale:https://planetscale.com/blog/planetscale-ranks-24-in-deloittes-technology-fast-500",
+      "sourceId": "planetscale",
+      "title": "PlanetScale ranks #24 in Deloitte's Technology Fast 500",
+      "url": "https://planetscale.com/blog/planetscale-ranks-24-in-deloittes-technology-fast-500",
+      "publishedAt": "2026-11-18T00:00:00+00:00",
+      "excerpt": "PlanetScale is #24 on the 2026 Deloitte Technology Fast 500 , a ranking of the fastest-growing technology companies in North America. Now in its 32nd year, the list ranks companies by revenue growth over a three-year period. To qualify, com",
+      "tags": [
+        "databases",
+        "engineering",
+        "internal",
+        "infrastructure",
+        "security"
+      ]
+    },
+    {
       "id": "grab:https://engineering.grab.com/shared-merchant-data-service",
       "sourceId": "grab",
       "title": "How a shared merchant data service can degrade gracefully",
@@ -1674,21 +1748,6 @@
         "reliability",
         "security",
         "databases"
-      ]
-    },
-    {
-      "id": "planetscale:https://planetscale.com/blog/planetscale-ranks-24-in-deloittes-technology-fast-500",
-      "sourceId": "planetscale",
-      "title": "PlanetScale ranks #24 in Deloitte's Technology Fast 500",
-      "url": "https://planetscale.com/blog/planetscale-ranks-24-in-deloittes-technology-fast-500",
-      "publishedAt": "2026-11-18T00:00:00+00:00",
-      "excerpt": "PlanetScale is #24 on the 2026 Deloitte Technology Fast 500 , a ranking of the fastest-growing technology companies in North America. Now in its 32nd year, the list ranks companies by revenue growth over a three-year period. To qualify, com",
-      "tags": [
-        "databases",
-        "engineering",
-        "internal",
-        "infrastructure",
-        "security"
       ]
     },
     {
@@ -1722,22 +1781,6 @@
         "data",
         "ai",
         "reliability"
-      ]
-    },
-    {
-      "id": "lyft:https://eng.lyft.com/smooth-cruiser-at-lyft-built-for-safety-and-transparency-b6a461e16f2a?source=rss----25cd379abb8---4",
-      "sourceId": "lyft",
-      "title": "Smooth Cruiser at Lyft: Built for Safety and Transparency",
-      "url": "https://eng.lyft.com/smooth-cruiser-at-lyft-built-for-safety-and-transparency-b6a461e16f2a?source=rss----25cd379abb8---4",
-      "publishedAt": "2026-11-17T14:27:11+00:00",
-      "excerpt": "At Lyft, we want to ensure everyone on the Lyft platform is supported by smart, fair tools to improve their experience. This is the guiding principle behind Smooth Cruiser, our feature that provides Drivers with insights into their driving ",
-      "tags": [
-        "engineering",
-        "internal",
-        "data",
-        "infrastructure",
-        "ai",
-        "databases"
       ]
     },
     {
@@ -1871,22 +1914,6 @@
         "security",
         "frontend",
         "devops"
-      ]
-    },
-    {
-      "id": "lyft:https://eng.lyft.com/beyond-test-cards-a-fake-payment-provider-for-testing-at-scale-c69dddadb115?source=rss----25cd379abb8---4",
-      "sourceId": "lyft",
-      "title": "Beyond Test Cards: A Fake Payment Provider for Testing at Scale",
-      "url": "https://eng.lyft.com/beyond-test-cards-a-fake-payment-provider-for-testing-at-scale-c69dddadb115?source=rss----25cd379abb8---4",
-      "publishedAt": "2026-11-10T20:55:40+00:00",
-      "excerpt": "Image generated with Google Gemini, 2026 Written by Savelii Kolesnikov , Jay Patel , and Ivanna Sivak Background Lyft processes billions in payments annually, and that volume continues to grow. Agentic coding has drastically accelerated fea",
-      "tags": [
-        "engineering",
-        "internal",
-        "data",
-        "infrastructure",
-        "reliability",
-        "databases"
       ]
     },
     {
