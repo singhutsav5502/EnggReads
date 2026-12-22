@@ -1,16 +1,65 @@
 {
-  "generatedAt": "2026-12-22T14:09:28.355988+00:00",
+  "generatedAt": "2026-12-22T23:12:17.344230+00:00",
   "feedCount": 37,
   "fetchedOk": 37,
-  "postCount": 380,
+  "postCount": 381,
   "posts": [
+    {
+      "id": "cloudflare:https://blog.cloudflare.com/dos-protection-stun-turn/",
+      "sourceId": "cloudflare",
+      "title": "How we built UDP flood protection for Cloudflare Realtime",
+      "url": "https://blog.cloudflare.com/dos-protection-stun-turn/",
+      "publishedAt": "2026-12-22T18:28:16+00:00",
+      "excerpt": "Cloudflare Realtime powers global, high-performance real-time products. After a traffic burst caused an incident in 2025, we built our own anti-DoS protection using eBPF socket filters at the edge.",
+      "tags": [
+        "recommended",
+        "infrastructure",
+        "security",
+        "engineering",
+        "internal",
+        "reliability"
+      ]
+    },
+    {
+      "id": "cloudflare:https://blog.cloudflare.com/defending-against-ai-powered-cyber-attacks/",
+      "sourceId": "cloudflare",
+      "title": "Lessons from the front lines: Defending against AI-powered cyber attacks",
+      "url": "https://blog.cloudflare.com/defending-against-ai-powered-cyber-attacks/",
+      "publishedAt": "2026-12-22T17:10:18+00:00",
+      "excerpt": "Incident response calls have jumped 3,000% since December 1 as attackers deploy agentic frameworks against non-production sites, APIs, and stolen tokens. Here is how those attacks unfold and how to block them.",
+      "tags": [
+        "recommended",
+        "infrastructure",
+        "security",
+        "engineering",
+        "internal",
+        "reliability",
+        "devops"
+      ]
+    },
+    {
+      "id": "github:https://blog.github.com/ai-and-ml/github-copilot/qubot-season-two-how-githubs-in-house-analytics-agent-learned-to-dream/",
+      "sourceId": "github",
+      "title": "What if your data analytics agent can learn in between requests?",
+      "url": "https://blog.github.com/ai-and-ml/github-copilot/qubot-season-two-how-githubs-in-house-analytics-agent-learned-to-dream/",
+      "publishedAt": "2026-12-22T16:00:00+00:00",
+      "excerpt": "This is a first step toward a self-improving analytics agent. The post What if your data analytics agent can learn in between requests? appeared first on The GitHub Blog .",
+      "tags": [
+        "recommended",
+        "engineering",
+        "internal",
+        "infrastructure",
+        "devops",
+        "data"
+      ]
+    },
     {
       "id": "lyft:https://eng.lyft.com/when-simple-beats-optimal-how-lyft-designs-its-airport-marketplace-7cde95d9e4bb?source=rss----25cd379abb8---4",
       "sourceId": "lyft",
-      "title": "When simple beats optimal: how Lyft designs its airport marketplace",
+      "title": "Lyft on Air: Sparse data doesn\u2019t mean sparse value",
       "url": "https://eng.lyft.com/when-simple-beats-optimal-how-lyft-designs-its-airport-marketplace-7cde95d9e4bb?source=rss----25cd379abb8---4",
       "publishedAt": "2026-12-22T07:40:38+00:00",
-      "excerpt": "Staff Data Scientist Arman Jabbari talks about when a simpler solution beats the mathematically best one. Airports are one of the most demanding parts of a rideshare marketplace. Rider and driver experiences have to stay in balance, and eve",
+      "excerpt": "How Lyft turns sparse data into accurate pricing for every ride, with Senior Applied Scientist Alban Zammit Show: The Analytics Power Hour, Ep. 312 \u00b7 Aired Dec 8, 2026 Guest: Alban Zammit, Senior Applied Scientist at Lyft When Lyft\u2019s pricin",
       "tags": [
         "engineering",
         "internal",
@@ -188,6 +237,20 @@
       "url": "https://eng.lyft.com/let-domain-experts-build-the-agents-lyft-on-the-data-exchange-6bd3125410b6?source=rss----25cd379abb8---4",
       "publishedAt": "2026-12-21T01:18:59+00:00",
       "excerpt": "ML Engineer Akshay Sharma and Staff Applied Scientist Nick Ung explain how Lyft lets non-engineers build customer-facing AI agents safely. The people who understand customer problems best are often support and product experts, not engineers",
+      "tags": [
+        "engineering",
+        "internal",
+        "data",
+        "infrastructure"
+      ]
+    },
+    {
+      "id": "lyft:https://eng.lyft.com/sparse-data-doesnt-mean-sparse-value-lyft-pricing-on-the-analytics-power-hour-930724add57a?source=rss----25cd379abb8---4",
+      "sourceId": "lyft",
+      "title": "Lyft on Air: Sparse data doesn\u2019t mean sparse value (aired Dec 8, 2026)",
+      "url": "https://eng.lyft.com/sparse-data-doesnt-mean-sparse-value-lyft-pricing-on-the-analytics-power-hour-930724add57a?source=rss----25cd379abb8---4",
+      "publishedAt": "2026-12-21T01:00:19+00:00",
+      "excerpt": "Senior Applied Scientist Alban Zammit explains how Lyft predicts demand for very specific places and times, and how that keeps drivers out of the \u201cwild goose chase.\u201d When Lyft\u2019s pricing model misjudges how many riders will request in one sp",
       "tags": [
         "engineering",
         "internal",
@@ -926,22 +989,6 @@
       ]
     },
     {
-      "id": "github:https://blog.github.com/security/2026-12-10-12-years-of-the-github-security-bug-bounty-program/",
-      "sourceId": "github",
-      "title": "12 years of the GitHub Security Bug Bounty program",
-      "url": "https://blog.github.com/security/2026-12-10-12-years-of-the-github-security-bug-bounty-program/",
-      "publishedAt": "2026-12-09T17:01:50+00:00",
-      "excerpt": "2026 was a year of change for our bug bounty program. From our highest bounty ever to a restructured program built around the researchers we work with most, here's a look back at what we accomplished together. The post 12 years of the GitHu",
-      "tags": [
-        "recommended",
-        "engineering",
-        "internal",
-        "infrastructure",
-        "devops",
-        "security"
-      ]
-    },
-    {
       "id": "nubank:https://building.nu.com/from-customer-to-nubanker-what-i-discovered-when-i-got-to-know-from-the-inside-the-company-i-already-admired/",
       "sourceId": "nubank",
       "title": "From customer to Nubanker: what I discovered when I got to know, from the inside, the company I already admired",
@@ -976,21 +1023,6 @@
       "url": "https://blog.cloudflare.com/consent-aware-rum-zaraz/",
       "publishedAt": "2026-12-09T14:00:00+00:00",
       "excerpt": "Cloudflare RUM now integrates with our tag manager Zaraz, letting you collect performance data with visitor consent, including in the European Economic Area, the UK, and Switzerland. RUM excludes these regions by default on Free plans.",
-      "tags": [
-        "recommended",
-        "infrastructure",
-        "security",
-        "engineering",
-        "internal"
-      ]
-    },
-    {
-      "id": "cloudflare:https://blog.cloudflare.com/freedom-on-the-net/",
-      "sourceId": "cloudflare",
-      "title": "Why Cloudflare supports Freedom House's Freedom on the Net",
-      "url": "https://blog.cloudflare.com/freedom-on-the-net/",
-      "publishedAt": "2026-12-09T14:00:00+00:00",
-      "excerpt": "Global Internet freedom has declined for 16 consecutive years, and funding cuts threaten independent monitoring. Starting in 2027, Cloudflare will become the first private-sector lead sponsor of Freedom House\u2019s Freedom on the Net report.",
       "tags": [
         "recommended",
         "infrastructure",
@@ -1042,21 +1074,6 @@
         "data",
         "mobile",
         "reliability"
-      ]
-    },
-    {
-      "id": "cloudflare:https://blog.cloudflare.com/ai-discovery/",
-      "sourceId": "cloudflare",
-      "title": "Making sites using Cloudflare easier to find",
-      "url": "https://blog.cloudflare.com/ai-discovery/",
-      "publishedAt": "2026-12-08T19:06:08+00:00",
-      "excerpt": "Our pilot helped discover hundreds of millions of new pages using just 1% of our network. Now we're bringing the same benefit to every site using Cloudflare.",
-      "tags": [
-        "recommended",
-        "infrastructure",
-        "security",
-        "engineering",
-        "internal"
       ]
     },
     {
@@ -1536,23 +1553,6 @@
       ]
     },
     {
-      "id": "planetscale:https://planetscale.com/blog/why-you-shouldnt-do-app-level-sharding",
-      "sourceId": "planetscale",
-      "title": "Why you shouldn't do application-level sharding",
-      "url": "https://planetscale.com/blog/why-you-shouldnt-do-app-level-sharding",
-      "publishedAt": "2026-11-23T00:00:00+00:00",
-      "excerpt": "This is application-level sharding. When an OLTP database like Postgres or MySQL grows so large that it no longer \"fits\" on one server, the common approach to scaling is sharding. One way to do it is app-level sharding, where all the logic ",
-      "tags": [
-        "databases",
-        "engineering",
-        "internal",
-        "infrastructure",
-        "reliability",
-        "data",
-        "devops"
-      ]
-    },
-    {
       "id": "grab:https://engineering.grab.com/part-1-ads-simulation-blogpost",
       "sourceId": "grab",
       "title": "Part 1: Simulation-first AI experimentation for ads at Grab",
@@ -1612,6 +1612,23 @@
         "internal",
         "data",
         "ai",
+        "devops"
+      ]
+    },
+    {
+      "id": "planetscale:https://planetscale.com/blog/why-you-shouldnt-do-app-level-sharding",
+      "sourceId": "planetscale",
+      "title": "Why you shouldn't do application-level sharding",
+      "url": "https://planetscale.com/blog/why-you-shouldnt-do-app-level-sharding",
+      "publishedAt": "2026-11-23T00:00:00+00:00",
+      "excerpt": "This is application-level sharding. When an OLTP database like Postgres or MySQL grows so large that it no longer \"fits\" on one server, the common approach to scaling is sharding. One way to do it is app-level sharding, where all the logic ",
+      "tags": [
+        "databases",
+        "engineering",
+        "internal",
+        "infrastructure",
+        "reliability",
+        "data",
         "devops"
       ]
     },
@@ -1719,21 +1736,6 @@
       ]
     },
     {
-      "id": "planetscale:https://planetscale.com/blog/planetscale-ranks-24-in-deloittes-technology-fast-500",
-      "sourceId": "planetscale",
-      "title": "PlanetScale ranks #24 in Deloitte's Technology Fast 500",
-      "url": "https://planetscale.com/blog/planetscale-ranks-24-in-deloittes-technology-fast-500",
-      "publishedAt": "2026-11-18T00:00:00+00:00",
-      "excerpt": "PlanetScale is #24 on the 2026 Deloitte Technology Fast 500 , a ranking of the fastest-growing technology companies in North America. Now in its 32nd year, the list ranks companies by revenue growth over a three-year period. To qualify, com",
-      "tags": [
-        "databases",
-        "engineering",
-        "internal",
-        "infrastructure",
-        "security"
-      ]
-    },
-    {
       "id": "grab:https://engineering.grab.com/shared-merchant-data-service",
       "sourceId": "grab",
       "title": "How a shared merchant data service can degrade gracefully",
@@ -1748,6 +1750,21 @@
         "reliability",
         "security",
         "databases"
+      ]
+    },
+    {
+      "id": "planetscale:https://planetscale.com/blog/planetscale-ranks-24-in-deloittes-technology-fast-500",
+      "sourceId": "planetscale",
+      "title": "PlanetScale ranks #24 in Deloitte's Technology Fast 500",
+      "url": "https://planetscale.com/blog/planetscale-ranks-24-in-deloittes-technology-fast-500",
+      "publishedAt": "2026-11-18T00:00:00+00:00",
+      "excerpt": "PlanetScale is #24 on the 2026 Deloitte Technology Fast 500 , a ranking of the fastest-growing technology companies in North America. Now in its 32nd year, the list ranks companies by revenue growth over a three-year period. To qualify, com",
+      "tags": [
+        "databases",
+        "engineering",
+        "internal",
+        "infrastructure",
+        "security"
       ]
     },
     {
