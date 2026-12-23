@@ -1,9 +1,37 @@
 {
-  "generatedAt": "2026-12-23T13:54:42.242472+00:00",
+  "generatedAt": "2026-12-23T23:02:34.889696+00:00",
   "feedCount": 37,
   "fetchedOk": 37,
   "postCount": 379,
   "posts": [
+    {
+      "id": "cloudflare:https://blog.cloudflare.com/tepd-disaggregation/",
+      "sourceId": "cloudflare",
+      "title": "Beyond prefill-decode: scaling open-weight multimodal LLMs with TEPD disaggregation",
+      "url": "https://blog.cloudflare.com/tepd-disaggregation/",
+      "publishedAt": "2026-12-23T20:11:04+00:00",
+      "excerpt": "Standard prefill-decode disaggregation falls short for serving multimodal LLMs at scale. Here\u2019s how we disaggregated the tokenizer and vision encoder to enable more efficient routing and greater throughput.",
+      "tags": [
+        "recommended",
+        "infrastructure",
+        "security",
+        "engineering",
+        "internal"
+      ]
+    },
+    {
+      "id": "dropbox:https://dropbox.tech/machine-learning/enabling-direct-saves-from-claude-to-dropbox-with-mcp",
+      "sourceId": "dropbox",
+      "title": "Shaping how AI tools save files: Building the MCP upload standard with Claude",
+      "url": "https://dropbox.tech/machine-learning/enabling-direct-saves-from-claude-to-dropbox-with-mcp",
+      "publishedAt": "2026-12-23T16:00:00+00:00",
+      "excerpt": "How Dropbox helped shape a draft standard for saving files from AI apps, put it to work with Claude, and proposed a way to make large uploads more reliable.",
+      "tags": [
+        "engineering",
+        "internal",
+        "infrastructure"
+      ]
+    },
     {
       "id": "nubank:https://building.nu.com/when-the-problem-comes-first-lessons-from-nubanks-first-ai-hackathon-in-ops/",
       "sourceId": "nubank",
@@ -15,6 +43,23 @@
         "engineering",
         "internal",
         "backend"
+      ]
+    },
+    {
+      "id": "fly:https://fly.io/blog/a-penny-for-your-bots/",
+      "sourceId": "fly",
+      "title": "A Penny for Your Bots",
+      "url": "https://fly.io/blog/a-penny-for-your-bots/",
+      "publishedAt": "2026-12-23T00:00:00+00:00",
+      "excerpt": "If you\u2019re reading this, chances are great that you\u2019re building something that we think you should build on a Sprite. Fly.io people are now running our company and personal projects on Sprites 2 and\u2014yeah, we\u2019re marking our own homework here\u2014",
+      "tags": [
+        "recommended",
+        "infrastructure",
+        "engineering",
+        "internal",
+        "devops",
+        "security",
+        "databases"
       ]
     },
     {
@@ -938,21 +983,6 @@
         "infrastructure",
         "mobile",
         "frontend"
-      ]
-    },
-    {
-      "id": "cloudflare:https://blog.cloudflare.com/consent-aware-rum-zaraz/",
-      "sourceId": "cloudflare",
-      "title": "Bringing consent-aware real user monitoring to Cloudflare Zaraz",
-      "url": "https://blog.cloudflare.com/consent-aware-rum-zaraz/",
-      "publishedAt": "2026-12-09T14:00:00+00:00",
-      "excerpt": "Cloudflare RUM now integrates with our tag manager Zaraz, letting you collect performance data with visitor consent, including in the European Economic Area, the UK, and Switzerland. RUM excludes these regions by default on Free plans.",
-      "tags": [
-        "recommended",
-        "infrastructure",
-        "security",
-        "engineering",
-        "internal"
       ]
     },
     {
@@ -3290,19 +3320,6 @@
       ]
     },
     {
-      "id": "dropbox:https://dropbox.tech/infrastructure/how-our-universal-content-processing-platform-riviera-evolved-for-ai-and-beyond",
-      "sourceId": "dropbox",
-      "title": "How our universal content processing platform Riviera evolved for AI and beyond",
-      "url": "https://dropbox.tech/infrastructure/how-our-universal-content-processing-platform-riviera-evolved-for-ai-and-beyond",
-      "publishedAt": "2026-07-20T15:00:00+00:00",
-      "excerpt": "Riviera is the Dropbox content processing platform that\u2019s been iteratively improving content transformation in our products for roughly a decade.",
-      "tags": [
-        "engineering",
-        "internal",
-        "infrastructure"
-      ]
-    },
-    {
       "id": "yelp:https://engineeringblog.yelp.com/2026/07/migrating-to-graphql-codegen.html",
       "sourceId": "yelp",
       "title": "Migrating from Apollo Tooling to GraphQL Codegen at Yelp",
@@ -3584,22 +3601,6 @@
         "data",
         "infrastructure",
         "mobile"
-      ]
-    },
-    {
-      "id": "fly:https://fly.io/blog/building-agents-that-dont-break-themselves/",
-      "sourceId": "fly",
-      "title": "Building Agents that Don't Break Themselves",
-      "url": "https://fly.io/blog/building-agents-that-dont-break-themselves/",
-      "publishedAt": "2026-06-08T00:00:00+00:00",
-      "excerpt": "Building agents is fun. Rebuilding agents that break themselves\u2026 less so. A lot of Fly people are building agents with less of a penchant for self-destruction by teaching their agents to do anything risky in a Sprite. You get an agent that ",
-      "tags": [
-        "recommended",
-        "infrastructure",
-        "engineering",
-        "internal",
-        "devops",
-        "security"
       ]
     },
     {
