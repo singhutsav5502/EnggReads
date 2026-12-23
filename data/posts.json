@@ -1,9 +1,22 @@
 {
-  "generatedAt": "2026-12-23T06:06:25.205874+00:00",
+  "generatedAt": "2026-12-23T13:54:42.242472+00:00",
   "feedCount": 37,
   "fetchedOk": 37,
   "postCount": 379,
   "posts": [
+    {
+      "id": "nubank:https://building.nu.com/when-the-problem-comes-first-lessons-from-nubanks-first-ai-hackathon-in-ops/",
+      "sourceId": "nubank",
+      "title": "When the problem comes first: Lessons from Nubank\u2019s first AI Hackathon in Ops",
+      "url": "https://building.nu.com/when-the-problem-comes-first-lessons-from-nubanks-first-ai-hackathon-in-ops/",
+      "publishedAt": "2026-12-23T12:06:21+00:00",
+      "excerpt": "How Operations teams spent a week turning challenges from their own daily work into AI prototypes, with Engineering mentors at their side The post When the problem comes first: Lessons from Nubank\u2019s first AI Hackathon in Ops appeared first ",
+      "tags": [
+        "engineering",
+        "internal",
+        "backend"
+      ]
+    },
     {
       "id": "cloudflare:https://blog.cloudflare.com/dos-protection-stun-turn/",
       "sourceId": "cloudflare",
@@ -1363,19 +1376,6 @@
       ]
     },
     {
-      "id": "nubank:https://building.nu.com/continuity-is-engineered-not-given-how-i-learned-to-work-with-ai-agents-that-forget-everything/",
-      "sourceId": "nubank",
-      "title": "Continuity is engineered, not given: How I learned to work with AI agents that forget everything",
-      "url": "https://building.nu.com/continuity-is-engineered-not-given-how-i-learned-to-work-with-ai-agents-that-forget-everything/",
-      "publishedAt": "2026-11-25T16:20:02+00:00",
-      "excerpt": "Why every session with an AI agent is rebuilt from scratch, and the four rules I use to decide what the model sees, what it carries forward and what it never sees at all The post Continuity is engineered, not given: How I learned to work wi",
-      "tags": [
-        "engineering",
-        "internal",
-        "backend"
-      ]
-    },
-    {
       "id": "sentry:https://blog.sentry.io/quadratic-webhook-autoscaler-ceiling/",
       "sourceId": "sentry",
       "title": "How one quadratic webhook handler pinned our autoscaler at its ceiling",
@@ -1464,23 +1464,6 @@
       ]
     },
     {
-      "id": "planetscale:https://planetscale.com/blog/why-you-shouldnt-do-app-level-sharding",
-      "sourceId": "planetscale",
-      "title": "Why you shouldn't do application-level sharding",
-      "url": "https://planetscale.com/blog/why-you-shouldnt-do-app-level-sharding",
-      "publishedAt": "2026-11-23T00:00:00+00:00",
-      "excerpt": "This is application-level sharding. When an OLTP database like Postgres or MySQL grows so large that it no longer \"fits\" on one server, the common approach to scaling is sharding. One way to do it is app-level sharding, where all the logic ",
-      "tags": [
-        "databases",
-        "engineering",
-        "internal",
-        "infrastructure",
-        "reliability",
-        "data",
-        "devops"
-      ]
-    },
-    {
       "id": "grab:https://engineering.grab.com/part-1-ads-simulation-blogpost",
       "sourceId": "grab",
       "title": "Part 1: Simulation-first AI experimentation for ads at Grab",
@@ -1526,6 +1509,23 @@
         "internal",
         "data",
         "mobile"
+      ]
+    },
+    {
+      "id": "planetscale:https://planetscale.com/blog/why-you-shouldnt-do-app-level-sharding",
+      "sourceId": "planetscale",
+      "title": "Why you shouldn't do application-level sharding",
+      "url": "https://planetscale.com/blog/why-you-shouldnt-do-app-level-sharding",
+      "publishedAt": "2026-11-23T00:00:00+00:00",
+      "excerpt": "This is application-level sharding. When an OLTP database like Postgres or MySQL grows so large that it no longer \"fits\" on one server, the common approach to scaling is sharding. One way to do it is app-level sharding, where all the logic ",
+      "tags": [
+        "databases",
+        "engineering",
+        "internal",
+        "infrastructure",
+        "reliability",
+        "data",
+        "devops"
       ]
     },
     {
@@ -1647,21 +1647,6 @@
       ]
     },
     {
-      "id": "planetscale:https://planetscale.com/blog/planetscale-ranks-24-in-deloittes-technology-fast-500",
-      "sourceId": "planetscale",
-      "title": "PlanetScale ranks #24 in Deloitte's Technology Fast 500",
-      "url": "https://planetscale.com/blog/planetscale-ranks-24-in-deloittes-technology-fast-500",
-      "publishedAt": "2026-11-18T00:00:00+00:00",
-      "excerpt": "PlanetScale is #24 on the 2026 Deloitte Technology Fast 500 , a ranking of the fastest-growing technology companies in North America. Now in its 32nd year, the list ranks companies by revenue growth over a three-year period. To qualify, com",
-      "tags": [
-        "databases",
-        "engineering",
-        "internal",
-        "infrastructure",
-        "security"
-      ]
-    },
-    {
       "id": "grab:https://engineering.grab.com/shared-merchant-data-service",
       "sourceId": "grab",
       "title": "How a shared merchant data service can degrade gracefully",
@@ -1676,6 +1661,21 @@
         "reliability",
         "security",
         "databases"
+      ]
+    },
+    {
+      "id": "planetscale:https://planetscale.com/blog/planetscale-ranks-24-in-deloittes-technology-fast-500",
+      "sourceId": "planetscale",
+      "title": "PlanetScale ranks #24 in Deloitte's Technology Fast 500",
+      "url": "https://planetscale.com/blog/planetscale-ranks-24-in-deloittes-technology-fast-500",
+      "publishedAt": "2026-11-18T00:00:00+00:00",
+      "excerpt": "PlanetScale is #24 on the 2026 Deloitte Technology Fast 500 , a ranking of the fastest-growing technology companies in North America. Now in its 32nd year, the list ranks companies by revenue growth over a three-year period. To qualify, com",
+      "tags": [
+        "databases",
+        "engineering",
+        "internal",
+        "infrastructure",
+        "security"
       ]
     },
     {
