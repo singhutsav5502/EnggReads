@@ -1,9 +1,23 @@
 {
-  "generatedAt": "2026-12-24T06:12:44.957614+00:00",
+  "generatedAt": "2026-12-24T13:58:25.541746+00:00",
   "feedCount": 37,
   "fetchedOk": 37,
-  "postCount": 379,
+  "postCount": 380,
   "posts": [
+    {
+      "id": "lyft:https://eng.lyft.com/why-causality-is-hard-in-a-two-sided-market-aired-jun-13-2023-bf18dbdda78b?source=rss----25cd379abb8---4",
+      "sourceId": "lyft",
+      "title": "Why causality is hard in a two-sided market (aired Jun 13, 2023)",
+      "url": "https://eng.lyft.com/why-causality-is-hard-in-a-two-sided-market-aired-jun-13-2023-bf18dbdda78b?source=rss----25cd379abb8---4",
+      "publishedAt": "2026-12-24T09:30:52+00:00",
+      "excerpt": "Data scientist DJ Rich explains what it takes to model cause and effect when every rider and driver affects everyone else. Correlation is easy to find in rideshare data. Cause is much harder: a change that helps riders can hurt drivers, and",
+      "tags": [
+        "engineering",
+        "internal",
+        "data",
+        "infrastructure"
+      ]
+    },
     {
       "id": "cloudflare:https://blog.cloudflare.com/tepd-disaggregation/",
       "sourceId": "cloudflare",
@@ -129,6 +143,50 @@
       ]
     },
     {
+      "id": "lyft:https://eng.lyft.com/when-simple-beats-optimal-how-lyft-designs-its-airport-marketplace-7cde95d9e4bb?source=rss----25cd379abb8---4",
+      "sourceId": "lyft",
+      "title": "Simple or optimal? Trade-offs in running Lyft\u2019s airport marketplace (aired Oct 31, 2023)",
+      "url": "https://eng.lyft.com/when-simple-beats-optimal-how-lyft-designs-its-airport-marketplace-7cde95d9e4bb?source=rss----25cd379abb8---4",
+      "publishedAt": "2026-12-22T07:40:38+00:00",
+      "excerpt": "Staff Data Scientist Arman Jabbari talks about when a simpler solution beats the mathematically best one. Airports are one of the most demanding parts of a rideshare marketplace. Rider and driver experiences have to stay in balance, and eve",
+      "tags": [
+        "engineering",
+        "internal",
+        "data",
+        "infrastructure"
+      ]
+    },
+    {
+      "id": "lyft:https://eng.lyft.com/from-bandits-to-production-lessons-from-lyfts-ml-infrastructure-journey-8969771ce6a8?source=rss----25cd379abb8---4",
+      "sourceId": "lyft",
+      "title": "Lyft\u2019s ML infrastructure journey (aired Jan 18, 2024)",
+      "url": "https://eng.lyft.com/from-bandits-to-production-lessons-from-lyfts-ml-infrastructure-journey-8969771ce6a8?source=rss----25cd379abb8---4",
+      "publishedAt": "2026-12-22T07:38:42+00:00",
+      "excerpt": "Software engineers Konstantin Gizdarski and Jonas Timmermann explain how Lyft takes reinforcement learning from idea to production. Advanced techniques like reinforcement learning and contextual bandits sound great in a paper. Making them w",
+      "tags": [
+        "engineering",
+        "internal",
+        "data",
+        "infrastructure",
+        "ai"
+      ]
+    },
+    {
+      "id": "lyft:https://eng.lyft.com/what-it-takes-to-ship-eta-models-that-30-lyft-services-depend-on-0d0dfe230422?source=rss----25cd379abb8---4",
+      "sourceId": "lyft",
+      "title": "How Lyft ships its ETA models (aired May 9, 2024)",
+      "url": "https://eng.lyft.com/what-it-takes-to-ship-eta-models-that-30-lyft-services-depend-on-0d0dfe230422?source=rss----25cd379abb8---4",
+      "publishedAt": "2026-12-22T07:36:58+00:00",
+      "excerpt": "Deeksha Goyal and Michael Sun explain what it takes to change the arrival-time predictions that pricing, matching and riders all rely on. Every Lyft ride starts with an ETA. Pricing, driver matching and the arrival time riders see all depen",
+      "tags": [
+        "engineering",
+        "internal",
+        "data",
+        "infrastructure",
+        "ai"
+      ]
+    },
+    {
       "id": "netflix:https://netflixtechblog.com/building-a-real-time-ads-entity-graph-68e747e53371?source=rss----2615bd06b42e---4",
       "sourceId": "netflix",
       "title": "Building a Real-Time Ads Entity Graph",
@@ -200,6 +258,36 @@
         "engineering",
         "internal",
         "backend"
+      ]
+    },
+    {
+      "id": "lyft:https://eng.lyft.com/time-series-or-deep-learning-real-time-forecasting-at-lyft-josh-xi-on-mlops-community-79ffa5239709?source=rss----25cd379abb8---4",
+      "sourceId": "lyft",
+      "title": "Real-Time Forecasting Faceoff: Time series or deep learning? (aired Apr 11, 2025)",
+      "url": "https://eng.lyft.com/time-series-or-deep-learning-real-time-forecasting-at-lyft-josh-xi-on-mlops-community-79ffa5239709?source=rss----25cd379abb8---4",
+      "publishedAt": "2026-12-21T01:27:12+00:00",
+      "excerpt": "Marketplace data scientist Josh Xi compares classic time series models with deep neural networks for the forecasts behind Lyft pricing and driver incentives. Lyft\u2019s pricing and driver incentives depend on forecasts of what the marketplace w",
+      "tags": [
+        "engineering",
+        "internal",
+        "data",
+        "infrastructure",
+        "ai"
+      ]
+    },
+    {
+      "id": "lyft:https://eng.lyft.com/how-lyft-builds-ml-features-in-real-time-rakesh-kumar-on-mlops-community-521922ab7c57?source=rss----25cd379abb8---4",
+      "sourceId": "lyft",
+      "title": "How Lyft builds ML features in real time (aired Jul 25, 2025)",
+      "url": "https://eng.lyft.com/how-lyft-builds-ml-features-in-real-time-rakesh-kumar-on-mlops-community-521922ab7c57?source=rss----25cd379abb8---4",
+      "publishedAt": "2026-12-21T01:26:00+00:00",
+      "excerpt": "Senior Staff Software Engineer Rakesh Kumar walks through how Lyft keeps marketplace data fresh to the minute for its ML models. Pricing, ETAs and matching all depend on what is happening in the marketplace right now. Data that is even a fe",
+      "tags": [
+        "engineering",
+        "internal",
+        "data",
+        "infrastructure",
+        "ai"
       ]
     },
     {
@@ -406,20 +494,6 @@
         "internal",
         "infrastructure",
         "devops"
-      ]
-    },
-    {
-      "id": "lyft:https://eng.lyft.com/the-long-way-back-to-industry-ac6a1aa221b7?source=rss----25cd379abb8---4",
-      "sourceId": "lyft",
-      "title": "The Long Way Back to Industry",
-      "url": "https://eng.lyft.com/the-long-way-back-to-industry-ac6a1aa221b7?source=rss----25cd379abb8---4",
-      "publishedAt": "2026-12-16T17:17:24+00:00",
-      "excerpt": "Most career stories move in one direction. Someone finishes school, enters the workforce, and discovers what the \u201creal world\u201d is like. Mine took a longer route, following Joseph Campbell\u2019s hero\u2019s journey : leaving the ordinary world, crossi",
-      "tags": [
-        "engineering",
-        "internal",
-        "data",
-        "infrastructure"
       ]
     },
     {
@@ -1759,22 +1833,6 @@
       ]
     },
     {
-      "id": "lyft:https://eng.lyft.com/smooth-cruiser-at-lyft-built-for-safety-and-transparency-b6a461e16f2a?source=rss----25cd379abb8---4",
-      "sourceId": "lyft",
-      "title": "Smooth Cruiser at Lyft: Built for Safety and Transparency",
-      "url": "https://eng.lyft.com/smooth-cruiser-at-lyft-built-for-safety-and-transparency-b6a461e16f2a?source=rss----25cd379abb8---4",
-      "publishedAt": "2026-11-17T14:27:11+00:00",
-      "excerpt": "At Lyft, we want to ensure everyone on the Lyft platform is supported by smart, fair tools to improve their experience. This is the guiding principle behind Smooth Cruiser, our feature that provides Drivers with insights into their driving ",
-      "tags": [
-        "engineering",
-        "internal",
-        "data",
-        "infrastructure",
-        "ai",
-        "databases"
-      ]
-    },
-    {
       "id": "sentry:https://blog.sentry.io/sentry-native-sdk-1-0/",
       "sourceId": "sentry",
       "title": "Sentry\u2019s Native SDK gets its own crash backend (and more)",
@@ -1905,22 +1963,6 @@
         "security",
         "frontend",
         "devops"
-      ]
-    },
-    {
-      "id": "lyft:https://eng.lyft.com/beyond-test-cards-a-fake-payment-provider-for-testing-at-scale-c69dddadb115?source=rss----25cd379abb8---4",
-      "sourceId": "lyft",
-      "title": "Beyond Test Cards: A Fake Payment Provider for Testing at Scale",
-      "url": "https://eng.lyft.com/beyond-test-cards-a-fake-payment-provider-for-testing-at-scale-c69dddadb115?source=rss----25cd379abb8---4",
-      "publishedAt": "2026-11-10T20:55:40+00:00",
-      "excerpt": "Image generated with Google Gemini, 2026 Written by Savelii Kolesnikov , Jay Patel , and Ivanna Sivak Background Lyft processes billions in payments annually, and that volume continues to grow. Agentic coding has drastically accelerated fea",
-      "tags": [
-        "engineering",
-        "internal",
-        "data",
-        "infrastructure",
-        "reliability",
-        "databases"
       ]
     },
     {
@@ -2905,21 +2947,6 @@
       ]
     },
     {
-      "id": "lyft:https://eng.lyft.com/refreshing-the-travel-time-map-behind-lyfts-marketplace-rebuilding-neighborhood-reachability-5be3efbc82ea?source=rss----25cd379abb8---4",
-      "sourceId": "lyft",
-      "title": "Refreshing the Travel-Time Map Behind Lyft\u2019s Marketplace: Rebuilding Neighborhood Reachability\u2026",
-      "url": "https://eng.lyft.com/refreshing-the-travel-time-map-behind-lyfts-marketplace-rebuilding-neighborhood-reachability-5be3efbc82ea?source=rss----25cd379abb8---4",
-      "publishedAt": "2026-09-10T16:12:28+00:00",
-      "excerpt": "Refreshing the Travel-Time Map Behind Lyft\u2019s Marketplace: Rebuilding Neighborhood Reachability Signals Every time Lyft calculates pricing to balance a market, nudges a driver toward an under-served pocket of a city, or paints a heatmap of w",
-      "tags": [
-        "engineering",
-        "internal",
-        "data",
-        "infrastructure",
-        "ai"
-      ]
-    },
-    {
       "id": "snap:https://eng.snap.com/ds_agent",
       "sourceId": "snap",
       "title": "Page",
@@ -3006,23 +3033,6 @@
         "engineering",
         "internal",
         "infrastructure"
-      ]
-    },
-    {
-      "id": "lyft:https://eng.lyft.com/rerouting-the-stream-how-lyft-moved-to-the-apache-flink-operator-36f20246d250?source=rss----25cd379abb8---4",
-      "sourceId": "lyft",
-      "title": "Rerouting the Stream: How Lyft Moved to the Apache Flink Kubernetes Operator",
-      "url": "https://eng.lyft.com/rerouting-the-stream-how-lyft-moved-to-the-apache-flink-operator-36f20246d250?source=rss----25cd379abb8---4",
-      "publishedAt": "2026-08-31T19:08:16+00:00",
-      "excerpt": "Written by Maheep Myneni , Arda Kuyumcu , and Prem Santosh Udaya Shankar at Lyft. Why We Migrated : Technical Debt Meets Modern Streaming Demands Over the past several quarters, Lyft\u2019s Streaming Compute team retired our internally developed",
-      "tags": [
-        "engineering",
-        "internal",
-        "data",
-        "infrastructure",
-        "reliability",
-        "security",
-        "devops"
       ]
     },
     {
