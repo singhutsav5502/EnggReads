@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-25T22:59:13.761230+00:00",
+  "generatedAt": "2026-12-26T05:59:12.223421+00:00",
   "feedCount": 37,
   "fetchedOk": 37,
   "postCount": 380,
@@ -2053,6 +2053,20 @@
       ]
     },
     {
+      "id": "janestreet:https://blog.janestreet.com/writing-a-dsl-for-high-performance-parallel-programming-in-oxcaml/",
+      "sourceId": "janestreet",
+      "title": "Writing a DSL for high performance parallel programming in OxCaml",
+      "url": "https://blog.janestreet.com/writing-a-dsl-for-high-performance-parallel-programming-in-oxcaml/",
+      "publishedAt": "2026-11-06T00:00:00+00:00",
+      "excerpt": "The following is part of a series of posts about 2026 summer intern projects\u2014for more, see \u201cWhat the interns have wrought, special jumbo 2026 edition\u201d",
+      "tags": [
+        "recommended",
+        "engineering",
+        "internal",
+        "culture"
+      ]
+    },
+    {
       "id": "fly:https://fly.io/blog/well-that-wasnt-fun/",
       "sourceId": "fly",
       "title": "Well, That Wasn't Fun: October 16 '26",
@@ -2068,20 +2082,6 @@
         "reliability",
         "security",
         "databases"
-      ]
-    },
-    {
-      "id": "janestreet:https://blog.janestreet.com/writing-a-dsl-for-high-performance-parallel-programming-in-oxcaml/",
-      "sourceId": "janestreet",
-      "title": "Writing a DSL for high performance parallel programming in OxCaml",
-      "url": "https://blog.janestreet.com/writing-a-dsl-for-high-performance-parallel-programming-in-oxcaml/",
-      "publishedAt": "2026-11-06T00:00:00+00:00",
-      "excerpt": "The following is part of a series of posts about 2026 summer intern projects\u2014for more, see \u201cWhat the interns have wrought, special jumbo 2026 edition\u201d",
-      "tags": [
-        "recommended",
-        "engineering",
-        "internal",
-        "culture"
       ]
     },
     {
