@@ -1,9 +1,58 @@
 {
-  "generatedAt": "2026-12-28T06:44:44.833400+00:00",
+  "generatedAt": "2026-12-28T22:32:45.205757+00:00",
   "feedCount": 37,
   "fetchedOk": 37,
   "postCount": 380,
   "posts": [
+    {
+      "id": "meta:https://engineering.fb.com/2026/12/28/open-source/astryx-building-a-design-system-with-the-community/",
+      "sourceId": "meta",
+      "title": "Astryx: Building a Design System With the Community",
+      "url": "https://engineering.fb.com/2026/12/28/open-source/astryx-building-a-design-system-with-the-community/",
+      "publishedAt": "2026-12-28T17:00:17+00:00",
+      "excerpt": "In June 2026, we open-sourced Astryx, a design system built from eight years of lessons learned from our own internal usage at Meta. Astryx rebuilds that foundation for customization, open contribution, and interfaces created by both people",
+      "tags": [
+        "recommended",
+        "engineering",
+        "internal",
+        "ai",
+        "infrastructure",
+        "frontend"
+      ]
+    },
+    {
+      "id": "netflix:https://netflixtechblog.com/from-nine-hours-to-one-rethinking-how-netflix-runs-machine-learning-on-its-catalog-3c697eeed4e4?source=rss----2615bd06b42e---4",
+      "sourceId": "netflix",
+      "title": "From Nine Hours to One: Rethinking How Netflix Runs Machine Learning on its Catalog",
+      "url": "https://netflixtechblog.com/from-nine-hours-to-one-rethinking-how-netflix-runs-machine-learning-on-its-catalog-3c697eeed4e4?source=rss----2615bd06b42e---4",
+      "publishedAt": "2026-12-28T16:47:45+00:00",
+      "excerpt": "How we rebuilt the platform that runs machine learning over every title Netflix receives \u2014 creating assets like artwork, clips and synopses, and extracting insights like tags and maturity ratings \u2014 and found that most of our pipeline was wa",
+      "tags": [
+        "recommended",
+        "engineering",
+        "internal",
+        "infrastructure",
+        "data",
+        "ai",
+        "reliability",
+        "devops"
+      ]
+    },
+    {
+      "id": "github:https://blog.github.com/engineering/architecture-optimization/re-architecting-githubs-dns-building-a-simpler-more-resilient-stack/",
+      "sourceId": "github",
+      "title": "Re-architecting GitHub\u2019s DNS: Building a simpler, more resilient stack",
+      "url": "https://blog.github.com/engineering/architecture-optimization/re-architecting-githubs-dns-building-a-simpler-more-resilient-stack/",
+      "publishedAt": "2026-12-28T16:00:00+00:00",
+      "excerpt": "When an internal DNS lookup failed at GitHub, identifying the root cause wasn't always straightforward. A problem in the resolver, authoritative DNS server, or record synchronization system could pro\u2026 The post Re-architecting GitHub\u2019s DNS: ",
+      "tags": [
+        "recommended",
+        "engineering",
+        "internal",
+        "infrastructure",
+        "devops"
+      ]
+    },
     {
       "id": "lyft:https://eng.lyft.com/why-causality-is-hard-in-a-two-sided-market-aired-jun-13-2023-bf18dbdda78b?source=rss----25cd379abb8---4",
       "sourceId": "lyft",
@@ -1021,21 +1070,6 @@
       ]
     },
     {
-      "id": "github:https://blog.github.com/ai-and-ml/generative-ai/podcast-from-algoraves-to-quantum-computing/",
-      "sourceId": "github",
-      "title": "Creative coding from algoraves to quantum computing",
-      "url": "https://blog.github.com/ai-and-ml/generative-ai/podcast-from-algoraves-to-quantum-computing/",
-      "publishedAt": "2026-12-09T18:29:37+00:00",
-      "excerpt": "We sat down with computational artist and developer Char Stiles to discuss what it means to keep learning without limiting yourself. The post Creative coding from algoraves to quantum computing appeared first on The GitHub Blog .",
-      "tags": [
-        "recommended",
-        "engineering",
-        "internal",
-        "infrastructure",
-        "devops"
-      ]
-    },
-    {
       "id": "slack:https://slack.engineering/speck-we-moved-the-agent-not-the-work/",
       "sourceId": "slack",
       "title": "Speck: We moved the agent, not the work",
@@ -1236,21 +1270,6 @@
         "mobile",
         "reliability",
         "frontend"
-      ]
-    },
-    {
-      "id": "meta:https://engineering.fb.com/2026/12/04/ml-applications/meta-long-memory-search/",
-      "sourceId": "meta",
-      "title": "Meta Long Memory Search Modeling: How Meta Is Scaling Extended History Context for Ads Recommendation Modeling",
-      "url": "https://engineering.fb.com/2026/12/04/ml-applications/meta-long-memory-search/",
-      "publishedAt": "2026-12-04T18:56:54+00:00",
-      "excerpt": "Meta Long Memory Search Modeling is Meta\u2019s machine learning (ML) technology that leverages longer user engagement history to improve ads recommendations and deliver value to people and our advertisers. This modeling approach adapts retrieva",
-      "tags": [
-        "recommended",
-        "engineering",
-        "internal",
-        "ai",
-        "infrastructure"
       ]
     },
     {
@@ -2277,23 +2296,6 @@
         "engineering",
         "internal",
         "backend"
-      ]
-    },
-    {
-      "id": "netflix:https://netflixtechblog.com/making-failure-diagnosis-reliable-with-pensive-ai-6b0811a1c015?source=rss----2615bd06b42e---4",
-      "sourceId": "netflix",
-      "title": "Making Failure Diagnosis Reliable with Pensive AI",
-      "url": "https://netflixtechblog.com/making-failure-diagnosis-reliable-with-pensive-ai-6b0811a1c015?source=rss----2615bd06b42e---4",
-      "publishedAt": "2026-10-26T17:04:57+00:00",
-      "excerpt": "By Praneeth Yenugutala , Victor Dusa , Anastasia Samoilova , Megan Ren , Justin Wei , Marcelo Mayworm At Netflix, data and machine learning practitioners run millions of workloads each day across orchestration systems and compute engines su",
-      "tags": [
-        "recommended",
-        "engineering",
-        "internal",
-        "infrastructure",
-        "data",
-        "ai",
-        "reliability"
       ]
     },
     {
